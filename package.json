@@ -1,0 +1,12 @@
+{
+  "name": "the-kisan-store-news",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node site/build.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": { "wrangler": "4.177.0" }
+}

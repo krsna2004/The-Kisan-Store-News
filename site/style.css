@@ -1,0 +1,57 @@
+@font-face{font-family:Khand;font-weight:600;font-display:swap;src:url(/static/fonts/khand-devanagari-600-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Khand;font-weight:600;font-display:swap;src:url(/static/fonts/khand-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Khand;font-weight:700;font-display:swap;src:url(/static/fonts/khand-devanagari-700-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Khand;font-weight:700;font-display:swap;src:url(/static/fonts/khand-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(/static/fonts/mukta-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(/static/fonts/mukta-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Mukta;font-weight:600;font-display:swap;src:url(/static/fonts/mukta-devanagari-600-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Mukta;font-weight:600;font-display:swap;src:url(/static/fonts/mukta-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+
+/* The front page is a village field map: each story is a plot, and the section is the crop growing on it. */
+:root{--indigo:#1d3b91;--ink:#14213d;--soft:#55617a;--line:#d9dfea;--bund:#fff;--mustard:#ffc21a;--gap:6px;color-scheme:light}
+.t1{--c:#1d3b91;--on:#fff}.t2{--c:#0b6a4b;--on:#fff}.t3{--c:#5b2b86;--on:#fff}.t4{--c:#bf3014;--on:#fff}.t5{--c:#a51d5d;--on:#fff}.t6{--c:#ffc21a;--on:#14213d}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--bund);color:var(--ink);font:400 1.0625rem/1.65 Mukta,"Noto Sans Devanagari",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}h1,h2,h3{font-family:Khand,"Noto Sans Devanagari",sans-serif;font-weight:700;line-height:1.16;text-wrap:balance}
+a{color:inherit}img{max-width:100%;height:auto;display:block}ul{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 3px #fff}
+.wrap{max-width:76rem;margin-inline:auto;padding-inline:1rem}.narrow{max-width:46rem}
+.skip{position:absolute;left:-99rem;background:#fff;padding:.7rem 1rem;z-index:9}.skip:focus{left:.5rem;top:.5rem}.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.samplebar{background:var(--ink);color:#fff;text-align:center;padding:.35rem 1rem;font-weight:600}
+
+.mast>.wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem .55rem}
+.name{font:700 1.65rem/1 Khand,sans-serif;text-decoration:none;color:var(--indigo)}.mast .tools{display:flex;gap:.25rem;font-weight:600}.mast .tools a{padding:.5rem .6rem;text-decoration:none;white-space:nowrap}.mast .tools a:hover{text-decoration:underline}
+.mast nav{overflow-x:auto;scrollbar-width:none}.mast nav ul{display:flex;gap:var(--gap)}.mast nav::-webkit-scrollbar{display:none}
+.mast nav a{display:block;padding:.6rem .9rem .5rem;text-decoration:none;font-weight:600;white-space:nowrap;border-top:5px solid var(--c)}.mast nav a:hover,.mast nav [aria-current]{background:var(--c);color:var(--on)}
+
+.field{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr));padding-block:var(--gap)}
+.plot{background:var(--c);color:var(--on);display:flex;flex-direction:column;position:relative;min-height:11rem}
+.plot>div{padding:.9rem .95rem .8rem;display:flex;flex-direction:column;gap:.5rem;flex:1}.plot img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.plot h2{font-size:1.4rem;font-weight:600}.plot h2 a{text-decoration:none}.plot h2 a::after{content:"";position:absolute;inset:0}.plot:hover h2 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}.plot:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.sec{font-weight:600;font-size:.95rem;line-height:1.3}.when{font-size:.875rem;line-height:1.35}.plot .when{margin-top:auto;padding-top:.5rem}
+.flag{display:inline-block;background:var(--on);color:var(--c);padding:.02rem .45rem;margin-right:.15rem}.t6 .flag{color:var(--mustard)}
+.lead,.wide,.last,.n1 .plot{grid-column:1/-1}.plot.lead h2{font-size:clamp(2rem,8.6vw,3.6rem);font-weight:700;line-height:1.08}.lead .sum{font-size:1.1rem;line-height:1.5}
+.tall{grid-row:span 2}.tall .sum{line-height:1.5}
+@media(min-width:48rem){.field{grid-template-columns:repeat(6,minmax(0,1fr))}.lead{grid-column:span 6;flex-direction:row}.lead img{width:60%;height:clamp(22rem,38vw,30rem)}.lead>div{padding:1.4rem 1.5rem 1.2rem}.plot.lead h2{font-size:clamp(2.2rem,3.9vw,3.5rem)}.plot:not(.lead){grid-column:span 2}.plot.wide{grid-column:span 4;flex-direction:row}.plot.wide img{width:50%;height:100%;min-height:15rem;aspect-ratio:auto}.plot h2{font-size:1.65rem}.plot.tall h2{font-size:2.3rem}
+.n1 .plot:not(.lead){grid-column:1/-1}.n2 .plot:not(.lead){grid-column:span 3}.n3 .tall{grid-row:auto}}
+.single{margin-bottom:1.25rem}.plot.single h2{font-size:clamp(1.8rem,4vw,2.8rem)}
+
+.latest{padding-block:1.75rem .5rem}.latest>h2{font-size:1.9rem;margin-bottom:.6rem}
+.rows{display:grid;gap:var(--gap)}@media(min-width:56rem){.latest .rows{grid-template-columns:1fr 1fr}}
+.rows a{display:flex;text-decoration:none;border-left:8px solid var(--c);background:#f3f5fa;min-height:5.5rem;height:100%}.rows a:hover strong{text-decoration:underline;text-underline-offset:.15em}
+.rows img{width:7.5rem;object-fit:cover;flex:none}.rows a>span{padding:.65rem .8rem;display:grid;gap:.2rem;align-content:center}.rows strong{font:600 1.3rem/1.2 Khand,"Noto Sans Devanagari",sans-serif}.rows .when{color:var(--soft)}.rows .flag{background:var(--c);color:var(--on);font-family:Mukta,sans-serif;font-size:.85rem;line-height:1.4}.rows .t6 .flag{color:var(--ink)}
+.sechead{background:var(--c);color:var(--on);margin-top:var(--gap);padding-block:1.1rem .8rem;max-width:none}.sechead h1{font-size:clamp(2.4rem,9vw,4rem);max-width:74rem;margin:auto}
+.pages{display:flex;justify-content:space-between;padding-block:1.25rem;font-weight:600}.empty{padding-block:2.5rem;font-size:1.15rem}
+
+.story article>header{background:var(--c);color:var(--on);margin-top:var(--gap);padding-block:1.4rem 1.2rem}.story article>header .wrap{display:grid;gap:.6rem}
+.story h1{font-size:clamp(2.1rem,8.4vw,3.4rem);line-height:1.08}.story article>header .sum{font-size:1.2rem;line-height:1.5}.by{font-size:.95rem;line-height:1.5}
+figure figcaption{font-size:.875rem;color:var(--soft);padding-top:.35rem}.hero{margin-top:var(--gap);margin-inline:-1rem}.hero img{width:100%}.hero figcaption{padding-inline:1rem}
+.text{font-size:1.1875rem;line-height:1.8;padding-block:1.2rem .5rem;overflow-wrap:break-word}.text>*+*{margin-top:1.05rem}.text h2{font-size:1.8rem;margin-top:2rem}.text h3{font-size:1.45rem;margin-top:1.6rem}.text ul,.text ol{padding-left:1.4rem;display:grid;gap:.4rem}.text ul{list-style:disc}.text blockquote{font:600 1.55rem/1.35 Khand,"Noto Sans Devanagari",sans-serif;padding:.2rem 0 .2rem 1.1rem;border-left:8px solid var(--mustard)}.text a,.src a,.prose a{color:var(--indigo);text-underline-offset:.15em}.text hr{border:0;border-top:var(--gap) solid var(--line);width:5rem;margin-inline:0}
+.fix{background:#fff1c9;padding:.8rem 1rem;margin-top:1rem}.src{background:#f3f5fa;padding:1rem 1.1rem;margin-top:1.4rem}.src h2{font-size:1.4rem;margin-bottom:.4rem}.src li{padding-block:.3rem;line-height:1.4}.src span{color:var(--soft);font-size:.9rem}
+.share a{display:inline-block;margin-top:1.4rem;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;padding:.7rem 1.2rem}.share a:hover{background:var(--indigo)}
+.tags{display:flex;flex-wrap:wrap;gap:var(--gap);padding-top:1rem}.tags a{padding:.35rem .75rem;background:#f3f5fa;text-decoration:none}.tags a:hover{background:var(--line)}
+.prose em{font-style:normal;color:var(--soft)}.prose{padding-block:1.6rem 2.5rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}.prose h1{font-size:clamp(2.2rem,8vw,3.2rem)}.prose h2{font-size:1.6rem;margin-top:.8rem}.prose ul:not(.rows):not(.plain){list-style:disc;padding-left:1.3rem}.plain li{padding-block:.6rem}
+.find{display:flex;gap:var(--gap)}.find input{flex:1;min-width:0;font:inherit;padding:.7rem .9rem;border:2px solid var(--ink);border-radius:0;color:inherit;background:#fff}.find button{font:600 1.05rem Mukta,sans-serif;padding:.7rem 1.2rem;border:0;background:var(--ink);color:#fff;cursor:pointer}[hidden]{display:none!important}
+
+footer{background:var(--ink);color:#fff;margin-top:2.5rem;padding-block:1.75rem 2.25rem}footer .name{color:#fff}footer .wrap{display:grid;gap:.6rem}footer ul{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}footer li a{display:inline-block;padding-block:.4rem}.small{font-size:.9rem;color:#c5cee2}
+@media print{.mast nav,.tools,footer,.share,.tags,.latest{display:none}.story article>header{background:none;color:#000}}

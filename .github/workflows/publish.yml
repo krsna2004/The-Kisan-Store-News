@@ -1,0 +1,50 @@
+name: Publish the site
+# Every 15 minutes it asks the newsroom whether anything changed, and rebuilds only if so.
+# These regular visits also stop the free database from being paused for inactivity.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions: {}
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # the signed pass that the newsroom checks
+    outputs:
+      build: ${{ steps.get.outputs.build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: get
+        run: node site/fetch.mjs ${{ github.event_name != 'schedule' && '--force' || '' }}
+      - if: steps.get.outputs.build == 'yes'
+        run: node site/build.mjs --feed feed.json --media media --out dist
+      - if: steps.get.outputs.build == 'yes'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+          include-hidden-files: true
+  deploy:
+    needs: build
+    if: needs.build.outputs.build == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.go.outputs.page_url }}
+    steps:
+      - id: go
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

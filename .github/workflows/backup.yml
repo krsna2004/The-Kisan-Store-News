@@ -1,0 +1,33 @@
+name: Weekly copy of published stories
+# Keeps a dated copy of what readers can already see, on a branch of its own.
+# Drafts, staff and settings are not in it: download those from the admin panel, under Safety.
+on:
+  schedule:
+    - cron: '41 20 * * 6'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  copy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: get
+        run: node site/fetch.mjs --force
+      - if: steps.get.outputs.build == 'yes'
+        run: |
+          mv feed.json media /tmp/ 2>/dev/null || mv feed.json /tmp/
+          git config user.name 'newsroom backup'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git rev-parse --verify -q origin/published-copy; then git switch published-copy; else git switch --orphan published-copy; fi
+          cp /tmp/feed.json . && mkdir -p media && cp -rn /tmp/media/. media/ 2>/dev/null || true
+          date -u +%F > last-copy.txt
+          git add feed.json media last-copy.txt
+          git commit -m "Published stories, $(date -u +%F)"
+          git push origin published-copy

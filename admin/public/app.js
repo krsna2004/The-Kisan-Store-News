@@ -1,0 +1,278 @@
+import { request, pictureUrl, ApiError } from './api.js';
+import { parse } from './story.js';
+
+// ---------------------------------------------------------------- small tools
+// Every element is made here with text nodes. Nothing in this panel turns text into HTML.
+const h = (tag, props = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (k in el && !['list', 'type', 'role'].includes(k)) el[k] = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat(9).filter((x) => x !== null && x !== undefined && x !== false));
+  return el;
+};
+const app = document.getElementById('app');
+const show = (...n) => app.replaceChildren(...n);
+const when = (t) => (t ? new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(t)) : '');
+let toastTimer; const toast = (t) => { document.querySelector('.toast')?.remove(); const n = h('div', { class: 'toast', role: 'status' }, t); document.body.append(n); clearTimeout(toastTimer); toastTimer = setTimeout(() => n.remove(), 4000); };
+const STATUS = { draft: 'Draft', review: 'Waiting for review', scheduled: 'Scheduled', published: 'Live', unpublished: 'Taken down' };
+const RIGHTS = { own: 'I took or made it', permission: 'The owner gave permission', press_release: 'Official press picture', creative_commons: 'Creative Commons', public_domain: 'Public domain' };
+let me = null, sections = [], leave = null;
+
+const field = (label, input, hint) => h('label', { class: 'f' }, label, input, hint && h('small', {}, hint));
+const errorBox = () => { const n = h('p', { class: 'msg', role: 'alert', hidden: true }); return { n, set: (t) => { n.textContent = t || ''; n.hidden = !t; } }; };
+// Runs a step with the button switched off, and shows what went wrong next to it.
+const busy = async (btn, err, fn) => { btn.disabled = true; err?.set(''); try { return await fn(); } catch (e) { if (err) err.set(e.message); else toast(e.message); } finally { btn.disabled = false; } };
+
+function dialog(build, big) {
+  return new Promise((done) => {
+    const d = h('dialog', { class: big ? 'big' : '' }); const close = (v) => { d.close(); d.remove(); done(v); };
+    d.append(build(close)); d.addEventListener('cancel', (e) => { e.preventDefault(); close(null); }); document.body.append(d); d.showModal();
+  });
+}
+const ask = (title, text, yes, cls = 'main') => dialog((close) => h('div', { class: 'in' }, h('h2', {}, title), h('p', {}, text), h('div', { class: 'row' }, h('button', { class: 'btn ' + cls, onclick: () => close(true) }, yes), h('button', { class: 'btn', onclick: () => close(null) }, 'Cancel'))));
+const askText = (title, hint, yes, needed) => dialog((close) => { const t = h('textarea', { rows: 4, maxLength: 900 }), e = errorBox(); return h('div', { class: 'in' }, h('h2', {}, title), field(hint, t), e.n, h('div', { class: 'row' }, h('button', { class: 'btn main', onclick: () => (needed && !t.value.trim() ? e.set('Write a few words first') : close(t.value.trim())) }, yes), h('button', { class: 'btn', onclick: () => close(null) }, 'Cancel'))); });
+
+// ---------------------------------------------------------------- talking to the backend
+// If the session ended or a fresh code is needed, ask on top of the page and carry on, so no writing is lost.
+async function call(fn) {
+  for (let i = 0; ; i++) {
+    try { return await fn(); } catch (e) {
+      if (i > 2 || !['signin', 'fresh'].includes(e.code)) throw e;
+      const ok = await dialog((close) => h('div', { class: 'in' }, e.code === 'fresh' ? codeForm(() => close(true), 'Confirm it is you', 'This step needs a new code from your authenticator app.') : signInForm(() => close(true), 'Sign in again', 'Your text is safe on this page.'),
+        h('button', { class: 'btn', onclick: () => close(null) }, 'Cancel')));
+      if (!ok) throw new ApiError('Not done', 'cancelled', 0);
+    }
+  }
+}
+const rpc = (name, body) => call(() => request('POST', '/call/' + name, body));
+
+// ---------------------------------------------------------------- signing in
+const gate = (...k) => show(h('main', { class: 'gate stack' }, h('div', { class: 'mark' }), ...k));
+function codeForm(done, title, text) {
+  const code = h('input', { class: 'code', inputMode: 'numeric', autocomplete: 'one-time-code', maxLength: 7, required: true, 'aria-label': '6-digit code' }), e = errorBox(), b = h('button', { class: 'btn main wide' }, 'Confirm');
+  setTimeout(() => code.focus(), 50);
+  return h('form', { class: 'stack', onsubmit: (ev) => { ev.preventDefault(); busy(b, e, async () => { try { await request('POST', '/code', { code: code.value }); } catch (x) { code.value = ''; if (x.code === 'signin') setTimeout(start, 1800); throw x; } done(); }); } },
+    h('h1', {}, title), h('p', {}, text), code, e.n, b);
+}
+function signInForm(done, title, text) {
+  const email = h('input', { type: 'email', autocomplete: 'username', required: true, value: me?.email || '' }), pass = h('input', { type: 'password', autocomplete: 'current-password', required: true }), e = errorBox(), b = h('button', { class: 'btn main wide' }, 'Continue'), box = h('div', {});
+  box.append(h('form', { class: 'stack', onsubmit: (ev) => { ev.preventDefault(); busy(b, e, async () => {
+    await request('POST', '/login', { email: email.value, password: pass.value }); pass.value = '';
+    const s = await request('GET', '/state');
+    if (s.step === 'enroll') { location.reload(); return; }
+    box.replaceChildren(codeForm(done, 'Second step', 'Open your authenticator app and type the 6-digit code.'));
+  }); } }, h('h1', {}, title), text && h('p', {}, text), field('Email', email), field('Password', pass), e.n, b));
+  return box;
+}
+function joinScreen(invite) {
+  const email = h('input', { type: 'email', autocomplete: 'username', required: true }), p1 = h('input', { type: 'password', autocomplete: 'new-password', minLength: 12, required: true }), p2 = h('input', { type: 'password', autocomplete: 'new-password', required: true }), e = errorBox(), b = h('button', { class: 'btn main wide' }, 'Create my account');
+  gate(h('form', { class: 'stack', onsubmit: (ev) => { ev.preventDefault(); busy(b, e, async () => {
+    if (p1.value !== p2.value) throw new Error('The two passwords are different');
+    await request('POST', '/join', { invite, email: email.value, password: p1.value }); history.replaceState(null, '', '/'); await start();
+  }); } }, h('h1', {}, 'Create your newsroom account'), h('p', {}, 'Use the email this invite was made for.'), field('Email', email), field('Password', p1, 'At least 12 characters. Four random words work well. Don’t reuse one from another site.'), field('Password again', p2), e.n, b));
+}
+async function enrollScreen() {
+  gate(h('h1', {}, 'Set up your second step'), h('p', {}, 'Getting your key…'));
+  let k; try { k = await request('POST', '/enroll'); } catch (e) { gate(h('p', { class: 'msg' }, e.message), h('button', { class: 'btn', onclick: start }, 'Try again')); return; }
+  gate(h('h1', {}, 'Set up your second step'),
+    h('p', {}, 'Install an authenticator app, such as Google Authenticator, on your phone. It makes a new code every 30 seconds, so a stolen password alone opens nothing.'),
+    h('a', { class: 'btn main', href: k.uri }, 'Open my authenticator app'),
+    h('p', { class: 'hint' }, 'If that does nothing, add a key by hand in the app and paste this:'), h('p', { class: 'secret' }, k.secret),
+    h('button', { class: 'btn', onclick: () => navigator.clipboard.writeText(k.secret).then(() => toast('Key copied'), () => toast('Press and hold the key to copy it')) }, 'Copy the key'),
+    h('details', {}, h('summary', {}, 'On a computer? Scan this with your phone'), h('img', { class: 'qr', alt: 'QR code for your authenticator app', src: 'data:image/svg+xml,' + encodeURIComponent(k.qr.replace(/^data:image\/svg\+xml;utf-8,/, '')) })),
+    codeForm(start, 'Then type the code', 'Type the 6 digits that your app shows now.'));
+}
+export async function start() {
+  let s; try { s = await request('GET', '/state'); } catch (e) { gate(h('p', { class: 'msg' }, e.message), h('button', { class: 'btn main', onclick: start }, 'Try again')); return; }
+  const invite = location.hash.match(/^#join=([\w-]{40,50})$/)?.[1];
+  if (s.step === 'enroll') return enrollScreen();
+  if (s.step === 'code') return gate(codeForm(start, 'Second step', 'Open your authenticator app and type the 6-digit code.'), h('button', { class: 'btn', onclick: async () => { await request('POST', '/logout').catch(() => {}); start(); } }, 'Use another account'));
+  if (s.step !== 'in') return invite ? joinScreen(invite) : gate(signInForm(start, 'Newsroom sign-in'));
+  me = s; const c = await rpc('settings_get'); sections = c.sections; home(c);
+}
+
+// ---------------------------------------------------------------- frame
+function frame(tab, ...body) {
+  const tabs = [['stories', 'Stories'], ['pictures', 'Pictures'], ...(me.role === 'owner' ? [['site', 'Site'], ['people', 'People'], ['safety', 'Safety']] : []), ['account', 'My account']];
+  const go = { stories: () => storiesScreen(), pictures: picturesScreen, site: siteScreen, people: peopleScreen, safety: safetyScreen, account: accountScreen };
+  show(h('header', { class: 'top' }, h('div', { class: 'in' }, h('strong', {}, 'The Kisan Store News'), h('button', { class: 'btn small', onclick: () => leaving(async () => { await request('POST', '/logout').catch(() => {}); me = null; start(); }) }, 'Sign out'))),
+    h('nav', { class: 'main', 'aria-label': 'Newsroom' }, h('div', { class: 'in' }, tabs.map(([k, t]) => h('button', { 'aria-current': k === tab ? 'page' : null, onclick: () => leaving(go[k]) }, t)))),
+    h('main', { class: 'stack' }, body)); app.querySelector('nav [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' }); window.scrollTo(0, 0);
+}
+async function leaving(next) { if (leave && leave() && !(await ask('Leave without saving?', 'Your last changes to this story are not saved.', 'Leave', 'stop'))) return; leave = null; next(); }
+window.addEventListener('beforeunload', (e) => { if (leave && leave()) e.preventDefault(); });
+const loading = (tab, title) => frame(tab, h('h1', {}, title), h('p', { class: 'hint' }, 'Loading…'));
+const guarded = (fn) => async (...a) => { try { await fn(...a); } catch (e) { if (e.code !== 'cancelled') toast(e.message); } };
+
+// ---------------------------------------------------------------- stories
+const home = guarded(async (c) => {
+  await storiesScreen();
+  if (me.role === 'owner' && (!c.last_backup || Date.now() - new Date(c.last_backup) > 7 * 864e5))
+    app.querySelector('main').prepend(h('div', { class: 'msg warn row between' }, h('span', {}, c.last_backup ? `Your last backup was on ${when(c.last_backup)}.` : 'You have not downloaded a backup yet.'), h('button', { class: 'btn small', onclick: () => leaving(safetyScreen) }, 'Back up')));
+});
+const storiesScreen = guarded(async (status = 'all', query = '') => {
+  loading('stories', 'Stories');
+  const list = h('div', { class: 'list' }), more = h('button', { class: 'btn', hidden: true }, 'Show older'), q = h('input', { type: 'search', placeholder: 'Search headlines', value: query, 'aria-label': 'Search headlines' });
+  let last = null;
+  const load = async () => {
+    const rows = await rpc('article_list', { p_status: status, p_query: query, p_before: last });
+    list.append(...rows.map((a) => h('button', { class: 'item ' + a.status, onclick: () => (status === 'trash' ? unbin(a) : editScreen(a.id)) }, h('b', { lang: a.title_hi ? 'hi' : 'en' }, a.title_hi || a.title_en), h('span', { class: 'st' }, a.is_sample ? 'Sample' : STATUS[a.status]),
+      h('span', {}, `${sections.find((s) => s.slug === a.section)?.name_en || a.section}, by ${a.author || 'unknown'}${a.changed_since_live ? ', has changes that are not live' : ''}`), h('span', {}, a.status === 'scheduled' ? 'Goes live ' + when(a.publish_at) : when(a.updated_at)))));
+    if (!list.children.length) list.append(h('p', { class: 'hint' }, query ? 'No headline matches that.' : status === 'all' ? 'No stories yet. Start with New story.' : 'Nothing here.'));
+    last = rows.at(-1)?.updated_at; more.hidden = rows.length < 50;
+  };
+  more.onclick = () => busy(more, null, load);
+  const unbin = async (a) => { if (await ask('Bring this story back?', a.title_hi || a.title_en, 'Bring it back')) { await rpc('article_move', { p_id: a.id, p_version: a.version, p_to: 'untrash' }); storiesScreen(); } };
+  await load();
+  frame('stories', h('div', { class: 'row between' }, h('h1', {}, 'Stories'), h('button', { class: 'btn main', onclick: () => editScreen(null) }, 'New story')),
+    h('div', { class: 'chips' }, [['all', 'All'], ...Object.entries(STATUS), ['trash', 'Bin']].map(([k, t]) => h('button', { 'aria-pressed': String(k === status), onclick: () => storiesScreen(k, query) }, t))),
+    h('form', { class: 'row', onsubmit: (e) => { e.preventDefault(); storiesScreen(status, q.value); } }, h('div', { class: 'grow' }, q), h('button', { class: 'btn' }, 'Search')), list, more);
+});
+
+// Hindi headline to a plain web address, close enough to read.
+const TR = { 'अ': 'a', 'आ': 'aa', 'इ': 'i', 'ई': 'i', 'उ': 'u', 'ऊ': 'oo', 'ऋ': 'ri', 'ए': 'e', 'ऐ': 'ai', 'ओ': 'o', 'औ': 'au', 'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'ङ': 'n', 'च': 'ch', 'छ': 'chh', 'ज': 'j', 'झ': 'jh', 'ञ': 'n', 'ट': 't', 'ठ': 'th', 'ड': 'd', 'ढ': 'dh', 'ण': 'n', 'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n', 'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm', 'य': 'y', 'र': 'r', 'ल': 'l', 'व': 'v', 'श': 'sh', 'ष': 'sh', 'स': 's', 'ह': 'h', 'ळ': 'l', 'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'ri', 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au', 'ं': 'n', 'ँ': 'n', 'ः': 'h', 'ॉ': 'o', 'ऑ': 'o', 'ॅ': 'e' };
+export function slugify(t) {
+  let out = ''; const s = [...t.normalize('NFC').replace(/[\u200c\u200d\u093c]/g, '')];
+  s.forEach((c, i) => { if (TR[c]) { out += TR[c]; if (/[क-ह]/.test(c) && s[i + 1] && /[क-हं]/.test(s[i + 1])) out += 'a'; } else if (/[०-९]/.test(c)) out += '०१२३४५६७८९'.indexOf(c); else if (c !== '्') out += c; });
+  return out.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
+}
+
+const editScreen = guarded(async (id) => {
+  loading('stories', id ? 'Opening story' : 'New story');
+  let a = id ? await rpc('article_get', { p_id: id }) : { slug: '', section: sections[0]?.slug, title_hi: '', title_en: '', summary_hi: '', summary_en: '', body_hi: '', body_en: '', hero: null, tags: [], sources: [], breaking: false, is_sample: false, status: 'draft', can_edit: true, revisions: [] };
+  const locked = !a.can_edit, wasLive = !!a.publish_at, v = {}, e = errorBox();
+  let dirty = false, lang = a.title_hi || !a.title_en ? 'hi' : 'en', slugTouched = !!id; leave = () => dirty;
+  const touch = () => { dirty = true; state.textContent = 'Not saved'; };
+  const inp = (k, tag, o) => (v[k] = h(tag, { value: a[k], disabled: locked, oninput: touch, ...o }));
+
+  const pane = (l) => {
+    const hi = l === 'hi', body = inp('body_' + l, 'textarea', { class: 'body', lang: l, maxLength: 60000 }), prev = h('div', { class: 'card read', lang: l, hidden: true });
+    const wrap = (b, z = b) => () => { const s = body.selectionStart, t = body.value.slice(s, body.selectionEnd) || (hi ? 'शब्द' : 'words'); body.setRangeText(b + t + z, s, body.selectionEnd, 'end'); body.focus(); touch(); };
+    const line = (p) => () => { const s = body.value.lastIndexOf('\n', body.selectionStart - 1) + 1; body.setRangeText((s && body.value[s - 2] !== '\n' && !p.startsWith('-') ? '\n' : '') + p, s, s, 'end'); body.focus(); touch(); };
+    const link = async () => { const u = await askText('Add a link', 'Paste the full address, starting with https://', 'Add', true); if (u) { const s = body.selectionStart, t = body.value.slice(s, body.selectionEnd) || (hi ? 'यहाँ पढ़ें' : 'read here'); body.setRangeText(`[${t}](${u.trim()})`, s, body.selectionEnd, 'end'); touch(); } };
+    const pic = async () => { const m = await pickPicture(); if (m) { body.setRangeText(`\n\n![${(hi ? m.alt_hi || m.alt_en : m.alt_en || m.alt_hi).replace(/[\[\]\n]/g, ' ')}](media:${m.id})\n\n`, body.selectionStart, body.selectionEnd, 'end'); touch(); } };
+    const see = h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => { prev.hidden = !prev.hidden; body.hidden = !prev.hidden; see.textContent = prev.hidden ? 'Preview' : 'Back to writing'; prev.replaceChildren(...render(body.value)); } }, 'Preview');
+    return h('div', { class: 'stack', hidden: l !== lang }, field(hi ? 'शीर्षक (headline in Hindi)' : 'Headline in English', inp('title_' + l, 'input', { maxLength: 200, lang: l, oninput: () => { touch(); if (!slugTouched && (l === 'en' || !v.title_en.value)) v.slug.value = slugify(v['title_' + l].value); } })),
+      field(hi ? 'सारांश (summary in Hindi)' : 'Summary in English', inp('summary_' + l, 'textarea', { rows: 3, maxLength: 400, lang: l }), 'One or two sentences. It shows on the front page and in search results.'),
+      h('div', { class: 'tight' }, h('strong', {}, hi ? 'पूरी ख़बर (full story in Hindi)' : 'Full story in English'), !locked && h('div', { class: 'tools' }, h('button', { type: 'button', onclick: line('## ') }, 'Heading'), h('button', { type: 'button', onclick: wrap('**') }, 'Bold'), h('button', { type: 'button', onclick: line('- ') }, 'List'), h('button', { type: 'button', onclick: line('> ') }, 'Quote'), h('button', { type: 'button', onclick: link }, 'Link'), h('button', { type: 'button', onclick: pic }, 'Picture'), see), body, prev, h('p', { class: 'hint' }, 'Leave an empty line between paragraphs.')));
+  };
+  const panes = { hi: pane('hi'), en: pane('en') };
+  const tabs = h('div', { class: 'tabs', role: 'tablist' }, ['hi', 'en'].map((l) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(l === lang), onclick: (ev) => { lang = l; for (const k of ['hi', 'en']) panes[k].hidden = k !== l; for (const b of tabs.children) b.setAttribute('aria-selected', String(b === ev.target)); } }, l === 'hi' ? 'हिन्दी' : 'English')));
+
+  let hero = a.hero; const heroBox = h('div', { class: 'tight' });
+  const drawHero = () => heroBox.replaceChildren(...[hero && h('img', { class: 'hero', src: pictureUrl(hero), alt: '' }), !locked && h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn small', onclick: async () => { const m = await pickPicture(); if (m) { hero = m.id; touch(); drawHero(); } } }, hero ? 'Change' : 'Choose a picture'), hero && h('button', { type: 'button', class: 'btn small', onclick: () => { hero = null; touch(); drawHero(); } }, 'Remove'))].filter(Boolean)); drawHero();
+  const srcBox = h('div', { class: 'tight' });
+  const srcRow = (s = { title: '', url: '' }) => srcBox.append(h('div', { class: 'tight src' }, h('input', { placeholder: 'Who said it, e.g. PIB', value: s.title, maxLength: 160, disabled: locked, oninput: touch, 'aria-label': 'Source name' }), h('input', { placeholder: 'https://', type: 'url', value: s.url, maxLength: 490, disabled: locked, oninput: touch, 'aria-label': 'Source address' })));
+  a.sources.forEach(srcRow); if (!locked && !a.sources.length) srcRow();
+  const side = h('div', { class: 'stack' },
+    a.review_note && h('div', { class: 'msg warn' }, h('strong', {}, 'Note from the editor: '), a.review_note),
+    h('div', { class: 'card stack' }, field('Section', inp('section', 'select', { oninput: null, onchange: touch, value: undefined }), null), h('div', { class: 'tight' }, h('strong', {}, 'Main picture'), heroBox),
+      h('div', { class: 'tight' }, h('strong', {}, 'Sources'), h('p', { class: 'hint' }, 'Where the facts come from. Readers see this list, and a story cannot go live without one.'), srcBox, !locked && h('button', { type: 'button', class: 'btn small', onclick: () => srcRow() }, 'Add a source'))),
+    h('div', { class: 'card stack' }, field('Tags', inp('tags', 'input', { value: a.tags.join(', ') }), 'Up to 8, with commas between them'), field('Web address', inp('slug', 'input', { disabled: locked || wasLive, maxLength: 90, oninput: () => { slugTouched = true; touch(); } }), wasLive ? 'Fixed, because the story has been scheduled or published' : 'Small English letters, numbers and hyphens'),
+      h('label', { class: 'c' }, inp('breaking', 'input', { type: 'checkbox', checked: a.breaking, value: 'on', onchange: touch }), h('span', {}, 'Breaking news')), h('label', { class: 'c' }, inp('is_sample', 'input', { type: 'checkbox', checked: a.is_sample, value: 'on', onchange: touch }), h('span', {}, 'Practice story ', h('small', { class: 'hint' }, 'It can never go live')))),
+    a.revisions.length > 0 && h('details', { class: 'card' }, h('summary', {}, 'Earlier versions'), h('div', { class: 'tight' }, a.revisions.map((r) => h('div', { class: 'row between' }, h('span', { class: 'hint' }, `${when(r.at)}, ${r.by || 'unknown'}, ${r.action === 'save' ? 'saved' : r.action}`), !locked && r.action === 'save' && h('button', { type: 'button', class: 'btn small', onclick: guarded(async () => { const s = await rpc('revision_get', { p_id: r.id }); if (await ask('Bring back this version?', 'It replaces the text on this page. Nothing changes on the site until you save and publish.', 'Bring it back')) { for (const k of ['title_hi', 'title_en', 'summary_hi', 'summary_en', 'body_hi', 'body_en']) v[k].value = s[k]; hero = s.hero; drawHero(); touch(); } }) }, 'Use'))))));
+  v.section.append(...sections.filter((s) => s.active || s.slug === a.section).map((s) => h('option', { value: s.slug, selected: s.slug === a.section }, `${s.name_hi} (${s.name_en})`)));
+
+  const collect = () => ({ slug: v.slug.value.trim() || slugify(v.title_en.value || v.title_hi.value) || 'story-' + Date.now().toString(36), section: v.section.value, ...Object.fromEntries(['title_hi', 'title_en', 'summary_hi', 'summary_en', 'body_hi', 'body_en'].map((k) => [k, v[k].value])), hero,
+    tags: v.tags.value.split(/[,،]/).map((t) => t.trim()).filter(Boolean), sources: [...srcBox.children].map((r) => ({ title: r.children[0].value.trim(), url: r.children[1].value.trim() })).filter((s) => s.title || s.url), breaking: v.breaking.checked, is_sample: v.is_sample.checked });
+  const save = async () => { const r = await rpc('article_save', { p_id: a.id || null, p_version: a.version || null, p: collect() }); a = { ...a, ...r }; v.slug.value = r.slug; dirty = false; state.textContent = 'Saved ' + when(r.updated_at); return r; };
+  const move = async (to, opts = {}) => { if (dirty || !a.id) await save(); await rpc('article_move', { p_id: a.id, p_version: a.version, p_to: to, p_opts: opts }); dirty = false; };
+  const act = (label, cls, fn, said) => { const b = h('button', { class: 'btn ' + cls, onclick: () => busy(b, e, async () => { try { if ((await fn()) === false) return; if (said) { toast(said); editScreen(a.id); } } catch (x) { if (x.code !== 'cancelled') throw x; } }) }, label); return b; };
+  const editor = me.role !== 'writer', state = h('span', { class: 'state', role: 'status' }, id ? `${a.is_sample ? 'Sample' : STATUS[a.status]}${a.status === 'scheduled' ? ' for ' + when(a.publish_at) : ''}${a.changed_since_live ? '. Your changes are not live yet' : ''}` : 'New');
+  const goes = me.instant ? 'It should reach the site in a few minutes.' : 'It reaches the site at the next update, usually within half an hour.';
+  const publish = async () => {
+    if (dirty || !a.id) await save();
+    const plan = await dialog((close) => { const t = h('input', { type: 'datetime-local' }), hi = h('input', { maxLength: 480, lang: 'hi' }), en = h('input', { maxLength: 480 }), er = errorBox(), live = a.live && a.status === 'published';
+      const names = [a.title_hi && a.summary_hi && a.body_hi && 'Hindi', a.title_en && a.summary_en && a.body_en && 'English'].filter(Boolean);
+      return h('div', { class: 'in' }, h('h2', {}, live ? 'Update the live story?' : 'Publish this story?'), h('p', {}, h('strong', {}, a.title_hi || a.title_en)), h('p', {}, names.length ? `Readers will see it in ${names.join(' and ')}. ${goes}` : 'Neither language is complete yet. Each needs a headline, a summary and the full story.'),
+        live ? h('div', { class: 'stack' }, field('What was corrected, in Hindi', hi, 'Only if you fixed a mistake. Readers see this note.'), field('What was corrected, in English', en)) : field('Publish later (optional)', t, 'India time. Leave empty to publish now.'), er.n,
+        h('div', { class: 'row' }, h('button', { class: 'btn go', disabled: !names.length, onclick: () => { if (t.value && new Date(t.value + ':00+05:30') < Date.now()) return er.set('That time has passed'); close({ ...(t.value ? { publish_at: new Date(t.value + ':00+05:30').toISOString() } : {}), correction_hi: hi.value, correction_en: en.value }); } }, live ? 'Update' : 'Publish'), h('button', { class: 'btn', onclick: () => close(null) }, 'Cancel'))); });
+    if (!plan) return false; await move('publish', plan);
+  };
+  const buttons = locked ? [] : [act('Save', a.id ? '' : 'main', save, null),
+    !editor && a.status === 'draft' && act('Send for review', 'main', () => move('review'), 'Sent for review'),
+    editor && a.status === 'review' && act('Send back', '', async () => { const n = await askText('Send back to the writer', 'What should they change?', 'Send back', true); if (n === null) return false; await move('draft', { note: n }); }, 'Sent back'),
+    editor && act(a.live && a.status === 'published' ? 'Update live story' : 'Publish', 'go', publish, 'Done. ' + goes),
+    editor && a.live && act('Take down', 'stop', async () => { const n = await askText('Take this story down?', 'Why? This stays in your records. Readers will no longer find the page.', 'Take down', true); if (n === null) return false; await move('unpublish', { note: n }); }, 'Taken down. ' + goes),
+    a.id && !a.live && act('Bin', 'stop', async () => { if (!(await ask('Move to the bin?', 'You can bring it back from Stories, Bin.', 'Move to bin', 'stop'))) return false; await move('trash'); dirty = false; storiesScreen(); return false; })];
+  frame('stories', h('div', { class: 'row between' }, h('h1', {}, id ? 'Edit story' : 'New story'), h('button', { class: 'btn small', onclick: () => leaving(() => storiesScreen()) }, 'All stories')), e.n,
+    h('div', { class: 'edit' }, h('div', { class: 'stack' }, tabs, panes.hi, panes.en), side), h('div', { class: 'bar' }, h('div', { class: 'in' }, state, buttons)));
+});
+const nodes = (list) => list.map((n) => (typeof n === 'string' ? n : n.t === 'br' ? h('br') : n.t === 'a' ? h('a', { href: n.href, target: '_blank', rel: 'noopener noreferrer' }, nodes(n.c)) : h(n.t === 'b' ? 'strong' : 'em', {}, nodes(n.c))));
+const render = (src) => parse(src).map((b) => (b.t === 'hr' ? h('hr') : b.t === 'img' ? h('img', { src: pictureUrl(b.id), alt: b.alt }) : b.t === 'quote' ? h('blockquote', {}, nodes(b.c)) : b.items ? h(b.t, {}, b.items.map((i) => h('li', {}, nodes(i)))) : h(b.t, {}, nodes(b.c))));
+
+// ---------------------------------------------------------------- pictures
+// Redraws the picture at two sizes. That drops the camera's location and other hidden data before it leaves the phone.
+async function shrink(file, max) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }), k = Math.min(1, max / bmp.width, 4000 / bmp.height), c = h('canvas', { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+  const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.82)); return { bytes: bare(new Uint8Array(await blob.arrayBuffer())), width: c.width, height: c.height };
+}
+export function bare(b) { // removes every note some browsers add to a JPEG
+  const keep = [b.subarray(0, 2)]; let i = 2;
+  while (b[i] === 0xff && b[i + 1] !== 0xda) { const n = 2 + ((b[i + 2] << 8) | b[i + 3]), t = b[i + 1]; if (!(t >= 0xe1 && t <= 0xef) && t !== 0xfe) keep.push(b.subarray(i, i + n)); i += n; }
+  keep.push(b.subarray(i)); const out = new Uint8Array(keep.reduce((s, x) => s + x.length, 0)); let o = 0; for (const x of keep) { out.set(x, o); o += x.length; } return out;
+}
+const addPicture = () => dialog((close) => {
+  const file = h('input', { type: 'file', accept: 'image/*', required: true }), hi = h('input', { lang: 'hi', maxLength: 300 }), en = h('input', { maxLength: 300 }), credit = h('input', { required: true, maxLength: 160 }), url = h('input', { type: 'url', maxLength: 490, placeholder: 'https://' }), e = errorBox(), b = h('button', { class: 'btn main' }, 'Add picture');
+  const rights = h('select', { required: true }, h('option', { value: '' }, 'Choose one'), Object.entries(RIGHTS).map(([k, t]) => h('option', { value: k }, t)));
+  return h('form', { onsubmit: (ev) => { ev.preventDefault(); busy(b, e, async () => {
+    if (!hi.value.trim() && !en.value.trim()) throw new Error('Describe the picture in at least one language');
+    if (['creative_commons', 'public_domain'].includes(rights.value) && !url.value) throw new Error('Paste the page where this free picture came from');
+    let big, small; try { big = await shrink(file.files[0], 1600); small = await shrink(file.files[0], 800); } catch { throw new Error('This phone could not open that picture. Try a JPG or PNG'); }
+    if (big.width < 200) throw new Error('That picture is too small'); const id = crypto.randomUUID();
+    await call(() => request('PUT', `/media/${id}/1600.jpg`, null, big.bytes)); await call(() => request('PUT', `/media/${id}/800.jpg`, null, small.bytes));
+    close(await rpc('media_add', { p: { id, width: big.width, height: big.height, bytes: big.bytes.length, alt_hi: hi.value, alt_en: en.value, credit: credit.value, rights: rights.value, source_url: url.value } }));
+  }); } }, h('h2', {}, 'Add a picture'), field('Picture', file), field('What it shows, in Hindi', hi, 'Read aloud to people who cannot see it'), field('What it shows, in English', en), field('Credit', credit, 'The photographer or the office that released it'), field('Why may we use it?', rights, 'Pictures from other news sites or Google are not free to use.'), field('Page it came from', url), e.n, h('div', { class: 'row' }, b, h('button', { type: 'button', class: 'btn', onclick: () => close(null) }, 'Cancel')));
+});
+const caption = (m) => h('div', {}, h('span', {}, m.alt_en || m.alt_hi), h('span', { class: 'hint' }, `${m.credit}. ${RIGHTS[m.rights]}`));
+const pickPicture = async () => { const rows = await rpc('media_list'); return dialog((close) => h('div', { class: 'in' }, h('div', { class: 'row between' }, h('h2', {}, 'Choose a picture'), h('button', { class: 'btn small', onclick: () => close(null) }, 'Close')), h('button', { class: 'btn main', onclick: async () => { const m = await addPicture(); if (m) close(m); } }, 'Add a new picture'), h('div', { class: 'pics' }, rows.map((m) => h('button', { class: 'pic', onclick: () => close(m) }, h('img', { src: pictureUrl(m.id), alt: '', loading: 'lazy' }), caption(m))))), true); };
+const picturesScreen = guarded(async () => {
+  loading('pictures', 'Pictures'); const rows = await rpc('media_list');
+  frame('pictures', h('div', { class: 'row between' }, h('h1', {}, 'Pictures'), h('button', { class: 'btn main', onclick: guarded(async () => { if (await addPicture()) picturesScreen(); }) }, 'Add picture')), rows.length ? h('div', { class: 'pics' }, rows.map((m) => { const c = caption(m); c.append(h('button', { class: 'btn small stop', onclick: guarded(async () => { if (await ask('Remove this picture?', 'It leaves the library. Stories that are live keep theirs.', 'Remove', 'stop')) { await rpc('media_remove', { p_id: m.id }); picturesScreen(); } }) }, 'Remove')); return h('div', { class: 'pic' }, h('img', { src: pictureUrl(m.id), alt: m.alt_en || m.alt_hi, loading: 'lazy' }), c); })) : h('p', { class: 'hint' }, 'No pictures yet.'));
+});
+
+// ---------------------------------------------------------------- owner screens
+const siteScreen = guarded(async () => {
+  loading('site', 'Site'); const c = await rpc('settings_get'), s = c.settings, v = {}, e = errorBox();
+  const L = [['site_name', 'Site name'], ['tagline_hi', 'Line under the name, in Hindi'], ['tagline_en', 'Line under the name, in English'], ['publisher_name', 'Publisher', 'The person or business that runs this site'], ['contact_email', 'Contact email'], ['postal_address', 'Postal address', 'Shown on the contact page'], ['grievance_officer', 'Grievance officer', 'India’s IT Rules, 2021 ask news publishers to name a person in India who answers complaints'], ['grievance_email', 'Email for complaints'], ['about_hi', 'About us, in Hindi'], ['about_en', 'About us, in English']];
+  const b = h('button', { class: 'btn main' }, 'Save'), secs = h('div', { class: 'list' }, c.sections.map((x) => { const hi = h('input', { value: x.name_hi, 'aria-label': 'Hindi name' }), en = h('input', { value: x.name_en, 'aria-label': 'English name' }), on = h('input', { type: 'checkbox', checked: x.active }), sv = h('button', { class: 'btn small' }, 'Save'); sv.onclick = () => busy(sv, null, async () => { await rpc('section_save', { p_slug: x.slug, p: { name_hi: hi.value, name_en: en.value, position: x.position, active: on.checked } }); sections = (await rpc('settings_get')).sections; toast('Section saved'); }); return h('div', { class: 'card row' }, h('div', { class: 'grow' }, hi), h('div', { class: 'grow' }, en), h('label', { class: 'c' }, on, 'Show'), sv); }));
+  frame('site', h('h1', {}, 'Site'), h('form', { class: 'card stack', onsubmit: (ev) => { ev.preventDefault(); busy(b, e, async () => { await rpc('settings_save', { p: Object.fromEntries(L.map(([k]) => [k, v[k].value])) }); toast('Saved. Readers see it after the next update.'); }); } }, L.map(([k, t, hint]) => field(t, (v[k] = h(/about|address/.test(k) ? 'textarea' : 'input', { value: s[k] || '', maxLength: 3000 })), hint)), e.n, b), h('h2', {}, 'Sections'), secs);
+});
+const peopleScreen = guarded(async () => {
+  loading('people', 'People'); const rows = await rpc('staff_list'), ROLE = { writer: 'Writer', editor: 'Editor', owner: 'Owner' };
+  const roles = (r) => h('select', {}, Object.entries(ROLE).map(([k, t]) => h('option', { value: k, selected: k === r }, t)));
+  const invite = guarded(async (pre) => { const r = await dialog((close) => { const em = h('input', { type: 'email', required: true, value: pre?.email || '', readOnly: !!pre }), n = h('input', { required: true, maxLength: 80, value: pre?.name_en || '' }), ro = roles(pre?.role || 'writer'), e = errorBox(), b = h('button', { class: 'btn main' }, 'Make invite link'); return h('form', { onsubmit: (ev) => { ev.preventDefault(); busy(b, e, async () => close(await rpc('staff_invite', { p_email: em.value, p_name: n.value, p_role: ro.value }))); } }, h('h2', {}, 'Invite a person'), field('Email', em), field('Name', n, 'Shown as the byline'), field('Role', ro, 'Writers draft and send for review. Editors also publish. Owners control everything.'), e.n, h('div', { class: 'row' }, b, h('button', { type: 'button', class: 'btn', onclick: () => close(null) }, 'Cancel'))); });
+    if (!r) return; const link = `${location.origin}/#join=${r.token}`; await dialog((close) => h('div', { class: 'in' }, h('h2', {}, 'Invite link'), h('p', {}, `Send this to ${r.email} yourself. It works once, only for that email, for 48 hours. It is not shown again.`), h('p', { class: 'secret' }, link), h('div', { class: 'row' }, h('button', { class: 'btn main', onclick: () => navigator.clipboard.writeText(link).then(() => toast('Copied')) }, 'Copy'), h('button', { class: 'btn', onclick: () => close(true) }, 'Done')))); peopleScreen(); });
+  frame('people', h('div', { class: 'row between' }, h('h1', {}, 'People'), h('button', { class: 'btn main', onclick: () => invite() }, 'Invite')), h('div', { class: 'list' }, rows.map((p) => { const ro = roles(p.role), set = (x) => rpc('staff_set', { p_id: p.id, p: x }); ro.onchange = guarded(async () => { try { await set({ role: ro.value }); toast('Role changed'); } finally { peopleScreen(); } });
+    return h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('strong', {}, p.name_en), h('span', { class: 'hint' }, !p.active ? 'Switched off' : !p.joined ? 'Invited, not joined' : p.second_step ? 'Second step on' : 'Second step not set up')), h('p', { class: 'hint' }, `${p.email}. ${p.last_sign_in ? 'Last sign-in ' + when(p.last_sign_in) : 'Never signed in'}`), h('div', { class: 'row' }, h('div', { class: 'grow' }, ro),
+      h('button', { class: 'btn small', onclick: guarded(async () => { if (p.active && !(await ask('Switch this person off?', 'They are signed out at once and cannot come back until you switch them on.', 'Switch off', 'stop'))) return; await set({ active: !p.active }); peopleScreen(); }) }, p.active ? 'Switch off' : 'Switch on'), p.email !== me.email && h('button', { class: 'btn small', onclick: guarded(async () => { if (p.joined) { if (!(await ask('Reset this account?', 'For a lost phone or password. Their old sign-in stops working and you make a new invite.', 'Reset', 'stop'))) return; await set({ reset: true }); } await invite(p); }) }, p.joined ? 'Reset sign-in' : 'New invite link'))); })));
+});
+const b64 = (u) => { let t = ''; for (let i = 0; i < u.length; i += 32768) t += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(t); };
+const save = (name, text) => { const a = h('a', { download: name, href: URL.createObjectURL(new Blob([text], { type: 'application/json' })) }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
+const safetyScreen = guarded(async () => {
+  loading('safety', 'Safety'); const [log, sec, chk] = await Promise.all([rpc('audit_list'), call(() => request('GET', '/security')), rpc('audit_check')]), back = h('button', { class: 'btn main' }, 'Download a backup');
+  const withPics = h('input', { type: 'checkbox', checked: true });
+  back.onclick = () => busy(back, null, guarded(async () => {
+    const d = await rpc('backup_make'); d.files = {};
+    if (withPics.checked) for (const [i, m] of d.media.entries()) { back.textContent = `Picture ${i + 1} of ${d.media.length}`; d.files[m.id] = {}; for (const n of [1600, 800]) { const r = await fetch(pictureUrl(m.id, n)); if (r.ok) d.files[m.id][n] = b64(new Uint8Array(await r.arrayBuffer())); } }
+    save(`newsroom-${new Date().toISOString().slice(0, 10)}.backup.json`, JSON.stringify(d)); back.textContent = 'Download a backup'; toast('Backup downloaded. Keep a copy off this phone, such as in your Drive.'); }));
+  const agent = (u) => (/Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iPhone' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'Other');
+  const bad = sec.events.filter((x) => x.kind !== 'signed in');
+  frame('safety', h('h1', {}, 'Safety'), bad.some((x) => /correct password/.test(x.kind)) && h('p', { class: 'msg' }, 'Someone typed a correct password and then a wrong code. If it was not you or your staff, change that password now.'),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Backup'), h('p', {}, 'The free database keeps no backups. This file holds every story, version, setting and record, so download one each week. It holds staff emails and unpublished stories, so keep it private.'), h('label', { class: 'c' }, withPics, 'Include the pictures'), h('div', {}, back)),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Signed in now'), h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, ['Who', 'Device', 'Network', 'Last used'].map((t) => h('th', {}, t))), sec.sessions.map((s) => h('tr', {}, [s.email, agent(s.agent), s.net, when(s.seen)].map((t) => h('td', {}, t)))))), h('div', {}, h('button', { class: 'btn stop', onclick: guarded(async () => { if (await ask('Sign out everywhere?', 'This ends your own sign-in on every device, this one too.', 'Sign out everywhere', 'stop')) { await request('POST', '/logout?everywhere'); start(); } }) }, 'Sign me out everywhere'))),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Failed sign-ins'), bad.length ? h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, ['When', 'What', 'Email typed', 'Network'].map((t) => h('th', {}, t))), bad.slice(0, 40).map((x) => h('tr', {}, [when(x.at), x.kind, x.email, x.net].map((t) => h('td', {}, t)))))) : h('p', { class: 'hint' }, 'None recorded.')),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Record of actions'), h('p', { class: chk.first_bad ? 'msg' : 'msg ok' }, chk.first_bad ? `Entry ${chk.first_bad} was changed outside the newsroom. Someone may have your database password.` : `All ${chk.entries} entries are intact.`), h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, ['When', 'Who', 'What', 'On'].map((t) => h('th', {}, t))), log.map((x) => h('tr', {}, [when(x.at), x.actor_name, x.action.replace('.', ' '), x.target].map((t) => h('td', {}, t))))))));
+});
+const accountScreen = guarded(async () => {
+  const now = h('input', { type: 'password', autocomplete: 'current-password', required: true }), n1 = h('input', { type: 'password', autocomplete: 'new-password', required: true, minLength: 12 }), n2 = h('input', { type: 'password', autocomplete: 'new-password', required: true }), e = errorBox(), b = h('button', { class: 'btn main' }, 'Change password');
+  frame('account', h('h1', {}, 'My account'), h('p', {}, `${me.name}, ${me.email}. Role: ${me.role}.`), h('form', { class: 'card stack', onsubmit: (ev) => { ev.preventDefault(); busy(b, e, async () => { if (n1.value !== n2.value) throw new Error('The two new passwords are different'); await call(() => request('POST', '/password', { now: now.value, next: n1.value })); now.value = n1.value = n2.value = ''; toast('Password changed. Other devices are signed out.'); }); } }, h('h2', {}, 'Change password'), field('Current password', now), field('New password', n1, 'At least 12 characters'), field('New password again', n2), e.n, h('div', {}, b)));
+});
+
+if (!window.__noStart) start();
