@@ -2,7 +2,7 @@
 //   node site/fetch.mjs [--force]
 // No password or key is stored anywhere: GitHub signs a short pass for this one run, and the backend checks it.
 import fs from 'node:fs'; import path from 'node:path';
-import { checkJpeg } from '../admin/src/jpeg.js';
+import { checkJpeg } from '../admin/src/jpeg.js'; import { getWeather } from './weather.mjs';
 const { admin } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'config.json'), 'utf8'));
 const say = (k, v) => process.env.GITHUB_OUTPUT && fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
 const LIVE = process.env.LIVE || 'https://news.thekisanstore.in/version.json', OK = /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$|^http:\/\/(localhost|127\.0\.0\.1):\d+$/;
@@ -33,4 +33,7 @@ for (const m of feed.media) {
   if (!/^[0-9a-f-]{36}$/.test(m.id)) throw new Error('bad picture id'); fs.mkdirSync(`media/${m.id}`, { recursive: true });
   for (const n of [1600, 800]) { const b = Buffer.from(await (await get(`/export/media/${m.id}/${n}.jpg`)).arrayBuffer()), bad = checkJpeg(b, n); if (bad) { console.warn(`Picture ${m.id} left out: ${bad}`); break; } fs.writeFileSync(`media/${m.id}/${n}.jpg`, b); }
 }
+// Weather is an extra: if it fails, the site is built without it.
+let old = null; try { old = await (await fetch(new URL('/weather.json', LIVE), { signal: AbortSignal.timeout(10_000) })).json(); } catch { /* first build */ }
+try { const w = process.env.NO_WEATHER ? null : await getWeather(old); if (w) fs.writeFileSync('weather.json', JSON.stringify(w)); } catch (e) { console.warn('No weather this time:', e.message); }
 console.log(`Fetched ${feed.articles.length} stories and ${feed.media.length} pictures.`); say('build', 'yes');

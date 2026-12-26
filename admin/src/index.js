@@ -12,8 +12,8 @@ const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
 
 // Everything the panel may ask the database for. Anything else is refused.
 const CALLS = new Set(['article_save', 'article_list', 'article_get', 'article_move', 'revision_get', 'media_add', 'media_list', 'media_remove',
-  'staff_list', 'staff_invite', 'staff_set', 'settings_get', 'settings_save', 'section_save', 'audit_list', 'audit_check', 'backup_make']);
-const REBUILDS = new Set(['settings_save', 'section_save']);
+  'staff_list', 'staff_invite', 'staff_set', 'settings_get', 'settings_save', 'section_save', 'front_get', 'front_save', 'audit_list', 'audit_check', 'backup_make']);
+const REBUILDS = new Set(['settings_save', 'section_save', 'front_save']);
 
 const HEADERS = {
   'cache-control': 'no-store', 'content-security-policy': "default-src 'none'; frame-ancestors 'none'; base-uri 'none'", 'cross-origin-resource-policy': 'same-origin',
@@ -179,7 +179,7 @@ async function api(req, env, ctx, url) {
     if (!u.ok) throw new Refuse(401, 'Sign in again', 'signin');
     if ((u.data.factors || []).some((f) => f.status === 'verified')) throw new Refuse(400, 'A second step is already set up');
     for (const f of u.data.factors || []) await supa(env, `/auth/v1/factors/${f.id}`, { method: 'DELETE', token: s.access });
-    const r = await supaJson(env, '/auth/v1/factors', { factor_type: 'totp', friendly_name: `app-${Date.now()}`, issuer: 'Kisan Store News' }, s.access);
+    const r = await supaJson(env, '/auth/v1/factors', { factor_type: 'totp', friendly_name: `app-${Date.now()}`, issuer: 'TKS News' }, s.access);
     if (!r.ok) throw new Refuse(502, 'Could not start the second step. Try again');
     return json({ qr: r.data.totp.qr_code, secret: r.data.totp.secret, uri: r.data.totp.uri });
   }

@@ -1,4 +1,4 @@
-# The Kisan Store News
+# TKS News
 
 A Hindi and English news site at news.thekisanstore.in, with its own newsroom. It is separate from The Kisan Store’s shop site.
 
@@ -7,6 +7,8 @@ A Hindi and English news site at news.thekisanstore.in, with its own newsroom. I
 | Public site | GitHub Pages | Plain files built from published stories. No login, no database, no cookies. |
 | Newsroom backend and admin panel | A Cloudflare Worker, `kisan-store-news-admin` | Sign-in, writing, review, scheduling, publishing, pictures, staff, backups. |
 | Database, accounts, pictures | A Supabase project of its own, `kisan store news` | Holds everything and enforces who may do what. |
+
+The front page has moving top stories, a numbered trending list, a feed that puts a reader’s own topics first, and weather for 32 cities. Editors choose the top and trending stories in the panel under **Front page**. Left empty, breaking and newest stories fill those places.
 
 A story goes: draft, review, then published or scheduled. Every 15 minutes GitHub asks the newsroom whether anything changed and rebuilds the site if so. GitHub can run that late, so allow about half an hour.
 
@@ -40,4 +42,4 @@ node tools/preview.mjs preview/index.html
 
 `tests/security` attacks a local copy of the whole system. It refuses to run against anything but localhost. Read [SECURITY.md](SECURITY.md) before changing anything in `admin/` or `supabase/`.
 
-Fonts: Khand and Mukta, SIL Open Font License. Sample photos keep the credits listed in `samples/feed.json`.
+Font: Anek Devanagari, SIL Open Font License. Weather: MET Norway, CC BY 4.0, fetched by the site builder. Sample photos keep the credits listed in `samples/feed.json`.

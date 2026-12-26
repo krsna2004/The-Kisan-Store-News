@@ -7,9 +7,9 @@ const owner = new Browser(), editor = new Browser(), writer = new Browser(), wri
 const story = (o = {}) => ({ slug: 'test-' + crypto.randomBytes(4).toString('hex'), section: 'india', title_en: 'Headline', summary_en: 'Summary', body_en: 'Body', title_hi: '', summary_hi: '', body_hi: '', hero: null, tags: [], sources: [{ title: 'S', url: 'https://example.com/a' }], breaking: false, is_sample: false, ...o });
 const save = (b, o, id = null, v = null) => b.call('article_save', { p_id: id, p_version: v, p: story(o) });
 const move = (b, a, to, opts = {}) => b.call('article_move', { p_id: a.id, p_version: a.version, p_to: to, p_opts: opts });
-const RPC = ['article_save', 'article_list', 'article_get', 'article_move', 'revision_get', 'media_add', 'media_list', 'media_remove', 'staff_list', 'staff_invite', 'staff_set', 'settings_get', 'settings_save', 'section_save', 'audit_list', 'audit_check', 'backup_make', 'signed_in', 'whoami'];
+const RPC = ['article_save', 'article_list', 'article_get', 'article_move', 'revision_get', 'media_add', 'media_list', 'media_remove', 'staff_list', 'staff_invite', 'staff_set', 'settings_get', 'settings_save', 'section_save', 'front_get', 'front_save', 'audit_list', 'audit_check', 'backup_make', 'signed_in', 'whoami'];
 const ID = '00000000-0000-4000-8000-000000000000';
-const ARGS = { article_save: { p_id: null, p_version: null, p: story() }, article_get: { p_id: ID }, article_move: { p_id: ID, p_version: 1, p_to: 'publish', p_opts: {} }, revision_get: { p_id: 1 }, media_add: { p: { id: ID } }, media_remove: { p_id: ID }, staff_invite: { p_email: 'x@y.zz', p_name: 'x', p_role: 'owner' }, staff_set: { p_id: ID, p: {} }, settings_save: { p: {} }, section_save: { p_slug: 'x1', p: {} } };
+const ARGS = { front_save: { p: {} }, article_save: { p_id: null, p_version: null, p: story() }, article_get: { p_id: ID }, article_move: { p_id: ID, p_version: 1, p_to: 'publish', p_opts: {} }, revision_get: { p_id: 1 }, media_add: { p: { id: ID } }, media_remove: { p_id: ID }, staff_invite: { p_email: 'x@y.zz', p_name: 'x', p_role: 'owner' }, staff_set: { p_id: ID, p: {} }, settings_save: { p: {} }, section_save: { p_slug: 'x1', p: {} } };
 
 test('sign-up is closed', async (t) => {
   await t.test('no invite', async () => { const r = await direct('/auth/v1/signup', { body: { email: 'evil@test.local', password: 'Password-1234-x' } }); assert.notEqual(r.status, 200); });
@@ -77,6 +77,8 @@ test('roles, enforced in the database', async (t) => {
     for (const b of [writer, editor]) assert.equal((await b.go('/api/security')).status, 400); });
   await t.test('nobody can sneak in extra fields', async () => { for (const x of [{ status: 'published' }, { created_by: ID }, { id: ID }, { __proto__x: 1 }]) assert.equal((await writer.call('article_save', { p_id: null, p_version: null, p: { ...story(), ...x } })).status, 400); });
   await t.test('an older copy cannot overwrite a newer one', async () => { const a = (await save(writer, { title_en: 'v2', slug: mine.slug }, mine.id, mine.version)).data; assert.equal(a.version, 2); assert.equal((await save(writer, { slug: mine.slug }, mine.id, 1)).status, 409); });
+  await t.test('the owner can save the site details and sections', async () => { const r = await owner.call('settings_save', { p: { tagline_en: 'Checked' } }); assert.equal(r.status, 200, JSON.stringify(r.data)); assert.equal((await owner.call('settings_get', {})).data.settings.tagline_en, 'Checked');
+    assert.equal((await owner.call('section_save', { p_slug: 'viral', p: { name_hi: 'वायरल', name_en: 'Viral', position: 6, active: true } })).status, 200); });
   await t.test('the last owner cannot be removed or demoted', async () => { const id = sql(`select id from news.staff where role='owner'`); for (const p of [{ role: 'writer' }, { active: false }]) assert.equal((await owner.call('staff_set', { p_id: id, p })).status, 400); });
 });
 
@@ -95,6 +97,14 @@ test('publishing rules', async (t) => {
     assert.equal((await save(editor, { slug: 'new-' + a.slug }, a.id, e.data.version)).status, 400, 'live web address is fixed');
     const d = await move(editor, e.data, 'unpublish', { note: 'test' }); assert.equal(d.data.status, 'unpublished');
     assert.ok(!JSON.stringify((await direct('/rest/v1/rpc/nr_feed', { body: {} })).data).includes('SECRET-FUTURE'));
+  });
+  await t.test('only editors arrange the front page, and only with live stories', async () => {
+    const a = (await save(editor, { title_en: 'FRONT-ONE' })).data, d = (await save(editor, { title_en: 'NOT-LIVE' })).data; await move(editor, a, 'publish');
+    assert.equal((await writer.call('front_get', {})).status, 400); assert.equal((await writer.call('front_save', { p: { top: [a.slug] } })).status, 400);
+    for (const p of [{ top: [d.slug] }, { top: ['../x'] }, { top: [null] }, { top: 'x' }, { other: [] }, [], { trending: [{}] }]) assert.equal((await editor.call('front_save', { p })).status, 400, JSON.stringify(p));
+    assert.equal((await editor.call('front_save', { p: { top: [a.slug, a.slug], trending: [a.slug] } })).status, 200);
+    let f = (await builder('/export/feed')).data; assert.deepEqual(f.front, { top: [a.slug], trending: [a.slug] }); const v = f.version;
+    await move(editor, { ...a, version: (await editor.call('article_get', { p_id: a.id })).data.version }, 'unpublish', { note: 'x' }); f = (await builder('/export/feed')).data; assert.deepEqual(f.front, { top: [], trending: [] }); assert.notEqual(f.version, v);
   });
   await t.test('the feed never carries private fields', async () => { const f = JSON.stringify((await direct('/rest/v1/rpc/nr_feed', { body: {} })).data); for (const w of ['@test.local', 'review_note', 'token', 'user_id', 'uploaded_by']) assert.ok(!f.includes(w), w); });
   await t.test('bad source addresses refused', async () => { for (const url of ['javascript:alert(1)', 'data:text/html,x', 'https://a.b/"><script>', '//x.y']) assert.equal((await save(writer, { sources: [{ title: 'x', url }] })).status, 400, url); });

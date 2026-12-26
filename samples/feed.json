@@ -1,7 +1,27 @@
 {
  "version": "samples",
+ "front": {
+  "top": [
+   "sample-story-1",
+   "sample-story-2",
+   "sample-story-3",
+   "sample-story-4",
+   "sample-story-5"
+  ],
+  "trending": [
+   "sample-story-5",
+   "sample-story-7",
+   "sample-story-3",
+   "sample-story-11",
+   "sample-story-9",
+   "sample-story-2",
+   "sample-story-6",
+   "sample-story-14",
+   "sample-story-10"
+  ]
+ },
  "settings": {
-  "site_name": "The Kisan Store News",
+  "site_name": "TKS News",
   "tagline_hi": "ट्रेंडिंग ख़बरें, आसान भाषा में",
   "tagline_en": "Trending news in simple words",
   "publisher_name": "",
@@ -48,10 +68,10 @@
   {
    "slug": "sample-story-1",
    "section": "technology",
-   "title_hi": "अंतरिक्ष की यह तस्वीर दिखाती है कि मुख्य ख़बर कैसी लगेगी",
-   "title_en": "This photo of deep space shows how a lead story looks",
-   "summary_hi": "बड़ी तस्वीर, बड़ा शीर्षक और दो लाइन का सारांश। पहले पेज पर सबसे ऊपर यही ख़बर रहती है।",
-   "summary_en": "A large picture, a large headline and a two-line summary. This story stays at the top of the front page.",
+   "title_hi": "अंतरिक्ष की यह तस्वीर दिखाती है कि सबसे बड़ी ख़बर यहाँ कैसी लगेगी",
+   "title_en": "This photo of deep space shows how the top story looks here",
+   "summary_hi": "बड़ी तस्वीर पर शीर्षक। उँगली से खिसकाएँ तो अगली बड़ी ख़बर आती है।",
+   "summary_en": "The headline sits on a large picture. Swipe for the next top story.",
    "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
    "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
    "hero": "639d3b5b-ebee-4d2f-9043-6a22899c4f5d",
@@ -73,21 +93,21 @@
    "is_sample": true,
    "author_hi": "नमूना लेखक",
    "author_en": "Sample writer",
-   "published_at": "2026-12-26T01:00:00+00:00",
-   "updated_at": "2026-12-26T01:00:00+00:00",
+   "published_at": "2026-12-26T01:40:00+00:00",
+   "updated_at": "2026-12-26T01:40:00+00:00",
    "correction_hi": "",
    "correction_en": ""
   },
   {
    "slug": "sample-story-2",
    "section": "india",
-   "title_hi": "बिना तस्वीर वाली ख़बर भी अपने रंग में साफ़ दिखती है",
-   "title_en": "A story with no picture still stands out in its own colour",
-   "summary_hi": "हर विभाग का अपना रंग है। नीला देश के लिए, हरा कारोबार के लिए।",
-   "summary_en": "Each section has its own colour. Blue is for India, green is for business.",
+   "title_hi": "देश की बड़ी ख़बर का शीर्षक दो या तीन लाइनों में आसानी से पढ़ा जाता है",
+   "title_en": "An India headline reads easily across two or three lines",
+   "summary_hi": "शीर्षक तस्वीर के ऊपर साफ़ दिखता है।",
+   "summary_en": "The headline stays clear over the picture.",
    "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
    "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
-   "hero": null,
+   "hero": "08ef9c36-1ae9-4bdf-a969-8abf63309575",
    "tags": [
     "नमूना",
     "sample"
@@ -106,13 +126,79 @@
    "is_sample": true,
    "author_hi": "नमूना लेखक",
    "author_en": "Sample writer",
-   "published_at": "2026-12-25T23:23:00+00:00",
-   "updated_at": "2026-12-25T23:23:00+00:00",
+   "published_at": "2026-12-26T00:47:00+00:00",
+   "updated_at": "2026-12-26T00:47:00+00:00",
    "correction_hi": "",
    "correction_en": ""
   },
   {
    "slug": "sample-story-3",
+   "section": "technology",
+   "title_hi": "ऊपर की ख़बरें आप ख़ुद चुनते हैं और अपने क्रम में लगाते हैं",
+   "title_en": "You choose the top stories and put them in your own order",
+   "summary_hi": "एडमिन पैनल के Front page में यह होता है।",
+   "summary_en": "This happens in Front page, in the admin panel.",
+   "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
+   "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
+   "hero": "f7be081e-45a2-49b6-92ac-db95d8a877fa",
+   "tags": [
+    "नमूना",
+    "sample"
+   ],
+   "sources": [
+    {
+     "title": "Press Information Bureau (example)",
+     "url": "https://pib.gov.in/"
+    },
+    {
+     "title": "",
+     "url": "https://www.isro.gov.in/"
+    }
+   ],
+   "breaking": false,
+   "is_sample": true,
+   "author_hi": "नमूना लेखक",
+   "author_en": "Sample writer",
+   "published_at": "2026-12-25T23:54:00+00:00",
+   "updated_at": "2026-12-25T23:54:00+00:00",
+   "correction_hi": "",
+   "correction_en": ""
+  },
+  {
+   "slug": "sample-story-4",
+   "section": "entertainment",
+   "title_hi": "मनोरंजन की ख़बर बड़ी तस्वीर के साथ ऐसी दिखेगी",
+   "title_en": "How an entertainment story looks with a large picture",
+   "summary_hi": "फ़िल्म, संगीत और कार्यक्रमों की ख़बरें।",
+   "summary_en": "Films, music and events.",
+   "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
+   "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
+   "hero": "b8e4b5f9-711c-4d97-9419-699a5e5d5173",
+   "tags": [
+    "नमूना",
+    "sample"
+   ],
+   "sources": [
+    {
+     "title": "Press Information Bureau (example)",
+     "url": "https://pib.gov.in/"
+    },
+    {
+     "title": "",
+     "url": "https://www.isro.gov.in/"
+    }
+   ],
+   "breaking": false,
+   "is_sample": true,
+   "author_hi": "नमूना लेखक",
+   "author_en": "Sample writer",
+   "published_at": "2026-12-25T23:01:00+00:00",
+   "updated_at": "2026-12-25T23:01:00+00:00",
+   "correction_hi": "",
+   "correction_en": ""
+  },
+  {
+   "slug": "sample-story-5",
    "section": "viral",
    "title_hi": "वायरल तस्वीर की ख़बर यहाँ ऐसी दिखेगी",
    "title_en": "How a viral picture story will look",
@@ -139,13 +225,13 @@
    "is_sample": true,
    "author_hi": "नमूना लेखक",
    "author_en": "Sample writer",
-   "published_at": "2026-12-25T21:46:00+00:00",
-   "updated_at": "2026-12-25T21:46:00+00:00",
+   "published_at": "2026-12-25T22:08:00+00:00",
+   "updated_at": "2026-12-25T22:08:00+00:00",
    "correction_hi": "",
    "correction_en": ""
   },
   {
-   "slug": "sample-story-4",
+   "slug": "sample-story-6",
    "section": "business",
    "title_hi": "कारोबार की ख़बर का शीर्षक यहाँ आएगा",
    "title_en": "A business headline goes here",
@@ -153,7 +239,7 @@
    "summary_en": "Prices, jobs and markets in simple words.",
    "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
    "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
-   "hero": null,
+   "hero": "56aadcac-8a21-402f-99e0-1c906e9e009c",
    "tags": [
     "नमूना",
     "sample"
@@ -172,13 +258,13 @@
    "is_sample": true,
    "author_hi": "नमूना लेखक",
    "author_en": "Sample writer",
-   "published_at": "2026-12-25T20:09:00+00:00",
-   "updated_at": "2026-12-25T20:09:00+00:00",
+   "published_at": "2026-12-25T21:15:00+00:00",
+   "updated_at": "2026-12-25T21:15:00+00:00",
    "correction_hi": "",
    "correction_en": ""
   },
   {
-   "slug": "sample-story-5",
+   "slug": "sample-story-7",
    "section": "sports",
    "title_hi": "खेल की ख़बर का शीर्षक यहाँ आएगा",
    "title_en": "A sports headline goes here",
@@ -186,7 +272,7 @@
    "summary_en": "Scores, results and the next match.",
    "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
    "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
-   "hero": null,
+   "hero": "9b12080d-b793-4adf-9e56-ef235726af10",
    "tags": [
     "नमूना",
     "sample"
@@ -205,79 +291,46 @@
    "is_sample": true,
    "author_hi": "नमूना लेखक",
    "author_en": "Sample writer",
-   "published_at": "2026-12-25T18:32:00+00:00",
-   "updated_at": "2026-12-25T18:32:00+00:00",
-   "correction_hi": "",
-   "correction_en": ""
-  },
-  {
-   "slug": "sample-story-6",
-   "section": "entertainment",
-   "title_hi": "छोटी ख़बर का नमूना",
-   "title_en": "A sample of a short story",
-   "summary_hi": "दो पैरे की ख़बर भी चलती है।",
-   "summary_en": "Two paragraphs can be enough.",
-   "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
-   "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
-   "hero": null,
-   "tags": [
-    "नमूना",
-    "sample"
-   ],
-   "sources": [
-    {
-     "title": "Press Information Bureau (example)",
-     "url": "https://pib.gov.in/"
-    },
-    {
-     "title": "",
-     "url": "https://www.isro.gov.in/"
-    }
-   ],
-   "breaking": false,
-   "is_sample": true,
-   "author_hi": "नमूना लेखक",
-   "author_en": "Sample writer",
-   "published_at": "2026-12-25T16:55:00+00:00",
-   "updated_at": "2026-12-25T16:55:00+00:00",
-   "correction_hi": "",
-   "correction_en": ""
-  },
-  {
-   "slug": "sample-story-7",
-   "section": "technology",
-   "title_hi": "चौड़ी ख़बर में तस्वीर और शीर्षक साथ दिखते हैं",
-   "title_en": "A wide story shows its picture and headline side by side",
-   "summary_hi": "फ़ोन पर तस्वीर ऊपर आती है, कंप्यूटर पर बगल में।",
-   "summary_en": "On a phone the picture sits on top. On a computer it sits beside the text.",
-   "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
-   "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
-   "hero": "f7be081e-45a2-49b6-92ac-db95d8a877fa",
-   "tags": [
-    "नमूना",
-    "sample"
-   ],
-   "sources": [
-    {
-     "title": "Press Information Bureau (example)",
-     "url": "https://pib.gov.in/"
-    },
-    {
-     "title": "",
-     "url": "https://www.isro.gov.in/"
-    }
-   ],
-   "breaking": false,
-   "is_sample": true,
-   "author_hi": "नमूना लेखक",
-   "author_en": "Sample writer",
-   "published_at": "2026-12-25T15:18:00+00:00",
-   "updated_at": "2026-12-25T15:18:00+00:00",
+   "published_at": "2026-12-25T20:22:00+00:00",
+   "updated_at": "2026-12-25T20:22:00+00:00",
    "correction_hi": "",
    "correction_en": ""
   },
   {
    "slug": "sample-story-8",
+   "section": "india",
+   "title_hi": "गाँव और खेती से जुड़ी ख़बर का नमूना",
+   "title_en": "A sample story from villages and farms",
+   "summary_hi": "मौसम, मंडी और गाँव की बातें।",
+   "summary_en": "Weather, markets and village life.",
+   "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
+   "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
+   "hero": "de99dd26-7472-4cac-947c-bbb407be9b96",
+   "tags": [
+    "नमूना",
+    "sample"
+   ],
+   "sources": [
+    {
+     "title": "Press Information Bureau (example)",
+     "url": "https://pib.gov.in/"
+    },
+    {
+     "title": "",
+     "url": "https://www.isro.gov.in/"
+    }
+   ],
+   "breaking": false,
+   "is_sample": true,
+   "author_hi": "नमूना लेखक",
+   "author_en": "Sample writer",
+   "published_at": "2026-12-25T19:29:00+00:00",
+   "updated_at": "2026-12-25T19:29:00+00:00",
+   "correction_hi": "",
+   "correction_en": ""
+  },
+  {
+   "slug": "sample-story-9",
    "section": "viral",
    "title_hi": "दावा और सच्चाई: जाँच वाली ख़बर का नमूना",
    "title_en": "Claim and fact: a sample fact check",
@@ -304,54 +357,21 @@
    "is_sample": true,
    "author_hi": "नमूना लेखक",
    "author_en": "Sample writer",
-   "published_at": "2026-12-25T13:41:00+00:00",
-   "updated_at": "2026-12-25T13:41:00+00:00",
-   "correction_hi": "",
-   "correction_en": ""
-  },
-  {
-   "slug": "sample-story-9",
-   "section": "entertainment",
-   "title_hi": "मनोरंजन की ख़बर सूची में ऐसी दिखेगी",
-   "title_en": "How an entertainment story looks in the list",
-   "summary_hi": "फ़िल्म, संगीत और कार्यक्रमों की ख़बरें।",
-   "summary_en": "Films, music and events.",
-   "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
-   "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
-   "hero": "b8e4b5f9-711c-4d97-9419-699a5e5d5173",
-   "tags": [
-    "नमूना",
-    "sample"
-   ],
-   "sources": [
-    {
-     "title": "Press Information Bureau (example)",
-     "url": "https://pib.gov.in/"
-    },
-    {
-     "title": "",
-     "url": "https://www.isro.gov.in/"
-    }
-   ],
-   "breaking": false,
-   "is_sample": true,
-   "author_hi": "नमूना लेखक",
-   "author_en": "Sample writer",
-   "published_at": "2026-12-25T12:04:00+00:00",
-   "updated_at": "2026-12-25T12:04:00+00:00",
+   "published_at": "2026-12-25T18:36:00+00:00",
+   "updated_at": "2026-12-25T18:36:00+00:00",
    "correction_hi": "",
    "correction_en": ""
   },
   {
    "slug": "sample-story-10",
-   "section": "business",
-   "title_hi": "तस्वीर वाली कारोबार की ख़बर",
-   "title_en": "A business story with a picture",
-   "summary_hi": "सूची में छोटी तस्वीर बाईं तरफ़ रहती है।",
-   "summary_en": "In the list a small picture sits on the left.",
+   "section": "entertainment",
+   "title_hi": "छोटी ख़बर का नमूना",
+   "title_en": "A sample of a short story",
+   "summary_hi": "दो पैरे की ख़बर भी चलती है।",
+   "summary_en": "Two paragraphs can be enough.",
    "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
    "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
-   "hero": "56aadcac-8a21-402f-99e0-1c906e9e009c",
+   "hero": "6de685f8-7d18-4209-a872-41dee9ee8935",
    "tags": [
     "नमूना",
     "sample"
@@ -370,8 +390,8 @@
    "is_sample": true,
    "author_hi": "नमूना लेखक",
    "author_en": "Sample writer",
-   "published_at": "2026-12-25T10:27:00+00:00",
-   "updated_at": "2026-12-25T10:27:00+00:00",
+   "published_at": "2026-12-25T17:43:00+00:00",
+   "updated_at": "2026-12-25T17:43:00+00:00",
    "correction_hi": "",
    "correction_en": ""
   },
@@ -403,18 +423,18 @@
    "is_sample": true,
    "author_hi": "नमूना लेखक",
    "author_en": "Sample writer",
-   "published_at": "2026-12-25T08:50:00+00:00",
-   "updated_at": "2026-12-26T01:00:00+00:00",
+   "published_at": "2026-12-25T16:50:00+00:00",
+   "updated_at": "2026-12-26T01:40:00+00:00",
    "correction_hi": "पहले यहाँ ग़लत तारीख़ लिखी थी। यह सुधार का नमूना है।",
    "correction_en": "An earlier version had the wrong date. This is a sample correction."
   },
   {
    "slug": "sample-story-12",
-   "section": "sports",
-   "title_hi": "लंबा शीर्षक भी टूटे बिना दो या तीन लाइनों में ठीक से बैठ जाता है",
-   "title_en": "A longer headline still sits well across two or three lines",
-   "summary_hi": "शीर्षक की लंबाई के साथ जगह बदलती है।",
-   "summary_en": "The space changes with the length of the headline.",
+   "section": "business",
+   "title_hi": "बिना तस्वीर वाली ख़बर भी सूची में साफ़ दिखती है",
+   "title_en": "A story with no picture still stands out in the list",
+   "summary_hi": "तस्वीर की जगह विभाग का रंग और निशान आता है।",
+   "summary_en": "The section colour and symbol take the place of the picture.",
    "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
    "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
    "hero": null,
@@ -436,8 +456,74 @@
    "is_sample": true,
    "author_hi": "नमूना लेखक",
    "author_en": "Sample writer",
-   "published_at": "2026-12-25T07:13:00+00:00",
-   "updated_at": "2026-12-25T07:13:00+00:00",
+   "published_at": "2026-12-25T15:57:00+00:00",
+   "updated_at": "2026-12-25T15:57:00+00:00",
+   "correction_hi": "",
+   "correction_en": ""
+  },
+  {
+   "slug": "sample-story-13",
+   "section": "sports",
+   "title_hi": "लंबा शीर्षक भी टूटे बिना दो या तीन लाइनों में ठीक से बैठ जाता है",
+   "title_en": "A longer headline still sits well across two or three lines",
+   "summary_hi": "शीर्षक की लंबाई के साथ जगह बदलती है।",
+   "summary_en": "The space changes with the length of the headline.",
+   "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
+   "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
+   "hero": "b4bc4918-d09a-45d3-8e4d-e816ed794e17",
+   "tags": [
+    "नमूना",
+    "sample"
+   ],
+   "sources": [
+    {
+     "title": "Press Information Bureau (example)",
+     "url": "https://pib.gov.in/"
+    },
+    {
+     "title": "",
+     "url": "https://www.isro.gov.in/"
+    }
+   ],
+   "breaking": false,
+   "is_sample": true,
+   "author_hi": "नमूना लेखक",
+   "author_en": "Sample writer",
+   "published_at": "2026-12-25T15:04:00+00:00",
+   "updated_at": "2026-12-25T15:04:00+00:00",
+   "correction_hi": "",
+   "correction_en": ""
+  },
+  {
+   "slug": "sample-story-14",
+   "section": "technology",
+   "title_hi": "टेक्नोलॉजी की ख़बर सूची में ऐसी दिखेगी",
+   "title_en": "How a technology story looks in the list",
+   "summary_hi": "फ़ोन, ऐप और इंटरनेट की ख़बरें।",
+   "summary_en": "Phones, apps and the internet.",
+   "body_hi": "यह एक नमूना है। असली ख़बर में पहले पैरे में सबसे ज़रूरी बात आती है: **क्या हुआ, कहाँ हुआ और किस पर असर पड़ेगा।**\n\nदूसरे पैरे में थोड़ी और जानकारी आती है। छोटे वाक्य फ़ोन पर पढ़ने में आसान रहते हैं।\n\n## बीच का शीर्षक\n\n- ज़रूरी बातें सूची में लिखी जा सकती हैं।\n- हर बात एक लाइन में रहे तो जल्दी समझ आती है।\n\n> किसी का बयान हो तो वह इस तरह अलग दिखता है।\n\nनीचे हर ख़बर के स्रोत दिए जाते हैं, ताकि पढ़ने वाला ख़ुद जाँच सके।",
+   "body_en": "This is a sample. In a real story the first paragraph carries what matters most: **what happened, where, and who it affects.**\n\nThe second paragraph adds a little more. Short sentences are easier to read on a phone.\n\n## A heading inside the story\n\n- Key points can go in a list.\n- One line each is quick to take in.\n\n> A quote from someone stands apart like this.\n\nThe sources are listed at the end, so readers can check for themselves.",
+   "hero": "7129fa32-4700-4bb7-9edc-8b1f8d134edf",
+   "tags": [
+    "नमूना",
+    "sample"
+   ],
+   "sources": [
+    {
+     "title": "Press Information Bureau (example)",
+     "url": "https://pib.gov.in/"
+    },
+    {
+     "title": "",
+     "url": "https://www.isro.gov.in/"
+    }
+   ],
+   "breaking": false,
+   "is_sample": true,
+   "author_hi": "नमूना लेखक",
+   "author_en": "Sample writer",
+   "published_at": "2026-12-25T14:11:00+00:00",
+   "updated_at": "2026-12-25T14:11:00+00:00",
    "correction_hi": "",
    "correction_en": ""
   }
@@ -502,6 +588,66 @@
    "credit": "vultilion, CC BY 2.0",
    "rights": "creative_commons",
    "source_url": "https://www.flickr.com/photos/vultilion/6056698931/"
+  },
+  {
+   "id": "9b12080d-b793-4adf-9e56-ef235726af10",
+   "width": 1024,
+   "height": 717,
+   "alt_hi": "ऊपर से दिखता पुराना हवाई जहाज़",
+   "alt_en": "An early aeroplane seen from above",
+   "credit": "Fédèle Azari, Getty Open Content",
+   "rights": "public_domain",
+   "source_url": "https://www.getty.edu/projects/open-content-program/"
+  },
+  {
+   "id": "08ef9c36-1ae9-4bdf-a969-8abf63309575",
+   "width": 1024,
+   "height": 750,
+   "alt_hi": "पहाड़ों के बीच नदी और नाव",
+   "alt_en": "A river and a boat between cliffs",
+   "credit": "Timothy H. O’Sullivan, Getty Open Content",
+   "rights": "public_domain",
+   "source_url": "https://www.getty.edu/projects/open-content-program/"
+  },
+  {
+   "id": "b4bc4918-d09a-45d3-8e4d-e816ed794e17",
+   "width": 1024,
+   "height": 484,
+   "alt_hi": "बर्फ़ीले पहाड़ और देवदार के पेड़",
+   "alt_en": "Snowy mountains behind fir trees",
+   "credit": "Adolphe Braun, Getty Open Content",
+   "rights": "public_domain",
+   "source_url": "https://www.getty.edu/projects/open-content-program/"
+  },
+  {
+   "id": "de99dd26-7472-4cac-947c-bbb407be9b96",
+   "width": 1024,
+   "height": 498,
+   "alt_hi": "चरागाह में भेड़ें",
+   "alt_en": "Sheep in a pasture",
+   "credit": "Peter Henry Emerson, Getty Open Content",
+   "rights": "public_domain",
+   "source_url": "https://www.getty.edu/projects/open-content-program/"
+  },
+  {
+   "id": "6de685f8-7d18-4209-a872-41dee9ee8935",
+   "width": 1024,
+   "height": 819,
+   "alt_hi": "नदी किनारे खड़ी नावें",
+   "alt_en": "Boats moored on a river",
+   "credit": "Felice Beato, Getty Open Content",
+   "rights": "public_domain",
+   "source_url": "https://www.getty.edu/projects/open-content-program/"
+  },
+  {
+   "id": "7129fa32-4700-4bb7-9edc-8b1f8d134edf",
+   "width": 1024,
+   "height": 788,
+   "alt_hi": "खुले मैदान में लकड़ी का घर",
+   "alt_en": "A wooden house on an open plain",
+   "credit": "Dorothea Lange, Getty Open Content",
+   "rights": "public_domain",
+   "source_url": "https://www.getty.edu/projects/open-content-program/"
   }
  ]
 }

@@ -4,7 +4,7 @@ This repository is public. Nothing secret belongs in it, and the design assumes 
 
 ## How it is protected
 
-- **Readers never touch the database.** The public site is plain files with a strict content policy and one small script, for search.
+- **Readers never touch the database.** The public site is plain files with a strict content policy and two small scripts, for the moving parts and for search. Weather is fetched by the site builder, so readers’ phones contact no other company.
 - **Two steps to sign in.** A password of 12 or more characters, checked against known leaks, and a code from an authenticator app. The database itself refuses anyone without the second step.
 - **No sign-up.** A trigger on the accounts table rejects every new account without an unused invite for that exact email. This does not depend on a dashboard setting.
 - **Permissions live in the database.** No web role can read or write any table. The only way in is a short list of functions, and each one checks the session, the second step, the staff record and the role.

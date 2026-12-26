@@ -8,25 +8,28 @@ const find = { hi: JSON.parse(fs.readFileSync(D + '/search.json')), en: JSON.par
 const css = rd('site/style.css').replace(/url\(\/static\/fonts\/([\w-]+\.woff2)\)/g, (_, f) => `url(data:font/woff2;base64,${b64(`${R}/site/static/fonts/${f}`)})`);
 const strip = (s) => s.replace(/^import .*$/gm, '').replace(/^export /gm, ''), j = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const search = rd('site/search.js').replace(/\(await \(await fetch\(out\.dataset\.index\)\)\.json\(\)\)/, 'FIND').replace('location.search', 'QUERY');
-if (!search.includes('FIND') || !search.includes('QUERY')) throw new Error('search.js changed: update this file');
+const site = rd('site/site.js').replace('await (await fetch(box.dataset.src)).json()', 'WX').replace(/\nstart\(document\);\s*$/, '\n');
+if (!search.includes('FIND') || !search.includes('QUERY') || !site.includes('w = WX') || site.includes('start(document)')) throw new Error('a script changed: update this file');
+const wx = fs.existsSync(D + '/weather.json') ? JSON.parse(fs.readFileSync(D + '/weather.json')) : null;
 const out = process.argv[2]; fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, `<!DOCTYPE html>
-<html lang="hi"><head><meta charset="utf-8"><title>The Kisan Store News preview</title>
-<meta name="claude:search" content="Preview of a Hindi and English news website and its admin panel. Switch between the public site, with sections, stories and search, and a working demo of the newsroom where stories are written and published. Bold colour blocks, one colour for each section. All stories are samples.">
+<html lang="hi"><head><meta charset="utf-8"><title>TKS News preview</title>
+<meta name="claude:search" content="Preview of a Hindi and English news website and its admin panel. Switch between the public site, with sections, stories and search, and a working demo of the newsroom where stories are written and published. A portal layout with moving top stories, a numbered trending list, a feed, weather and sections. All stories are samples.">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <style id="css-site">${css}</style><style id="css-panel" media="not all">${rd('admin/public/app.css')}</style>
-<style>#pv{position:sticky;top:0;z-index:30;display:flex;gap:6px;align-items:center;background:#14213d;color:#fff;padding:6px 10px;font:600 15px/1.3 Mukta,system-ui,sans-serif}#pv span{flex:1;min-width:0;font-weight:400}#pv button{font:inherit;min-height:40px;padding:0 14px;border:0;background:#34456b;color:#fff;cursor:pointer}#pv button[aria-pressed=true]{background:#ffc21a;color:#14213d}#panel header.top{position:static}</style></head>
+<style>#pv{position:sticky;top:0;z-index:30;display:flex;gap:6px;align-items:center;background:#17181c;color:#fff;padding:6px 10px;font:600 15px/1.3 Anek,system-ui,sans-serif}#pv span{flex:1;min-width:0;font-weight:400}#pv button{font:inherit;min-height:40px;padding:0 14px;border:0;background:#3b3d45;color:#fff;cursor:pointer}#pv button[aria-pressed=true]{background:#ffd23f;color:#17181c}#pv{min-height:52px}#site .bar{top:52px}@media(min-width:68rem){#site .mast{top:52px}}#panel header.top{position:static}</style></head>
 <body><div id="pv"><span id="pvt">नमूना ख़बरें। Sample stories only.</span><button id="go-site" aria-pressed="true">Public site</button><button id="go-panel" aria-pressed="false">Admin panel</button></div>
 <div id="site"></div><div id="panel" hidden><div id="app"></div></div>
-<script>window.DEMO=${j(feed)};window.DEMO_PICS=${j(pics)};window.PAGES=${j(pages)};window.FINDS=${j(find)};</script>
+<script>window.DEMO=${j(feed)};window.DEMO_PICS=${j(pics)};window.PAGES=${j(pages)};window.FINDS=${j(find)};window.WX=${j(wx)};</script>
 <script>{
 const site=document.getElementById('site'),names=Object.keys(PAGES);let q='';
-const draw=()=>{const n=names[+(location.hash.match(/^#page-(\\d+)$/)||[])[1]]||'/',p=PAGES[n];document.documentElement.lang=p.l;site.className=p.c;site.innerHTML=p.b;site.querySelectorAll('[data-pic]').forEach(i=>{i.src=DEMO_PICS[i.dataset.pic]});if(n.endsWith('/search/'))runSearch(FINDS[p.l],q);scrollTo(0,0)};
+const draw=()=>{const n=names[+(location.hash.match(/^#page-(\\d+)$/)||[])[1]]||'/',p=PAGES[n];document.documentElement.lang=p.l;site.className=p.c;const view=document.createElement('div');view.innerHTML=p.b;site.replaceChildren(view);site.querySelectorAll('[data-pic]').forEach(i=>{i.src=DEMO_PICS[i.dataset.pic]});start(view);if(n.endsWith('/search/'))runSearch(FINDS[p.l],q);scrollTo(0,0)};
 const go=u=>{const [p,s]=u.split('?');if(!PAGES[p])return false;q=s?'?'+s:'';const h='#page-'+names.indexOf(p);if(location.hash===h)draw();else location.hash=h;return true};
-site.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const u=a.getAttribute('href');if(u.startsWith('/')){e.preventDefault();go(u)}else if(u[0]==='#')e.preventDefault()});
-site.addEventListener('submit',e=>e.preventDefault());addEventListener('hashchange',draw);
+site.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const u=a.getAttribute('href');if(!u)return;if(u.startsWith('/')){e.preventDefault();go(u)}else if(u[0]==='#')e.preventDefault()});
+site.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.matches('.pill')&&!f.q.id)go(f.getAttribute('action')+'?q='+encodeURIComponent(f.q.value))});addEventListener('hashchange',draw);
+${site}
 function runSearch(FIND,QUERY){${search}}
-const swap=p=>{document.getElementById('css-site').media=p?'not all':'all';document.getElementById('css-panel').media=p?'all':'not all';site.hidden=p;document.getElementById('panel').hidden=!p;document.getElementById('go-site').setAttribute('aria-pressed',!p);document.getElementById('go-panel').setAttribute('aria-pressed',p);document.getElementById('pvt').textContent=p?'Demo. Nothing here is saved or published.':'नमूना ख़बरें। Sample stories only.';document.documentElement.lang=p?'en':'hi';scrollTo(0,0)};
+const swap=p=>{document.getElementById('css-site').media=p?'not all':'all';document.getElementById('css-panel').media=p?'all':'not all';site.hidden=p;document.getElementById('panel').hidden=!p;document.getElementById('go-site').setAttribute('aria-pressed',!p);document.getElementById('go-panel').setAttribute('aria-pressed',p);document.getElementById('pvt').textContent=p?'Demo. Nothing is saved.':'नमूना ख़बरें। Sample stories only.';document.documentElement.lang=p?'en':'hi';scrollTo(0,0)};
 document.getElementById('go-site').onclick=()=>swap(false);document.getElementById('go-panel').onclick=()=>swap(true);draw();
 }</script>
 <script type="module">

@@ -98,9 +98,9 @@ export async function start() {
 
 // ---------------------------------------------------------------- frame
 function frame(tab, ...body) {
-  const tabs = [['stories', 'Stories'], ['pictures', 'Pictures'], ...(me.role === 'owner' ? [['site', 'Site'], ['people', 'People'], ['safety', 'Safety']] : []), ['account', 'My account']];
-  const go = { stories: () => storiesScreen(), pictures: picturesScreen, site: siteScreen, people: peopleScreen, safety: safetyScreen, account: accountScreen };
-  show(h('header', { class: 'top' }, h('div', { class: 'in' }, h('strong', {}, 'The Kisan Store News'), h('button', { class: 'btn small', onclick: () => leaving(async () => { await request('POST', '/logout').catch(() => {}); me = null; start(); }) }, 'Sign out'))),
+  const tabs = [['stories', 'Stories'], ['pictures', 'Pictures'], ...(me.role !== 'writer' ? [['front', 'Front page']] : []), ...(me.role === 'owner' ? [['site', 'Site'], ['people', 'People'], ['safety', 'Safety']] : []), ['account', 'My account']];
+  const go = { stories: () => storiesScreen(), pictures: picturesScreen, front: frontScreen, site: siteScreen, people: peopleScreen, safety: safetyScreen, account: accountScreen };
+  show(h('header', { class: 'top' }, h('div', { class: 'in' }, h('strong', {}, 'TKS News'), h('button', { class: 'btn small', onclick: () => leaving(async () => { await request('POST', '/logout').catch(() => {}); me = null; start(); }) }, 'Sign out'))),
     h('nav', { class: 'main', 'aria-label': 'Newsroom' }, h('div', { class: 'in' }, tabs.map(([k, t]) => h('button', { 'aria-current': k === tab ? 'page' : null, onclick: () => leaving(go[k]) }, t)))),
     h('main', { class: 'stack' }, body)); app.querySelector('nav [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' }); window.scrollTo(0, 0);
 }
@@ -235,6 +235,25 @@ const pickPicture = async () => { const rows = await rpc('media_list'); return d
 const picturesScreen = guarded(async () => {
   loading('pictures', 'Pictures'); const rows = await rpc('media_list');
   frame('pictures', h('div', { class: 'row between' }, h('h1', {}, 'Pictures'), h('button', { class: 'btn main', onclick: guarded(async () => { if (await addPicture()) picturesScreen(); }) }, 'Add picture')), rows.length ? h('div', { class: 'pics' }, rows.map((m) => { const c = caption(m); c.append(h('button', { class: 'btn small stop', onclick: guarded(async () => { if (await ask('Remove this picture?', 'It leaves the library. Stories that are live keep theirs.', 'Remove', 'stop')) { await rpc('media_remove', { p_id: m.id }); picturesScreen(); } }) }, 'Remove')); return h('div', { class: 'pic' }, h('img', { src: pictureUrl(m.id), alt: m.alt_en || m.alt_hi, loading: 'lazy' }), c); })) : h('p', { class: 'hint' }, 'No pictures yet.'));
+});
+
+// ---------------------------------------------------------------- front page
+const FRONT = [['top', 'Top stories', 8, 'The big moving pictures at the top. Stories with a picture look best.'], ['trending', 'Trending', 20, 'The numbered list. The first five show on the front page, all of them on the Trending page.']];
+const frontScreen = guarded(async () => {
+  loading('front', 'Front page'); const c = await rpc('front_get'), live = new Map(c.live.map((a) => [a.slug, a])), pick = { top: c.top.filter((s) => live.has(s)), trending: c.trending.filter((s) => live.has(s)) }, e = errorBox();
+  let dirty = false; leave = () => dirty; const name = (s) => live.get(s).title_hi || live.get(s).title_en;
+  const boxes = FRONT.map(([k, title, max, hint]) => {
+    const list = h('ol', { class: 'order' }), n = h('span', { class: 'hint' }), add = h('button', { class: 'btn', onclick: async () => { const s = await choose(k); if (s) { pick[k].push(s); change(); } } }, 'Add a story');
+    const change = () => { dirty = true; draw(); }, swap = (i, j) => { const a = pick[k]; [a[i], a[j]] = [a[j], a[i]]; change(); };
+    const draw = () => { n.textContent = `${pick[k].length} of ${max}`; add.disabled = pick[k].length >= max;
+      list.replaceChildren(...(pick[k].length ? pick[k].map((s, i) => h('li', {}, h('b', { lang: live.get(s).title_hi ? 'hi' : 'en' }, name(s)), h('div', { class: 'row' }, h('button', { class: 'btn small', disabled: i === 0, 'aria-label': 'Move up: ' + name(s), onclick: () => swap(i, i - 1) }, 'Up'), h('button', { class: 'btn small', disabled: i === pick[k].length - 1, 'aria-label': 'Move down: ' + name(s), onclick: () => swap(i, i + 1) }, 'Down'), h('button', { class: 'btn small stop', 'aria-label': 'Remove: ' + name(s), onclick: () => { pick[k].splice(i, 1); change(); } }, 'Remove')))) : [h('li', { class: 'none' }, k === 'top' ? 'Nothing chosen, so the site shows breaking and newest stories.' : 'Nothing chosen, so readers see “Latest” here in place of “Trending”.')])); };
+    draw(); return h('section', { class: 'card stack' }, h('div', { class: 'row between' }, h('h2', {}, title), n), h('p', { class: 'hint' }, hint), list, add);
+  });
+  const choose = (k) => dialog((close) => { const q = h('input', { type: 'search', placeholder: 'Search headlines', 'aria-label': 'Search headlines' }), out = h('div', { class: 'list' });
+    const draw = () => { const w = q.value.trim().toLowerCase(), rows = c.live.filter((a) => !pick[k].includes(a.slug) && (a.title_hi + ' ' + a.title_en).toLowerCase().includes(w)).slice(0, 40); out.replaceChildren(...(rows.length ? rows.map((a) => h('button', { class: 'item published', onclick: () => close(a.slug) }, h('b', { lang: a.title_hi ? 'hi' : 'en' }, a.title_hi || a.title_en), h('span', { class: 'st' }, a.hero ? '' : 'No picture'), h('span', {}, sections.find((s) => s.slug === a.section)?.name_en || a.section), h('span', {}, when(a.published_at)))) : [h('p', { class: 'hint' }, 'No live story matches.')])); };
+    q.oninput = draw; draw(); return h('div', { class: 'in' }, h('div', { class: 'row between' }, h('h2', {}, 'Add a live story'), h('button', { class: 'btn small', onclick: () => close(null) }, 'Close')), q, out); }, true);
+  const b = h('button', { class: 'btn main', onclick: () => busy(b, e, async () => { await rpc('front_save', { p: pick }); dirty = false; toast('Saved. Readers see it after the next update.'); }) }, 'Save front page');
+  frame('front', h('div', { class: 'row between' }, h('h1', {}, 'Front page'), b), e.n, h('div', { class: 'two' }, boxes));
 });
 
 // ---------------------------------------------------------------- owner screens
