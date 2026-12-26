@@ -32,7 +32,7 @@ export async function think(env, b) {
 
 export async function paint(env, b) {
   const prompt = str(b.prompt, 2000); if (!prompt) return null;
-  const f = new FormData(); f.append('prompt', prompt); f.append('width', '1600'); f.append('height', '896');
+  const f = new FormData(); f.append('prompt', prompt); f.append('width', '1360'); f.append('height', '768');   // just under one megapixel, which is the cheapest size
   const made = new Response(f);
   const r = await env.AI.run(MODELS.picture, { multipart: { body: made.body, contentType: made.headers.get('content-type') } });
   return { image: r?.image || null };
