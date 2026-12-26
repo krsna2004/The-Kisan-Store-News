@@ -1,0 +1,197 @@
+{
+ "section": "business",
+ "sources": [
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&amp=&Mode=0",
+  "https://www.business-standard.com/industry/banking/rbi-finalises-fraud-compensation-framework-for-victims-of-digital-fraud-126062401240_1.html"
+ ],
+ "facts": [
+  {
+   "fact": "The compensation is 85 per cent of the net loss.",
+   "quote": "shall be compensated 85 per cent of the net loss amount"
+  },
+  {
+   "fact": "It is capped at ₹25,000, once in a lifetime.",
+   "quote": "or ₹25,000, whichever is less, once during her / his lifetime"
+  },
+  {
+   "fact": "It is for losses up to ₹50,000.",
+   "quote": "a complaint involving gross loss of an amount up to ₹50,000"
+  },
+  {
+   "fact": "Report within five days.",
+   "quote": "within five calendar days from its occurrence"
+  },
+  {
+   "fact": "Report to the 1930 helpline too.",
+   "quote": "or National Cyber Crime Helpline (1930) at the earliest"
+  },
+  {
+   "fact": "It runs for one year.",
+   "quote": "occurring up to one year from the effective date of these Directions"
+  },
+  {
+   "fact": "SMS alerts are a must above ₹500.",
+   "quote": "shall mandatorily send instant SMS alerts to its customers for all EBTs of value more than ₹500"
+  },
+  {
+   "fact": "Losses below ₹29,412 get 85 per cent.",
+   "quote": "For fraud cases involving losses below ₹29,412"
+  },
+  {
+   "fact": "Domestic cases get a reply in 45 days.",
+   "quote": "within 45 calendar days in domestic fraud cases"
+  }
+ ],
+ "tags": [
+  "RBI",
+  "UPI",
+  "1930"
+ ],
+ "picture": "A strong padlock beside a stack of gold coins on a dark blue desk.",
+ "en": {
+  "title": "Lost money to online fraud? A new RBI rule can bring back up to ₹25,000 from January 1",
+  "summary": "For frauds of up to ₹50,000, customers can get back 85% of the loss even when the slip was theirs. They must tell both the bank and the 1930 helpline within five days.",
+  "parts": [
+   {
+    "heading": "How to get the compensation",
+    "text": [
+     "You can get this compensation only once in your life."
+    ],
+    "list": [
+     "Tell your bank within five days of the fraud.",
+     "Within the same five days, also complain on the National Cyber Crime Reporting Portal or the **1930** helpline.",
+     "The bank's own check must find that the loss is genuine."
+    ]
+   },
+   {
+    "heading": "An example",
+    "text": [
+     "The RBI gives this one."
+    ],
+    "table": {
+     "head": [
+      "Step",
+      "Amount"
+     ],
+     "rows": [
+      [
+       "Total fraud",
+       "₹40,000"
+      ],
+      [
+       "Money recovered",
+       "₹15,000"
+      ],
+      [
+       "Remaining loss",
+       "₹25,000"
+      ],
+      [
+       "Compensation (85%)",
+       "₹21,250"
+      ]
+     ]
+    }
+   },
+   {
+    "heading": "When the customer is not at fault",
+    "text": [
+     "Banks must settle domestic cases within 45 days and cross-border cases within 60 days."
+    ],
+    "list": [
+     "**The bank was careless:** the customer bears nothing, whether or not they reported it.",
+     "**A third company was at fault:** the full amount is reversed when the customer reports it within five days."
+    ]
+   },
+   {
+    "heading": "SMS alerts change too",
+    "text": [
+     "Banks must still send an SMS for every electronic transaction above ₹500. For ₹500 or less, it is up to the bank. Check your app or passbook to keep track of small payments."
+    ]
+   }
+  ],
+  "key": [
+   "The rule starts on **January 1, 2027**.",
+   "The payment is **85%** of the loss or **₹25,000**, whichever is less.",
+   "It covers frauds of up to **₹50,000**, once in a lifetime.",
+   "You must tell **both the bank and 1930** within five days."
+  ],
+  "intro": [
+   "From January 1, 2027, people who lose money to online banking fraud can get **compensation of up to ₹25,000**. The Reserve Bank of India (RBI) rule covers cases where the customer made the mistake, such as sharing an OTP.",
+   "The payment is 85% of the loss or ₹25,000, whichever is less. It applies only when the total fraud is ₹50,000 or less."
+  ]
+ },
+ "hi": {
+  "title": "ऑनलाइन ठगी पर ₹25,000 तक मुआवज़ा: 1 जनवरी से नया नियम, 5 दिन में शिकायत ज़रूरी",
+  "summary": "₹50,000 तक की ठगी में अपनी चूक हो, तब भी ग्राहक को नुकसान का 85% तक मिल सकता है। शर्त यह है कि पाँच दिन के अंदर बैंक और 1930 दोनों जगह शिकायत हो।",
+  "parts": [
+   {
+    "heading": "मुआवज़ा पाने के लिए क्या करें",
+    "text": [
+     "यह मुआवज़ा जीवन में सिर्फ़ एक बार मिलेगा।"
+    ],
+    "list": [
+     "ठगी के पाँच दिन के अंदर अपने बैंक को बताएँ।",
+     "इन्हीं पाँच दिनों में राष्ट्रीय साइबर अपराध पोर्टल या हेल्पलाइन **1930** पर भी शिकायत करें।",
+     "बैंक अपनी जाँच में देखेगा कि नुकसान सच में हुआ है।"
+    ]
+   },
+   {
+    "heading": "उदाहरण से समझें",
+    "text": [
+     "यह उदाहरण RBI ने दिया है।"
+    ],
+    "table": {
+     "head": [
+      "हिसाब",
+      "रकम"
+     ],
+     "rows": [
+      [
+       "कुल ठगी",
+       "₹40,000"
+      ],
+      [
+       "वापस मिला पैसा",
+       "₹15,000"
+      ],
+      [
+       "बचा नुकसान",
+       "₹25,000"
+      ],
+      [
+       "मुआवज़ा (85%)",
+       "₹21,250"
+      ]
+     ]
+    }
+   },
+   {
+    "heading": "ग़लती ग्राहक की न हो तो",
+    "text": [
+     "**बैंक की लापरवाही:** ग्राहक पर कोई बोझ नहीं आएगा, चाहे उसने शिकायत की हो या नहीं।"
+    ],
+    "list": [
+     "**बैंक की लापरवाही:** ग्राहक पर कोई बोझ नहीं आएगा, चाहे उसने शिकायत की हो या नहीं।",
+     "**किसी तीसरी कंपनी की ग़लती:** पाँच दिन में बताने पर पूरा पैसा वापस होगा।"
+    ]
+   },
+   {
+    "heading": "SMS अलर्ट भी बदलेगा",
+    "text": [
+     "₹500 से ऊपर के हर लेन-देन पर SMS भेजना ज़रूरी रहेगा। ₹500 या उससे कम के लेन-देन पर SMS भेजना बैंक की मर्ज़ी पर होगा। छोटे भुगतान का हिसाब रखने के लिए अपनी ऐप या पासबुक देखते रहें।",
+     "मुआवज़े की यह योजना अभी एक साल के लिए है, यानी 1 जनवरी 2027 से एक साल के अंदर हुई ठगी पर लागू होगी।"
+    ]
+   }
+  ],
+  "key": [
+   "नया नियम **1 जनवरी 2027** से लागू होगा।",
+   "मुआवज़ा नुकसान का **85%** या **₹25,000** होगा, जो भी कम हो।",
+   "यह कुल **₹50,000 तक** की ठगी पर मिलेगा, जीवन में एक बार।",
+   "पाँच दिन के अंदर **बैंक और 1930**, दोनों जगह शिकायत ज़रूरी है।"
+  ],
+  "intro": [
+   "1 जनवरी 2027 से ऑनलाइन बैंकिंग ठगी के शिकार लोगों को **₹25,000 तक का मुआवज़ा** मिल सकेगा। भारतीय रिज़र्व बैंक (RBI) का यह नियम उन मामलों के लिए है जिनमें ठगी ग्राहक की अपनी चूक से हुई हो, जैसे किसी को OTP बता देना।"
+  ]
+ }
+}
