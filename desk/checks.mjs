@@ -31,10 +31,10 @@ export function copied(text, source) {
 // Capitalised names in the English text that appear in no source.
 const COMMON = new Set('a an the in on at of for to by and but or if it its he she they we you this that these those his her their there here when where what who why how as is are was were be been has have had will would can could may might not no yes from with after before during under over more most many some all any each every both new now then than also only such india indian indians government officials experts key points what comes next meanwhile however although while since until because according overall january february march april june july august september october november december monday tuesday wednesday thursday friday saturday sunday crore lakh rs ₹'.split(' '));
 export function strangers(text, sources) {
-  const have = new Set(tokens(sources)), out = new Set(), stem = (w) => w.replace(/'?s$/, '');
+  const have = new Set(tokens(sources)), out = new Set(), stem = (w) => w.replace(/'?s$/, ''), near = (w) => w.length > 6 && [...have].some((h) => h.startsWith(w.slice(0, 6)));   // produced, producers
   const body = String(text).replace(/^\|.*\|\n(?=\|[ :|-]+\|$)/gm, '');   // the head row of a table is labels, not names
-  for (const s of body.split(/(?<=[.!?:])\s+|\n+/)) for (const m of s.replace(/[*#|]/g, ' ').matchAll(/(?<=\S\s+)[A-Z][A-Za-z'’&-]{2,}/g)) {
-    for (const w of tokens(m[0])) if (!COMMON.has(w) && !have.has(w) && !have.has(stem(w)) && !have.has(w + 's')) out.add(w);
+  for (const s of body.replace(/^[-*\s]+/gm, '').split(/(?<=[.!?:])\s+|\n+/)) for (const m of s.replace(/[*#|]/g, ' ').matchAll(/(?<=\S\s+)[A-Z][A-Za-z'’&-]{2,}/g)) {
+    for (const w of tokens(m[0])) if (!COMMON.has(w) && !have.has(w) && !have.has(stem(w)) && !have.has(w + 's') && !near(w)) out.add(w);
   }
   return [...out];
 }
@@ -49,7 +49,7 @@ const BAD = [/\bas an ai\b/i, /\blanguage model\b/i, /\bin conclusion\b/i, /\bpr
 
 // Everything wrong with a finished story. An empty list means it passes.
 export function problems(s, sources) {
-  const all = sources.map((x) => x.title + ' ' + x.text).join('\n'), out = [], en = [s.title_en, s.summary_en, s.body_en].join('\n'), hi = [s.title_hi, s.summary_hi, s.body_hi].join('\n');
+  const all = sources.map((x) => x.name + ' ' + x.title + ' ' + x.text).join('\n'), out = [], en = [s.title_en, s.summary_en, s.body_en].join('\n'), hi = [s.title_hi, s.summary_hi, s.body_hi].join('\n');
   for (const [l, t] of [['English', en], ['Hindi', hi]]) {
     const n = missingNumbers(t.replace(/^\d+\. /gm, ''), all); if (n.length) out.push(`${l}: figures not in the sources: ${n.slice(0, 6).join(', ')}`);
     for (const b of BAD) if (b.test(t)) out.push(`${l}: wording that does not belong in a story (${String(t.match(b)[0]).slice(0, 30)})`);
@@ -59,6 +59,7 @@ export function problems(s, sources) {
   }
   const who = strangers(en, all); if (who.length) out.push(`English: names not in the sources: ${who.slice(0, 6).join(', ')}`);
   for (const x of sources) { const c = copied(en.replace(/[“"][^”"]{0,400}[”"]/g, ' . '), x.text); if (c.words > 12) out.push(`English: too close to ${x.name}: “${c.text.slice(0, 120)}”`); }
+  if (/\b(crore|lakh|rs|rupees|million|billion|according)\b/i.test(hi)) out.push('Hindi: units or words left in English (write ₹ and करोड़, लाख, मिलियन, बिलियन)');
   if (hindi(s.title_hi) < 0.5 || hindi(s.body_hi) < 0.72) out.push('Hindi: too much of the text is not in Hindi');
   if (s.title_en.length < 25 || s.title_en.length > 120 || s.title_hi.length < 20 || s.title_hi.length > 130) out.push('A headline is too short or too long');
   if (s.summary_en.length < 50 || s.summary_en.length > 330 || s.summary_hi.length < 40 || s.summary_hi.length > 330) out.push('A summary is too short or too long');
