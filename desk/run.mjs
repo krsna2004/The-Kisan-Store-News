@@ -21,11 +21,13 @@ async function getPass() {
   if (u && Date.now() - pass.at > 120_000) { const r = await fetch(`${u}&audience=kisan-store-news`, { headers: { authorization: `Bearer ${k}` } }); if (!r.ok) throw new Error('GitHub gave no pass'); pass = { at: Date.now(), value: (await r.json()).value }; }
   return pass.value || '';
 }
+const SPENT = 'The free AI allowance is used up for today. It starts again at 5:30 AM India time';
 async function back(method, p, body, type = 'application/json', tries = 3) {
   for (let i = 1; ; i++) {
     let r, d = null;
     try { r = await fetch(`${HOST}/desk/${p}`, { method, redirect: 'error', headers: { authorization: `Bearer ${await getPass()}`, 'content-type': type }, body: type === 'application/json' ? JSON.stringify(body || {}) : body, signal: AbortSignal.timeout(130_000) }); d = await r.json(); } catch (e) { if (i >= tries) throw e; }
     if (r?.ok) return d;
+    if (/used up your daily free allocation|\b4006\b/.test(d?.error || '')) throw Object.assign(new Error(SPENT), { spent: true });
     if (r && (r.status < 500 || i >= tries)) throw Object.assign(new Error(d?.error || `The backend answered ${r.status}`), { status: r.status, code: d?.code });
     await wait(4000 * i);
   }
@@ -269,8 +271,8 @@ async function main() {
       if (TRY) { fs.writeFileSync(path.join(dir, 'story.json'), JSON.stringify({ ...w, alt }, null, 1)); log(`   ${w.bad.length ? 'WOULD BE KEPT AS A DRAFT' : 'WOULD BE PUBLISHED'}: ${w.story.title_en}`); log('\nTRIAL ONLY, NOT PUBLISHED\n\nFACTS\n' + w.facts + '\n\n' + lines({ title: w.story.title_en, summary: w.story.summary_en, body: w.story.body_en }) + '\n\n' + lines({ title: w.story.title_hi, summary: w.story.summary_hi, body: w.story.body_hi }) + '\n\nPICTURE: ' + w.picture + '\nTRIAL ENDS'); showPic('trial.' + w.story.slug, dir, [800]); done++; continue; }
       const s = await rpc('story', { p: { ...w.story, hero: await upload(dir, alt), note: w.bad.length ? 'The AI desk kept this back. ' + w.bad.join(' | ').slice(0, 900) : '' } });
       log('   saved:', s.status, s.desk); if (!w.bad.length) done++;
-    } catch (e) { if (/enough for today|No more AI calls|switched off/.test(e.message)) { log(e.message); break; } await note('skipped', title, e.message); }
+    } catch (e) { if (e.spent) { await note('idle', '', e.message); break; } if (/enough for today|No more AI calls|switched off/.test(e.message)) { log(e.message); break; } await note('skipped', title, e.message); }
   }
   log(`\nStories: ${done}. Tokens used: ${used}.`);
 }
-if (process.argv[1] === import.meta.filename) main().catch(async (e) => { console.error(e); await note('error', '', e.message); process.exitCode = 1; });
+if (process.argv[1] === import.meta.filename) main().catch(async (e) => { if (e.spent) { await note('idle', '', e.message); return; } console.error(e); await note('error', '', e.message); process.exitCode = 1; });
