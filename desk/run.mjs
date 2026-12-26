@@ -110,7 +110,7 @@ function article(html) {
   for (const m of html.matchAll(/"articleBody"\s*:\s*("(?:[^"\\]|\\.)*")/g)) { try { const t = strip(JSON.parse(m[1])); if (t.length > best.length) best = t; } catch { /* broken data */ } }
   const clean = html.replace(/<(script|style|noscript|svg|nav|footer|header|aside|form|figure|iframe)\b[\s\S]*?<\/\1>/gi, ' ');
   const paras = [...clean.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => strip(m[1])).filter((t) => t.length > 45 && !/(subscribe|sign in|also read|read more|click here|download the app|whatsapp channel|all rights reserved|cookies)/i.test(t));
-  const t = paras.join('\n'); return (best.length > t.length * 0.7 ? best : t).slice(0, 7000);
+  const t = paras.join('\n'); return (best.length > t.length * 0.7 ? best : t).slice(0, 6000);
 }
 async function read(g) {
   const out = [], names = new Set();
@@ -171,10 +171,12 @@ Compare every statement in both languages with the pages. Report only real probl
 - Hindi that is wrong, unclear or unnatural enough to embarrass a newspaper
 Do not report style or missing details. JSON: {"problems":[{"where":"en or hi","text":"the exact words","why":"...","serious":true or false}]}. An empty list means it is fine.`;
 
+// Trial runs print what they made, so it can be looked at without publishing anything.
+const showPic = (name, dir, sizes) => { for (const n of sizes) log(fs.readFileSync(path.join(dir, n + '.jpg')).toString('base64').match(/.{1,8000}/g).map((x, i) => `PIC ${name} ${n} ${i} ${x}`).join('\n')); };
 const lines = (s) => `TITLE: ${s.title}\nSUMMARY: ${s.summary}\n${s.body}`;
 async function write(src, section) {
   const f = await facts(src), given = `FACTS\n${f.list}${f.conflicts ? `\n\nTHE PAGES DISAGREE ON (say so or leave it out)\n${f.conflicts}` : ''}`;
-  const pages = src.map((s) => `${s.name}: ${s.title}\n${s.text.slice(0, 5000)}`).join('\n\n-----\n\n');
+  const pages = src.map((s) => `${s.name}: ${s.title}\n${s.text}`).join('\n\n-----\n\n');
   let fixEn = '', fixHi = '', en, hi, story, bad;
   for (let round = 1; round <= 3; round++) {
     if (!en || fixEn) { en = await ask('write', EN, given + fixEn, { max: 3500 }); en.body = markdown(en, 'en'); hi = null; }
@@ -220,7 +222,7 @@ async function upload(dir, alt) {
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const covers = path.join(HERE, 'covers'), list = fs.existsSync(path.join(covers, 'covers.json')) ? JSON.parse(fs.readFileSync(path.join(covers, 'covers.json'), 'utf8')) : {};
-  if (COVERS) { for (const [slug, c] of Object.entries(list)) for (let i = 1; i <= Number(process.argv[3] || 2); i++) { try { const a = await draw(c.scene, path.join(OUT, slug, String(i)), 2); log(slug, i, a.alt_en); } catch (e) { log(slug, i, e.message); } } return; }
+  if (COVERS) { for (const [slug, c] of Object.entries(list)) for (let i = 1; i <= Number(process.argv[3] || 2); i++) { try { const a = await draw(c.scene, path.join(OUT, slug, String(i)), 2); log(slug, i, a.alt_en, '|', a.alt_hi); showPic(slug + '.' + i, path.join(OUT, slug, String(i)), [1600, 800]); } catch (e) { log(slug, i, e.message); } } return; }
   let st = { publish: false, per_day: 1, made: 0, ready: [], recent: [], sections: ['india', 'business', 'technology', 'sports', 'entertainment', 'viral'] };
   if (!TRY) { try { st = await rpc('state'); } catch (e) { if (e.code === 'off') { log('The AI desk is switched off in the admin panel. Nothing to do.'); return; } throw e; } }
 
@@ -244,7 +246,7 @@ async function main() {
       if (src.some((s) => NEVER.test(s.title))) { await note('skipped', title, 'The subject is on the leave-out list'); continue; }
       const w = await write(src, section), dir = path.join(OUT, w.story.slug); fs.mkdirSync(dir, { recursive: true });
       const alt = await draw(w.picture || 'A simple scene that stands for this news: ' + w.story.title_en, dir);
-      if (TRY) { fs.writeFileSync(path.join(dir, 'story.json'), JSON.stringify({ ...w, alt }, null, 1)); log(`   ${w.bad.length ? 'WOULD BE KEPT AS A DRAFT' : 'WOULD BE PUBLISHED'}: ${w.story.title_en}`); done++; continue; }
+      if (TRY) { fs.writeFileSync(path.join(dir, 'story.json'), JSON.stringify({ ...w, alt }, null, 1)); log(`   ${w.bad.length ? 'WOULD BE KEPT AS A DRAFT' : 'WOULD BE PUBLISHED'}: ${w.story.title_en}`); log('\nTRIAL ONLY, NOT PUBLISHED\n\nFACTS\n' + w.facts + '\n\n' + lines({ title: w.story.title_en, summary: w.story.summary_en, body: w.story.body_en }) + '\n\n' + lines({ title: w.story.title_hi, summary: w.story.summary_hi, body: w.story.body_hi }) + '\n\nPICTURE: ' + w.picture + '\nTRIAL ENDS'); showPic('trial.' + w.story.slug, dir, [800]); done++; continue; }
       const s = await rpc('story', { p: { ...w.story, hero: await upload(dir, alt), note: w.bad.length ? 'The AI desk kept this back. ' + w.bad.join(' | ').slice(0, 900) : '' } });
       log('   saved:', s.status, s.desk); if (!w.bad.length) done++;
     } catch (e) { if (/enough for today|No more AI calls|switched off/.test(e.message)) { log(e.message); break; } await note('skipped', title, e.message); }

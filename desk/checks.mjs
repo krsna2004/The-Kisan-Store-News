@@ -32,7 +32,8 @@ export function copied(text, source) {
 const COMMON = new Set('a an the in on at of for to by and but or if it its he she they we you this that these those his her their there here when where what who why how as is are was were be been has have had will would can could may might not no yes from with after before during under over more most many some all any each every both new now then than also only such india indian indians government officials experts key points what comes next meanwhile however although while since until because according overall january february march april june july august september october november december monday tuesday wednesday thursday friday saturday sunday crore lakh rs ₹'.split(' '));
 export function strangers(text, sources) {
   const have = new Set(tokens(sources)), out = new Set(), stem = (w) => w.replace(/'?s$/, '');
-  for (const s of String(text).split(/(?<=[.!?:])\s+|\n+/)) for (const m of s.replace(/[*#|]/g, ' ').matchAll(/(?<=\S\s+)[A-Z][A-Za-z'’&-]{2,}/g)) {
+  const body = String(text).replace(/^\|.*\|\n(?=\|[ :|-]+\|$)/gm, '');   // the head row of a table is labels, not names
+  for (const s of body.split(/(?<=[.!?:])\s+|\n+/)) for (const m of s.replace(/[*#|]/g, ' ').matchAll(/(?<=\S\s+)[A-Z][A-Za-z'’&-]{2,}/g)) {
     for (const w of tokens(m[0])) if (!COMMON.has(w) && !have.has(w) && !have.has(stem(w)) && !have.has(w + 's')) out.add(w);
   }
   return [...out];
