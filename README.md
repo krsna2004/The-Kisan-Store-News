@@ -29,7 +29,7 @@ Optional: a `GITHUB_TOKEN` secret in Cloudflare makes publishing reach the site 
 1. reads the public headline feeds in `desk/sources.mjs` and keeps stories that at least two publishers carry, or an official office announces
 2. opens the pages (only where the site's robots.txt allows it) and pulls out facts, each with an exact quote that plain code finds again in the page
 3. writes the story in English and Hindi from those facts, in one fixed shape: key points, headings, lists, tables
-4. checks it with plain code (`desk/checks.mjs`: every figure and name must be in the sources, no copied sentences) and with a second model
+4. checks it with plain code (`desk/checks.mjs`: every figure and name must be in the sources, no copied sentences) and with a second model that compares both languages with the sources and then checks the headlines, summaries and key points once more on their own
 5. draws a picture, looks at it, and labels it as made with AI
 6. publishes it, or keeps it as a draft with a note if a check still fails after two repairs
 
