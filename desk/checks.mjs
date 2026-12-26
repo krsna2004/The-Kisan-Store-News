@@ -32,12 +32,17 @@ export function copied(text, source) {
 const COMMON = new Set('a an the in on at of for to by and but or if it its he she they we you this that these those his her their there here when where what who why how as is are was were be been has have had will would can could may might not no yes from with after before during under over more most many some all any each every both new now then than also only such india indian indians government officials experts key points what comes next meanwhile however although while since until because according overall january february march april june july august september october november december monday tuesday wednesday thursday friday saturday sunday crore lakh rs ₹'.split(' '));
 export function strangers(text, sources) {
   const have = new Set(tokens(sources)), out = new Set(), stem = (w) => w.replace(/'?s$/, ''), near = (w) => w.length > 6 && [...have].some((h) => h.startsWith(w.slice(0, 6)));   // produced, producers
-  const body = String(text).replace(/^\|.*\|\n(?=\|[ :|-]+\|$)/gm, '');   // the head row of a table is labels, not names
+  const titled = (h) => { const w = h.replace(/^#+\s*/, '').split(/\s+/).filter((x) => /^[A-Za-z]{4,}/.test(x)); return w.length > 1 && w.filter((x) => /^[A-Z]/.test(x)).length / w.length > 0.7; };   // A Heading Written Like This
+  const body = String(text).replace(/^#+ .*$/gm, (h) => (titled(h) ? '' : h)).replace(/^\|.*\|\n(?=\|[ :|-]+\|$)/gm, '');   // the head row of a table is labels, not names
   for (const s of body.replace(/^[-*\s]+/gm, '').split(/(?<=[.!?:])\s+|\n+/)) for (const m of s.replace(/[*#|]/g, ' ').matchAll(/(?<=\S\s+)[A-Z][A-Za-z'’&-]{2,}/g)) {
     for (const w of tokens(m[0])) if (!COMMON.has(w) && !have.has(w) && !have.has(stem(w)) && !have.has(w + 's') && !near(w)) out.add(w);
   }
   return [...out];
 }
+// A list that only repeats the paragraphs above it adds nothing for the reader.
+export const repeats = (list, text) => { const words = (s) => String(s).toLowerCase().match(/[\p{L}\p{M}\p{N}.]{3,}/gu) || [], have = new Set(words(text)), all = words(list); return all.length > 0 && all.filter((w) => have.has(w)).length / all.length >= 0.7; };
+// Long paragraphs are hard to read on a phone, so they are cut at the end of a sentence.
+export const shorter = (p) => { if (p.split(/\s+/).length <= 55) return [p]; const parts = p.split(/(?<=[।!?]|[a-z)”"]\.)\s+(?=\S)/u), out = ['']; for (const x of parts) { if (out.at(-1) && (out.at(-1) + ' ' + x).split(/\s+/).length > 45) out.push(x); else out[out.length - 1] = (out.at(-1) + ' ' + x).trim(); } return out; };
 export const hindi = (s) => { const l = String(s).replace(/[^\p{L}]/gu, ''); return l ? l.replace(/[^\u0900-\u097f]/g, '').length / l.length : 0; };
 
 // Similar headlines, for grouping the same story from different publishers and for spotting one we already ran.
