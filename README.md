@@ -24,20 +24,18 @@ Optional: a `GITHUB_TOKEN` secret in Cloudflare makes publishing reach the site 
 
 ## The AI desk
 
-`desk/run.mjs` runs on GitHub four times a day (`.github/workflows/newsdesk.yml`). Each run:
+Gemini writes the stories in Google Antigravity, and this repository checks and publishes them.
 
-1. reads the public headline feeds in `desk/sources.mjs` and keeps stories that at least two publishers carry, or an official office announces
-2. opens the pages (only where the site's robots.txt allows it) and pulls out facts, each with an exact quote that plain code finds again in the page
-3. writes the story in English and Hindi from those facts, in one fixed shape: key points, headings, lists, tables
-4. checks it with plain code (`desk/checks.mjs`: every figure and name must be in the sources, no copied sentences) and with a second model that compares both languages with the sources and then checks the headlines, summaries and key points once more on their own
-5. draws a picture, looks at it, and labels it as made with AI
-6. publishes it, or keeps it as a draft with a note if a check still fails after two repairs
+1. An Antigravity agent works in this repository and follows `AGENTS.md` and `.agents/skills/tks-story/SKILL.md`. It picks a story, reads the sources, collects facts with exact quotes, writes the story in Hindi and English, makes the cover and runs `node desk/tool.mjs check`.
+2. It pushes the story as plain data (`desk/inbox/<slug>/`) on a branch of its own, `bot/news-<slug>`. It needs no password or key.
+3. `story-arrived.yml` rings the bell, and `newsdesk.yml` runs from the main branch. It never runs anything from the story's branch. `desk/inbox.mjs` opens the sources again, finds every quote on the real page, checks every figure and name, looks for copied sentences, and has a second model compare the story and the headlines with the sources.
+4. A story that passes is published. One that fails stays in the drafts with a note. A story that cannot be read at all is listed with the reason under **AI desk** in the admin panel.
 
-It works only while the switch under **AI desk** in the admin panel is on. Elections, religion, crime, deaths, health advice, share tips and similar subjects are left out (`NEVER` in `desk/sources.mjs`).
+It works only while the switch under **AI desk** in the admin panel is on, and up to the number of stories a day set there. Elections, religion, crime, deaths, health advice, share tips and similar subjects are left out (`NEVER` in `desk/sources.mjs`).
 
-The models run on Cloudflare Workers AI. The free plan gives 10,000 units a day and stops there, so it cannot run up a bill. If that ever changes to a paid plan, use above the free amount is charged.
+The last check, and a cover when none was sent, use Cloudflare Workers AI. The free plan gives 10,000 units a day and stops there, so it cannot run up a bill. When it is used up, stories wait for the next day.
 
-To see its work without publishing: Actions, AI desk, Run workflow, mode **try**. The run's log shows the story.
+To look at what arrived without saving anything: Actions, AI desk, Run workflow, mode **check**. The older writer that runs on Cloudflare's models is kept but switched off. Mode **try** shows its work, and `DESK_WRITER=cloudflare` would turn it on again.
 
 ## Backups
 

@@ -1,15 +1,19 @@
 name: AI desk
-# Finds a story that several publishers carry, writes it in Hindi and English, draws a picture, checks it and publishes it.
+# Publishes finished stories, then takes in the stories that Google Antigravity wrote and pushed on bot/news-* branches.
+# It reads them as plain data, repeats every check against the sources, and publishes them or keeps them as drafts with a note.
 # It does this only while the owner's switch is on in the admin panel, under AI desk. With the switch off, a run stops at once.
 on:
   schedule:
-    - cron: '43 1,6,10,14 * * *' # about 7:15 AM, 12:15, 4:15 and 8:15 PM in India
+    - cron: '43 1,3,6,8,10,12,14,16 * * *' # about 7:15 AM, then 9:15, 12:15, 2:15, 4:15, 6:15, 8:15 and 10:15 PM in India
+  workflow_run: # right after a story arrives. This file and everything it runs always come from the main branch
+    workflows: [Story arrived]
+    types: [completed]
   workflow_dispatch:
     inputs:
       mode:
-        description: 'run = normal, try = write one story to look at and publish nothing, covers = draw the listed pictures'
+        description: 'run = normal, check = look at what Antigravity sent and save nothing, try = Cloudflare writes one story to look at, covers = draw the listed pictures'
         type: choice
-        options: [run, try, covers]
+        options: [run, check, try, covers]
         default: run
       count:
         description: 'How many (for try and covers)'
@@ -39,7 +43,9 @@ jobs:
         env:
           COUNT: ${{ inputs.count }}
         run: node desk/run.mjs --covers "$COUNT"
-      - if: inputs.mode != 'try' && inputs.mode != 'covers'
+      - if: inputs.mode == 'check'
+        run: node desk/run.mjs --check
+      - if: inputs.mode != 'try' && inputs.mode != 'covers' && inputs.mode != 'check'
         run: node desk/run.mjs
       - if: always() && (inputs.mode == 'try' || inputs.mode == 'covers')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
