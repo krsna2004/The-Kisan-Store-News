@@ -194,4 +194,6 @@ put('news-sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="
 put('robots.txt', SAMPLES ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/news-sitemap.xml\n`);
 put('version.json', JSON.stringify({ version: str(feed.version), built: new Date().toISOString(), code: process.env.GITHUB_SHA || 'local' })); put('CNAME', 'news.thekisanstore.in\n'); put('.nojekyll', '');
 put('.well-known/security.txt', `Contact: ${/^[^\s<>"]+@[^\s<>"]+$/.test(S.contact_email) ? 'mailto:' + S.contact_email : `https://github.com/${REPO}/security/advisories/new`}\nExpires: ${new Date(Date.now() + 180 * 864e5).toISOString()}\nPreferred-Languages: hi, en\n`);
+// Until the first story is live, both front pages keep saying "Coming soon".
+if (!stories.length) for (const p of ['index.html', 'en/index.html']) put(p, fs.readFileSync(path.join(import.meta.dirname, '../index.html')));
 console.log(`Built ${stories.length} stories, ${pics.size} pictures, ${urls.length} listed pages into ${OUT}`);
