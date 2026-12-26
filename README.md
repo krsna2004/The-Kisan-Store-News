@@ -22,6 +22,23 @@ A story goes: draft, review, then published or scheduled. Every 15 minutes GitHu
 
 Optional: a `GITHUB_TOKEN` secret in Cloudflare makes publishing reach the site in minutes. Use a fine-grained token for this repository only, with **Actions: read and write** and nothing else.
 
+## The AI desk
+
+`desk/run.mjs` runs on GitHub four times a day (`.github/workflows/newsdesk.yml`). Each run:
+
+1. reads the public headline feeds in `desk/sources.mjs` and keeps stories that at least two publishers carry, or an official office announces
+2. opens the pages (only where the site's robots.txt allows it) and pulls out facts, each with an exact quote that plain code finds again in the page
+3. writes the story in English and Hindi from those facts, in one fixed shape: key points, headings, lists, tables
+4. checks it with plain code (`desk/checks.mjs`: every figure and name must be in the sources, no copied sentences) and with a second model
+5. draws a picture, looks at it, and labels it as made with AI
+6. publishes it, or keeps it as a draft with a note if a check still fails after two repairs
+
+It works only while the switch under **AI desk** in the admin panel is on. Elections, religion, crime, deaths, health advice, share tips and similar subjects are left out (`NEVER` in `desk/sources.mjs`).
+
+The models run on Cloudflare Workers AI. The free plan gives 10,000 units a day and stops there, so it cannot run up a bill. If that ever changes to a paid plan, use above the free amount is charged.
+
+To see its work without publishing: Actions, AI desk, Run workflow, mode **try**. The run's log shows the story.
+
 ## Backups
 
 The free database keeps none. In the panel, Safety, **Download a backup** each week and keep the file private. To restore into a new Supabase project: run the files in `supabase/migrations` in order, then `node tools/restore.mjs <backup file>` and follow what it prints. Published stories are also copied weekly to the `published-copy` branch.

@@ -15,7 +15,16 @@ This repository is public. Nothing secret belongs in it, and the design assumes 
 - **Records.** Every admin action is logged. The log can only be added to, and each entry is chained to the one before, so a change shows.
 - **The site builder** proves itself with a pass that GitHub signs for each run, so there is no shared password. Outside actions are pinned to exact versions.
 
+### The AI desk
+
+- The owner's switch makes a random key, after a fresh second-step code. The database keeps only its hash and the admin backend keeps the key. Switching off destroys it at once.
+- Only `newsdesk.yml` on the main branch of this repository can reach the desk's part of the backend. GitHub signs a pass for each run and the backend checks it.
+- With the key, the desk can add its own stories and pictures, a few a day. It cannot read or change other people's drafts, staff, settings or live stories.
+- Web pages it reads are treated as material. Nothing from them reaches the site except as escaped text, and links come from the code, not from a model.
+
 ## What this cannot protect against
+
+- A mistake the AI desk makes that all its checks miss. Read what it publishes, take a wrong story down, and publish a correction.
 
 - **Someone who gets into the owner’s GitHub, Cloudflare, Supabase, domain or email account.** Any one of them can change or take down the site. Turn on two-step verification on all five.
 - **A phone with malware**, or an owner who types a code into a fake page. Always open the panel from your own bookmark.
