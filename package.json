@@ -4,7 +4,7 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "build": "node site/build.mjs",
+    "site": "node site/build.mjs",
     "test": "node --test tests/unit/*.test.mjs",
     "dev": "wrangler dev"
   },

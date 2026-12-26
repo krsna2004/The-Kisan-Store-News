@@ -15,8 +15,8 @@ A story goes: draft, review, then published or scheduled. Every 15 minutes GitHu
 ## Going live, once
 
 1. **GitHub, Settings, Pages:** set Source to **GitHub Actions**. Keep the custom domain and tick Enforce HTTPS.
-2. **Supabase, project `kisan store news`, Authentication, Sign In / Providers, Email:** turn off **Confirm email**. Sign-up stays closed: the database refuses every new account without an invite.
-3. **Cloudflare, Workers & Pages, Create:** import this repository and deploy. Then add two secrets under Settings, Variables and Secrets: `SUPABASE_URL` and `SUPABASE_KEY` (the publishable key, never the secret one).
+2. **Supabase, project `kisan store news`, Authentication, Sign In / Providers:** turn off **Confirm email** and save. Sign-up stays closed: the database refuses every new account without an invite.
+3. **Cloudflare, Workers & Pages, Create:** import this repository, keep the name `kisan-store-news-admin`, leave the build command empty and deploy. Then add two secrets under Settings, Variables and Secrets: `SUPABASE_URL` and `SUPABASE_KEY` (the publishable key, never the secret one).
 4. Put the Worker’s address in `site/config.json`.
 5. In the Supabase SQL editor run `select news.owner_setup('you@example.com', 'Your Name');`. Open `https://<worker address>/#join=<the code it prints>` within 48 hours, choose a password and set up the authenticator app.
 
