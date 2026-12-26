@@ -256,6 +256,8 @@ async function main() {
     } catch (e) { await note('error', a.title_en, e.message); }
   }
 
+  // The owner chose Gemini as the writer (26 December 2026), so Cloudflare's models write nothing new on scheduled runs.
+  if (!TRY && process.env.DESK_WRITER !== 'cloudflare') { log('Finished stories are out. New ones come from Gemini, not from here.'); return; }
   const room = TRY ? Number(process.argv[3] || 1) : Math.min(st.per_day - st.made, Math.ceil(st.per_day / 4)); if (room < 1) { log('Enough for today.'); return; }
   log('Reading headlines'); const groups = group(await headlines(), st.recent); log(`${groups.length} stories are carried by several publishers`);
   if (!groups.length) { await note('idle', '', 'No fresh story with enough sources'); return; }
