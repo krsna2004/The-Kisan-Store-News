@@ -1,0 +1,3 @@
+# Used only until Settings > Pages > Source is switched to "GitHub Actions".
+# Until then GitHub serves this repository's own files, so everything except the holding page is kept out.
+exclude: [admin, site, samples, supabase, tests, tools, node_modules, package.json, package-lock.json, wrangler.jsonc, README.md, SECURITY.md]
