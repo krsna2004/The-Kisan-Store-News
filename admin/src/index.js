@@ -4,6 +4,7 @@
 import { Guard } from './guard.js';
 import { checkJpeg } from './jpeg.js';
 import { isOurWorkflow } from './oidc.js';
+import { think, paint, CALLS_A_DAY } from './desk.js';
 export { Guard };
 
 const REPO = 'krsna2004/The-Kisan-Store-News';
@@ -251,6 +252,15 @@ async function api(req, env, ctx, url) {
     if (req.method === 'GET') return picture(await supa(env, object.replace('/object/', '/object/authenticated/'), { token: s.access }), 'private, max-age=3600');
   }
 
+  // The AI desk's switch. The database makes the key and decides who may; the key stays in here and is never shown.
+  if (path === '/desk') {
+    const r = write ? await rpc(env, 'desk_set', { p: await readJson(req, 1000) }, s.access) : await rpc(env, 'desk_get', {}, s.access);
+    if (!r.ok) throw dbError(r);
+    const { key, ...rest } = r.data;
+    if (key) await guard.setDesk(key); else if (!rest.on) await guard.setDesk(null);
+    return json(rest);
+  }
+
   if (path === '/security' && !write) {
     const w = await rpc(env, 'staff_list', {}, s.access);   // the database decides who is an owner
     if (!w.ok) throw dbError(w);
@@ -290,6 +300,37 @@ async function exported(req, env, url) {
   throw new Refuse(404, 'Not found');
 }
 
+// What the AI desk's own workflow may ask for. Reading and writing stories needs the key, so it works only while the owner's switch is on.
+const DESK = { state: 'desk_state', note: 'desk_note', picture: 'desk_picture', story: 'desk_story', release: 'desk_release' };
+async function desk(req, env, url) {
+  if (await tooMany(env.EXPORT_LIMIT, network(req))) throw new Refuse(429, 'Too many requests');
+  if (!(await isOurWorkflow(req, env, 'newsdesk.yml'))) throw new Refuse(401, 'Only the AI desk may ask for this');
+  const guard = env.GUARD.get(env.GUARD.idFromName('main'), { locationHint: 'apac' }), path = url.pathname.slice(6);
+  if (req.method === 'POST' && (path === 'think' || path === 'paint')) {
+    if (!env.AI) throw new Refuse(503, 'The AI models are not connected');
+    const b = await readJson(req, 2_000_000);
+    if (!(await guard.deskCall(CALLS_A_DAY))) throw new Refuse(429, 'No more AI calls today');
+    let r; try { r = await (path === 'think' ? think : paint)(env, b); } catch (e) { console.error('model error', path, String(e?.message).slice(0, 300)); throw new Refuse(502, 'The model did not answer: ' + String(e?.message).slice(0, 200)); }
+    if (!r) throw new Refuse(400, 'Bad request');
+    return json(r);
+  }
+  const key = await guard.desk();
+  if (!key) throw new Refuse(403, 'The AI desk is switched off', 'off');
+  if (req.method === 'POST' && Object.hasOwn(DESK, path)) {
+    const r = await rpc(env, DESK[path], { ...(await readJson(req, 400_000)), p_key: key });
+    if (!r.ok) throw dbError(r);
+    return json({ data: r.data });
+  }
+  const m = path.match(new RegExp(`^media/(${UUID})/(1600|800)\\.jpg$`));
+  if (m && req.method === 'PUT') {
+    const bytes = await readBytes(req, 3_145_728), bad = checkJpeg(bytes, Number(m[2])); if (bad) throw new Refuse(400, bad);
+    const r = await supa(env, `/storage/v1/object/news-media/${m[1]}/${m[2]}.jpg`, { method: 'POST', headers: { 'content-type': 'image/jpeg', 'x-upsert': 'false' }, body: bytes });
+    if (!r.ok) throw new Refuse(502, 'The picture was not saved');
+    return json({ ok: true });
+  }
+  throw new Refuse(404, 'Not found');
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -297,6 +338,7 @@ export default {
       if (!env.SUPABASE_URL || !env.SUPABASE_KEY) throw new Refuse(503, 'Setup is not finished: SUPABASE_URL and SUPABASE_KEY are missing in Cloudflare');
       if (url.pathname.startsWith('/api/')) return await api(req, env, ctx, url);
       if (url.pathname.startsWith('/export/')) return await exported(req, env, url);
+      if (url.pathname.startsWith('/desk/')) return await desk(req, env, url);
       return env.ASSETS.fetch(req);
     } catch (e) {
       if (e instanceof Refuse) return no(e.status, e.message, e.code);

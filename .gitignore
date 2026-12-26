@@ -5,3 +5,4 @@ node_modules/
 dist/
 *.backup.json
 preview/
+wrangler.local.jsonc

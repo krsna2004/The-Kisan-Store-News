@@ -1,0 +1,50 @@
+name: AI desk
+# Finds a story that several publishers carry, writes it in Hindi and English, draws a picture, checks it and publishes it.
+# It does this only while the owner's switch is on in the admin panel, under AI desk. With the switch off, a run stops at once.
+on:
+  schedule:
+    - cron: '43 1,6,10,14 * * *' # about 7:15 AM, 12:15, 4:15 and 8:15 PM in India
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'run = normal, try = write one story to look at and publish nothing, covers = draw the listed pictures'
+        type: choice
+        options: [run, try, covers]
+        default: run
+      count:
+        description: 'How many (for try and covers)'
+        default: '1'
+permissions: {}
+concurrency:
+  group: newsdesk
+  cancel-in-progress: false
+jobs:
+  desk:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write # the signed pass that the newsroom checks
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: command -v convert || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+      - if: inputs.mode == 'try'
+        env:
+          COUNT: ${{ inputs.count }}
+        run: node desk/run.mjs --try "$COUNT"
+      - if: inputs.mode == 'covers'
+        env:
+          COUNT: ${{ inputs.count }}
+        run: node desk/run.mjs --covers "$COUNT"
+      - if: inputs.mode != 'try' && inputs.mode != 'covers'
+        run: node desk/run.mjs
+      - if: always() && (inputs.mode == 'try' || inputs.mode == 'covers')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: desk
+          path: out
+          retention-days: 3
+          if-no-files-found: ignore

@@ -136,6 +136,31 @@ test('pictures', async (t) => {
   });
 });
 
+test('the AI desk', async (t) => {
+  const dp = (o = {}) => pass({ workflow_ref: 'krsna2004/The-Kisan-Store-News/.github/workflows/newsdesk.yml@refs/heads/main', ...o });
+  const desk = (path, body = {}, o = {}, method = 'POST', raw) => new Browser().go('/desk/' + path, { method, body: raw ? undefined : body, raw, headers: { authorization: dp(o) } });
+  const good = (o = {}) => ({ ...story({ title_hi: 'शीर्षक', summary_hi: 'सार', body_hi: 'पूरी ख़बर' }), sources: [{ title: 'PIB', url: 'https://pib.gov.in/x' }], note: '', ...o });
+  const picture = async () => { const id = (await desk('picture', { p: {} })).data.data; for (const n of [1600, 800]) assert.equal((await desk(`media/${id}/${n}.jpg`, null, {}, 'PUT', jpeg(n, 400))).status, 200); const r = await desk('picture', { p: { id, width: 1600, height: 900, bytes: 5000, alt_hi: 'चित्र', alt_en: 'Picture' } }); assert.equal(r.status, 200, JSON.stringify(r.data)); return id; };
+  await t.test('nothing works while the switch is off', async () => { for (const p of ['state', 'note', 'picture', 'story', 'release']) assert.equal((await desk(p)).status, 403); assert.equal((await direct('/rest/v1/rpc/nr_desk_state', { body: { p_key: '' } })).status, 401); assert.equal((await direct('/rest/v1/rpc/nr_desk_state', { body: { p_key: null } })).status, 401); });
+  await t.test('only the owner has the switch', async () => { for (const b of [writer, editor]) { assert.ok((await b.go('/api/desk')).status >= 400); assert.ok((await b.post('/desk', { on: true })).status >= 400); } assert.equal((await new Browser().post('/desk', { on: true })).status, 401); assert.equal(sql('select is_on from news.desk'), 'f'); });
+  await t.test('the key never reaches the browser, and is stored only as a hash', async () => { const r = await owner.post('/desk', { on: true, publish: true, per_day: 2 }); assert.equal(r.status, 200, JSON.stringify(r.data)); assert.equal(r.data.on, true); assert.ok(!('key' in r.data)); assert.equal(sql('select octet_length(key_hash) from news.desk'), '32'); });
+  await t.test('other workflows, branches and repositories are refused', async () => { for (const o of [{ workflow_ref: 'krsna2004/The-Kisan-Store-News/.github/workflows/publish.yml@refs/heads/main' }, { workflow_ref: 'krsna2004/The-Kisan-Store-News/.github/workflows/newsdesk.yml@refs/heads/x' }, { workflow_ref: undefined }, { repository_id: '1' }, { ref: 'refs/heads/x' }]) assert.equal((await desk('state', {}, o)).status, 401); assert.equal((await new Browser().go('/desk/state', { method: 'POST', body: {} })).status, 401); assert.equal((await desk('state')).status, 200); });
+  await t.test('strangers cannot upload pictures', async () => { const r = await direct(`/storage/v1/object/news-media/${crypto.randomUUID()}/800.jpg`, { raw: jpeg(800, 400), headers: { 'content-type': 'image/jpeg' } }); assert.ok(r.status >= 400); });
+  await t.test('a complete story goes live with a picture and is marked as AI', async () => {
+    const hero = await picture(), p = good({ hero }), r = await desk('story', { p }); assert.equal(r.status, 200, JSON.stringify(r.data)); assert.equal(r.data.data.status, 'published');
+    const f = (await direct('/rest/v1/rpc/nr_feed', { body: {} })).data, a = f.articles.find((x) => x.slug === p.slug); assert.equal(a.ai, true); assert.equal(f.media.find((m) => m.id === hero).rights, 'ai_generated');
+    assert.ok((await direct(`/storage/v1/object/news-media/${hero}/800.jpg`, { raw: jpeg(800, 400), headers: { 'content-type': 'image/jpeg' } })).status >= 400, 'cannot be replaced');
+    assert.ok((await desk('story', { p })).status >= 400, 'the same address cannot be used twice');
+  });
+  await t.test('a story with a failed check is held, not published', async () => { const p = good({ hero: await picture(), note: 'A number is not in the sources' }), r = await desk('story', { p }); assert.equal(r.data.data.status, 'draft'); assert.equal(r.data.data.desk, 'held'); assert.ok((await desk('release', { p_id: r.data.data.id, p_hero: null })).status >= 400, 'the desk cannot release it later'); });
+  await t.test('the daily limit holds', async () => assert.ok((await desk('story', { p: good({ hero: await picture() }) })).status >= 400));
+  await t.test('incomplete stories and other people’s drafts stay put', async () => {
+    sql('update news.desk set per_day = 6'); const hero = await picture(); for (const x of [{ body_hi: '' }, { title_en: '' }, { sources: [] }, { sources: [{ title: 'x', url: 'javascript:alert(1)' }] }, { hero: null }, { section: 'nope' }]) assert.ok((await desk('story', { p: good({ hero, ...x }) })).status >= 400, JSON.stringify(x));
+    const mine = (await save(owner, { title_en: 'Private', slug: 'owner-private-draft' })).data; assert.ok((await desk('release', { p_id: mine.id, p_hero: hero })).status >= 400); assert.equal(sql(`select status from news.articles where id = '${mine.id}'`), 'draft'); });
+  await t.test('with publishing off, a finished story waits', async () => { assert.equal((await owner.post('/desk', { publish: false })).status, 200); const p = good({ hero: await picture() }), r = await desk('story', { p }); assert.equal(r.data.data.status, 'draft'); assert.equal(r.data.data.desk, 'ready'); });
+  await t.test('switching off ends the key at once', async () => { const old = sql('select encode(key_hash, \'hex\') from news.desk'); assert.equal((await owner.post('/desk', { on: false })).status, 200); assert.equal((await desk('state')).status, 403); assert.equal(sql('select key_hash is null from news.desk'), 't'); assert.equal((await owner.post('/desk', { on: true })).status, 200); assert.notEqual(sql('select encode(key_hash, \'hex\') from news.desk'), old); await owner.post('/desk', { on: false }); });
+});
+
 test('the admin address itself', async (t) => {
   await t.test('requests from other websites are refused', async () => {
     const h = [{ origin: 'https://evil.example' }, { origin: '' }, { 'x-newsroom': '' }, { origin: 'null' }, { origin: WORKER + '.evil.example' }];

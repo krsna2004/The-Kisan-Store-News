@@ -6,9 +6,10 @@
   "workers_dev": true,
   "preview_urls": false,
   "keep_vars": true,
-  "assets": { "directory": "admin/public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/export/*"] },
+  "assets": { "directory": "admin/public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/export/*", "/desk/*"] },
   "durable_objects": { "bindings": [{ "name": "GUARD", "class_name": "Guard" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Guard"] }],
+  "ai": { "binding": "AI" },
   "ratelimits": [
     { "name": "SIGNIN_LIMIT", "namespace_id": "71001", "simple": { "limit": 10, "period": 60 } },
     { "name": "API_LIMIT", "namespace_id": "71002", "simple": { "limit": 240, "period": 60 } },

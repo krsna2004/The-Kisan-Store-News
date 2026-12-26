@@ -28,6 +28,7 @@ export class Guard extends DurableObject {
       create index if not exists fails_k on fails (k, at);
       create table if not exists devices (id text primary key, email text not null, at integer not null);
       create table if not exists used (k text primary key, at integer not null);
+      create table if not exists kept (k text primary key, v text not null, at integer not null);
       create table if not exists events (id integer primary key autoincrement, at integer not null, kind text not null, email text not null, net text not null, agent text not null);
     `);
   }
@@ -125,6 +126,16 @@ export class Guard extends DurableObject {
 
   close(sid) { this.sql.exec('delete from sessions where sid = ?', sid); }
   closeAll(email) { this.sql.exec('delete from sessions where email = ?', email); this.sql.exec('delete from devices where email = ?', email); }
+
+  // The AI desk's key. It exists only while the owner's switch is on, and never leaves the backend.
+  setDesk(key) { if (key) this.sql.exec('insert or replace into kept (k, v, at) values (?, ?, ?)', 'desk', key, Date.now()); else this.sql.exec("delete from kept where k = 'desk'"); }
+  desk() { return this.sql.exec("select v from kept where k = 'desk'").toArray()[0]?.v || null; }
+  // Counts the desk's calls to the AI models. True means there is room for one more today.
+  deskCall(max) {
+    const day = 'calls:' + new Date().toISOString().slice(0, 10);
+    this.sql.exec("delete from kept where k like 'calls:%' and k <> ?", day);
+    return Number(this.sql.exec("insert into kept (k, v, at) values (?, '1', ?) on conflict (k) do update set v = cast(v as integer) + 1 returning v", day, Date.now()).toArray()[0].v) <= max;
+  }
 
   report() {
     return {

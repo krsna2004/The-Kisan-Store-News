@@ -5,12 +5,14 @@ const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/'
 const part = (s) => JSON.parse(new TextDecoder().decode(bytes(s)));
 let keys = { at: 0, list: [] };
 
-export async function isOurWorkflow(req, env) {
+// The run must come from this repository's main branch and, for the AI desk, from its own workflow file.
+export async function isOurWorkflow(req, env, file) {
   const token = (req.headers.get('authorization') || '').match(/^Bearer ([\w-]{10,2000}\.[\w-]{10,6000}\.[\w-]{100,1000})$/)?.[1];
   if (!token) return false;
   try {
     const issuer = env.OIDC_ISSUER || GITHUB, [h, p, s] = token.split('.'), head = part(h), c = part(p), now = Date.now() / 1000;
     if (head.alg !== 'RS256' || c.iss !== issuer || c.aud !== AUDIENCE || !(c.exp > now) || !(c.nbf <= now + 60) || c.repository_id !== REPOSITORY_ID || c.ref !== 'refs/heads/main') return false;
+    if (file && !String(c.job_workflow_ref || c.workflow_ref).toLowerCase().endsWith(`/the-kisan-store-news/.github/workflows/${file}@refs/heads/main`)) return false;
     if (Date.now() - keys.at > 600_000 || !keys.list.some((k) => k.kid === head.kid)) {
       if (Date.now() - keys.at < 5000) return false;      // unknown key numbers cannot make us fetch in a loop
       const r = await fetch(`${issuer}/.well-known/jwks`, { signal: AbortSignal.timeout(5000) }); keys = { at: Date.now(), list: r.ok ? (await r.json()).keys : [] };

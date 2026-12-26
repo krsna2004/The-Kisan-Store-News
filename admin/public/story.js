@@ -1,7 +1,7 @@
 // Turns story text into a small fixed set of blocks. It never produces HTML from what was typed:
 // the public site escapes every piece, and the panel builds page elements from it directly.
 //
-//   ## Heading   ### Small heading   > Quote   - List   1. Numbered   ---
+//   ## Heading   ### Small heading   > Quote   - List   1. Numbered   ---   | Table | row |
 //   **bold**   *italic*   [words](https://address)   ![description](media:picture-id) on its own line
 
 const MEDIA = /^!\[([^\]\n]{0,300})\]\(media:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\)$/;
@@ -50,14 +50,20 @@ export function parse(src) {
       if (lines.every((l) => l.startsWith('>'))) blocks.push({ t: 'quote', c: inline(lines.map((l) => l.replace(/^> ?/, '')).join('\n')) });
       else if (lines.every((l) => /^- /.test(l))) blocks.push({ t: 'ul', items: lines.map((l) => inline(l.slice(2))) });
       else if (lines.every((l) => /^\d{1,3}\. /.test(l))) blocks.push({ t: 'ol', items: lines.map((l) => inline(l.replace(/^\d+\. /, ''))) });
+      else if (lines.length > 1 && lines.every((l) => /^\|.*\|\s*$/.test(l))) blocks.push({ t: 'table', rows: lines.filter((l) => !/^\|[\s:|-]+\|\s*$/.test(l)).slice(0, 40).map((l) => l.trim().slice(1, -1).split('|').slice(0, 6).map((c) => inline(c.trim()))) });
       else blocks.push({ t: 'p', c: inline(b) });
     }
   }
   return blocks;
 }
+// The box at the top of a story: a heading with one of these names, followed by a list.
+const KEY = new Set(['मुख्य बातें', 'key points']);
+const isKey = (b, next) => b.t === 'h2' && next?.t === 'ul' && KEY.has(plain(b.c).trim().toLowerCase());
+// The other headings, for the "in this story" links. The number matches the id that toHtml gives.
+export const heads = (src) => { const bs = parse(src); let n = 0; return bs.flatMap((b, i) => (b.t !== 'h2' ? [] : isKey(b, bs[i + 1]) ? (n++, []) : [{ id: 'p' + ++n, text: plain(b.c) }])); };
 
 export const plain = (nodes) => nodes.map((n) => (typeof n === 'string' ? n : n.t === 'br' ? ' ' : plain(n.c || []))).join('');
-export const words = (src) => parse(src).map((b) => (b.items ? b.items.map(plain).join(' ') : plain(b.c || []))).join(' ');
+export const words = (src) => parse(src).map((b) => (b.items ? b.items.map(plain).join(' ') : b.rows ? b.rows.flat().map(plain).join(' ') : plain(b.c || []))).join(' ');
 
 // ---- HTML for the public site. esc() is the only way text gets into a page.
 const MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -68,14 +74,23 @@ const inHtml = (nodes) => nodes.map((n) => {
   if (n.t === 'a') return `<a href="${esc(n.href)}" rel="nofollow noopener noreferrer">${inHtml(n.c)}</a>`;
   return n.t === 'b' ? `<strong>${inHtml(n.c)}</strong>` : `<em>${inHtml(n.c)}</em>`;
 }).join('');
-export function toHtml(src, picture = () => '') {
-  return parse(src).map((b) => {
+// `links` goes right after the key points when a story opens with them, and otherwise first.
+export function toHtml(src, picture = () => '', links = '') {
+  const bs = parse(src), out = []; let n = 0;
+  const list = (b) => `<${b.t}>${b.items.map((i) => `<li>${inHtml(i)}</li>`).join('')}</${b.t}>`;
+  if (links && !(bs[0] && isKey(bs[0], bs[1]))) out.push(links);
+  for (let i = 0; i < bs.length; i++) {
+    const b = bs[i];
+    if (isKey(b, bs[i + 1])) { n++; out.push(`<section class="key"><h2>${inHtml(b.c)}</h2>${list(bs[++i])}</section>`); if (links && i === 1) out.push(links); continue; }
     switch (b.t) {
-      case 'hr': return '<hr>';
-      case 'img': return picture(b.id, b.alt);
-      case 'quote': return `<blockquote><p>${inHtml(b.c)}</p></blockquote>`;
-      case 'ul': case 'ol': return `<${b.t}>${b.items.map((i) => `<li>${inHtml(i)}</li>`).join('')}</${b.t}>`;
-      default: return `<${b.t}>${inHtml(b.c)}</${b.t}>`;
+      case 'hr': out.push('<hr>'); break;
+      case 'img': out.push(picture(b.id, b.alt)); break;
+      case 'quote': out.push(`<blockquote><p>${inHtml(b.c)}</p></blockquote>`); break;
+      case 'ul': case 'ol': out.push(list(b)); break;
+      case 'h2': out.push(`<h2 id="p${++n}">${inHtml(b.c)}</h2>`); break;
+      case 'table': out.push(`<div class="table" tabindex="0"><table><thead><tr>${b.rows[0].map((c) => `<th scope="col">${inHtml(c)}</th>`).join('')}</tr></thead><tbody>${b.rows.slice(1).map((r) => `<tr>${r.map((c, k) => (k ? `<td>${inHtml(c)}</td>` : `<th scope="row">${inHtml(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`); break;
+      default: out.push(`<${b.t}>${inHtml(b.c)}</${b.t}>`);
     }
-  }).join('\n');
+  }
+  return out.join('\n');
 }

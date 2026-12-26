@@ -1,0 +1,65 @@
+// The checks a story must pass before it can go out. Plain code, no AI, so a model cannot talk its way past them.
+
+const DEV = '०१२३४५६७८९';
+export const digits = (s) => String(s).replace(/[०-९]/g, (c) => DEV.indexOf(c));
+const flat = (s) => digits(s).toLowerCase().normalize('NFKC').replace(/[’‘`´]/g, "'").replace(/[^\p{L}\p{M}\p{N}%₹.]+/gu, ' ').replace(/\s+/g, ' ').trim();
+export const tokens = (s) => flat(s).replace(/[.%₹]/g, ' ').split(/\s+/).filter(Boolean);
+
+// Every figure in a text, as plain numbers: "₹1,02,300", "1.02 lakh" and "५" all become comparable.
+export function numbers(s) {
+  const out = new Set();
+  for (const m of digits(s).matchAll(/\d[\d,]*(?:\.\d+)?/g)) out.add(String(Number(m[0].replace(/,/g, ''))));
+  return out;
+}
+const WORDS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, first: 1, second: 2, third: 3, fourth: 4, fifth: 5 };
+export function missingNumbers(text, sources) {
+  const have = numbers(sources); for (const t of tokens(sources)) if (t in WORDS) have.add(String(WORDS[t]));
+  return [...numbers(text)].filter((n) => !have.has(n));
+}
+
+// True when the quoted words really are in the source, allowing for punctuation and spacing.
+export const quoted = (quote, source) => { const q = tokens(quote).join(' '); return q.length >= 12 && (' ' + tokens(source).join(' ') + ' ').includes(' ' + q + ' '); };
+
+// The longest run of words shared with a source. A long run means copied writing.
+export function copied(text, source) {
+  const a = tokens(text), b = tokens(source), at = new Map(); b.forEach((w, i) => (at.has(w) ? at.get(w).push(i) : at.set(w, [i])));
+  let best = 0, where = 0, prev = new Map();
+  a.forEach((w, i) => { const now = new Map(); for (const j of at.get(w) || []) { const n = (prev.get(j - 1) || 0) + 1; now.set(j, n); if (n > best) { best = n; where = i; } } prev = now; });
+  return { words: best, text: a.slice(where - best + 1, where + 1).join(' ') };
+}
+
+// Capitalised names in the English text that appear in no source.
+const COMMON = new Set('a an the in on at of for to by and but or if it its he she they we you this that these those his her their there here when where what who why how as is are was were be been has have had will would can could may might not no yes from with after before during under over more most many some all any each every both new now then than also only such india indian indians government officials experts key points what comes next meanwhile however although while since until because according overall january february march april june july august september october november december monday tuesday wednesday thursday friday saturday sunday crore lakh rs ₹'.split(' '));
+export function strangers(text, sources) {
+  const have = new Set(tokens(sources)), out = new Set(), stem = (w) => w.replace(/'?s$/, '');
+  for (const s of String(text).split(/(?<=[.!?:])\s+|\n+/)) for (const m of s.replace(/[*#|]/g, ' ').matchAll(/(?<=\S\s+)[A-Z][A-Za-z'’&-]{2,}/g)) {
+    for (const w of tokens(m[0])) if (!COMMON.has(w) && !have.has(w) && !have.has(stem(w)) && !have.has(w + 's')) out.add(w);
+  }
+  return [...out];
+}
+export const hindi = (s) => { const l = String(s).replace(/[^\p{L}]/gu, ''); return l ? l.replace(/[^\u0900-\u097f]/g, '').length / l.length : 0; };
+
+// Similar headlines, for grouping the same story from different publishers and for spotting one we already ran.
+const STOP = new Set('the a an of in on at to for and or is are was were be by with from as after before over under into out up down new says say said will may can his her its their this that how why what who when india indian india’s live updates top today day year here all you your more than not no has have had amid set gets get check know'.split(' '));
+export const keys = (t) => new Set(tokens(t).filter((w) => w.length > 2 && !STOP.has(w)).map((w) => w.replace(/(ies|es|s|ing|ed)$/, '')).filter((w) => w.length > 2));
+export const alike = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++; return { n, share: n / Math.max(1, Math.min(a.size, b.size)) }; };
+
+const BAD = [/\bas an ai\b/i, /\blanguage model\b/i, /\bin conclusion\b/i, /\bprovided (facts|sources?)\b/i, /\bfact \d/i, /\bsource \d/i, /\[\d+\]/, /lorem ipsum/i, /https?:\/\//i, /<\/?[a-z][^>]*>/i, /\bundefined\b|\bnull\b/, /दिए गए तथ्य/, /\{|\}/];
+
+// Everything wrong with a finished story. An empty list means it passes.
+export function problems(s, sources) {
+  const all = sources.map((x) => x.title + ' ' + x.text).join('\n'), out = [], en = [s.title_en, s.summary_en, s.body_en].join('\n'), hi = [s.title_hi, s.summary_hi, s.body_hi].join('\n');
+  for (const [l, t] of [['English', en], ['Hindi', hi]]) {
+    const n = missingNumbers(t.replace(/^\d+\. /gm, ''), all); if (n.length) out.push(`${l}: figures not in the sources: ${n.slice(0, 6).join(', ')}`);
+    for (const b of BAD) if (b.test(t)) out.push(`${l}: wording that does not belong in a story (${String(t.match(b)[0]).slice(0, 30)})`);
+    const body = l === 'English' ? s.body_en : s.body_hi, w = tokens(body).length;
+    if (w < 170 || w > 1100) out.push(`${l}: the story has ${w} words`);
+    if ((body.match(/^## /gm) || []).length < 3 || (body.match(/^- /gm) || []).length < 3) out.push(`${l}: headings or key points are missing`);
+  }
+  const who = strangers(en, all); if (who.length) out.push(`English: names not in the sources: ${who.slice(0, 6).join(', ')}`);
+  for (const x of sources) { const c = copied(en.replace(/[“"][^”"]{0,400}[”"]/g, ' . '), x.text); if (c.words > 12) out.push(`English: too close to ${x.name}: “${c.text.slice(0, 120)}”`); }
+  if (hindi(s.title_hi) < 0.5 || hindi(s.body_hi) < 0.72) out.push('Hindi: too much of the text is not in Hindi');
+  if (s.title_en.length < 25 || s.title_en.length > 120 || s.title_hi.length < 20 || s.title_hi.length > 130) out.push('A headline is too short or too long');
+  if (s.summary_en.length < 50 || s.summary_en.length > 330 || s.summary_hi.length < 40 || s.summary_hi.length > 330) out.push('A summary is too short or too long');
+  return out;
+}
