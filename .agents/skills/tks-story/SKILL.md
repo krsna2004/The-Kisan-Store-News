@@ -19,7 +19,7 @@ Never take: party politics, elections, religion, caste, crime, courts, accusatio
 
 You need at least 2 different publishers, or 1 official page (a gov.in, nic.in, RBI or ISRO page). Open the pages themselves with `node desk/tool.mjs read`, never only a search result. If a page is not readable, use another publisher. Do not go round a paywall or a block.
 
-Pages that usually work: The Hindu, Hindustan Times, Mint, India Today, The Economic Times, BBC News, Deccan Herald. NDTV, News18, The Indian Express and The Tribune usually refuse the checker, so do not rest a story on them.
+Pages the checker can usually open: The Hindu, Hindustan Times, Mint, India Today, BBC News, Outlook India, Asianet Newsable, The Sunday Guardian. NDTV, News18, The Indian Express, The Tribune, The Times of India, Business Standard, RBI and PIB usually refuse it. Read those for yourself if you can, but always list at least 2 publishers that the checker can open.
 
 Write down 10 to 20 facts. Each has a `quote` of 5 to 25 words copied letter for letter from one of the pages. A fact without a quote does not go in the story. If pages disagree, say so or leave it out.
 
@@ -27,7 +27,7 @@ Write down 10 to 20 facts. Each has a `quote` of 5 to 25 words copied letter for
 
 Write the English first, then the Hindi as its own piece for Hindi readers, not a word for word translation. Both have the same parts in the same order.
 
-- Use only your facts. No opinion, praise, guesses or background from memory. Every figure and name must be in the pages.
+- Use only your facts. No opinion, praise, guesses or background from memory. Every figure and name must be in the pages, and figures are never rounded: if the page says 188.30, write 188.30, also in the title.
 - Your own words. Never copy more than 6 words in a row, apart from names and titles.
 - Something proposed, planned, expected or claimed stays that way in every sentence, heading and list: "the paper proposes", "the makers say".
 - Count the right thing. A three-match series is one series.
