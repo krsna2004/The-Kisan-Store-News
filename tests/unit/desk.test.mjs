@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { repeats, shorter, missingNumbers, quoted, copied, strangers, hindi, keys, alike, problems } from '../../desk/checks.mjs';
+import { repeats, shorter, within, missingNumbers, quoted, copied, strangers, hindi, keys, alike, problems } from '../../desk/checks.mjs';
 import { allows, markdown, money, parse } from '../../desk/run.mjs'; import { NEVER, OFFICIAL } from '../../desk/sources.mjs'; import { answer } from '../../admin/src/desk.js';
 
 test('figures must come from the sources', () => {
@@ -22,6 +22,7 @@ test('headings, repeated lists and long paragraphs', () => { assert.deepEqual(st
 test('model slips are repaired', () => { const p = parse('{"title":"t","parts":[{"heading":"A","text":["a"],"heading":"B","text":["b"]}],"next":{"heading":"N","text":"n"}}'); assert.deepEqual(p.parts.map((x) => x.heading), ['A', 'B']); assert.equal(p.next.heading, 'N');
   const ok = '{"title":"t","parts":[{"heading":"A","text":["a"]},{"heading":"B","text":["b"]}]}'; assert.deepEqual(parse(ok), JSON.parse(ok));
   const m = markdown({ key: ['a', 'b', 'c'], intro: 'i', parts: [{ heading: 'H', text: ['p'], list: ['**Step 1**: Officer.', '**Step 2**: Court.'], table: { head: ['Period', 'Items'], rows: [['Now', '5'], ['Before', 'About 131 times']] } }] }, 'en'); assert.ok(m.includes('1. Officer.\n2. Court.') && !m.includes('131'), m); });
+test('a complaint must quote the story', () => { assert.ok(within('“Mandhana **leads** India”', 'Smriti Mandhana leads India today')); assert.ok(!within('Starc told the team', 'Mandhana leads India')); assert.ok(!within('', 'x')); assert.deepEqual(strangers('| Player | Status |\n| --- | --- |\n| Jansen | Left the league |', 'jansen quit the league'), []); });
 test('money is written one way', () => { assert.equal(money('Rs 49.50 crore and Rs. 5', 'en'), '₹49.50 crore and ₹5'); assert.equal(money('Rs 49.50 crore, ₹188.30 करोड़ रुपये, 8 million', 'hi'), '₹49.50 करोड़, ₹188.30 करोड़, 8 मिलियन'); });
 test('a bad story is stopped', () => { const p = problems({ title_en: 'Short', title_hi: 'x', summary_en: '', summary_hi: '', body_en: 'As an AI I say 999', body_hi: 'English' }, [{ name: 'A', title: 'T', text: 'nothing' }]); assert.ok(p.length >= 6); });
 test('model answers in any shape', () => { assert.equal(answer({ response: 'a' }), 'a'); assert.equal(answer({ choices: [{ message: { content: 'b' } }] }), 'b'); assert.equal(answer({ output: [{ type: 'reasoning' }, { type: 'message', content: [{ text: 'c' }] }] }), 'c'); assert.equal(answer({ response: { x: 1 } }), '{"x":1}'); assert.equal(answer(null), ''); });

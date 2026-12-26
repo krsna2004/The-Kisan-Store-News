@@ -34,7 +34,7 @@ export function strangers(text, sources) {
   const have = new Set(tokens(sources)), out = new Set(), stem = (w) => w.replace(/'?s$/, ''), near = (w) => w.length > 6 && [...have].some((h) => h.startsWith(w.slice(0, 6)));   // produced, producers
   const titled = (h) => { const w = h.replace(/^#+\s*/, '').split(/\s+/).filter((x) => /^[A-Za-z]{4,}/.test(x)); return w.length > 1 && w.filter((x) => /^[A-Z]/.test(x)).length / w.length > 0.7; };   // A Heading Written Like This
   const body = String(text).replace(/^#+ .*$/gm, (h) => (titled(h) ? '' : h)).replace(/^\|.*\|\n(?=\|[ :|-]+\|$)/gm, '');   // the head row of a table is labels, not names
-  for (const s of body.replace(/^[-*\s]+/gm, '').split(/(?<=[.!?:])\s+|\n+/)) for (const m of s.replace(/[*#|]/g, ' ').matchAll(/(?<=\S\s+)[A-Z][A-Za-z'’&-]{2,}/g)) {
+  for (const s of body.replace(/^[-*\s]+/gm, '').split(/(?<=[.!?:])\s+|\n+|\|/)) for (const m of s.replace(/[*#|]/g, ' ').matchAll(/(?<=\S\s+)[A-Z][A-Za-z'’&-]{2,}/g)) {
     for (const w of tokens(m[0])) if (!COMMON.has(w) && !have.has(w) && !have.has(stem(w)) && !have.has(w + 's') && !near(w)) out.add(w);
   }
   return [...out];
@@ -43,6 +43,8 @@ export function strangers(text, sources) {
 export const repeats = (list, text) => { const words = (s) => String(s).toLowerCase().match(/[\p{L}\p{M}\p{N}.]{3,}/gu) || [], have = new Set(words(text)), all = words(list); return all.length > 0 && all.filter((w) => have.has(w)).length / all.length >= 0.7; };
 // Long paragraphs are hard to read on a phone, so they are cut at the end of a sentence.
 export const shorter = (p) => { if (p.split(/\s+/).length <= 55) return [p]; const parts = p.split(/(?<=[।!?]|[a-z)”"]\.)\s+(?=\S)/u), out = ['']; for (const x of parts) { if (out.at(-1) && (out.at(-1) + ' ' + x).split(/\s+/).length > 45) out.push(x); else out[out.length - 1] = (out.at(-1) + ' ' + x).trim(); } return out; };
+// A reviewer's complaint counts only if the words it quotes are really in the story.
+export const within = (quote, text) => { const n = (s) => (String(s ?? '').toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) || []).join(' '), q = n(String(quote ?? '').split(/\.\.\.|…/)[0]); return q.length > 2 && n(text).includes(q); };
 export const hindi = (s) => { const l = String(s).replace(/[^\p{L}]/gu, ''); return l ? l.replace(/[^\u0900-\u097f]/g, '').length / l.length : 0; };
 
 // Similar headlines, for grouping the same story from different publishers and for spotting one we already ran.
@@ -62,6 +64,7 @@ export function problems(s, sources) {
     if (w < 170 || w > 1100) out.push(`${l}: the story has ${w} words`);
     if ((body.match(/^## /gm) || []).length < 3 || (body.match(/^- /gm) || []).length < 3) out.push(`${l}: headings or key points are missing`);
   }
+  const count = `${s.title_en} . ${s.summary_en} . ${s.body_en}`.match(/\b(two|three|four|five|six|[2-6])[ -](T20I?s?|ODI|Test|T20 International|one-day)(?: international)? series\b/i); if (count) out.push(`English: “${count[0]}” reads as several series, write “${count[1]}-match ${count[2]} series”`);
   const who = strangers(en, all); if (who.length) out.push(`English: names not in the sources: ${who.slice(0, 6).join(', ')}`);
   for (const x of sources) { const c = copied(en.replace(/[“"][^”"]{0,400}[”"]/g, ' . '), x.text); if (c.words > 12) out.push(`English: too close to ${x.name}: “${c.text.slice(0, 120)}”`); }
   if (/\b(crore|lakh|rs|rupees|million|billion|according)\b/i.test(hi)) out.push('Hindi: units or words left in English (write ₹ and करोड़, लाख, मिलियन, बिलियन)');
