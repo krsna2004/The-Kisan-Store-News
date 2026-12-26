@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { repeats, shorter, missingNumbers, quoted, copied, strangers, hindi, keys, alike, problems } from '../../desk/checks.mjs';
-import { allows, markdown, money } from '../../desk/run.mjs'; import { NEVER, OFFICIAL } from '../../desk/sources.mjs'; import { answer } from '../../admin/src/desk.js';
+import { allows, markdown, money, parse } from '../../desk/run.mjs'; import { NEVER, OFFICIAL } from '../../desk/sources.mjs'; import { answer } from '../../admin/src/desk.js';
 
 test('figures must come from the sources', () => {
   const src = 'The bank paid Rs 1,02,300 crore on 24 December to three firms, up 8.5%.';
@@ -19,6 +19,9 @@ test('robots.txt is respected', () => {
 });
 test('the story text is built in one fixed shape', () => { const m = markdown({ key: ['- a', 'b', 'c'], intro: 'Hello', parts: [{ heading: '**One**:', text: ['p'], list: ['x', 'y'], table: { head: ['A', 'B'], rows: [['1|2', '3'], ['4', '5']] } }], next: { heading: 'Next', text: 'n' } }, 'en'); assert.equal(m, '## Key points\n\n- a\n- b\n- c\n\nHello\n\n## One\n\np\n\n- x\n- y\n\n| A | B |\n| --- | --- |\n| 1/2 | 3 |\n| 4 | 5 |\n\n## Next\n\nn'); });
 test('headings, repeated lists and long paragraphs', () => { assert.deepEqual(strangers('## Complaints and Government Actions\n\nHe spoke.', 'he spoke'), []); assert.deepEqual(strangers('## What the minister told Ramesh\n\nHe spoke.', 'he spoke'), ['ramesh']); assert.equal(repeats('**Order**: state officer, central authority', 'In order: a state officer, then a central authority'), true); assert.equal(repeats('**Day 1**: ₹49 crore **Day 2**: ₹45 crore', 'The film did well'), false); const long = Array(8).fill('यह एक वाक्य है जिसमें कुल दस शब्द लिखे गए हैं।').join(' '); assert.equal(shorter(long).join(' '), long); assert.ok(shorter(long).length > 1); assert.deepEqual(shorter('Rs. 5 only.'), ['Rs. 5 only.']); });
+test('model slips are repaired', () => { const p = parse('{"title":"t","parts":[{"heading":"A","text":["a"],"heading":"B","text":["b"]}],"next":{"heading":"N","text":"n"}}'); assert.deepEqual(p.parts.map((x) => x.heading), ['A', 'B']); assert.equal(p.next.heading, 'N');
+  const ok = '{"title":"t","parts":[{"heading":"A","text":["a"]},{"heading":"B","text":["b"]}]}'; assert.deepEqual(parse(ok), JSON.parse(ok));
+  const m = markdown({ key: ['a', 'b', 'c'], intro: 'i', parts: [{ heading: 'H', text: ['p'], list: ['**Step 1**: Officer.', '**Step 2**: Court.'], table: { head: ['Period', 'Items'], rows: [['Now', '5'], ['Before', 'About 131 times']] } }] }, 'en'); assert.ok(m.includes('1. Officer.\n2. Court.') && !m.includes('131'), m); });
 test('money is written one way', () => { assert.equal(money('Rs 49.50 crore and Rs. 5', 'en'), '₹49.50 crore and ₹5'); assert.equal(money('Rs 49.50 crore, ₹188.30 करोड़ रुपये, 8 million', 'hi'), '₹49.50 करोड़, ₹188.30 करोड़, 8 मिलियन'); });
 test('a bad story is stopped', () => { const p = problems({ title_en: 'Short', title_hi: 'x', summary_en: '', summary_hi: '', body_en: 'As an AI I say 999', body_hi: 'English' }, [{ name: 'A', title: 'T', text: 'nothing' }]); assert.ok(p.length >= 6); });
 test('model answers in any shape', () => { assert.equal(answer({ response: 'a' }), 'a'); assert.equal(answer({ choices: [{ message: { content: 'b' } }] }), 'b'); assert.equal(answer({ output: [{ type: 'reasoning' }, { type: 'message', content: [{ text: 'c' }] }] }), 'c'); assert.equal(answer({ response: { x: 1 } }), '{"x":1}'); assert.equal(answer(null), ''); });
