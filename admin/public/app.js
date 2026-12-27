@@ -295,8 +295,15 @@ const seoScreen = guarded(async (many = 20) => {
     h('section', { class: 'card stack' }, h('h2', {}, 'Can Google find your site?'), site),
     h('section', { class: 'stack' }, h('div', { class: 'row between' }, h('h2', {}, 'Your live stories'), h('span', { class: 'hint' }, `${full.length} checked`)), h('div', { class: 'list' }, full.map((a) => { const f = found.get(a.slug); return h('button', { class: 'item ' + (!f.length ? 'published' : f[0].level === 'fix' ? 'unpublished' : 'review'), onclick: () => seoStory(a, f, google) }, headline(a), h('span', { class: 'st' }, count(f)), h('span', {}, sections.find((s) => s.slug === a.section)?.name_en || a.section), h('span', {}, when(a.publish_at))); })), all.length > part.length && h('div', {}, h('button', { class: 'btn', onclick: () => seoScreen(many + 20) }, 'Check older stories'))));
   seoGet('/live').then((s) => site.replaceChildren(!s.reached ? h('p', { class: 'msg warn' }, 'Your site did not answer just now. Try again in a minute.') : h('ul', { class: 'ticks' }, siteLines(s, full).map(([ok, t]) => h('li', { class: ok ? 'ok' : 'bad' }, t)))), (e) => site.replaceChildren(h('p', { class: 'msg' }, e.message)));
-  seoGet('/google').then((g) => { if (g.connected) { google = g; drawJobs(g); } nums.replaceChildren(...numbers(g, all)); }, (e) => nums.replaceChildren(h('p', { class: 'msg' }, e.message)));
+  seoGet('/google').then((g) => { if (g.connected) { google = g; drawJobs(g); } nums.replaceChildren(...numbers(g, all)); }, (e) => nums.replaceChildren(...(e.code === 'connect' ? joinGoogle(e.message) : [h('p', { class: 'msg' }, e.message)])));
 });
+function joinGoogle(why) {
+  const said = h('p', { class: 'hint', role: 'status' }), e = errorBox(), b = h('button', { class: 'btn main', onclick: () => busy(b, e, async () => {
+    said.textContent = ''; const r = await call(() => request('POST', '/seo/connect'));
+    if (r.done) { toast('Connected to Google'); seoScreen(); } else said.textContent = 'Google’s code is on its way to your site. That can take half an hour. Come back then and press Connect once more.';
+  }) }, 'Connect');
+  return [h('p', {}, why + '.'), me.role === 'owner' ? h('div', {}, b) : h('p', { class: 'hint' }, 'An owner can connect it here.'), e.n, said];
+}
 const siteLines = (s, full) => { const old = (a) => Date.now() - new Date(a.publish_at) > 36e5, day2 = (a) => Date.now() - new Date(a.publish_at) < 47 * 36e5, out = full.filter((a) => old(a) && !s.listed.includes(a.slug)), late = full.filter((a) => old(a) && day2(a) && !s.fresh.includes(a.slug));
   return [[s.robots, s.robots ? 'Google may read the whole site' : 'The site tells Google to stay out'], [s.sitemap && !out.length, !s.sitemap ? 'The list of pages for Google is missing' : out.length ? `${out.length} live ${out.length === 1 ? 'story is' : 'stories are'} missing from the list of pages for Google` : `The list of pages for Google has all ${full.length} checked stories`],
     [s.news && !late.length, !s.news ? 'The list for Google News is missing' : late.length ? `${late.length} new ${late.length === 1 ? 'story is' : 'stories are'} missing from the list for Google News` : 'The list for Google News is up to date']]; };

@@ -262,16 +262,18 @@ async function api(req, env, ctx, url) {
     return json(rest);
   }
 
-  // The SEO tab only reads: our own public pages, and our own numbers at Google.
-  if (path.startsWith('/seo/') && !write) {
+  // The SEO tab reads our own public pages and our own numbers at Google. An owner can also join the Google key to the site.
+  if (path.startsWith('/seo/')) {
     const w = await rpc(env, 'whoami', {}, s.access);
     if (!w.ok) throw dbError(w);
-    if (!['editor', 'owner'].includes(w.data.role)) throw new Refuse(403, 'Only editors can open this');
+    if (!(write ? ['owner'] : ['editor', 'owner']).includes(w.data.role)) throw new Refuse(403, write ? 'Only an owner can do this' : 'Only editors can open this');
     try {
+      if (path === '/seo/connect' && req.method === 'POST') { const r = await seo.connect(env); if (r.waiting) ctx.waitUntil(rebuild(env).catch(() => {})); return json(r); }
+      if (write) throw new Refuse(404, 'Not found');
       if (path === '/seo/live') return json(await seo.live());
       if (path === '/seo/google') return json(await seo.google(env));
       if ((m = path.match(/^\/seo\/(page|inspect)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/)) && m[2].length <= 120) return json({ data: await (m[1] === 'page' ? seo.page(m[2]) : seo.inspect(env, m[2])) });
-    } catch (e) { throw e instanceof seo.SeoError ? new Refuse(502, e.message, 'google') : e; }
+    } catch (e) { throw e instanceof seo.SeoError ? new Refuse(502, e.message, e.code || 'google') : e; }
     throw new Refuse(404, 'Not found');
   }
 
@@ -307,7 +309,10 @@ async function exported(req, env, url) {
   if (url.pathname === '/export/version' || url.pathname === '/export/feed') {
     const r = await rpc(env, url.pathname === '/export/feed' ? 'feed' : 'feed_version', {});
     if (!r.ok) throw new Refuse(502, 'The database did not answer');
-    return json(url.pathname === '/export/feed' ? r.data : { version: r.data });
+    // With a Google key, the site also shows Google's code for it. The mark in the version makes the site rebuild once when the key arrives.
+    const mark = seo.connected(env) ? '-g' : '';
+    if (url.pathname === '/export/version') return json({ version: r.data + mark });
+    return json({ ...r.data, version: r.data.version + mark, google: await seo.code(env).catch(() => null) });
   }
   const m = url.pathname.match(new RegExp(`^/export/media/(${UUID})/(1600|800)\\.jpg$`));
   if (m) return picture(await supa(env, `/storage/v1/object/news-media/${m[1]}/${m[2]}.jpg`), 'no-store');

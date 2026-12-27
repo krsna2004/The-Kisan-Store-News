@@ -26,7 +26,7 @@ This repository is public. Nothing secret belongs in it, and the design assumes 
 ### The SEO tab
 
 - It reads our own public pages and, with the optional `GOOGLE_KEY`, our own Search Console numbers. Its part of the backend takes no address from outside, only a story's plain name, and serves only editors and owners.
-- The Google key belongs to an account that can only look at one site in Search Console. It stays in Cloudflare and is never sent to the panel or written to a log.
+- The Google key belongs to an account that owns one property in Search Console, this site, and nothing else. The code asks Google for view-only passes, apart from the owner's **Connect** button. The key stays in Cloudflare and is never sent to the panel or written to a log. Whoever stole it could change this site's Search Console settings: delete the key in Google Cloud and take its code off the front page.
 - Search words come from strangers, so the panel shows them as plain text like everything else.
 
 ## What this cannot protect against

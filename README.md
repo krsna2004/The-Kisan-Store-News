@@ -43,12 +43,16 @@ The **SEO** tab in the admin panel (editors and owners) checks each live story w
 
 Google's own numbers are optional and free:
 
-1. In Google Search Console add a property of the type **URL prefix** with `https://news.thekisanstore.in/`, and confirm it with the **HTML tag**. The tag's code goes into `site/build.mjs`.
-2. In Google Cloud make a project, switch on the **Google Search Console API**, and make a service account with no roles. Under Keys, add a key of the type JSON.
-3. In Search Console, Settings, Users and permissions, add the service account's email with the permission **Restricted**.
-4. In Cloudflare add the whole JSON file as a secret named `GOOGLE_KEY`. Never put it in this repository, a chat or a mail.
+1. In Google Search Console add a property of the type **URL prefix** with `https://news.thekisanstore.in/`, and send it both sitemaps.
+2. In Google Cloud make a project, switch on the **Google Search Console API** and the **Google Site Verification API**, and make a service account with no roles. Under Keys, add a key of the type JSON.
+3. In Cloudflare add the whole JSON file as a secret named `GOOGLE_KEY`. Never put it in this repository, a chat or a mail.
+4. In the panel, SEO, press **Connect**. The key gets a code from Google, the site shows the code on its front page after the next rebuild, and the second press tells Google to look.
 
-The panel then reads the numbers when somebody opens the tab. It can only look, and it stores nothing.
+Step 4 is there because Search Console refuses new service accounts as users ("email not found", a fault at Google since April 2026). It makes the key an owner of this one property, so guard it. Once the fault is gone, a user with the permission **Restricted** is enough.
+
+The code on the front page must stay, or Google forgets the key. Codes to keep for good go into the list `google` in `site/config.json`.
+
+The panel reads the numbers when somebody opens the tab, and stores nothing.
 
 ## Backups
 

@@ -60,7 +60,7 @@ test('Google problems are said in plain words, and never show the key', async ()
   assert.deepEqual(await back.google({}), { connected: false });
   await assert.rejects(back.google({ GOOGLE_KEY: '{"private_key":"SECRET"' }), (e) => /not complete/.test(e.message) && !/SECRET/.test(e.message));
   const k2 = KEY.replace('x@y', 'z@y'); globalThis.fetch = async (u) => (/token$/.test(u) ? reply({ error: 'invalid_grant' }, 400) : reply({})); await assert.rejects(back.google({ GOOGLE_KEY: k2 }), /refused the key/);
-  globalThis.fetch = async (u) => (/token$/.test(u) ? reply({ access_token: 'T', expires_in: 3600 }) : reply({ error: { message: 'User does not have sufficient permission' } }, 403)); await assert.rejects(back.google({ GOOGLE_KEY: k2 }), /cannot see this site yet/);
+  globalThis.fetch = async (u) => (/token$/.test(u) ? reply({ access_token: 'T', expires_in: 3600 }) : reply({ error: { message: 'User does not have sufficient permission' } }, 403)); await assert.rejects(back.google({ GOOGLE_KEY: k2 }), (e) => /does not know yet/.test(e.message) && e.code === 'connect');
 });
 test('the live pages are read as Google would', async () => {
   const S = 'https://news.thekisanstore.in'; globalThis.fetch = async (u) => { const p = String(u).slice(S.length); assert.ok(String(u).startsWith(S + '/'));
@@ -78,4 +78,20 @@ test('only signed-in editors and owners may ask, and only for plain story addres
   out = []; for (const p of ['/page/..%2F..%2Fx', '/page/a/b', '/page/A', '/page/' + 'a'.repeat(200), '/other', '/page/']) assert.equal((await go(p, env('in'))).status, 404, p); assert.equal(out.length, 0);
   assert.notEqual((await go('/live', env('in'), { origin: 'https://panel.test', 'x-newsroom': '1' }, 'POST')).status, 200);
   role = 'writer'; assert.equal((await go('/live', env('in'))).status, 403); assert.equal((await go('/google', env('in'))).status, 403);
+});
+test('Connect: Google is told to look only once our front page shows its code', async () => {
+  const C = 'abcDEF_123-456789012345678901234567890', k = KEY.replace('x@y', 'c@y'); let shown = false, calls = [];
+  globalThis.fetch = async (u, o = {}) => { u = String(u); if (/oauth2/.test(u)) { calls.push('pass ' + JSON.parse(Buffer.from(o.body.get('assertion').split('.')[1], 'base64url')).scope.split('/auth/')[1]); return reply({ access_token: 'T', expires_in: 3600 }); }
+    if (u.startsWith('https://news.thekisanstore.in/')) return reply(shown ? `<head><meta name="google-site-verification" content="${C}"></head>` : '<head></head>'); calls.push(`${o.method} ${u}`); if (/v1\/token$/.test(u)) { assert.deepEqual(JSON.parse(o.body), { verificationMethod: 'META', site: { type: 'SITE', identifier: 'https://news.thekisanstore.in/' } }); return reply({ method: 'META', token: `<meta name="google-site-verification" content="${C}" />` }); }
+    return o.method === 'PUT' ? new Response(null, { status: 204 }) : reply({ owners: [] }); };
+  assert.equal(await back.code({ GOOGLE_KEY: k }), C); assert.deepEqual(await back.connect({ GOOGLE_KEY: k }), { waiting: true }); assert.ok(!calls.some((c) => /webResource/.test(c)));
+  shown = true; assert.deepEqual(await back.connect({ GOOGLE_KEY: k }), { done: true }); assert.ok(calls.includes('POST https://www.googleapis.com/siteVerification/v1/webResource?verificationMethod=META')); assert.ok(calls.at(-1).startsWith('PUT https://www.googleapis.com/webmasters/v3/sites/https%3A%2F%2Fnews.thekisanstore.in%2F'));
+  assert.deepEqual(calls.filter((c) => /^pass/.test(c)), ['pass siteverification.verify_only', 'pass webmasters']); assert.equal(await back.code({}), null);
+  globalThis.fetch = async (u) => (/oauth2/.test(u) ? reply({ access_token: 'T', expires_in: 3600 }) : reply({ error: { message: 'Google Site Verification API has not been used in project 1 before or it is disabled' } }, 403)); await assert.rejects(back.connect({ GOOGLE_KEY: k }), /Switch on the Google Site Verification API/);
+  globalThis.fetch = async (u) => (/oauth2/.test(u) ? reply({ access_token: 'T', expires_in: 3600 }) : reply({ token: '"><script>alert(1)</script>' })); assert.equal(await back.code({ GOOGLE_KEY: k }), null, 'only a plain code goes on the site');
+});
+test('only an owner may press Connect', async () => {
+  let role = 'editor'; globalThis.fetch = async (u) => { assert.match(String(u), /nr_whoami/); return reply({ step: 'in', role }); };
+  const env = { SUPABASE_URL: 'https://db.test', SUPABASE_KEY: 'k', GUARD: { idFromName: () => 1, get: () => ({ read: async () => ({ stage: 'in', access: 'A', email: 'e@x' }) }) } }, go = (p, h = { origin: 'https://panel.test', 'x-newsroom': '1' }) => worker.fetch(new Request('https://panel.test/api/seo' + p, { method: 'POST', headers: { cookie: '__Host-nr=' + 'a'.repeat(43), ...h } }), env, { waitUntil() {} });
+  assert.equal((await go('/connect')).status, 403); role = 'owner'; assert.equal((await go('/connect', {})).status, 403); const r = await go('/connect'); assert.equal(r.status, 502); assert.match((await r.json()).error, /no Google key/); assert.equal((await go('/live')).status, 404);
 });
