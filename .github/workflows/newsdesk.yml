@@ -1,22 +1,22 @@
 name: AI desk
-# Publishes finished stories, then takes in the stories that Google Antigravity wrote and pushed on bot/news-* branches.
-# It reads them as plain data, repeats every check against the sources, and publishes them or keeps them as drafts with a note.
+# Takes in the stories that Google Antigravity wrote and pushed on bot/news-* branches, the moment they arrive.
+# It reads them as plain data, compares each with its sources in plain code (no AI, a few seconds), and publishes it or keeps it as a draft with a note.
 # It does this only while the owner's switch is on in the admin panel, under AI desk. With the switch off, a run stops at once.
 on:
   schedule:
-    - cron: '43 1,3,6,8,10,12,14,16 * * *' # about 7:15 AM, then 9:15, 12:15, 2:15, 4:15, 6:15, 8:15 and 10:15 PM in India
+    - cron: '43 1,13 * * *' # about 7:15 AM and 7:15 PM in India, only to pick up a story that was left behind, for example because the day was full
   workflow_run: # right after a story arrives. This file and everything it runs always come from the main branch
     workflows: [Story arrived]
     types: [completed]
   workflow_dispatch:
     inputs:
       mode:
-        description: 'run = normal, check = look at what Antigravity sent and save nothing, try = Cloudflare writes one story to look at, covers = draw the listed pictures'
+        description: 'run = normal, check = look at what arrived and save nothing, today = show what the writers would find now, covers = draw the listed pictures'
         type: choice
-        options: [run, check, try, covers]
+        options: [run, check, today, covers]
         default: run
       count:
-        description: 'How many (for try and covers)'
+        description: 'How many (for covers)'
         default: '1'
 permissions: {}
 concurrency:
@@ -24,9 +24,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   desk:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || inputs.mode == 'check' || inputs.mode == 'today' # those two save nothing
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     permissions:
       contents: read
       id-token: write # the signed pass that the newsroom checks
@@ -34,20 +34,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: command -v convert || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
-      - if: inputs.mode == 'try'
-        env:
-          COUNT: ${{ inputs.count }}
-        run: node desk/run.mjs --try "$COUNT"
+      - if: inputs.mode != 'today'
+        run: command -v convert || sudo apt-get install -y -qq --no-install-recommends imagemagick || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends imagemagick)
+      - if: inputs.mode == 'today'
+        run: node desk/tool.mjs today && wc -c desk/today/*.md && head -c 1500 desk/today/1.md
       - if: inputs.mode == 'covers'
         env:
           COUNT: ${{ inputs.count }}
         run: node desk/run.mjs --covers "$COUNT"
       - if: inputs.mode == 'check'
         run: node desk/run.mjs --check
-      - if: inputs.mode != 'try' && inputs.mode != 'covers' && inputs.mode != 'check'
+      - if: inputs.mode != 'covers' && inputs.mode != 'check' && inputs.mode != 'today'
         run: node desk/run.mjs
-      - if: always() && (inputs.mode == 'try' || inputs.mode == 'covers')
+      - if: always() && inputs.mode == 'covers'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: desk

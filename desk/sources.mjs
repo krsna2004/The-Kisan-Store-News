@@ -1,4 +1,4 @@
-// Where the AI desk looks for news. It reads the public headline feeds of known publishers and government offices,
+// Where the desk looks for news. It reads the public headline feeds of known publishers and government offices,
 // respects each site's robots.txt, uses facts only (never their sentences or photos) and links to every page it used.
 export const AGENT = 'TKSNewsDesk/1.0 (+https://news.thekisanstore.in/about/)';
 
@@ -34,6 +34,19 @@ export const FEEDS = [
   ['Reserve Bank of India', 'https://www.rbi.org.in/pressreleases_rss.xml'],
 ];
 export const TRENDS = 'https://trends.google.com/trending/rss?geo=IN';
+
+// A story may rest only on publishers named here, so nobody can slip in a page of their own. Two of them are needed.
+export const TRUSTED = Object.fromEntries(`
+thehindu.com|The Hindu, thehindubusinessline.com|BusinessLine, sportstar.thehindu.com|Sportstar, indianexpress.com|The Indian Express, ndtv.com|NDTV, ndtvprofit.com|NDTV Profit, gadgets360.com|Gadgets 360
+timesofindia.indiatimes.com|The Times of India, economictimes.indiatimes.com|The Economic Times, navbharattimes.indiatimes.com|Navbharat Times, hindustantimes.com|Hindustan Times, livehindustan.com|Hindustan, livemint.com|Mint
+indiatoday.in|India Today, businesstoday.in|Business Today, aajtak.in|Aaj Tak, news18.com|News18, firstpost.com|Firstpost, moneycontrol.com|Moneycontrol, cnbctv18.com|CNBC-TV18, tribuneindia.com|The Tribune, deccanherald.com|Deccan Herald
+newindianexpress.com|The New Indian Express, telegraphindia.com|The Telegraph, business-standard.com|Business Standard, financialexpress.com|The Financial Express, theprint.in|ThePrint, thefederal.com|The Federal, outlookindia.com|Outlook India, theweek.in|The Week
+freepressjournal.in|The Free Press Journal, indiatvnews.com|India TV News, asianetnews.com|Asianet News, sundayguardianlive.com|The Sunday Guardian, wionews.com|WION, zeenews.india.com|Zee News, abplive.com|ABP Live, jagran.com|Jagran, amarujala.com|Amar Ujala, bhaskar.com|Dainik Bhaskar, patrika.com|Patrika
+aninews.in|ANI, ptinews.com|PTI, reuters.com|Reuters, apnews.com|AP News, bbc.com|BBC News, bbc.co.uk|BBC News, theguardian.com|The Guardian, espncricinfo.com|ESPNcricinfo, cricbuzz.com|Cricbuzz, olympics.com|Olympics.com, guinnessworldrecords.com|Guinness World Records, nasa.gov|NASA
+pib.gov.in|Press Information Bureau, rbi.org.in|Reserve Bank of India, isro.gov.in|ISRO, bcci.tv|BCCI, icc-cricket.com|ICC`.split(/[\n,]+/).map((x) => x.trim()).filter(Boolean).map((x) => x.split('|')));
+
+// The section a page most likely belongs to, read from its address. The writer may correct it.
+export const sectionOf = (url) => [['sports', /\/(sports?|cricket|football|ipl|hockey|tennis)[\/-]/], ['entertainment', /\/(entertainment|movies?|bollywood|music|web-series|ott)[\/-]|entertainment/], ['technology', /\/(tech|technology|science|sci-tech|gadgets|space|ai)[\/-]|gadgets360/], ['viral', /\/(viral|trending|offbeat|its-viral)[\/-]/], ['business', /\/(business|companies|money|economy|markets?|industry|personal-finance|auto|wealth)[\/-]|ndtvprofit|rbi\.org/]].find(([, r]) => r.test(url))?.[0] || 'india';
 
 // One page from these is enough, because the office itself is speaking.
 export const OFFICIAL = /(^|\.)(gov\.in|nic\.in|rbi\.org\.in|isro\.gov\.in|bcci\.tv|icc-cricket\.com)$/;

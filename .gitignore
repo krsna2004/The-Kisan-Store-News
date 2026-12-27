@@ -6,3 +6,5 @@ dist/
 *.backup.json
 preview/
 wrangler.local.jsonc
+desk/today/
+out/

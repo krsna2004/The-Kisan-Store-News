@@ -54,6 +54,18 @@ export const alike = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++
 
 const BAD = [/\bas an ai\b/i, /\blanguage model\b/i, /\bin conclusion\b/i, /\bprovided (facts|sources?)\b/i, /\bfact \d/i, /\bsource \d/i, /\[\d+\]/, /lorem ipsum/i, /https?:\/\//i, /<\/?[a-z][^>]*>/i, /\bundefined\b|\bnull\b/, /दिए गए तथ्य/, /\{|\}/];
 
+// The headline is what most people read, so it is held to more than the rest of the story.
+const SOFT = /\b(propos\w*|draft|likely|might|could|plan(s|ned|ning)?|expect(s|ed)?|set to|claim(s|ed)?|reportedly|rumou?r\w*|consider(s|ing)|mull(s|ing)?|seek(s|ing)?|eye(s|ing)|aim(s|ing)?|target(s|ing)?)\b/i;
+const SOFTER = /\b(will|would|may|to|says?|said|makers?|report(s|ed)?|according)\b/i;
+export function headline(s, sources) {
+  const out = [], top = `${s.title_en} . ${s.summary_en}`, en = `${top} . ${s.body_en}`;
+  // A main figure that only one publisher prints is often the one that is wrong.
+  if (sources.length > 1 && !sources.some((x) => x.official)) { const lone = [...numbers(s.title_en)].filter((n) => sources.filter((x) => !missingNumbers(n, x.title + ' ' + x.text).length).length < 2); if (lone.length) out.push(`English title: only one source gives the figure ${lone.join(', ')}. Use a figure that two sources give, or put this one in the text and name the publisher`); }
+  const off = missingNumbers(`${s.title_hi} . ${s.summary_hi}`, en); if (off.length) out.push(`Hindi title or summary: figures that the English does not have: ${off.join(', ')}`);
+  if (sources.length && sources.every((x) => SOFT.test(x.title)) && !SOFT.test(top) && !SOFTER.test(top)) out.push(`English title: the sources call this a plan or a claim (“${sources[0].title.slice(0, 90)}”), so the title or summary must say so too`);
+  return out;
+}
+
 // Everything wrong with a finished story. An empty list means it passes.
 export function problems(s, sources) {
   const all = sources.map((x) => x.name + ' ' + x.title + ' ' + x.text).join('\n'), out = [], en = [s.title_en, s.summary_en, s.body_en].join('\n'), hi = [s.title_hi, s.summary_hi, s.body_hi].join('\n');

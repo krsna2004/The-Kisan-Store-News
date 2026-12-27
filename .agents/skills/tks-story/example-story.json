@@ -1,18 +1,9 @@
 {
   "section": "india",
   "sources": ["https://www.thehindu.com/example-article", "https://www.livemint.com/example-article"],
-  "facts": [
-    { "fact": "The example railway station got 6 new lifts on 12 March 2026.", "quote": "six new lifts were opened at the station on 12 March 2026" },
-    { "fact": "The lifts connect all 4 platforms.", "quote": "the lifts link all 4 platforms with the main footbridge" },
-    { "fact": "The work cost ₹18 crore.", "quote": "the project was completed at a cost of ₹18 crore" },
-    { "fact": "Each lift can carry 20 people.", "quote": "every lift has room for 20 people at a time" },
-    { "fact": "The work took 14 months.", "quote": "work went on for 14 months while trains kept running" },
-    { "fact": "The station serves about 1.2 lakh passengers a day.", "quote": "around 1.2 lakh passengers use the station every day" },
-    { "fact": "The railway said 2 escalators are planned next.", "quote": "the railway said 2 escalators are planned at the same station" },
-    { "fact": "The lifts will run from 4 AM to midnight.", "quote": "they will work from 4 AM to midnight each day" }
-  ],
   "tags": ["Railways", "Stations", "Accessibility"],
   "picture": "A clean glass lift beside an empty railway platform in soft morning light.",
+  "picture_hi": "सुबह की हल्की रोशनी में ख़ाली प्लेटफ़ॉर्म के पास काँच की साफ़ लिफ़्ट",
   "en": {
     "title": "Railway station gets 6 new lifts linking all its platforms",
     "summary": "The ₹18 crore project took 14 months and is meant to help older passengers and people with heavy bags reach their trains.",

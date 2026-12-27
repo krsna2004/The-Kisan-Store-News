@@ -25,7 +25,7 @@ This repository is public. Nothing secret belongs in it, and the design assumes 
 
 ## What this cannot protect against
 
-- A mistake the AI desk makes that all its checks miss. Read what it publishes, take a wrong story down, and publish a correction.
+- **A mistake in a story that plain comparison cannot see**, such as a sentence that turns a fact around without changing a name or figure. No second AI reads the stories any more. Look over what goes out, take a wrong story down, and publish a correction.
 
 - **Someone who gets into the owner’s GitHub, Cloudflare, Supabase, domain or email account.** Any one of them can change or take down the site. Turn on two-step verification on all five.
 - **A phone with malware**, or an owner who types a code into a fake page. Always open the panel from your own bookmark.

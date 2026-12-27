@@ -24,18 +24,18 @@ Optional: a `GITHUB_TOKEN` secret in Cloudflare makes publishing reach the site 
 
 ## The AI desk
 
-Gemini writes the stories in Google Antigravity, and this repository checks and publishes them.
+Gemini writes the stories in Google Antigravity, and this repository publishes them. The way from headline to live page is four steps:
 
-1. An Antigravity agent works in this repository and follows `AGENTS.md` and `.agents/skills/tks-story/SKILL.md`. It picks a story, reads the sources, collects facts with exact quotes, writes the story in Hindi and English, makes the cover and runs `node desk/tool.mjs check`.
-2. It pushes the story as plain data (`desk/inbox/<slug>/`) on a branch of its own, `bot/news-<slug>`. It needs no password or key.
-3. `story-arrived.yml` rings the bell, and `newsdesk.yml` runs from the main branch. It never runs anything from the story's branch. `desk/inbox.mjs` opens the sources again, finds every quote on the real page, checks every figure and name, looks for copied sentences, and has a second model compare the story and the headlines with the sources.
-4. A story that passes is published. One that fails stays in the drafts with a note. A story that cannot be read at all is listed with the reason under **AI desk** in the admin panel.
+1. **Find.** `node desk/tool.mjs today` reads the headlines of the big publishers and Google Trends, opens the pages of the strongest stories at the same time and saves a short brief for each. No AI.
+2. **Write.** The agent picks 4 and starts one helper for each, all at once (`.agents/skills/tks-story`). A helper reads its brief, writes the story in Hindi and English and makes the cover.
+3. **Send.** `node desk/tool.mjs send` compares the story with its sources and pushes it as plain data on a branch of its own, `bot/news-<slug>`. No AI, password or key.
+4. **Publish.** `story-arrived.yml` rings the bell, and `newsdesk.yml` runs from the main branch. It never runs anything from the story's branch. `desk/inbox.mjs` does the same comparison once more, because a branch cannot vouch for itself, and publishes the story. One that fails stays in the drafts with a note. The site is rebuilt right after.
 
-It works only while the switch under **AI desk** in the admin panel is on, and up to the number of stories a day set there. Elections, religion, crime, deaths, health advice, share tips and similar subjects are left out (`NEVER` in `desk/sources.mjs`).
+The comparison is plain code: two readable pages from publishers in `TRUSTED` (or one official page), every figure and English name in those pages, the figure in the headline in two of them, no copied sentences, no plan told as a fact in the headline, proper Hindi, and no subject from `NEVER`. Both lists are in `desk/sources.mjs`. It does not understand meaning, so a wrong statement without a wrong figure or name can pass.
 
-The last check, and a cover when none was sent, use Cloudflare Workers AI. The free plan gives 10,000 units a day and stops there, so it cannot run up a bill. When it is used up, stories wait for the next day.
+It works only while the switch under **AI desk** in the admin panel is on, and up to the number of stories a day set there. Cloudflare Workers AI is used only to draw a cover when a story came without one. Its free plan stops at its daily limit and cannot run up a bill.
 
-To look at what arrived without saving anything: Actions, AI desk, Run workflow, mode **check**. The older writer that runs on Cloudflare's models is kept but switched off. Mode **try** shows its work, and `DESK_WRITER=cloudflare` would turn it on again.
+Actions, AI desk, Run workflow: mode **check** shows what would happen to the stories that arrived, **today** shows what the writers would find now. Neither saves anything.
 
 ## Backups
 
