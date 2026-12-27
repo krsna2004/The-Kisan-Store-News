@@ -41,6 +41,8 @@ Actions, AI desk, Run workflow: mode **check** shows what would happen to the st
 
 The **SEO** tab in the admin panel (editors and owners) checks each live story with plain rules, in `admin/public/seo.js`: complete in both languages, subject early in the headline, summary, headings, picture size, sources, tags, links to related stories, two stories on one subject. It picks at most three jobs, and every change waits for a person to press **Update live story**. The same check is in the editor, under **Google check**. It also looks at the public site the way Google does: robots.txt, both sitemaps and the page of each story.
 
+**Topic pages** live at `/topic/<name>/` and `/en/topic/<name>/`. The subjects and the tags that lead to them are in `site/topics.json`. A page appears by itself once 3 live stories in that language belong to it, and goes when there are fewer. Stories, the front page and the sitemap link to it. **Add to favorites on Google** under each story is a plain link; `favorites` in `site/config.json` switches it off.
+
 Google's own numbers are optional and free:
 
 1. In Google Search Console add a property of the type **URL prefix** with `https://news.thekisanstore.in/`, and send it both sitemaps.

@@ -17,7 +17,7 @@ Save `desk/inbox/<slug>/story.json` in one go. The slug is 4 to 8 plain lowercas
 ```
 {"section":"india | business | technology | sports | entertainment | viral",
  "sources":["the addresses from the brief"],
- "tags":["3 to 5 names or topics"],
+ "tags":["4 to 7: the main names, the subject in one word such as Cricket or AI, and both again in Hindi"],
  "picture":"one English sentence that says what the cover shows", "picture_hi":"the same in Hindi",
  "en":{"title":"","summary":"","key":["3 or 4 lines"],"intro":"",
        "parts":[{"heading":"","text":["one or two short paragraphs"],"list":["**Name**: detail"]},

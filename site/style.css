@@ -101,3 +101,4 @@ footer .logo{order:0}.home .cols{grid-template-columns:15rem minmax(0,1fr) 15rem
 @media(min-width:68rem) and (max-width:74.99rem){.home .trend .new{display:none}.fr{grid-template-columns:11rem minmax(0,1fr)}.slide h2{font-size:1.6rem}}
 @media(prefers-reduced-motion:no-preference){.slides{scroll-behavior:auto}.rel .i{transition:transform .15s}}
 @media print{.bar,.pill,.sub,.strip,.shut,.act,.after,.right,footer{display:none}}
+.about{color:var(--soft);line-height:1.5;margin:-.3rem 0 .2rem;max-width:44rem}.tags.subj{align-items:center}.tags.subj a{border:1px solid #cfcfca;background:var(--box);font-weight:600}.fav{padding-top:1rem}.fav a{display:inline-flex;align-items:center;gap:.5rem;border:1px solid #cfcfca;border-radius:99px;background:var(--box);font-weight:600;padding:.45rem 1.1rem;min-height:44px}.fav a:hover{border-color:var(--ink)}.home .subj{order:6}.box.subj .tags{padding-top:.5rem}
