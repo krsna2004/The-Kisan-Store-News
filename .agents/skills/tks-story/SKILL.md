@@ -13,14 +13,14 @@ Default: 4 stories. The site takes at most the number a day that the owner set (
 node desk/tool.mjs today
 ```
 
-In a few seconds it reads the headlines of 29 feeds from big publishers and Google Trends, leaves out what we already have, opens the pages of the strongest stories and saves a brief for each one in `desk/today/`. You need no other research, and you need not open the briefs.
+In a few seconds it reads the headlines of the big publishers and Google Trends, leaves out what we already have, opens the pages of the strongest stories and saves a brief for each one in `desk/today/`. You need no other research, and you need not open the briefs.
 
-- **Asked for a topic or for viral news that is not in the list?** Do one web search, pick 2 links from different big publishers, and run `node desk/tool.mjs brief <url> <url>`.
+- **Nothing viral in the list, or asked for a topic that is missing?** Do one web search, pick 2 links from different big publishers, and run `node desk/tool.mjs brief <url> <url>`.
 - **It says it cannot reach the news sites?** Do one web search for today's big and viral headlines in India, and give each helper 2 links in place of a brief.
 
 ## 2. Choose
 
-From the list, by headline only: different sections, useful or fun for ordinary people across India, something definite has happened.
+From the list, by headline only: different sections, useful or fun for ordinary people across India, something definite has happened. One of them viral, if there is a good one.
 
 Never: party politics, elections, religion, caste, crime, courts, accusations, deaths, accidents, war, health claims, share tips, private lives, gossip, opinion.
 

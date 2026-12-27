@@ -13,10 +13,10 @@ const brief = (title, section, src) => { fs.mkdirSync(TODAY, { recursive: true }
 
 if (what === 'today') {
   const [ours, found] = await Promise.all([get(`${SITE}/en/feed.xml`).then((r) => [...r.text.matchAll(/<item>[\s\S]*?<title>([\s\S]*?)<\/title>/g)].map((m) => ({ title: strip(m[1]) })), () => []), headlines()]);
-  const list = group(found, ours), want = 8, ready = [], count = {};
+  const list = group(found, ours), want = 10, ready = [], count = {};
   if (!found.items.length) { console.log('\nThis computer cannot reach the news sites. Search the web once for today\'s big and viral headlines in India instead, and use the links it gives.'); process.exit(0); }
-  // The pages of the strongest stories are opened at the same time, so ten stories take about as long as one.
-  const read = await Promise.all(list.slice(0, 20).map(async (g) => ({ g, ...(await pages([...new Map(g.items.filter((x) => trusted(x.link)).map((x) => [x.name, x.link])).values()].slice(0, 4))) })));
+  // The pages of the strongest stories are opened at the same time, so thirty stories take about as long as one.
+  const read = await Promise.all(list.slice(0, 36).map(async (g) => ({ g, ...(await pages([...new Map(g.items.filter((x) => trusted(x.link)).map((x) => [x.name, x.link])).values()].slice(0, 4))) })));
   for (const max of [2, 9]) for (const x of read) { if (ready.length >= want || x.used || (x.src.length < 2 && !x.src.some((s) => s.official))) continue; const sec = x.g.items.map((i) => sectionOf(i.link)).find((s) => s !== 'india') || 'india'; if ((count[sec] || 0) >= max) continue; count[sec] = (count[sec] || 0) + 1; x.used = true; ready.push({ ...x, sec }); }
   console.log(`\nREADY TO WRITE, strongest first (${took()})`);
   for (const x of ready) console.log(`${brief(x.g.items[0].title, x.sec, x.src.slice(0, 3))}  ${x.sec}${x.g.trend ? ', trending' : ''}, ${x.g.names.size} publishers: ${x.g.items[0].title}`);
