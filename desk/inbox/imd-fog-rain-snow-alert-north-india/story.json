@@ -1,0 +1,181 @@
+{
+  "section": "india",
+  "sources": [
+    "https://www.livemint.com/news/india/imd-forecast-weather-today-december-27-very-dense-fog-rain-and-snowfall-check-affected-places-11798342059663.html",
+    "https://economictimes.indiatimes.com/news/new-updates/weather-today-december-27-check-rain-snow-fog-alert-for-jammu-kashmir-himachal-uttarakhand-delhi-ncr-and-north-india/articleshow/137073655.cms"
+  ],
+  "tags": [
+    "IMD",
+    "North India",
+    "Weather",
+    "मौसम विभाग",
+    "उत्तर भारत",
+    "मौसम"
+  ],
+  "picture": "A snow-dusted mountain highway curving into thick winter fog with falling snow and glowing amber roadside lamps at dawn.",
+  "picture_hi": "भोर में घने सर्द कोहरे के बीच बर्फ से ढकी पहाड़ी सड़क, गिरती बर्फ और सड़क किनारे जलती हल्की नारंगी लाइटें।",
+  "en": {
+    "title": "IMD issues rain, snow and dense fog alerts across North India for December 27",
+    "summary": "An active western disturbance brings rain, snowfall, thunderstorms and dense fog warnings across North India and several other states on Sunday, December 27.",
+    "key": [
+      "Six Uttar Pradesh districts face a red alert for very dense fog with 0 to 50 metres visibility.",
+      "Ambala, Bareilly, Chandigarh and Hindon airports logged zero-metre visibility at 7 AM Sunday.",
+      "Jammu and Kashmir, Himachal Pradesh and Uttarakhand face heavy rain or snowfall until December 28.",
+      "Nine Punjab districts are under an orange alert for thunderstorms and moderate rain with winds under 40 kmph."
+    ],
+    "intro": "The **India Meteorological Department (IMD)** issued widespread weather alerts for **Sunday, December 27**, as an active western disturbance sweeps across northwest India. States from the Himalayan belt to the northern plains face heavy rain, snowfall, hailstorms and dense morning fog.",
+    "parts": [
+      {
+        "heading": "Very dense fog hits visibility",
+        "text": [
+          "At **7:15 AM** on Sunday, the IMD issued a district-wise warning valid until **10:15 AM**, placing **six Uttar Pradesh districts** under a red alert for very dense fog. Bareilly, Bulandshahr, Gautam Budh Nagar, Ghaziabad, Hapur and Pilibhit could see visibility fall between **0 and 50 metres**.",
+          "In Delhi, **Indira Gandhi International Airport** and **Safdarjung** recorded **400 to 500 metres** visibility at 7 AM. Dense fog is also likely across Haryana, Chandigarh, Punjab, eastern Uttar Pradesh, Rajasthan, West Bengal, Sikkim, Odisha, Jharkhand and northeastern states."
+        ],
+        "table": {
+          "head": [
+            "Location (7 AM Sunday)",
+            "Visibility"
+          ],
+          "rows": [
+            [
+              "Ambala",
+              "0 m"
+            ],
+            [
+              "Bareilly",
+              "0 m"
+            ],
+            [
+              "Chandigarh",
+              "0 m"
+            ],
+            [
+              "Hindon",
+              "0 m"
+            ],
+            [
+              "Noida",
+              "50 m"
+            ],
+            [
+              "Bhubaneswar",
+              "50 m"
+            ],
+            [
+              "Imphal",
+              "100 m"
+            ],
+            [
+              "Amritsar",
+              "200 m"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Heavy rain and snow in Himalayan states",
+        "text": [
+          "Higher-altitude areas across the **western Himalayan region** face travel disruption from fresh precipitation. Mint and The Economic Times report heavy rain or snowfall warnings across Jammu and Kashmir, Himachal Pradesh and Uttarakhand."
+        ],
+        "list": [
+          "**Jammu and Kashmir**: Under an orange alert for moderate rain and morning snowfall, with heavy falls likely at isolated spots including Gulmarg, Pahalgam, Sonamarg, Kupwara, Baramulla and higher reaches of Doda, Kishtwar and Bhaderwah.",
+          "**Himachal Pradesh**: Faces very heavy rain or snowfall at isolated places on Sunday, plus severe cold-day conditions until Monday across belts including Manali, Shimla, Kufri, Narkanda, Lahaul-Spiti, Kullu and Chamba.",
+          "**Uttarakhand**: Could see heavy rain or snowfall and isolated hailstorms across December 27 and 28."
+        ]
+      },
+      {
+        "heading": "Thunderstorms and cold across the plains",
+        "text": [
+          "The IMD placed **nine Punjab districts** — Amritsar, Barnala, Gurdaspur, Hoshiarpur, Jalandhar, Kapurthala, Ludhiana, Mansa and Moga — under an orange alert for thunderstorms and moderate rain with gusts below **40 kmph**. Cloudy skies, rain and possible hailstorms are also forecast for Delhi-NCR, Haryana, Chandigarh, western Uttar Pradesh and eastern Rajasthan.",
+          "Rain may reach Vidarbha, Konkan, Goa, Marathwada, Karnataka, Tamil Nadu, Puducherry, Karaikal, Lakshadweep and the Andaman and Nicobar Islands. Parts of **Saurashtra and Kutch** could face a cold wave through **December 28**, while northwest India's minimum temperatures should stay mostly unchanged on Sunday."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "IMD safety advisory",
+      "text": "The IMD urged travellers to verify road and traffic conditions before stepping out. Authorities also advised people to avoid sheltering under trees or weak structures and to stay away from flood- and landslide-prone zones."
+    }
+  },
+  "hi": {
+    "title": "मौसम विभाग का 27 दिसंबर के लिए उत्तर भारत में बारिश, बर्फबारी और कोहरे का अलर्ट",
+    "summary": "सक्रिय पश्चिमी विक्षोभ के कारण रविवार 27 दिसंबर को उत्तर भारत समेत कई राज्यों में बारिश, बर्फबारी, गरज-चमक और घने कोहरे की चेतावनी जारी की गई है।",
+    "key": [
+      "उत्तर प्रदेश के 6 जिलों में बेहद घने कोहरे का रेड अलर्ट है, जहां दृश्यता 0 से 50 मीटर रह सकती है।",
+      "रविवार सुबह 7 बजे अंबाला, बरेली, चंडीगढ़ और हिंडन हवाई अड्डों पर दृश्यता शून्य मीटर रही।",
+      "जम्मू-कश्मीर, हिमाचल प्रदेश और उत्तराखंड में 28 दिसंबर तक भारी बारिश या बर्फबारी की संभावना है।",
+      "पंजाब के 9 जिलों में आंधी और मध्यम बारिश का ऑरेंज अलर्ट जारी किया गया है।"
+    ],
+    "intro": "**भारतीय मौसम विज्ञान विभाग** ने **रविवार, 27 दिसंबर** के लिए देश के कई हिस्सों में मौसम की चेतावनी जारी की है। उत्तर-पश्चिम भारत में सक्रिय पश्चिमी विक्षोभ के असर से पहाड़ी राज्यों से लेकर मैदानी इलाकों तक बारिश, बर्फबारी, ओलावृष्टि और घने कोहरे के आसार हैं।",
+    "parts": [
+      {
+        "heading": "घने कोहरे से हवाई अड्डों पर दृश्यता गिरी",
+        "text": [
+          "मौसम विभाग ने रविवार सुबह **7:15 बजे** जिलावार चेतावनी जारी की, जो सुबह **10:15 बजे** तक प्रभावी रही। इसके तहत **उत्तर प्रदेश के 6 जिलों**—बरेली, बुलंदशहर, गौतम बुद्ध नगर, गाजियाबाद, हापुड़ और पीलीभीत—में बेहद घने कोहरे का रेड अलर्ट रहा, जहां दृश्यता **0 से 50 मीटर** के बीच रहने का अनुमान है।",
+          "दिल्ली के **इंदिरा गांधी अंतरराष्ट्रीय हवाई अड्डे** और **सफदरजंग** में सुबह 7 बजे दृश्यता **400 से 500 मीटर** दर्ज की गई। हरियाणा, चंडीगढ़, पंजाब, पूर्वी उत्तर प्रदेश, राजस्थान, पश्चिम बंगाल, सिक्किम, ओडिशा, झारखंड और पूर्वोत्तर के राज्यों में भी घने कोहरे की संभावना है।"
+        ],
+        "table": {
+          "head": [
+            "स्थान (रविवार सुबह 7 बजे)",
+            "दृश्यता"
+          ],
+          "rows": [
+            [
+              "अंबाला",
+              "0 मीटर"
+            ],
+            [
+              "बरेली",
+              "0 मीटर"
+            ],
+            [
+              "चंडीगढ़",
+              "0 मीटर"
+            ],
+            [
+              "हिंडन",
+              "0 मीटर"
+            ],
+            [
+              "नोएडा",
+              "50 मीटर"
+            ],
+            [
+              "भुवनेश्वर",
+              "50 मीटर"
+            ],
+            [
+              "इंफाल",
+              "100 मीटर"
+            ],
+            [
+              "अमृतसर",
+              "200 मीटर"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "हिमालयी राज्यों में भारी बारिश और बर्फबारी",
+        "text": [
+          "**पश्चिमी हिमालयी क्षेत्र** के ऊंचे इलाकों में ताजा बारिश और बर्फबारी से यातायात प्रभावित हो सकता है। मौसम विभाग ने जम्मू-कश्मीर, हिमाचल प्रदेश और उत्तराखंड के लिए भारी वर्षा या हिमपात की चेतावनी दी है।"
+        ],
+        "list": [
+          "**जम्मू-कश्मीर**: मध्यम बारिश और सुबह की बर्फबारी का ऑरेंज अलर्ट है। गुलमर्ग, पहलगाम, सोनमर्ग, कुपवाड़ा, बारामूला और डोडा, किश्तवाड़ व भद्रवाह के ऊंचे इलाकों में बर्फबारी तथा श्रीनगर में बारिश या हिमपात संभव है।",
+          "**हिमाचल प्रदेश**: रविवार को अलग-अलग स्थानों पर बहुत भारी बारिश या बर्फबारी और सोमवार तक गंभीर कोल्ड-डे की चेतावनी है। मनाली, शिमला, कुफरी, नारकंडा, लाहौल-स्पीति, कुल्लू और चंबा प्रमुख प्रभावित क्षेत्र हैं।",
+          "**उत्तराखंड**: 27 और 28 दिसंबर को भारी बारिश या बर्फबारी के साथ कुछ स्थानों पर ओलावृष्टि हो सकती है।"
+        ]
+      },
+      {
+        "heading": "मैदानी इलाकों में आंधी, बारिश और शीतलहर",
+        "text": [
+          "मौसम विभाग ने **पंजाब के 9 जिलों**—अमृतसर, बरनाला, गुरदासपुर, होशियारपुर, जालंधर, कपूरथला, लुधियाना, मानसा और मोगा—में आंधी और मध्यम बारिश का ऑरेंज अलर्ट जारी किया है, जहां हवा की रफ्तार **40 किमी प्रति घंटा** से कम रह सकती है। दिल्ली-एनसीआर, हरियाणा, चंडीगढ़, पश्चिमी उत्तर प्रदेश और पूर्वी राजस्थान में भी बारिश और ओलावृष्टि के आसार हैं।",
+          "विदर्भ, कोंकण, गोवा, मराठवाड़ा, कर्नाटक, तमिलनाडु, पुडुचेरी, कराईकल, लक्षद्वीप और अंडमान-निकोबार द्वीप समूह के कुछ हिस्सों में भी बारिश हो सकती है। **सौराष्ट्र और कच्छ** में **28 दिसंबर** तक शीतलहर की संभावना है, जबकि उत्तर-पश्चिम भारत में न्यूनतम तापमान में बड़े बदलाव के आसार नहीं हैं।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "मौसम विभाग की सलाह",
+      "text": "मौसम विभाग ने यात्रा से पहले सड़कों और यातायात की स्थिति जांचने को कहा है। लोगों को पेड़ों या कमजोर ढांचों के नीचे शरण न लेने और बाढ़ या भूस्खलन संभावित क्षेत्रों से दूर रहने की सलाह दी गई है।"
+    }
+  }
+}
