@@ -2,7 +2,7 @@ name: Story arrived
 # Antigravity pushed a story on a branch of its own. This only rings the bell: the AI desk workflow on main then reads it as data.
 on:
   push:
-    branches: ['bot/news-**']
+    branches: ['bot/news-**', 'bot/extra-**', 'bot/draft-**']
 permissions: {}
 jobs:
   bell:

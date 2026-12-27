@@ -41,6 +41,8 @@ Save `desk/inbox/<slug>/story.json` in one go. The slug is 4 to 8 plain lowercas
 node desk/tool.mjs send <slug>
 ```
 
+If your message ends with `--extra` or `--draft`, add the same word at the end: `node desk/tool.mjs send <slug> --extra`.
+
 It compares the story with its sources in a few seconds and sends it. If it names a problem, mend only that and send once more. If it still says no, drop the story. Do not re-read or polish a story that was sent.
 
 Answer with one line: the English title and SENT, or why not.

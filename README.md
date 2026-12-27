@@ -33,7 +33,7 @@ Gemini writes the stories in Google Antigravity, and this repository publishes t
 
 The comparison is plain code: two readable pages from publishers in `TRUSTED` (or one official page), every figure and English name in those pages, the figure in the headline in two of them, no copied sentences, no plan told as a fact in the headline, proper Hindi, and no subject from `NEVER`. Both lists are in `desk/sources.mjs`. It does not understand meaning, so a wrong statement without a wrong figure or name can pass.
 
-It works only while the switch under **AI desk** in the admin panel is on, and up to the number of stories a day set there. Cloudflare Workers AI is used only to draw a cover when a story came without one. Its free plan stops at its daily limit and cannot run up a bill.
+It works only while the switch under **AI desk** in the admin panel is on. The daily run (an Antigravity message that starts with "Daily run") is held to the number of stories a day set there. Stories you ask Antigravity for yourself, with any other message, are your own: `send <slug> --extra` puts them on `bot/extra-<slug>` and they go out at once, outside that number, and `--draft` puts them on `bot/draft-<slug>` to wait in the drafts until you publish them. They pass the same checks. A ceiling of 20 own stories in 22 hours stops a runaway loop. Cloudflare Workers AI is used only to draw a cover when a story came without one. Its free plan stops at its daily limit and cannot run up a bill.
 
 Actions, AI desk, Run workflow: mode **check** shows what would happen to the stories that arrived, **today** shows what the writers would find now. Neither saves anything.
 

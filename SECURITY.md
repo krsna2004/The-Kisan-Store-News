@@ -19,8 +19,8 @@ This repository is public. Nothing secret belongs in it, and the design assumes 
 
 - The owner's switch makes a random key, after a fresh second-step code. The database keeps only its hash and the admin backend keeps the key. Switching off destroys it at once.
 - Only `newsdesk.yml` on the main branch of this repository can reach the desk's part of the backend. GitHub signs a pass for each run and the backend checks it.
-- With the key, the desk can add its own stories and pictures, a few a day. It cannot read or change other people's drafts, staff, settings or live stories.
-- Stories from Google Antigravity arrive on `bot/news-*` branches of this repository, so only an account that can push here can send one. The branch is read as plain data with size limits and is never checked out or run. Antigravity holds no key to the newsroom, the database or the panel.
+- With the key, the desk can add its own stories and pictures: the daily number set in the panel (at most 6), plus at most 20 stories the owner asked for by hand in 22 hours. It cannot read or change other people's drafts, staff, settings or live stories.
+- Stories from Google Antigravity arrive on `bot/news-*` branches (`bot/extra-*` and `bot/draft-*` for the owner's own) of this repository, so only an account that can push here can send one. The branch is read as plain data with size limits and is never checked out or run. Antigravity holds no key to the newsroom, the database or the panel.
 - Web pages it reads are treated as material. Nothing from them reaches the site except as escaped text, and links come from the code, not from a model.
 
 ### The SEO tab

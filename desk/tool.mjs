@@ -1,7 +1,9 @@
 // Three commands for whoever writes the stories. They use no AI. Needs Node 22 or newer and nothing to install.
 //   node desk/tool.mjs today              the strongest stories of the moment, each with its sources already read, in desk/today/
 //   node desk/tool.mjs brief <url> <url>  the same for one story of your own choice
-//   node desk/tool.mjs send <slug>        compares desk/inbox/<slug>/ with its sources and sends it
+//   node desk/tool.mjs send <slug>        compares desk/inbox/<slug>/ with its sources and sends it as one of the day's stories
+//   ... send <slug> --extra               the same for a story the owner asked for by hand: published at once, outside the daily number
+//   ... send <slug> --draft               the same, but kept in the drafts for the owner to publish when they want
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 import { headlines, group, get, strip } from './run.mjs'; import { sectionOf } from './sources.mjs';
 import { inspect, pages, kind, trusted } from './inbox.mjs';
@@ -24,8 +26,8 @@ if (what === 'today') {
 } else if (what === 'brief' && rest.length) {
   const { src, why } = await pages(rest.slice(0, 5)); for (const w of why) console.log('NOT USABLE ' + w);
   if (src.length < 2 && !src.some((s) => s.official)) console.log(`${src.length} usable source. Two are needed, or one official page.`); else console.log(brief(src[0].title, src.map((s) => sectionOf(s.url)).find((s) => s !== 'india') || 'india', src));
-} else if (what === 'send' && /^[a-z0-9]+(?:-[a-z0-9]+){2,11}$/.test(rest[0] || '')) {
-  const slug = rest[0], dir = path.join(HERE, 'inbox', slug), fail = (bad) => { console.log('NOT SENT. Mend this and send again:\n- ' + bad.join('\n- ')); process.exit(1); }; let s;
+} else if (what === 'send' && /^[a-z0-9]+(?:-[a-z0-9]+){2,11}$/.test(rest[0] || '') && rest.slice(1).every((f) => ['--extra', '--draft'].includes(f)) && rest.length <= 2) {
+  const slug = rest[0], prefix = rest[1] === '--extra' ? 'extra' : rest[1] === '--draft' ? 'draft' : 'news', dir = path.join(HERE, 'inbox', slug), fail = (bad) => { console.log('NOT SENT. Mend this and send again:\n- ' + bad.join('\n- ')); process.exit(1); }; let s;
   try { s = JSON.parse(fs.readFileSync(path.join(dir, 'story.json'), 'utf8')); } catch (e) { fail(['story.json could not be read: ' + e.message]); }
   const c = ['png', 'jpg', 'jpeg', 'webp'].map((x) => 'cover.' + x).find((f) => fs.existsSync(path.join(dir, f)));
   if (c && (!kind(fs.readFileSync(path.join(dir, c))) || fs.statSync(path.join(dir, c)).size > 9_000_000)) fail(['The cover must be a real PNG, JPEG or WebP file under 9 MB']);
@@ -38,7 +40,7 @@ if (what === 'today') {
   try {
     let base = 'HEAD'; try { base = git('rev-parse', '--verify', '-q', 'refs/remotes/origin/main'); } catch { /* a copy with one branch only */ }
     git('read-tree', base); for (const f of ['story.json', c].filter(Boolean)) git('update-index', '--add', '--cacheinfo', `100644,${git('hash-object', '-w', `desk/inbox/${slug}/${f}`)},desk/inbox/${slug}/${f}`);
-    commit = git('commit-tree', git('write-tree'), '-p', base, '-m', `Story: ${s.en.title}`); git('push', 'origin', `${commit}:refs/heads/bot/news-${slug}`);
-    console.log(`SENT ${slug}${c ? '' : ' without a cover, so one is drawn for it'} (${took()})`);
-  } catch (e) { console.log(`The story is fine but could not be pushed: ${String(e.stderr || e.message).slice(0, 400)}`); if (commit) console.log(`Try: git push origin ${commit}:refs/heads/bot/news-${slug}`); process.exitCode = 1; }
-} else { console.log('Use: node desk/tool.mjs today | brief <url> <url> | send <slug>'); process.exit(1); }
+    commit = git('commit-tree', git('write-tree'), '-p', base, '-m', `Story: ${s.en.title}`); git('push', 'origin', `${commit}:refs/heads/bot/${prefix}-${slug}`);
+    console.log(`SENT ${slug}${prefix === 'extra' ? ' as your own story' : prefix === 'draft' ? ' to your drafts' : ''}${c ? '' : ' without a cover, so one is drawn for it'} (${took()})`);
+  } catch (e) { console.log(`The story is fine but could not be pushed: ${String(e.stderr || e.message).slice(0, 400)}`); if (commit) console.log(`Try: git push origin ${commit}:refs/heads/bot/${prefix}-${slug}`); process.exitCode = 1; }
+} else { console.log('Use: node desk/tool.mjs today | brief <url> <url> | send <slug> [--extra | --draft]'); process.exit(1); }

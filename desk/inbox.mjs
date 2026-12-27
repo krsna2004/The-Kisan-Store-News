@@ -1,5 +1,7 @@
 // Stories written in Google Antigravity arrive here.
-// Antigravity saves each story as desk/inbox/<slug>/story.json with a cover picture and pushes it on a branch of its own, bot/news-<slug>.
+// Antigravity saves each story as desk/inbox/<slug>/story.json with a cover picture and pushes it on a branch of its own:
+// bot/news-<slug> for the daily run (held to the number a day set in the panel), bot/extra-<slug> for a story the owner asked for
+// by hand (published at once, outside that number) and bot/draft-<slug> for one the owner wants to publish later.
 // Nothing on that branch is ever run. This file, from the main branch, reads the story as plain data, opens its sources once,
 // compares the story with them in plain code, and hands it to the newsroom. No AI takes part, so nothing waits for an allowance.
 // A story that fails goes to the drafts with a note.
@@ -8,7 +10,8 @@ import { OFFICIAL, NEVER, TRUSTED } from './sources.mjs';
 import { problems, headline, numbers, keys, alike } from './checks.mjs';
 import { log, note, rpc, get, may, strip, article, one, compose, jpegs, draw, upload, unreachable } from './run.mjs';
 
-const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+){2,11}$/, BRANCH = /^bot\/news-[a-z0-9-]{3,90}$/, MAX_JSON = 60_000, MAX_COVER = 9_000_000, FRESH = 40 * 36e5;
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+){2,11}$/, BRANCH = /^bot\/(news|extra|draft)-[a-z0-9-]{3,90}$/, MAX_JSON = 60_000, MAX_COVER = 9_000_000, FRESH = 40 * 36e5;
+export const KIND = { news: 'daily', extra: 'extra', draft: 'draft' };
 export const SECTIONS = ['india', 'business', 'technology', 'sports', 'entertainment', 'viral'];
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
 const known = (h) => Object.keys(TRUSTED).filter((k) => h === k || h.endsWith('.' + k)).sort((a, b) => b.length - a.length)[0];
@@ -85,12 +88,12 @@ export const altOf = (s) => ({ alt_en: one(s.picture).slice(0, 290), alt_hi: one
 // ---------------------------------------------------------------- the branches
 const git = (...a) => execFileSync('git', a, { maxBuffer: 20_000_000, timeout: 60_000 });
 export function arrivals(now = Date.now()) {
-  git('fetch', '--no-tags', '--depth=1', 'origin', '+refs/heads/bot/news-*:refs/remotes/origin/bot/news-*');
+  git('fetch', '--no-tags', '--depth=1', 'origin', ...Object.keys(KIND).map((k) => `+refs/heads/bot/${k}-*:refs/remotes/origin/bot/${k}-*`));
   const out = [];
   for (const l of git('for-each-ref', '--format=%(refname:lstrip=3) %(committerdate:unix)', 'refs/remotes/origin/bot/').toString().split('\n').filter(Boolean)) {
     const [branch, at] = l.split(' '); if (!BRANCH.test(branch) || now - at * 1000 > FRESH) continue;
     const files = git('ls-tree', '-r', '-l', '-z', `refs/remotes/origin/${branch}`, 'desk/inbox/').toString().split('\0').map((x) => x.match(/^100644 blob ([0-9a-f]{40,64})\s+(\d+)\tdesk\/inbox\/([^/]+)\/(story\.json|cover\.(?:png|jpe?g|webp))$/)).filter(Boolean);
-    for (const f of files.filter((x) => x[4] === 'story.json' && SLUG.test(x[3]))) { const c = files.find((x) => x[3] === f[3] && x[4] !== 'story.json'); out.push({ branch, at: Number(at), slug: f[3], json: { id: f[1], size: Number(f[2]) }, cover: c && { id: c[1], size: Number(c[2]) } }); }
+    for (const f of files.filter((x) => x[4] === 'story.json' && SLUG.test(x[3]))) { const c = files.find((x) => x[3] === f[3] && x[4] !== 'story.json'); out.push({ branch, kind: KIND[branch.match(BRANCH)[1]], at: Number(at), slug: f[3], json: { id: f[1], size: Number(f[2]) }, cover: c && { id: c[1], size: Number(c[2]) } }); }
   }
   return out.sort((a, b) => a.at - b.at);
 }
@@ -100,21 +103,21 @@ const tell = (slug, line) => { log(`   ${line}`); if (process.env.GITHUB_STEP_SU
 // With dry, it says what would happen and saves nothing.
 export async function inbox(st, dry = false) {
   const sent = arrivals(), done = new Set(st.recent.map((r) => r.slug)), told = !dry && process.env.GITHUB_EVENT_NAME !== 'schedule'; let room = st.per_day - st.made;
-  log(`${sent.length} stories from Antigravity in the last 40 hours, room for ${Math.max(room, 0)} more today`);
+  log(`${sent.length} stories from Antigravity in the last 40 hours, room for ${Math.max(room, 0)} more daily ones today. Your own stories do not count`);
   for (const a of sent) {
-    if (done.has(a.slug)) continue; log(`\n${a.slug} (${a.branch})`);
-    if (room < 1) { tell(a.slug, 'waits, because today already has its full number of stories'); continue; }
+    if (done.has(a.slug)) continue; log(`\n${a.slug} (${a.branch})`); const daily = a.kind === 'daily';
+    if (daily && room < 1) { tell(a.slug, 'waits, because today already has its full number of stories'); continue; }
     const t0 = Date.now();
     try {
       let s; try { s = JSON.parse(blob(a.json, MAX_JSON).toString('utf8')); } catch (e) { throw new Error('story.json could not be read: ' + e.message.slice(0, 120)); }
       s.slug = a.slug; const x = await inspect(s); if (x.fatal) throw new Error(x.bad.join('. '));
       const k = keys(x.story.title_en), twin = st.recent.find((r) => { const m = alike(keys(r.title), k); return m.n >= 4 && m.share >= 0.6; }); if (twin) throw new Error(`We already have this story: ${twin.title}`);
       x.story.slug = a.slug;
-      if (dry) { let c = 'no cover sent'; try { if (a.cover) { cover(blob(a.cover, MAX_COVER), path.resolve('out', a.slug)); c = 'the cover is usable'; } } catch (e) { c = e.message; } done.add(a.slug); tell(a.slug, `DRY RUN, nothing saved. ${x.bad.length ? 'Would be kept back: ' + x.bad.join(' | ').slice(0, 900) : 'Would be published'}. Compared with ${x.src.map((y) => y.name).join(' and ')}, ${c}. Took ${((Date.now() - t0) / 1000).toFixed(1)} seconds`); continue; }
+      if (dry) { let c = 'no cover sent'; try { if (a.cover) { cover(blob(a.cover, MAX_COVER), path.resolve('out', a.slug)); c = 'the cover is usable'; } } catch (e) { c = e.message; } done.add(a.slug); tell(a.slug, `DRY RUN, nothing saved. ${x.bad.length ? 'Would be kept back: ' + x.bad.join(' | ').slice(0, 900) : a.kind === 'draft' ? 'Would wait in your drafts' : 'Would be published'}. Compared with ${x.src.map((y) => y.name).join(' and ')}, ${c}. Took ${((Date.now() - t0) / 1000).toFixed(1)} seconds`); continue; }
       const dir = path.resolve('out', a.slug); let alt;
       try { if (!a.cover) throw new Error('No cover was sent'); cover(blob(a.cover, MAX_COVER), dir); alt = altOf(s); } catch (e) { tell(a.slug, `${e.message}. Drawing one here instead`); alt = await draw(s.picture, dir); }
-      const r = await rpc('story', { p: { ...x.story, hero: await upload(dir, alt), note: x.bad.length ? 'The checks kept this back. ' + x.bad.join(' | ').slice(0, 900) : '' } });
-      done.add(a.slug); st.recent.push({ slug: a.slug, title: x.story.title_en }); room--; tell(a.slug, x.bad.length ? `kept as a draft: ${x.bad.join(' | ').slice(0, 900)}` : `${r.status} after ${((Date.now() - t0) / 1000).toFixed(1)} seconds`);
+      const r = await rpc('story', { p: { ...x.story, kind: a.kind, hero: await upload(dir, alt), note: x.bad.length ? 'The checks kept this back. ' + x.bad.join(' | ').slice(0, 900) : '' } });
+      done.add(a.slug); st.recent.push({ slug: a.slug, title: x.story.title_en }); if (daily) room--; tell(a.slug, x.bad.length ? `kept as a draft: ${x.bad.join(' | ').slice(0, 900)}` : `${r.status} after ${((Date.now() - t0) / 1000).toFixed(1)} seconds`);
     } catch (e) {
       if (e.spent) { tell(a.slug, 'waits for a cover, because none was sent. ' + e.message); if (told) await note('idle', a.slug, 'Waits for a cover. ' + e.message); continue; }
       if (/switched off|No more AI calls/.test(e.message)) { tell(a.slug, e.message); break; }

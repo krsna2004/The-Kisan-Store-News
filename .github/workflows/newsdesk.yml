@@ -1,5 +1,5 @@
 name: AI desk
-# Takes in the stories that Google Antigravity wrote and pushed on bot/news-* branches, the moment they arrive.
+# Takes in the stories that Google Antigravity wrote and pushed on bot/news-*, bot/extra-* and bot/draft-* branches, the moment they arrive.
 # It reads them as plain data, compares each with its sources in plain code (no AI, a few seconds), and publishes it or keeps it as a draft with a note.
 # It does this only while the owner's switch is on in the admin panel, under AI desk. With the switch off, a run stops at once.
 on:

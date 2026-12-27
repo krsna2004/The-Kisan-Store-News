@@ -7,6 +7,14 @@ description: Pick today's big and viral news, have several stories for TKS News 
 
 Default: 4 stories. The site takes at most the number a day that the owner set (normally 4).
 
+## 0. Daily run or the owner's own stories
+
+- **The message starts with "Daily run"** (the owner's daily automation): these are the day's stories. Send them the normal way. They count toward the number a day set in the panel.
+- **Any other request** (a number of stories, a topic, "write 6 stories", one link): these are the owner's own stories. They do not count toward the daily number and go out at once. Add ` --extra` after the brief in each helper's message (step 3).
+- **The owner says to keep them, not publish yet, or publish later:** add ` --draft` instead. They wait in the panel's drafts for the owner.
+
+For the owner's own stories, write as many as they asked for, not 4.
+
 ## 1. Find (one command)
 
 ```
@@ -29,6 +37,10 @@ Never: party politics, elections, religion, caste, crime, courts, accusations, d
 Start one helper (`self`) for each story, all in the same step, each with this message:
 
 > Follow .agents/skills/tks-story/WRITE.md for desk/today/1.md
+
+For the owner's own stories the message ends with ` --extra` (or ` --draft`), as step 0 says:
+
+> Follow .agents/skills/tks-story/WRITE.md for desk/today/1.md --extra
 
 Give a helper nothing else and add no helper for checking, editing or research. If helpers cannot be started here, write the stories yourself one after another with the same guide.
 
