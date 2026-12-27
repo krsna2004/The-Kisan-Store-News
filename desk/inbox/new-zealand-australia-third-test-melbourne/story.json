@@ -1,0 +1,113 @@
+{
+  "section": "sports",
+  "sources": [
+    "https://www.hindustantimes.com/cricket/new-zealand-openers-weather-storm-to-be-28-0-at-tea-in-third-australia-test-101798346809579.html",
+    "https://www.thehindu.com/sport/cricket/australia-slump-to-81-3-as-rain-plays-havoc-in-third-new-zealand-test/article71860160.ece"
+  ],
+  "tags": [
+    "Cricket",
+    "New Zealand",
+    "Australia",
+    "क्रिकेट",
+    "न्यूजीलैंड",
+    "ऑस्ट्रेलिया"
+  ],
+  "picture": "An empty cricket stadium with a green pitch, wooden stumps and a red leather ball under overcast skies.",
+  "picture_hi": "बादलों भरे आसमान के नीचे हरी पिच, लकड़ी के स्टंप और लाल चमड़े की गेंद के साथ एक खाली क्रिकेट स्टेडियम।",
+  "en": {
+    "title": "New Zealand bowl out Australia and reach tea without loss in third Test",
+    "summary": "New Zealand dismissed Australia for 228 on day two at the Melbourne Cricket Ground before Tom Latham and Devon Conway guided the visitors to 28-0 at tea.",
+    "key": [
+      "Australia were bowled out for 228 after resuming day two at 81-3.",
+      "Rachin Ravindra claimed 4-14 and Kyle Jamieson finished with 3-66.",
+      "Pat Cummins led the hosts' resistance with a half-century after top-order wickets fell.",
+      "Tom Latham and Devon Conway reached 28-0 at tea, trailing Australia by 200 runs."
+    ],
+    "intro": "New Zealand tightened their grip on the third Test against Australia at the **Melbourne Cricket Ground** on Sunday, skittling the hosts for **228** before their openers survived a testing spell to reach **28-0** at tea on day two.",
+    "parts": [
+      {
+        "heading": "Ravindra and Jamieson dismantle Australia",
+        "text": [
+          "Resuming on **81-3**, Australia lost wickets steadily through the morning session. **Matt Henry** removed Steve Smith via a one-handed gully catch by **Glenn Phillips**, and **Kyle Jamieson** had Cameron Green caught behind by wicketkeeper **Tom Blundell** within eight deliveries. **Michael Rae** also found the edge of **Alex Carey** (14 off 15 balls) to Blundell.",
+          "Pat Cummins and Josh Inglis steadied the innings with a **48-run** stand before spinner **Rachin Ravindra** turned the contest. Ravindra had Inglis caught at short leg by **Henry Nicholls** and later bowled Cummins after he passed fifty. **Todd Murphy** (11) and **Scott Boland** (0) fell cheaply as Ravindra ended with **4-14** and Jamieson took **3-66**."
+        ],
+        "table": {
+          "head": ["Australia batter", "Runs"],
+          "rows": [
+            ["Pat Cummins", "58"],
+            ["Travis Head", "48"],
+            ["Steve Smith", "27"],
+            ["Josh Inglis", "23"],
+            ["Cameron Green", "18"]
+          ]
+        }
+      },
+      {
+        "heading": "Openers hold firm against pace",
+        "text": [
+          "Facing nearly an hour of hostile bowling before tea, **Tom Latham**—playing his **100th Test**—and **Devon Conway** refused to yield. Both batters reached **14** not out, trimming the deficit to **200**.",
+          "Australia tested the pair with **Scott Boland**, **Josh Hazlewood** and **Pat Cummins**, who returned to the side while **Mitchell Starc** missed out with a hamstring injury and **Michael Neser** was omitted."
+        ]
+      },
+      {
+        "heading": "Rain and seam shaped day one",
+        "text": [
+          "Persistent rain on Saturday allowed only **29 overs** in front of **83,620** spectators after Latham won the toss and bowled on a green surface. Returning quicks Jamieson and Henry—in for **Jacob Duffy** and **Matt Fisher**—dismissed **Jake Weatherald** (4) and **Jack Clayton** (1) to leave Australia at **40-2**.",
+          "Jamieson then had **Travis Head** caught by Latham in the slips to reach **100 Test wickets**, equalling **Richard Hadlee** as New Zealand's joint-fastest bowler to the landmark in **25 Tests**."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What lies ahead in the series",
+      "text": "Following a draw in Perth and a **77-run** triumph in Adelaide, a win in Melbourne would hand New Zealand a **2-0** lead in the four-match Test series with only the Sydney Test remaining."
+    }
+  },
+  "hi": {
+    "title": "तीसरे टेस्ट में ऑस्ट्रेलिया को समेटकर न्यूजीलैंड चाय तक बिना नुकसान",
+    "summary": "मेलबर्न क्रिकेट ग्राउंड में दूसरे दिन न्यूजीलैंड ने ऑस्ट्रेलिया को 228 रन पर समेट दिया। इसके बाद टॉम लैथम और डेवोन कॉनवे ने चाय तक बिना विकेट खोए 28 रन जोड़ लिए।",
+    "key": [
+      "दूसरे दिन 81-3 से आगे खेलते हुए ऑस्ट्रेलिया की पहली पारी 228 रन पर सिमटी।",
+      "रचिन रवींद्र ने 4-14 और काइल जैमीसन ने 3-66 के आंकड़े दर्ज किए।",
+      "कप्तान पैट कमिंस ने अर्धशतक जड़कर मेजबान टीम की पारी को कुछ हद तक संभाला।",
+      "चाय तक टॉम लैथम और डेवोन कॉनवे ने न्यूजीलैंड को 28-0 पर पहुंचाया, टीम 200 रन पीछे।"
+    ],
+    "intro": "न्यूजीलैंड ने रविवार को **मेलबर्न क्रिकेट ग्राउंड** में तीसरे टेस्ट के दूसरे दिन ऑस्ट्रेलिया पर शिकंजा कस लिया। मेजबान टीम को **228** रन पर आउट करने के बाद मेहमान ओपनरों ने कठिन गेंदबाजी का सामना करते हुए चाय तक **28-0** का स्कोर बना लिया।",
+    "parts": [
+      {
+        "heading": "रवींद्र और जैमीसन ने ऑस्ट्रेलियाई पारी समेटी",
+        "text": [
+          "सुबह **81-3** से आगे खेलते हुए ऑस्ट्रेलिया ने जल्दी-जल्दी विकेट गंवाए। **मैट हेनरी** की गेंद पर **ग्लेन फिलिप्स** ने गली में एक हाथ से शानदार कैच लपककर स्टीव स्मिथ को लौटाया। आठ गेंदों के भीतर **काइल जैमीसन** ने कैमरन ग्रीन को विकेटकीपर **टॉम ब्लंडेल** के हाथों कैच कराया, जबकि **माइकल रे** ने **एलेक्स कैरी** (15 गेंद में 14 रन) को ब्लंडेल के हाथों आउट किया।",
+          "पैट कमिंस और जोश इंग्लिस ने **48 रन** की साझेदारी कर पारी संभालने की कोशिश की, लेकिन स्पिनर **रचिन रवींद्र** ने बाजी पलट दी। रवींद्र ने इंग्लिस को शॉर्ट लेग पर **हेनरी निकोल्स** के हाथों कैच कराया और अर्धशतक पूरा करने के बाद कमिंस को बोल्ड कर दिया। **टॉड मर्फी** (11) और **स्कॉट बोलैंड** (0) ज्यादा देर नहीं टिके। रवींद्र ने **4-14** और जैमीसन ने **3-66** विकेट झटके।"
+        ],
+        "table": {
+          "head": ["ऑस्ट्रेलियाई बल्लेबाज", "रन"],
+          "rows": [
+            ["पैट कमिंस", "58"],
+            ["ट्रैविस हेड", "48"],
+            ["स्टीव स्मिथ", "27"],
+            ["जोश इंग्लिस", "23"],
+            ["कैमरन ग्रीन", "18"]
+          ]
+        }
+      },
+      {
+        "heading": "तेज गेंदबाजी के सामने डटे रहे ओपनर",
+        "text": [
+          "चाय से पहले लगभग एक घंटे तक चली तीखी गेंदबाजी के बीच अपना **100वां टेस्ट** खेल रहे **टॉम लैथम** और **डेवोन कॉनवे** ने कोई विकेट नहीं गिरने दिया। दोनों बल्लेबाज **14-14** रन बनाकर नाबाद हैं और न्यूजीलैंड अब **200** रन पीछे है।",
+          "**स्कॉट बोलैंड**, **जोश हेजलवुड** और **पैट कमिंस** ने कड़ी परीक्षा ली। हैमस्ट्रिंग चोट के कारण **मिशेल स्टार्क** इस मैच से बाहर हैं, जबकि **माइकल नेसर** को अंतिम एकादश में जगह नहीं मिली।"
+        ]
+      },
+      {
+        "heading": "पहले दिन बारिश और सीम गेंदबाजी का असर",
+        "text": [
+          "शनिवार को लगातार बारिश के कारण **83,620** दर्शकों के सामने केवल **29 ओवर** का खेल हो सका था। लैथम ने टॉस जीतकर हरी पिच पर गेंदबाजी चुनी। **जैकब डफी** और **मैट फिशर** की जगह लौटे जैमीसन और हेनरी ने **जेक वेदरल्ड** (4) और **जैक क्लेटन** (1) को आउट कर ऑस्ट्रेलिया का स्कोर **40-2** कर दिया।",
+          "जैमीसन ने **ट्रैविस हेड** को स्लिप में लैथम के हाथों कैच कराकर अपने **100 टेस्ट विकेट** पूरे किए। उन्होंने **25 टेस्ट** में यह मुकाम छूकर **रिचर्ड हैडली** के न्यूजीलैंड रिकॉर्ड की बराबरी की।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "सीरीज में आगे का समीकरण",
+      "text": "पर्थ टेस्ट ड्रॉ रहने और एडिलेड में **77 रन** से जीत दर्ज करने के बाद मेलबर्न में जीत न्यूजीलैंड को चार टेस्ट मैचों की सीरीज में **2-0** की बढ़त दिला देगी, जिसके बाद केवल सिडनी टेस्ट बाकी रहेगा।"
+    }
+  }
+}
