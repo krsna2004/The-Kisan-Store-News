@@ -5,6 +5,7 @@ import { Guard } from './guard.js';
 import { checkJpeg } from './jpeg.js';
 import { isOurWorkflow } from './oidc.js';
 import { think, paint, CALLS_A_DAY } from './desk.js';
+import * as seo from './seo.js';
 export { Guard };
 
 const REPO = 'krsna2004/The-Kisan-Store-News';
@@ -259,6 +260,19 @@ async function api(req, env, ctx, url) {
     const { key, ...rest } = r.data;
     if (key) await guard.setDesk(key); else if (!rest.on) await guard.setDesk(null);
     return json(rest);
+  }
+
+  // The SEO tab only reads: our own public pages, and our own numbers at Google.
+  if (path.startsWith('/seo/') && !write) {
+    const w = await rpc(env, 'whoami', {}, s.access);
+    if (!w.ok) throw dbError(w);
+    if (!['editor', 'owner'].includes(w.data.role)) throw new Refuse(403, 'Only editors can open this');
+    try {
+      if (path === '/seo/live') return json(await seo.live());
+      if (path === '/seo/google') return json(await seo.google(env));
+      if ((m = path.match(/^\/seo\/(page|inspect)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/)) && m[2].length <= 120) return json({ data: await (m[1] === 'page' ? seo.page(m[2]) : seo.inspect(env, m[2])) });
+    } catch (e) { throw e instanceof seo.SeoError ? new Refuse(502, e.message, 'google') : e; }
+    throw new Refuse(404, 'Not found');
   }
 
   if (path === '/security' && !write) {

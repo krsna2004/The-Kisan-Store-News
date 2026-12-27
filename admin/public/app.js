@@ -1,5 +1,6 @@
 import { request, pictureUrl, ApiError } from './api.js';
 import { parse } from './story.js';
+import * as seo from './seo.js';
 
 // ---------------------------------------------------------------- small tools
 // Every element is made here with text nodes. Nothing in this panel turns text into HTML.
@@ -98,8 +99,8 @@ export async function start() {
 
 // ---------------------------------------------------------------- frame
 function frame(tab, ...body) {
-  const tabs = [['stories', 'Stories'], ['pictures', 'Pictures'], ...(me.role !== 'writer' ? [['front', 'Front page']] : []), ...(me.role === 'owner' ? [['desk', 'AI desk'], ['site', 'Site'], ['people', 'People'], ['safety', 'Safety']] : []), ['account', 'My account']];
-  const go = { stories: () => storiesScreen(), pictures: picturesScreen, front: frontScreen, desk: deskScreen, site: siteScreen, people: peopleScreen, safety: safetyScreen, account: accountScreen };
+  const tabs = [['stories', 'Stories'], ['pictures', 'Pictures'], ...(me.role !== 'writer' ? [['front', 'Front page'], ['seo', 'SEO']] : []), ...(me.role === 'owner' ? [['desk', 'AI desk'], ['site', 'Site'], ['people', 'People'], ['safety', 'Safety']] : []), ['account', 'My account']];
+  const go = { stories: () => storiesScreen(), pictures: picturesScreen, front: frontScreen, seo: seoScreen, desk: deskScreen, site: siteScreen, people: peopleScreen, safety: safetyScreen, account: accountScreen };
   show(h('header', { class: 'top' }, h('div', { class: 'in' }, h('strong', {}, 'TKS News'), h('button', { class: 'btn small', onclick: () => leaving(async () => { await request('POST', '/logout').catch(() => {}); me = null; start(); }) }, 'Sign out'))),
     h('nav', { class: 'main', 'aria-label': 'Newsroom' }, h('div', { class: 'in' }, tabs.map(([k, t]) => h('button', { 'aria-current': k === tab ? 'page' : null, onclick: () => leaving(go[k]) }, t)))),
     h('main', { class: 'stack' }, body)); app.querySelector('nav [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' }); window.scrollTo(0, 0);
@@ -142,11 +143,13 @@ export function slugify(t) {
   return out.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
 }
 
-const editScreen = guarded(async (id) => {
+// `change` edits the opened story on the page only. Nothing is saved until the person presses a button.
+const editScreen = guarded(async (id, change) => {
   loading('stories', id ? 'Opening story' : 'New story');
   let a = id ? await rpc('article_get', { p_id: id }) : { slug: '', section: sections[0]?.slug, title_hi: '', title_en: '', summary_hi: '', summary_en: '', body_hi: '', body_en: '', hero: null, tags: [], sources: [], breaking: false, is_sample: false, status: 'draft', can_edit: true, revisions: [] };
   const locked = !a.can_edit, wasLive = !!a.publish_at, v = {}, e = errorBox();
-  let dirty = false, lang = a.title_hi || !a.title_en ? 'hi' : 'en', slugTouched = !!id; leave = () => dirty;
+  if (change && !locked) change(a);
+  let dirty = !!change && !locked, lang = a.title_hi || !a.title_en ? 'hi' : 'en', slugTouched = !!id; leave = () => dirty;
   const touch = () => { dirty = true; state.textContent = 'Not saved'; };
   const inp = (k, tag, o) => (v[k] = h(tag, { value: a[k], disabled: locked, oninput: touch, ...o }));
 
@@ -177,6 +180,7 @@ const editScreen = guarded(async (id) => {
       h('div', { class: 'tight' }, h('strong', {}, 'Sources'), h('p', { class: 'hint' }, 'Where the facts come from. Readers see this list, and a story cannot go live without one.'), srcBox, !locked && h('button', { type: 'button', class: 'btn small', onclick: () => srcRow() }, 'Add a source'))),
     h('div', { class: 'card stack' }, field('Tags', inp('tags', 'input', { value: a.tags.join(', ') }), 'Up to 8, with commas between them'), field('Web address', inp('slug', 'input', { disabled: locked || wasLive, maxLength: 90, oninput: () => { slugTouched = true; touch(); } }), wasLive ? 'Fixed, because the story has been scheduled or published' : 'Small English letters, numbers and hyphens'),
       h('label', { class: 'c' }, inp('breaking', 'input', { type: 'checkbox', checked: a.breaking, value: 'on', onchange: touch }), h('span', {}, 'Breaking news')), h('label', { class: 'c' }, inp('is_sample', 'input', { type: 'checkbox', checked: a.is_sample, value: 'on', onchange: touch }), h('span', {}, 'Practice story ', h('small', { class: 'hint' }, 'It can never go live')))),
+    me.role !== 'writer' && googleCheck(() => ({ ...a, ...collect() })),
     a.revisions.length > 0 && h('details', { class: 'card' }, h('summary', {}, 'Earlier versions'), h('div', { class: 'tight' }, a.revisions.map((r) => h('div', { class: 'row between' }, h('span', { class: 'hint' }, `${when(r.at)}, ${r.by || 'unknown'}, ${r.action === 'save' ? 'saved' : r.action}`), !locked && r.action === 'save' && h('button', { type: 'button', class: 'btn small', onclick: guarded(async () => { const s = await rpc('revision_get', { p_id: r.id }); if (await ask('Bring back this version?', 'It replaces the text on this page. Nothing changes on the site until you save and publish.', 'Bring it back')) { for (const k of ['title_hi', 'title_en', 'summary_hi', 'summary_en', 'body_hi', 'body_en']) v[k].value = s[k]; for (const k of ['hi', 'en']) panes[k].redraw(); hero = s.hero; drawHero(); touch(); } }) }, 'Use'))))));
   v.section.append(...sections.filter((s) => s.active || s.slug === a.section).map((s) => h('option', { value: s.slug, selected: s.slug === a.section }, `${s.name_hi} (${s.name_en})`)));
 
@@ -185,7 +189,7 @@ const editScreen = guarded(async (id) => {
   const save = async () => { const r = await rpc('article_save', { p_id: a.id || null, p_version: a.version || null, p: collect() }); a = { ...a, ...r }; v.slug.value = r.slug; dirty = false; state.textContent = 'Saved ' + when(r.updated_at); return r; };
   const move = async (to, opts = {}) => { if (dirty || !a.id) await save(); await rpc('article_move', { p_id: a.id, p_version: a.version, p_to: to, p_opts: opts }); dirty = false; };
   const act = (label, cls, fn, said) => { const b = h('button', { class: 'btn ' + cls, onclick: () => busy(b, e, async () => { try { if ((await fn()) === false) return; if (said) { toast(said); editScreen(a.id); } } catch (x) { if (x.code !== 'cancelled') throw x; } }) }, label); return b; };
-  const editor = me.role !== 'writer', state = h('span', { class: 'state', role: 'status' }, id ? `${a.is_sample ? 'Sample' : STATUS[a.status]}${a.status === 'scheduled' ? ' for ' + when(a.publish_at) : ''}${a.changed_since_live ? '. Your changes are not live yet' : ''}` : 'New');
+  const editor = me.role !== 'writer', state = h('span', { class: 'state', role: 'status' }, id ? `${a.is_sample ? 'Sample' : STATUS[a.status]}${a.status === 'scheduled' ? ' for ' + when(a.publish_at) : ''}${a.changed_since_live ? '. Your changes are not live yet' : ''}` : 'New'); if (dirty) state.textContent = 'Not saved';
   const goes = me.instant ? 'It should reach the site in a few minutes.' : 'It reaches the site at the next update, usually within half an hour.';
   const publish = async () => {
     if (dirty || !a.id) await save();
@@ -256,6 +260,65 @@ const frontScreen = guarded(async () => {
     q.oninput = draw; draw(); return h('div', { class: 'in' }, h('div', { class: 'row between' }, h('h2', {}, 'Add a live story'), h('button', { class: 'btn small', onclick: () => close(null) }, 'Close')), q, out); }, true);
   const b = h('button', { class: 'btn main', onclick: () => busy(b, e, async () => { await rpc('front_save', { p: pick }); dirty = false; toast('Saved. Readers see it after the next update.'); }) }, 'Save front page');
   frame('front', h('div', { class: 'row between' }, h('h1', {}, 'Front page'), b), e.n, h('div', { class: 'two' }, boxes));
+});
+
+// ---------------------------------------------------------------- SEO
+// Reads the live stories and says what would help readers find them on Google. It never changes a story by itself.
+const seoRead = new Map(); let seoLive = null, seoPics = new Map();
+const liveStories = async () => { const [rows, pics] = await Promise.all([rpc('article_list', { p_status: 'published' }), rpc('media_list')]); seoPics = new Map(pics.map((m) => [m.id, m])); return (seoLive = rows.filter((a) => a.live && !a.is_sample)); };
+const readStory = async (a) => { const k = a.id + '|' + a.version; if (!seoRead.has(k)) seoRead.set(k, await rpc('article_get', { p_id: a.id })); return seoRead.get(k); };
+const seoGet = (path) => call(() => request('GET', '/seo' + path));
+const nice = (n) => new Intl.NumberFormat('en-IN').format(Math.round(n)), headline = (a) => h('b', { lang: a.title_hi ? 'hi' : 'en' }, a.title_hi || a.title_en);
+const count = (f) => { const x = f.filter((y) => y.level === 'fix').length, t = f.length - x; return !f.length ? 'Good' : [x && `${x} to fix`, t && `${t} ${t === 1 ? 'tip' : 'tips'}`].filter(Boolean).join(', '); };
+// A finding with the button that takes the person to the place where it can be put right.
+const doIt = (a, f) => { if (!a.id) return null; const to = f.link && seoLive?.find((x) => x.slug === f.link);
+  if (to) return h('button', { type: 'button', class: 'btn small main', onclick: () => editScreen(a.id, (s) => { for (const l of ['hi', 'en']) if (s['body_' + l]) s['body_' + l] = seo.addLink(s['body_' + l], l, to); toast('Link added. Read it, then press Update live story.'); }) }, 'Add the link for me');
+  return h('button', { type: 'button', class: 'btn small', onclick: () => editScreen(a.id) }, 'Open the story'); };
+const finding = (f, button) => h('li', { class: f.level }, h('div', {}, h('span', { class: 'lv' }, f.level === 'fix' ? 'Fix' : 'Tip'), h('strong', {}, f.text)), h('p', {}, f.how), button);
+const snippet = (a, l) => h('div', { class: 'snip', lang: l }, h('small', {}, `TKS News, ${seo.address(a.slug || '…', l).replace('https://', '')}`), h('b', {}, seo.cut(a['title_' + l], 60)), h('span', {}, seo.cut(a['summary_' + l], 155)));
+function googleCheck(now) {
+  const box = h('div', { class: 'stack' }), run = guarded(async () => { box.replaceChildren(h('p', { class: 'hint' }, 'Checking…')); if (!seoLive) await liveStories(); const a = now(), f = seo.check(a, { all: seoLive, pics: seoPics });
+    box.replaceChildren(...['hi', 'en'].filter((l) => a['title_' + l]).map((l) => snippet(a, l)), f.length ? h('ul', { class: 'finds' }, f.map((x) => finding(x))) : h('p', { class: 'msg ok' }, 'Nothing to improve.'), h('div', {}, h('button', { type: 'button', class: 'btn small', onclick: run }, 'Check again'))); });
+  const d = h('details', { class: 'card' }, h('summary', {}, 'Google check'), box); d.addEventListener('toggle', () => { if (d.open) run(); }); return d;
+}
+
+const seoScreen = guarded(async (many = 20) => {
+  loading('seo', 'SEO'); const all = await liveStories(), part = all.slice(0, many), full = [], wait = app.querySelector('main .hint');
+  for (let i = 0; i < part.length; i += 5) { full.push(...(await Promise.all(part.slice(i, i + 5).map(readStory)))); if (wait?.isConnected) wait.textContent = `Reading your stories, ${full.length} of ${part.length}`; }
+  if (wait && !wait.isConnected) return;   // the person has moved on to another page
+  const found = new Map(full.map((a) => [a.slug, seo.check(a, { all, pics: seoPics })])), todo = h('div', { class: 'stack' }), nums = h('div', { class: 'stack' }, h('p', { class: 'hint' }, 'Asking Google…')), site = h('div', {}, h('p', { class: 'hint' }, 'Looking at your site…'));
+  const drawJobs = (g) => { const js = seo.jobs(full, found, g); todo.replaceChildren(js.length ? h('ol', { class: 'order' }, js.map((j) => h('li', {}, headline(j.a), h('span', {}, j.text), h('p', { class: 'hint' }, j.how), h('div', { class: 'row' }, doIt(j.a, j), h('button', { class: 'btn small', onclick: () => seoStory(j.a, found.get(j.a.slug), g) }, 'See everything'))))) : h('p', { class: 'msg ok' }, full.length ? 'Nothing needs you today.' : 'Your live stories will be checked here.')); };
+  let google = null; drawJobs(null);
+  frame('seo', h('h1', {}, 'SEO'),
+    h('section', { class: 'card stack' }, h('h2', {}, 'Do these first'), todo),
+    h('section', { class: 'card stack' }, h('h2', {}, 'Your numbers on Google'), nums),
+    h('section', { class: 'card stack' }, h('h2', {}, 'Can Google find your site?'), site),
+    h('section', { class: 'stack' }, h('div', { class: 'row between' }, h('h2', {}, 'Your live stories'), h('span', { class: 'hint' }, `${full.length} checked`)), h('div', { class: 'list' }, full.map((a) => { const f = found.get(a.slug); return h('button', { class: 'item ' + (!f.length ? 'published' : f[0].level === 'fix' ? 'unpublished' : 'review'), onclick: () => seoStory(a, f, google) }, headline(a), h('span', { class: 'st' }, count(f)), h('span', {}, sections.find((s) => s.slug === a.section)?.name_en || a.section), h('span', {}, when(a.publish_at))); })), all.length > part.length && h('div', {}, h('button', { class: 'btn', onclick: () => seoScreen(many + 20) }, 'Check older stories'))));
+  seoGet('/live').then((s) => site.replaceChildren(!s.reached ? h('p', { class: 'msg warn' }, 'Your site did not answer just now. Try again in a minute.') : h('ul', { class: 'ticks' }, siteLines(s, full).map(([ok, t]) => h('li', { class: ok ? 'ok' : 'bad' }, t)))), (e) => site.replaceChildren(h('p', { class: 'msg' }, e.message)));
+  seoGet('/google').then((g) => { if (g.connected) { google = g; drawJobs(g); } nums.replaceChildren(...numbers(g, all)); }, (e) => nums.replaceChildren(h('p', { class: 'msg' }, e.message)));
+});
+const siteLines = (s, full) => { const old = (a) => Date.now() - new Date(a.publish_at) > 36e5, day2 = (a) => Date.now() - new Date(a.publish_at) < 47 * 36e5, out = full.filter((a) => old(a) && !s.listed.includes(a.slug)), late = full.filter((a) => old(a) && day2(a) && !s.fresh.includes(a.slug));
+  return [[s.robots, s.robots ? 'Google may read the whole site' : 'The site tells Google to stay out'], [s.sitemap && !out.length, !s.sitemap ? 'The list of pages for Google is missing' : out.length ? `${out.length} live ${out.length === 1 ? 'story is' : 'stories are'} missing from the list of pages for Google` : `The list of pages for Google has all ${full.length} checked stories`],
+    [s.news && !late.length, !s.news ? 'The list for Google News is missing' : late.length ? `${late.length} new ${late.length === 1 ? 'story is' : 'stories are'} missing from the list for Google News` : 'The list for Google News is up to date']]; };
+const numbers = (g, all) => {
+  if (!g.connected) return [h('p', {}, 'Not connected yet. Once Google Search Console is connected, this shows what people searched for, how often Google showed your stories and how many people opened them.'), h('p', { class: 'hint' }, 'The checks on this page work without it.')];
+  const t = seo.totals(g.days, g.from), disc = g.discover.reduce((n, r) => n + r.impressions, 0), was = (n) => (t.before.shown ? `${n} in the 28 days before` : ''), tile = (n, name, more) => h('div', {}, h('b', {}, n), h('span', {}, name), more && h('small', {}, more)), title = (u) => { const a = all.find((x) => x.slug === seo.slugOf(u)); return a ? a.title_hi || a.title_en : u.replace('https://news.thekisanstore.in', ''); };
+  const table = (name, head, rows) => h('div', { class: 'tight' }, h('h3', {}, name), rows.length ? h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, head.map((x) => h('th', {}, x))), rows.map((r) => h('tr', {}, r.map((x) => h('td', {}, x)))))) : h('p', { class: 'hint' }, 'Nothing yet.')), words = new Map();
+  for (const r of g.queries) { const w = words.get(r.keys[1]) || { shown: 0, clicks: 0, p: 0 }; w.shown += r.impressions; w.clicks += r.clicks; w.p += r.position * r.impressions; words.set(r.keys[1], w); }
+  return [h('p', { class: 'hint' }, 'The last 28 days that Google has counted. It runs about three days behind.'), h('div', { class: 'nums' }, tile(nice(t.now.shown), 'times shown in search', was(nice(t.before.shown))), tile(nice(t.now.clicks), 'opened from search', was(nice(t.before.clicks))), tile(t.now.place ? t.now.place.toFixed(1) : '–', 'average place, 1 is the top', t.before.place && was(t.before.place.toFixed(1))), tile(nice(disc), 'times shown in Discover')),
+    table('What people searched for', ['Search', 'Shown', 'Opened', 'Place'], [...words].sort((a, b) => b[1].shown - a[1].shown).slice(0, 10).map(([k, w]) => [k, nice(w.shown), nice(w.clicks), (w.p / Math.max(1, w.shown)).toFixed(0)])),
+    table('Pages Google shows most', ['Page', 'Shown', 'Opened'], [...g.pages].sort((a, b) => b.impressions - a.impressions).slice(0, 10).map((r) => [title(r.keys[0]), nice(r.impressions), nice(r.clicks)]))];
+};
+const seoStory = guarded(async (a, f, google) => {
+  const page = h('div', {}, h('p', { class: 'hint' }, 'Opening the live page…')), said = (google?.queries || []).filter((r) => seo.slugOf(r.keys[0]) === a.slug).sort((x, y) => y.impressions - x.impressions).slice(0, 8);
+  frame('seo', h('div', { class: 'row between' }, h('h1', {}, 'Story check'), h('button', { class: 'btn small', onclick: () => seoScreen() }, 'Back to SEO')), h('h2', { lang: a.title_hi ? 'hi' : 'en' }, a.title_hi || a.title_en), a.changed_since_live && h('p', { class: 'msg warn' }, 'This story has changes that are not live yet. The check reads the changed text.'),
+    h('section', { class: 'card stack' }, h('h2', {}, 'What to improve'), f.length ? h('ul', { class: 'finds' }, f.map((x) => finding(x, x === f.find((y) => !y.link) || x.link ? doIt(a, x) : null))) : h('p', { class: 'msg ok' }, 'Nothing to improve. This story has what Google and readers need.')),
+    h('section', { class: 'card stack' }, h('h2', {}, 'About how it looks on Google'), ['hi', 'en'].filter((l) => a['title_' + l]).map((l) => snippet(a, l)), h('p', { class: 'hint' }, 'Google chooses the final words itself and may use others.')),
+    h('section', { class: 'card stack' }, h('h2', {}, 'The live page'), page),
+    google && h('section', { class: 'card stack' }, h('h2', {}, 'Searches that show this story'), said.length ? h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, ['Search', 'Shown', 'Opened', 'Place'].map((t) => h('th', {}, t))), said.map((r) => h('tr', {}, [r.keys[1], nice(r.impressions), nice(r.clicks), r.position.toFixed(0)].map((t) => h('td', {}, t)))))) : h('p', { class: 'hint' }, 'None yet.')));
+  const lines = (await seoGet('/page/' + a.slug)).data.filter((p) => a['title_' + p.l] && a['summary_' + p.l] && a['body_' + p.l]).map((p) => { const L = seo.LANG[p.l], bad = !p.status ? 'did not answer just now' : p.status !== 200 ? 'is not on the site yet' : p.hidden ? 'tells Google to stay out' : !p.address ? 'does not name its own address' : !p.label ? 'has no news label for Google' : null; return [!bad, bad ? `The ${L} page ${bad}` : `The ${L} page opens and is ready for Google`]; });
+  const list = h('ul', { class: 'ticks' }, lines.map(([ok, t]) => h('li', { class: ok ? 'ok' : 'bad' }, t))); page.replaceChildren(list);
+  if (google) for (const r of (await seoGet('/inspect/' + a.slug)).data || []) list.append(h('li', { class: r.in ? 'ok' : 'wait' }, r.in ? `${seo.LANG[r.l]}: in Google${r.seen ? `, last read ${when(r.seen)}` : ''}` : `${seo.LANG[r.l]}: not in Google yet${r.says ? ` (Google says: ${r.says})` : ''}`));
 });
 
 // ---------------------------------------------------------------- the AI desk

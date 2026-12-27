@@ -21,10 +21,20 @@ const demo = (() => {
   };
   return { calls, files, pics };
 })();
+// Made-up answers for the SEO tab, so that its numbers can be seen before Google is connected.
+function demoSeo(path) {
+  const S = 'https://news.thekisanstore.in', live = demo.calls.article_list({ p_status: 'published' }), url = (a, l) => `${S}${l === 'en' ? '/en' : ''}/news/${a.slug}/`, day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10), row = (keys, impressions, clicks, position) => ({ keys, impressions, clicks, position, ctr: clicks / impressions });
+  if (path === '/seo/live') return { reached: true, robots: true, sitemap: true, listed: live.map((a) => a.slug), news: true, fresh: live.map((a) => a.slug) };
+  if (path.startsWith('/seo/page/')) return { data: ['hi', 'en'].map((l) => ({ l, status: 200, address: true, hidden: false, pair: true, label: true })) };
+  if (path.startsWith('/seo/inspect/')) return { data: [{ l: 'hi', in: true, says: 'Submitted and indexed', seen: new Date(Date.now() - 864e5).toISOString() }, { l: 'en', in: false, says: 'Discovered, currently not indexed', seen: null }] };
+  const pages = live.slice(0, 8).map((a, i) => row([url(a, i % 2 ? 'en' : 'hi')], 640 - i * 70, i === 1 ? 3 : 40 - i * 4, 4 + i)), queries = live.slice(0, 8).map((a, i) => row([url(a, i % 2 ? 'en' : 'hi'), (a.tags[0] || a.title_en.split(' ').slice(0, 3).join(' ')).toLowerCase()], 210 - i * 22, 14 - i, 5 + i));
+  return { connected: true, from: day(30), end: day(3), days: Array.from({ length: 56 }, (_, i) => row([day(58 - i)], 6 + i * 2, Math.floor(i / 9), 24 - i / 5)), pages, queries, discover: live.slice(0, 3).map((a, i) => row([url(a, 'hi')], 380 - i * 90, 20 - i * 5)) };
+}
 async function request(method, path, body, raw) {
   await new Promise((z) => setTimeout(z, 120)); let m;
   if (path === '/state') return { step: 'in', name: 'Demo owner', email: 'owner@example.com', role: 'owner', instant: false };
   if (path === '/security') return { events: [{ at: Date.now() - 36e5, kind: 'wrong password', email: 'someone@example.com', net: '203.0.113.0/24', agent: '' }], sessions: [{ email: 'owner@example.com', seen: Date.now(), agent: navigator.userAgent, net: '198.51.100.0/24' }] };
+  if (path.startsWith('/seo/')) return demoSeo(path);
   if ((m = path.match(/^\/media\/(.+)\/(\d+)\.jpg$/))) { demo.files[m[1]] = URL.createObjectURL(new Blob([raw], { type: 'image/jpeg' })); return { ok: true }; }
   if ((m = path.match(/^\/call\/(\w+)$/))) return structuredClone(demo.calls[m[1]](structuredClone(body || {})) ?? null);
   throw new ApiError('This works in the real panel, not in the preview');

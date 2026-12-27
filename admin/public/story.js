@@ -71,6 +71,7 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => MAP[c]);
 const inHtml = (nodes) => nodes.map((n) => {
   if (typeof n === 'string') return esc(n);
   if (n.t === 'br') return '<br>';
+  if (n.t === 'a' && n.href.startsWith('https://news.thekisanstore.in/')) return `<a href="${esc(n.href)}">${inHtml(n.c)}</a>`;   // our own pages: let Google follow
   if (n.t === 'a') return `<a href="${esc(n.href)}" rel="nofollow noopener noreferrer">${inHtml(n.c)}</a>`;
   return n.t === 'b' ? `<strong>${inHtml(n.c)}</strong>` : `<em>${inHtml(n.c)}</em>`;
 }).join('');

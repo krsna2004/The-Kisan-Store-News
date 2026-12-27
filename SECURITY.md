@@ -23,6 +23,12 @@ This repository is public. Nothing secret belongs in it, and the design assumes 
 - Stories from Google Antigravity arrive on `bot/news-*` branches of this repository, so only an account that can push here can send one. The branch is read as plain data with size limits and is never checked out or run. Antigravity holds no key to the newsroom, the database or the panel.
 - Web pages it reads are treated as material. Nothing from them reaches the site except as escaped text, and links come from the code, not from a model.
 
+### The SEO tab
+
+- It reads our own public pages and, with the optional `GOOGLE_KEY`, our own Search Console numbers. Its part of the backend takes no address from outside, only a story's plain name, and serves only editors and owners.
+- The Google key belongs to an account that can only look at one site in Search Console. It stays in Cloudflare and is never sent to the panel or written to a log.
+- Search words come from strangers, so the panel shows them as plain text like everything else.
+
 ## What this cannot protect against
 
 - **A mistake in a story that plain comparison cannot see**, such as a sentence that turns a fact around without changing a name or figure. No second AI reads the stories any more. Look over what goes out, take a wrong story down, and publish a correction.

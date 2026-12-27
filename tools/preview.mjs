@@ -29,12 +29,14 @@ site.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;con
 site.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.matches('.pill')&&!f.q.id)go(f.getAttribute('action')+'?q='+encodeURIComponent(f.q.value))});addEventListener('hashchange',draw);
 ${site}
 function runSearch(FIND,QUERY){${search}}
-const swap=p=>{document.getElementById('css-site').media=p?'not all':'all';document.getElementById('css-panel').media=p?'all':'not all';site.hidden=p;document.getElementById('panel').hidden=!p;document.getElementById('go-site').setAttribute('aria-pressed',!p);document.getElementById('go-panel').setAttribute('aria-pressed',p);document.getElementById('pvt').textContent=p?'Demo. Nothing is saved.':'नमूना ख़बरें। Sample stories only.';document.documentElement.lang=p?'en':'hi';scrollTo(0,0)};
+const swap=p=>{document.getElementById('css-site').media=p?'not all':'all';document.getElementById('css-panel').media=p?'all':'not all';site.hidden=p;document.getElementById('panel').hidden=!p;document.getElementById('go-site').setAttribute('aria-pressed',!p);document.getElementById('go-panel').setAttribute('aria-pressed',p);document.getElementById('pvt').textContent=p?'Demo. Numbers are made up, nothing is saved.':'नमूना ख़बरें। Sample stories only.';document.documentElement.lang=p?'en':'hi';scrollTo(0,0)};
 document.getElementById('go-site').onclick=()=>swap(false);document.getElementById('go-panel').onclick=()=>swap(true);draw();
 }</script>
 <script type="module">
 ${rd('tools/demo-api.js')}
 ${strip(rd('admin/public/story.js'))}
+const seo = (() => {${strip(rd('admin/public/seo.js'))}
+return { ${[...rd('admin/public/seo.js').matchAll(/^export (?:const|function) (\w+)/gm)].map((m) => m[1]).join(', ')} }; })();
 ${strip(rd('admin/public/app.js'))}
 </script></body></html>`);
 console.log(out, (fs.statSync(out).size / 1e6).toFixed(2) + ' MB', Object.keys(pages).length + ' pages');

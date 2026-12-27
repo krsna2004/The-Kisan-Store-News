@@ -37,6 +37,19 @@ It works only while the switch under **AI desk** in the admin panel is on, and u
 
 Actions, AI desk, Run workflow: mode **check** shows what would happen to the stories that arrived, **today** shows what the writers would find now. Neither saves anything.
 
+## SEO
+
+The **SEO** tab in the admin panel (editors and owners) checks each live story with plain rules, in `admin/public/seo.js`: complete in both languages, subject early in the headline, summary, headings, picture size, sources, tags, links to related stories, two stories on one subject. It picks at most three jobs, and every change waits for a person to press **Update live story**. The same check is in the editor, under **Google check**. It also looks at the public site the way Google does: robots.txt, both sitemaps and the page of each story.
+
+Google's own numbers are optional and free:
+
+1. In Google Search Console add a property of the type **URL prefix** with `https://news.thekisanstore.in/`, and confirm it with the **HTML tag**. The tag's code goes into `site/build.mjs`.
+2. In Google Cloud make a project, switch on the **Google Search Console API**, and make a service account with no roles. Under Keys, add a key of the type JSON.
+3. In Search Console, Settings, Users and permissions, add the service account's email with the permission **Restricted**.
+4. In Cloudflare add the whole JSON file as a secret named `GOOGLE_KEY`. Never put it in this repository, a chat or a mail.
+
+The panel then reads the numbers when somebody opens the tab. It can only look, and it stores nothing.
+
 ## Backups
 
 The free database keeps none. In the panel, Safety, **Download a backup** each week and keep the file private. To restore into a new Supabase project: run the files in `supabase/migrations` in order, then `node tools/restore.mjs <backup file>` and follow what it prints. Published stories are also copied weekly to the `published-copy` branch.

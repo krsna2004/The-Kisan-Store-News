@@ -2,7 +2,7 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import cr
 import { toHtml, heads, parse, safeUrl, esc, words } from '../../admin/public/story.js';
 import { checkJpeg } from '../../admin/src/jpeg.js';
 
-const ALLOWED = /^(?:[^<>]|<\/?(?:p|h2|h3|strong|em|ul|ol|li|blockquote|section|div|table|thead|tbody|tr|td|th)>|<h2 id="p\d+">|<section class="key">|<div class="table" tabindex="0">|<th scope="(?:col|row)">|<br>|<hr>|<a href="https?:\/\/[^"<>\s]*" rel="nofollow noopener noreferrer">|<\/a>)*$/;
+const ALLOWED = /^(?:[^<>]|<\/?(?:p|h2|h3|strong|em|ul|ol|li|blockquote|section|div|table|thead|tbody|tr|td|th)>|<h2 id="p\d+">|<section class="key">|<div class="table" tabindex="0">|<th scope="(?:col|row)">|<br>|<hr>|<a href="https:\/\/news\.thekisanstore\.in\/[^"<>\s]*">|<a href="https?:\/\/[^"<>\s]*" rel="nofollow noopener noreferrer">|<\/a>)*$/;
 test('story text cannot produce unexpected HTML', () => {
   const nasty = ['<script>alert(1)</script>', '<img src=x onerror=alert(1)>', '[x](javascript:alert(1))', '[x](https://a.b/"onmouseover="x)', '[<b>](https://a.b)', '![x](javascript:1)', '![" onerror=x](media:00000000-0000-4000-8000-000000000000)',
     '[x](data:text/html,<script>)', '[x]( https://a.b)', '**<svg/onload=1>**', '&lt;script&gt;', "[x](https://user:pw@bank.example)", '[x](HTTPS://a.b/\u202e)', '## <iframe>', '> <b>', '- <i>', '[a](https://a.b/`x`)'];
