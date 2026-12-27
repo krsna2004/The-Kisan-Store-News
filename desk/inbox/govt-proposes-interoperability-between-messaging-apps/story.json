@@ -1,0 +1,102 @@
+{
+  "section": "business",
+  "sources": [
+    "https://www.newindianexpress.com/business/2026/Dec/27/govt-proposes-interoperability-between-instant-messaging-apps",
+    "https://www.livemint.com/technology/govt-wants-users-to-message-across-apps-like-whatsapp-and-zohos-arattai-what-it-minister-ashwini-vaishnaw-has-proposed-11798219358043.html"
+  ],
+  "tags": [
+    "WhatsApp",
+    "Zoho",
+    "Arattai",
+    "Messaging",
+    "व्हाट्सएप",
+    "अरट्टई",
+    "मैसेजिंग"
+  ],
+  "picture": "Two modern smartphones linked by glowing emerald and blue glass chat bubbles bridging between them.",
+  "picture_hi": "चमकते हरे और नीले कांच के चैट बबल्स के जरिए आपस में जुड़े दो आधुनिक स्मार्टफोन।",
+  "en": {
+    "title": "Government proposes interoperability between WhatsApp and Indian apps like Arattai",
+    "summary": "A draft online safety paper proposes cross-app messaging, telecom-style portability, and user verification across instant messaging services.",
+    "key": [
+      "IT Minister Ashwini Vaishnaw proposed mandatory interoperability between WhatsApp and Indian-developed messaging apps.",
+      "Online communication service providers would let users message contacts on other platforms wherever technically feasible.",
+      "The consultation paper also proposes telecom-style portability so users can switch messaging apps more easily.",
+      "Platforms would verify users and remove fake accounts to tackle spam, digital fraud, and digital arrest scams."
+    ],
+    "intro": "The government has proposed making instant messaging platforms such as **WhatsApp** interoperable with rival services, including Indian-developed apps like **Zoho's Arattai**. Electronics and IT Minister **Ashwini Vaishnaw** outlined the idea while presenting a consultation paper on online safety for citizens on **December 24**.",
+    "parts": [
+      {
+        "heading": "Cross-app messaging for Indian platforms",
+        "text": [
+          "Under the draft framework, **online communication service providers (OCSPs)** should enable users to message people on other platforms wherever technically feasible. Recipients should also see a notice when a message arrives from another app, along with that app's name where possible.",
+          "Vaishnaw said users should be able to send messages from WhatsApp to a service like Zoho, calling for mandatory interoperability with Indian-made platforms. **WhatsApp** has over **500 million** users in India, while Zoho's **Arattai**, rolled out from Chennai in **2021**, has surpassed **one crore** Google Play downloads."
+        ]
+      },
+      {
+        "heading": "Portability on telecom lines",
+        "text": [
+          "At present, people on one messaging app cannot directly reach users on another service without holding an account on the same platform. The consultation paper proposes **messaging app portability**, modelled on **mobile number portability** in telecom.",
+          "Portability aims to let users keep their identity, contacts, and communication access when moving between apps without being locked into a single service."
+        ]
+      },
+      {
+        "heading": "Verification and anti-fraud measures",
+        "text": [
+          "The draft paper also seeks tighter identity safeguards because perpetrators often conceal their identities during spam, digital fraud, and **digital arrest scams**. Vaishnaw added that platform obligations would vary depending on the nature of each service's operations."
+        ],
+        "list": [
+          "**User verification**: OCSPs would verify users before granting service access and remove fake accounts.",
+          "**Voluntary checks**: Social media platforms should provide voluntary verification for users who wish to establish their identity.",
+          "**Law enforcement**: Online service providers must cooperate with law enforcement agencies to protect citizens."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "Details still to be spelled out",
+      "text": "The consultation paper does not yet explain how portability would work in practice, including whether users switching apps could retain their chat history, contacts, or existing account details."
+    }
+  },
+  "hi": {
+    "title": "सरकार ने व्हाट्सएप और अरट्टई जैसे मैसेजिंग ऐप्स में इंटरऑपरेबिलिटी का प्रस्ताव रखा",
+    "summary": "ऑनलाइन सुरक्षा पर जारी परामर्श पत्र में क्रॉस-ऐप मैसेजिंग, टेलीकॉम जैसी पोर्टेबिलिटी और यूजर वेरिफिकेशन का प्रस्ताव दिया गया है।",
+    "key": [
+      "आईटी मंत्री अश्विनी वैष्णव ने व्हाट्सएप और भारतीय मैसेजिंग ऐप्स के बीच अनिवार्य इंटरऑपरेबिलिटी की वकालत की।",
+      "तकनीकी रूप से संभव होने पर यूजर एक ऐप से दूसरे प्लेटफॉर्म के यूजर को संदेश भेज सकेंगे।",
+      "टेलीकॉम के मोबाइल नंबर पोर्टेबिलिटी की तर्ज पर मैसेजिंग ऐप पोर्टेबिलिटी का भी प्रस्ताव है।",
+      "स्पैम, डिजिटल धोखाधड़ी और डिजिटल अरेस्ट घोटालों को रोकने के लिए यूजर वेरिफिकेशन और फर्जी खाते हटाने का सुझाव है।"
+    ],
+    "intro": "सरकार ने **व्हाट्सएप** जैसे इंस्टेंट मैसेजिंग ऐप्स को अन्य प्लेटफॉर्म के साथ इंटरऑपरेबल बनाने का प्रस्ताव रखा है, जिसमें **जोहो के अरट्टई** जैसे भारतीय ऐप भी शामिल हैं। इलेक्ट्रॉनिक्स और आईटी मंत्री **अश्विनी वैष्णव** ने **24 दिसंबर** को नागरिकों की ऑनलाइन सुरक्षा पर परामर्श पत्र पेश करते हुए यह बात कही।",
+    "parts": [
+      {
+        "heading": "भारतीय ऐप्स के साथ क्रॉस-ऐप मैसेजिंग",
+        "text": [
+          "परामर्श पत्र के अनुसार, **ऑनलाइन कम्युनिकेशन सर्विस प्रोवाइडर्स (OCSPs)** को तकनीकी रूप से संभव होने पर दूसरे प्लेटफॉर्म के यूजर्स को संदेश भेजने की सुविधा देनी चाहिए। संदेश पाने वाले यूजर को यह जानकारी भी मिलनी चाहिए कि संदेश किसी अन्य ऐप से आया है और संभव हो तो उस ऐप का नाम भी दिखे।",
+          "वैष्णव ने कहा कि व्हाट्सएप से जोहो जैसे प्लेटफॉर्म पर संदेश भेजने की सुविधा होनी चाहिए और भारत में बने ऐप्स के साथ इंटरऑपरेबिलिटी अनिवार्य होनी चाहिए। भारत में **व्हाट्सएप** के **500 मिलियन** से अधिक यूजर हैं, जबकि चेन्नई स्थित जोहो ने **2021** में **अरट्टई** लॉन्च किया था, जिसने गूगल प्ले पर **1 करोड़** डाउनलोड का आंकड़ा पार कर लिया है।"
+        ]
+      },
+      {
+        "heading": "टेलीकॉम की तर्ज पर पोर्टेबिलिटी",
+        "text": [
+          "फिलहाल किसी एक मैसेजिंग ऐप का यूजर दूसरे प्लेटफॉर्म के व्यक्ति से सीधे संवाद नहीं कर सकता, जब तक दोनों एक ही सेवा पर न हों। परामर्श पत्र में टेलीकॉम क्षेत्र की **मोबाइल नंबर पोर्टेबिलिटी** की तर्ज पर **मैसेजिंग ऐप पोर्टेबिलिटी** शुरू करने का प्रस्ताव है।",
+          "इसका मकसद यह है कि यूजर एक प्लेटफॉर्म से दूसरे पर जाते समय अपनी पहचान, कॉन्टैक्ट्स और संवाद की निरंतरता बनाए रख सकें और किसी एक ऐप में बंधकर न रहें।"
+        ]
+      },
+      {
+        "heading": "वेरिफिकेशन और धोखाधड़ी पर लगाम",
+        "text": [
+          "मसौदे में पहचान सत्यापन पर भी जोर दिया गया है, क्योंकि स्पैम, डिजिटल धोखाधड़ी और **डिजिटल अरेस्ट** जैसे घोटालों में अपराधी अक्सर अपनी पहचान छिपाते हैं। वैष्णव ने कहा कि हर प्लेटफॉर्म की जिम्मेदारियां उसके कामकाज के स्वरूप के अनुसार अलग होंगी।"
+        ],
+        "list": [
+          "**यूजर वेरिफिकेशन**: सेवा का उपयोग करने से पहले OCSPs यूजर्स का सत्यापन करें और फर्जी खाते हटाएं।",
+          "**स्वैच्छिक सत्यापन**: सोशल मीडिया प्लेटफॉर्म उन यूजर्स के लिए स्वैच्छिक वेरिफिकेशन की सुविधा दें जो अपनी पहचान प्रमाणित करना चाहते हैं।",
+          "**कानूनी सहयोग**: नागरिकों की सुरक्षा के लिए ऑनलाइन सेवा प्रदाताओं को कानून प्रवर्तन एजेंसियों के साथ सहयोग करना होगा।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे क्या स्पष्ट होना बाकी है",
+      "text": "परामर्श पत्र में अभी यह स्पष्ट नहीं किया गया है कि पोर्टेबिलिटी तकनीकी रूप से कैसे काम करेगी और ऐप बदलने पर यूजर्स अपनी चैट हिस्ट्री, कॉन्टैक्ट्स या पुराने खाते का विवरण बचा पाएंगे या नहीं।"
+    }
+  }
+}
