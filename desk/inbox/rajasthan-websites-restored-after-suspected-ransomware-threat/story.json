@@ -1,0 +1,132 @@
+{
+  "section": "india",
+  "sources": [
+    "https://www.thehindu.com/news/national/rajasthan/several-rajasthan-govt-websites-remain-inaccessible-amid-suspected-ransomware-threat/article71858535.ece",
+    "https://www.hindustantimes.com/india-news/rajasthan-govts-digital-services-returning-to-normal-officials-on-websites-shutdown-amid-cyber-threat-101798300810620.html"
+  ],
+  "tags": [
+    "Rajasthan",
+    "Cybersecurity",
+    "Ransomware",
+    "Digital Services",
+    "Cooperative Banks"
+  ],
+  "picture": "A dark glass server rack in a quiet data centre shielded by a glowing translucent geometric barrier beside a brass padlock and glowing fibre-optic lines.",
+  "picture_hi": "शांत डेटा सेंटर में चमकती पारदर्शी ज्यामितीय ढाल से सुरक्षित एक गहरे रंग का सर्वर रैक, जिसके पास पीतल का ताला और चमकती फाइबर-ऑप्टिक लाइनें हैं।",
+  "en": {
+    "title": "Rajasthan restores key digital services in phases after suspected ransomware threat",
+    "summary": "Officials said over 60 per cent of affected Rajasthan digital services resumed by Saturday evening after Thursday's suspected ransomware attempt prompted a precautionary shutdown.",
+    "key": [
+      "More than 60 per cent of halted services were back online by Saturday evening, officials said.",
+      "Over 300 portals at the Bhamashah State Data Centre started operating again.",
+      "Online property registration delays caused an estimated ₹150-crore revenue loss, The Hindu reported.",
+      "Ministers said no data was stolen, while Congress alleged a nearly 44 per cent cybersecurity budget cut."
+    ],
+    "intro": "Rajasthan moved to reopen official portals in phases after a suspected ransomware attempt on **Thursday** led cyber teams to switch systems off as a precaution. By **Saturday, December 26, 2026**, evening, more than **60 per cent** of halted digital services were back, officials said.",
+    "parts": [
+      {
+        "heading": "Services back online",
+        "text": [
+          "The **Department of Information Technology and Communication** prioritised citizen platforms while reopening applications at the **Bhamashah State Data Centre**. Officials also noted ongoing attacks globally against **Microsoft-based** systems. Over **300** portals had resumed by Saturday evening, The Hindu reported."
+        ],
+        "list": [
+          "**Citizen portals**: e-Mitra, Jan Aadhaar, Raj Sampark, RajSSO and RajKaj resumed.",
+          "**Health and ration**: e-PDS, RGHS, IHMS, CM Jansunwai and Online Booking Management System reopened.",
+          "**Earlier outages**: Chief Minister’s Office, Finance, Personnel, Information and Public Relations, State Assembly, State Election Commission and several district sites were down."
+        ]
+      },
+      {
+        "heading": "Disruptions and Saturday usage",
+        "text": [
+          "Suspending the **Financial Inclusion Gateway** cut online banking across **29** District Central Cooperative Banks and the Apex Bank. Because farmers could not run biometric checks, crop loan payouts and repayments stopped, hitting almost **10,000** cooperative societies and lakhs of farmers.",
+          "Paused online property registrations led to an estimated **₹150-crore** revenue loss, The Hindu reported. Once citizen and hospital platforms reopened on Saturday, user activity picked up across the state."
+        ],
+        "table": {
+          "head": [
+            "Platform metric on Saturday",
+            "Figure"
+          ],
+          "rows": [
+            [
+              "Hospital OPD patients via IHMS",
+              "More than 4.76 lakh"
+            ],
+            [
+              "Transactions on e-Mitra",
+              "Around 78,000"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Data safety and political row",
+        "text": [
+          "Parliamentary Affairs Minister **Jogaram Patel** said no government records had been stolen. Even so, Rajasthan Congress chief **Govind Singh Dotasra** attacked the BJP government, alleging a nearly **44 per cent** cybersecurity budget cut had weakened public digital infrastructure.",
+          "Minister **Jawahar Singh Bedham** dismissed that allegation, asserting the state contained a major cyberattack and kept data safe. He accused Congress of raising baseless charges to mislead citizens."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What happens next",
+      "text": "Technical teams continue bringing remaining portals online under set security protocols. **National Informatics Centre** specialists review and update each application before launch, while the department shares system logs with **CERT-In** for technical checks and added safeguards."
+    }
+  },
+  "hi": {
+    "title": "संदिग्ध रैंसमवेयर खतरे के बाद राजस्थान में डिजिटल सेवाएं चरणबद्ध ढंग से बहाल",
+    "summary": "अधिकारियों ने बताया कि गुरुवार को संदिग्ध रैंसमवेयर कोशिश के बाद एहतियातन बंद की गईं 60 प्रतिशत से अधिक डिजिटल सेवाएं शनिवार शाम तक दोबारा शुरू हो गईं।",
+    "key": [
+      "अधिकारियों के अनुसार 60 प्रतिशत से अधिक बंद डिजिटल सेवाएं शनिवार शाम तक चालू हो गईं।",
+      "भामाशाह स्टेट डेटा सेंटर पर मौजूद 300 से अधिक पोर्टल दोबारा काम करने लगे।",
+      "द हिंदू के मुताबिक ऑनलाइन संपत्ति पंजीकरण रुकने से करीब ₹150 करोड़ का अनुमानित राजस्व नुकसान हुआ।",
+      "मंत्रियों ने डेटा सुरक्षित बताया, जबकि कांग्रेस ने साइबर सुरक्षा बजट में लगभग 44 प्रतिशत कटौती का आरोप लगाया।"
+    ],
+    "intro": "**गुरुवार** को संदिग्ध रैंसमवेयर हमले की कोशिश पकड़ में आने के बाद साइबर सुरक्षा टीम ने एहतियातन कई सरकारी पोर्टल बंद कर दिए थे। इसके बाद राजस्थान ने सेवाओं को चरणों में खोलना शुरू किया और अधिकारियों के मुताबिक **शनिवार, 26 दिसंबर 2026** की शाम तक **60 प्रतिशत** से अधिक डिजिटल सेवाएं फिर से चालू हो गईं।",
+    "parts": [
+      {
+        "heading": "कौन सी सेवाएं दोबारा खुलीं",
+        "text": [
+          "**सूचना प्रौद्योगिकी एवं संचार विभाग** ने **भामाशाह स्टेट डेटा सेंटर** से जुड़े एप्लिकेशन खोलते समय आम नागरिकों से जुड़े मंचों को पहले प्राथमिकता दी। अधिकारियों ने दुनिया भर में **माइक्रोसॉफ्ट** आधारित प्रणालियों पर हो रहे साइबर हमलों का भी जिक्र किया। द हिंदू के अनुसार शनिवार शाम तक **300** से अधिक वेबसाइट और एप्लिकेशन फिर से चलने लगे।"
+        ],
+        "list": [
+          "**नागरिक पोर्टल**: ई-मित्र, जन आधार, राज संपर्क, राजएसएसओ और राजकाज पर काम शुरू हुआ।",
+          "**स्वास्थ्य और राशन**: ई-पीडीएस, राजस्थान सरकार स्वास्थ्य योजना, एकीकृत स्वास्थ्य प्रबंधन प्रणाली, सीएम जनसुनवाई और ऑनलाइन बुकिंग मैनेजमेंट सिस्टम फिर खुल गए।",
+          "**पहले बंद रहे मंच**: मुख्यमंत्री कार्यालय, वित्त, कार्मिक, सूचना एवं जनसंपर्क विभाग, विधानसभा, राज्य निर्वाचन आयोग और कई जिलों की वेबसाइटें बाधित रहीं।"
+        ]
+      },
+      {
+        "heading": "नुकसान और शनिवार का इस्तेमाल",
+        "text": [
+          "**वित्तीय समावेशन गेटवे** बंद होने से **29** जिला केंद्रीय सहकारी बैंकों और शीर्ष बैंक की ऑनलाइन बैंकिंग रुक गई। किसानों का बायोमेट्रिक सत्यापन न होने से फसली ऋण वितरण और वसूली ठप पड़ी, जिसका असर करीब **10,000** सहकारी समितियों और लाखों किसानों पर हुआ।",
+          "द हिंदू की रिपोर्ट के अनुसार ऑनलाइन संपत्ति पंजीकरण रुकने से राज्य को अनुमानित **₹150 करोड़** के राजस्व का नुकसान हुआ। शनिवार को सेवाएं खुलते ही अस्पतालों और ई-मित्र केंद्रों पर कामकाज लौट आया।"
+        ],
+        "table": {
+          "head": [
+            "शनिवार का प्लेटफॉर्म आंकड़ा",
+            "संख्या"
+          ],
+          "rows": [
+            [
+              "एकीकृत स्वास्थ्य प्रणाली से बाह्य रोगी",
+              "4.76 लाख से अधिक"
+            ],
+            [
+              "ई-मित्र पर लेनदेन",
+              "लगभग 78,000"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "डेटा सुरक्षा और सियासी टकराव",
+        "text": [
+          "संसदीय कार्य मंत्री **जोगाराम पटेल** ने कहा कि कोई भी सरकारी डेटा चोरी नहीं हुआ है। दूसरी ओर प्रदेश कांग्रेस अध्यक्ष **गोविंद सिंह डोटासरा** ने भाजपा सरकार पर निशाना साधा और आरोप लगाया कि साइबर सुरक्षा बजट में करीब **44 प्रतिशत** की कटौती से राज्य का डिजिटल ढांचा कमजोर पड़ा।",
+          "मंत्री **जवाहर सिंह बेढम** ने इन आरोपों को खारिज करते हुए दावा किया कि सरकार ने बड़ा साइबर हमला रोककर डेटा को पूरी तरह सुरक्षित रखा। उन्होंने कांग्रेस पर निराधार बातें फैलाकर जनता को गुमराह करने का आरोप लगाया।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे क्या होगा",
+      "text": "तकनीकी टीमें तय सुरक्षा नियमों के साथ बाकी बचे पोर्टलों को बहाल करने में जुटी हैं। **राष्ट्रीय सूचना विज्ञान केंद्र** के विशेषज्ञ ऑनलाइन लाने से पहले हर एप्लिकेशन की जांच और अपडेट कर रहे हैं, जबकि विभाग सिस्टम लॉग **भारतीय कंप्यूटर आपातकालीन प्रतिक्रिया दल** को तकनीकी विश्लेषण के लिए भेज रहा है।"
+    }
+  }
+}
