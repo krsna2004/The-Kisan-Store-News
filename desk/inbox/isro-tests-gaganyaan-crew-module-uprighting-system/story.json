@@ -1,0 +1,102 @@
+{
+  "section": "india",
+  "sources": [
+    "https://www.isro.gov.in/functional_validation_of_Crew_Module_Uprighting_System_for_GaganyaanG1_Mission.html"
+  ],
+  "tags": [
+    "ISRO",
+    "Gaganyaan",
+    "Space",
+    "इसरो",
+    "गगनयान",
+    "अंतरिक्ष"
+  ],
+  "picture": "A realistic 3D render of a metallic spacecraft crew capsule fitted with inflated orange flotation bags and high-pressure gas cylinders on a dark laboratory test rig.",
+  "picture_hi": "एक गहरे रंग के प्रयोगशाला परीक्षण मंच पर फूले हुए नारंगी फ्लोटेशन बैग और हाई-प्रेशर गैस सिलेंडर के साथ धातु के अंतरिक्ष यान क्रू कैप्सूल का यथार्थवादी 3D चित्रण।",
+  "en": {
+    "title": "ISRO completes primary float pneumatic test for Gaganyaan crew module system",
+    "summary": "ISRO validated two customised pneumatic circuits for the Primary Floats of the Gaganyaan Crew Module Uprighting System on 24 December 2026 in Thiruvanthapuram.",
+    "key": [
+      "ISRO conducted the Primary Float pneumatic circuit test on 24 December 2026.",
+      "The trial took place at the Liquid Propulsion System Centre in Thiruvanthapuram.",
+      "Gas bottles rated at 220 bar operated together, meeting all design requirements.",
+      "Further trials will test simultaneous operation of primary and secondary floats."
+    ],
+    "intro": "**ISRO**, under the Department of Space, successfully conducted a functional validation test for the **Crew Module Uprighting System (CMUS)** of the Gaganyaan G1 Mission on **24 December 2026**. Engineers carried out the evaluation at the Liquid Propulsion System Centre, ISRO, in Thiruvanthapuram.",
+    "parts": [
+      {
+        "heading": "Validating the primary float circuits",
+        "text": [
+          "This test validated **two customised pneumatic circuits** used for the system's Primary Floats. It came right after the successful functional trial of the secondary float for the CMUS, which ISRO reported on **20 December 2026**.",
+          "ISRO is carrying out a series of these functional validation exercises for the **Gaganyaan Programme**. Through these trials, teams aim to improve overall system performance by fine-tuning various control parameters."
+        ]
+      },
+      {
+        "heading": "Hardware inside the uprighting system",
+        "text": [
+          "To conduct these ground trials, ISRO has built a **Crew Module** test model fitted with CMUS elements. The complete uprighting assembly combines four key hardware components that operate together during activation."
+        ],
+        "list": [
+          "**Primary floats**: Three units driven through customised pneumatic circuits",
+          "**Secondary floats**: Three separate units tested in the earlier December trial",
+          "**Gas bottles**: High-pressure containers operating at 220 bar",
+          "**Control valves**: Components that regulate gas flow across the system"
+        ]
+      },
+      {
+        "heading": "Measuring inflation and pressure",
+        "text": [
+          "During the **24 December 2026** exercise, engineers operated the **220 bar** high-pressure gas bottles linked to each Primary Float at the same time through their respective pneumatic circuits.",
+          "Teams closely measured both the inflation time and the internal pressure inside the floats throughout the test. ISRO reported that the recorded performance met all **design requirements** for the system."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "Upcoming tests for the system",
+      "text": "ISRO plans to conduct further validation tests for the **CMUS** under different operating conditions. Future evaluations will check how the hardware performs when both primary and secondary floats operate at the same time."
+    }
+  },
+  "hi": {
+    "title": "इसरो ने गगनयान क्रू मॉड्यूल सिस्टम के प्राइमरी फ्लोट का सफल परीक्षण किया",
+    "summary": "इसरो ने 24 दिसंबर 2026 को तिरुवनंतपुरम में गगनयान के क्रू मॉड्यूल अपराइटिंग सिस्टम के प्राइमरी फ्लोट के दो कस्टमाइज्ड न्यूमैटिक सर्किट का सफल परीक्षण किया।",
+    "key": [
+      "इसरो ने 24 दिसंबर 2026 को प्राइमरी फ्लोट के न्यूमैटिक सर्किट का परीक्षण किया।",
+      "यह परीक्षण तिरुवनंतपुरम स्थित लिक्विड प्रोपल्शन सिस्टम सेंटर में पूरा हुआ।",
+      "220 बार दबाव वाली गैस बोतलों ने एक साथ काम किया और नतीजे डिजाइन मानकों के अनुरूप रहे।",
+      "आगामी परीक्षणों में प्राइमरी और सेकेंडरी दोनों फ्लोट को एक साथ चलाकर जांचा जाएगा।"
+    ],
+    "intro": "अंतरिक्ष विभाग के तहत **ISRO** ने **24 दिसंबर 2026** को गगनयान जी1 मिशन के **क्रू मॉड्यूल अपराइटिंग सिस्टम (CMUS)** का सफल कार्यात्मक परीक्षण किया। यह परीक्षण तिरुवनंतपुरम स्थित इसरो के लिक्विड प्रोपल्शन सिस्टम सेंटर में किया गया।",
+    "parts": [
+      {
+        "heading": "प्राइमरी फ्लोट सर्किट की जांच",
+        "text": [
+          "इस चरण में सिस्टम के प्राइमरी फ्लोट के लिए बने **दो कस्टमाइज्ड न्यूमैटिक सर्किट** की जांच की गई। इससे पहले CMUS के सेकेंडरी फ्लोट का परीक्षण सफल रहा था, जिसकी जानकारी इसरो ने **20 दिसंबर 2026** को दी थी।",
+          "इसरो **गगनयान कार्यक्रम** के लिए ऐसे कई कार्यात्मक परीक्षण कर रहा है। इनका उद्देश्य विभिन्न कंट्रोल पैरामीटर को सटीक बनाकर सिस्टम के समग्र प्रदर्शन को बेहतर बनाना है।"
+        ]
+      },
+      {
+        "heading": "अपराइटिंग सिस्टम के मुख्य हिस्से",
+        "text": [
+          "जमीनी परीक्षणों के लिए इसरो ने CMUS के उपकरणों के साथ **क्रू मॉड्यूल** का एक टेस्ट मॉडल तैयार किया है। इस पूरे सिस्टम में चार प्रमुख हिस्से शामिल हैं जो एक साथ काम करते हैं।"
+        ],
+        "list": [
+          "**प्राइमरी फ्लोट**: तीन इकाइयां जो कस्टमाइज्ड न्यूमैटिक सर्किट से जुड़ी हैं",
+          "**सेकेंडरी फ्लोट**: तीन अलग इकाइयां जिनका परीक्षण पहले किया जा चुका है",
+          "**गैस बोतलें**: 220 बार क्षमता वाली हाई-प्रेशर गैस बोतलें",
+          "**कंट्रोल वाल्व**: सिस्टम में गैस के प्रवाह को नियंत्रित करने वाले उपकरण"
+        ]
+      },
+      {
+        "heading": "फूलने के समय और दबाव की माप",
+        "text": [
+          "**24 दिसंबर 2026** के परीक्षण में प्रत्येक प्राइमरी फ्लोट से जुड़ी **220 बार** दबाव वाली गैस बोतलों को उनके संबंधित न्यूमैटिक सर्किट के जरिए एक साथ चालू किया गया।",
+          "इस दौरान वैज्ञानिकों ने फ्लोट के फूलने में लगने वाले समय और उनके अंदर के दबाव को मापा। इसरो के अनुसार परीक्षण का प्रदर्शन तय **डिजाइन मानकों** पर खरा उतरा।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे के परीक्षणों की योजना",
+      "text": "इसरो ने विभिन्न परिचालन परिस्थितियों में **CMUS** के कामकाज को परखने के लिए आगे और परीक्षणों की योजना बनाई है। इनमें प्राइमरी और सेकेंडरी दोनों फ्लोट को एक साथ चलाकर उनकी क्षमता जांची जाएगी।"
+    }
+  }
+}
