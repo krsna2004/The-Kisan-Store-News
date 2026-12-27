@@ -37,7 +37,7 @@ jobs:
       - if: inputs.mode != 'today'
         run: command -v convert || sudo apt-get install -y -qq --no-install-recommends imagemagick || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends imagemagick)
       - if: inputs.mode == 'today'
-        run: node desk/tool.mjs today | tail -12; for d in desk/inbox/trial-*; do echo "TRIAL $(basename $d)"; node desk/tool.mjs send $(basename $d) || true; done
+        run: node desk/tool.mjs today && wc -c desk/today/*.md && grep -h '^sources' desk/today/*.md
       - if: inputs.mode == 'covers'
         env:
           COUNT: ${{ inputs.count }}

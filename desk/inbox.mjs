@@ -5,7 +5,7 @@
 // A story that fails goes to the drafts with a note.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 import { OFFICIAL, NEVER, TRUSTED } from './sources.mjs';
-import { problems, headline, keys, alike } from './checks.mjs';
+import { problems, headline, numbers, keys, alike } from './checks.mjs';
 import { log, note, rpc, get, may, strip, article, one, compose, jpegs, draw, upload, unreachable } from './run.mjs';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+){2,11}$/, BRANCH = /^bot\/news-[a-z0-9-]{3,90}$/, MAX_JSON = 60_000, MAX_COVER = 9_000_000, FRESH = 40 * 36e5;
@@ -64,6 +64,8 @@ export async function inspect(s, open = pages) {
   if (src.every((x) => x.at && Date.now() - x.at > 4 * 864e5)) bad.push('All the sources are more than four days old');
   const story = compose({ ...s.en, slug: s.slug, tags: s.tags }, s.hi, s.section, src);
   for (const l of ['en', 'hi']) if (/https?:|www\.|<[a-z/!]/i.test(story['body_' + l] + story['title_' + l] + story['summary_' + l])) bad.push(`${l}: no web addresses or code in the text`);
+  // The two languages are written from the same brief, so a table that differs between them holds a slip in one of them.
+  s.en.parts.forEach((p, i) => { const q = s.hi.parts[i]; (p.table?.rows || []).forEach((r, j) => { const a = numbers(r.slice(1).join(' ')), b = numbers((q.table?.rows?.[j] || []).slice(1).join(' ')); if (q.table && [...a].join() !== [...b].join()) bad.push(`Table “${one(p.heading)}”, row ${j + 1}: English says ${[...a].join(', ') || 'no figure'} and Hindi says ${[...b].join(', ') || 'no figure'}`); }); });
   bad.push(...problems(story, src), ...headline(story, src));
   return { bad, src, why, story };
 }

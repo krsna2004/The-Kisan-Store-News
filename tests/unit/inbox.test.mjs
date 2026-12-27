@@ -36,6 +36,7 @@ test('the headline is held to more than the text', async () => {
   const plan = { 0: { title: 'Railway proposes new lifts' }, 1: { title: 'Railway plans 6 lifts at station' } }; x = await run((s) => { s.en.title = 'Railway station gets 6 new lifts on all its platforms'; s.en.summary = 'The ₹18 crore project took 14 months and helps older passengers with heavy bags.'; }, plan); assert.ok(x.bad.some((b) => /plan or a claim/.test(b)), x.bad.join());
   x = await run((s) => { s.en.title = 'Railway plans 6 new lifts to link all its platforms'; }, plan); assert.deepEqual(x.bad, []);
 });
+test('a table that differs between the languages is caught', async () => { const x = await run((s) => { s.en.parts[1].table.rows[1][1] = '12 months'; }); assert.ok(x.bad.some((b) => /row 2: English says 12 and Hindi says 14/.test(b)), x.bad.join()); });
 test('only trusted publishers count, and only the real ones', async () => {
   for (const u of ['https://www.thehindu.com/x', 'https://sports.ndtv.com/x', 'https://www.pib.gov.in/x', 'https://newsable.asianetnews.com/x']) assert.ok(trusted(u), u); for (const u of ['https://notthehindu.com/x', 'https://thehindu.com.evil.example/x', 'https://blog.example/x']) assert.ok(!trusted(u), u);
   const r = await pages(['https://blog.example/x']); assert.deepEqual(r.src, []); assert.match(r.why[0], /not on the list/);
