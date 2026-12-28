@@ -4,11 +4,11 @@ A Hindi and English news site at news.thekisanstore.in, with its own newsroom. I
 
 | Part | Where it runs | What it does |
 | --- | --- | --- |
-| Public site | GitHub Pages | Plain files built from published stories. No login, no database, no cookies. |
+| Public site | GitHub Pages | Plain files built from published stories. No login, no cookies; daily visit totals are counted without names. |
 | Newsroom backend and admin panel | A Cloudflare Worker, `kisan-store-news-admin` | Sign-in, writing, review, scheduling, publishing, pictures, staff, backups. |
 | Database, accounts, pictures | A Supabase project of its own, `kisan store news` | Holds everything and enforces who may do what. |
 
-The front page has moving top stories, a numbered trending list, a feed that puts a reader’s own topics first, and weather for 32 cities. Editors choose the top and trending stories in the panel under **Front page**. Left empty, breaking and newest stories fill those places.
+The front page has moving top stories, a numbered trending list, the latest stories, and weather for 32 cities. **For you** (`/for-you/`) orders stories on the reader’s own device, only after they turn it on; the sections they choose move up. The **Readers** tab in the panel shows daily totals and compares readers with For you on against a 1 in 10 test group. The privacy page in `site/build.mjs` says what is kept: change it together with any change to that. Editors choose the top and trending stories in the panel under **Front page**. Left empty, breaking and newest stories fill those places.
 
 A story goes: draft, review, then published or scheduled. Every 15 minutes GitHub asks the newsroom whether anything changed and rebuilds the site if so. GitHub can run that late, so allow about half an hour.
 

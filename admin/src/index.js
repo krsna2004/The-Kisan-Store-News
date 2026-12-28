@@ -6,9 +6,12 @@ import { checkJpeg } from './jpeg.js';
 import { isOurWorkflow } from './oidc.js';
 import { think, paint, CALLS_A_DAY } from './desk.js';
 import * as seo from './seo.js';
-export { Guard };
+import { Counts } from './counts.js';
+import { parseHit } from './hit.js';
+export { Guard, Counts };
 
 const REPO = 'krsna2004/The-Kisan-Store-News';
+const SITE = 'https://news.thekisanstore.in';
 const COOKIE = '__Host-nr', DEVICE = '__Host-nrd';
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
 
@@ -277,6 +280,13 @@ async function api(req, env, ctx, url) {
     throw new Refuse(404, 'Not found');
   }
 
+  if (path === '/readers' && !write) {
+    const w = await rpc(env, 'whoami', {}, s.access);
+    if (!w.ok) throw dbError(w);
+    if (!['editor', 'owner'].includes(w.data.role)) throw new Refuse(403, 'Only editors can open this');
+    return json({ rows: await counts(env).report() });
+  }
+
   if (path === '/security' && !write) {
     const w = await rpc(env, 'staff_list', {}, s.access);   // the database decides who is an owner
     if (!w.ok) throw dbError(w);
@@ -299,6 +309,17 @@ async function startSession(env, guard, t, email, net, agent, oldSid) {
 function picture(r, cache) {
   if (!r.ok) throw new Refuse(404, 'Not found');
   return new Response(r.body, { headers: { ...HEADERS, 'content-type': 'image/jpeg', 'cache-control': cache } });
+}
+
+const counts = (env) => env.COUNTS.get(env.COUNTS.idFromName('main'), { locationHint: 'apac' });
+// The public site's counter. It answers the same whatever happens, and only ever adds 1 to a few fixed totals.
+// The caller's network is used to stop floods and is not stored.
+async function count(req, env) {
+  const done = new Response(null, { status: 204, headers: { ...HEADERS, 'cross-origin-resource-policy': 'cross-origin' } });
+  if (req.method !== 'POST' || req.headers.get('origin') !== SITE || /bot\b|crawl|spider|headless/i.test(req.headers.get('user-agent') || '') || req.headers.get('sec-gpc') === '1' || req.headers.get('dnt') === '1') return done;
+  if (await tooMany(env.API_LIMIT, 'count|' + network(req))) return done;
+  try { const hit = parseHit(new TextDecoder().decode(await readBytes(req, 100))); if (hit) await counts(env).add(hit); } catch (e) { console.error('count', String(e?.message).slice(0, 100)); }
+  return done;
 }
 
 // What the public site is built from: only stories that are already live, and only for our own site builder.
@@ -355,6 +376,7 @@ export default {
     const url = new URL(req.url);
     try {
       if (!env.SUPABASE_URL || !env.SUPABASE_KEY) throw new Refuse(503, 'Setup is not finished: SUPABASE_URL and SUPABASE_KEY are missing in Cloudflare');
+      if (url.pathname === '/count') return await count(req, env);
       if (url.pathname.startsWith('/api/')) return await api(req, env, ctx, url);
       if (url.pathname.startsWith('/export/')) return await exported(req, env, url);
       if (url.pathname.startsWith('/desk/')) return await desk(req, env, url);

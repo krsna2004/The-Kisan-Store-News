@@ -4,7 +4,7 @@ This repository is public. Nothing secret belongs in it, and the design assumes 
 
 ## How it is protected
 
-- **Readers never touch the database.** The public site is plain files with a strict content policy and two small scripts, for the moving parts and for search. Weather is fetched by the site builder, so readers’ phones contact no other company.
+- **Readers never touch the database.** The public site is plain files with a strict content policy and two small scripts, for the moving parts and for search. Weather is fetched by the site builder. The one thing a reader’s browser sends is a nameless count to our own backend.
 - **Two steps to sign in.** A password of 12 or more characters, checked against known leaks, and a code from an authenticator app. The database itself refuses anyone without the second step.
 - **No sign-up.** A trigger on the accounts table rejects every new account without an unused invite for that exact email. This does not depend on a dashboard setting.
 - **Permissions live in the database.** No web role can read or write any table. The only way in is a short list of functions, and each one checks the session, the second step, the staff record and the role.
@@ -22,6 +22,12 @@ This repository is public. Nothing secret belongs in it, and the design assumes 
 - With the key, the desk can add its own stories and pictures: the daily number set in the panel (at most 6), plus at most 20 stories the owner asked for by hand in 22 hours. It cannot read or change other people's drafts, staff, settings or live stories.
 - Stories from Google Antigravity arrive on `bot/news-*` branches (`bot/extra-*` and `bot/draft-*` for the owner's own) of this repository, so only an account that can push here can send one. The branch is read as plain data with size limits and is never checked out or run. Antigravity holds no key to the newsroom, the database or the panel.
 - Web pages it reads are treated as material. Nothing from them reaches the site except as escaped text, and links come from the code, not from a model.
+
+### Readers: For you and the counter
+
+- What a reader reads or chooses stays in their browser (`site/rank.js`). No account, ID or cookie.
+- `POST /count` is open to anyone, so it can only add 1 to a few fixed totals (`admin/src/hit.js`). It stores no name, ID or address. Cloudflare’s per-request log, which would hold the address, is off for the whole backend (`observability.logs.invocation_logs`).
+- Someone determined can inflate the counts, and a flood uses up the same daily allowance as the panel. Treat the numbers as estimates. `"count": false` in `site/config.json` switches counting off.
 
 ### The SEO tab
 

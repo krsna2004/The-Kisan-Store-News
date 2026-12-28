@@ -99,8 +99,8 @@ export async function start() {
 
 // ---------------------------------------------------------------- frame
 function frame(tab, ...body) {
-  const tabs = [['stories', 'Stories'], ['pictures', 'Pictures'], ...(me.role !== 'writer' ? [['front', 'Front page'], ['seo', 'SEO']] : []), ...(me.role === 'owner' ? [['desk', 'AI desk'], ['site', 'Site'], ['people', 'People'], ['safety', 'Safety']] : []), ['account', 'My account']];
-  const go = { stories: () => storiesScreen(), pictures: picturesScreen, front: frontScreen, seo: seoScreen, desk: deskScreen, site: siteScreen, people: peopleScreen, safety: safetyScreen, account: accountScreen };
+  const tabs = [['stories', 'Stories'], ['pictures', 'Pictures'], ...(me.role !== 'writer' ? [['front', 'Front page'], ['seo', 'SEO'], ['readers', 'Readers']] : []), ...(me.role === 'owner' ? [['desk', 'AI desk'], ['site', 'Site'], ['people', 'People'], ['safety', 'Safety']] : []), ['account', 'My account']];
+  const go = { stories: () => storiesScreen(), pictures: picturesScreen, front: frontScreen, seo: seoScreen, readers: readersScreen, desk: deskScreen, site: siteScreen, people: peopleScreen, safety: safetyScreen, account: accountScreen };
   show(h('header', { class: 'top' }, h('div', { class: 'in' }, h('strong', {}, 'TKS News'), h('button', { class: 'btn small', onclick: () => leaving(async () => { await request('POST', '/logout').catch(() => {}); me = null; start(); }) }, 'Sign out'))),
     h('nav', { class: 'main', 'aria-label': 'Newsroom' }, h('div', { class: 'in' }, tabs.map(([k, t]) => h('button', { 'aria-current': k === tab ? 'page' : null, onclick: () => leaving(go[k]) }, t)))),
     h('main', { class: 'stack' }, body)); app.querySelector('nav [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' }); window.scrollTo(0, 0);
@@ -260,6 +260,22 @@ const frontScreen = guarded(async () => {
     q.oninput = draw; draw(); return h('div', { class: 'in' }, h('div', { class: 'row between' }, h('h2', {}, 'Add a live story'), h('button', { class: 'btn small', onclick: () => close(null) }, 'Close')), q, out); }, true);
   const b = h('button', { class: 'btn main', onclick: () => busy(b, e, async () => { await rpc('front_save', { p: pick }); dirty = false; toast('Saved. Readers see it after the next update.'); }) }, 'Save front page');
   frame('front', h('div', { class: 'row between' }, h('h1', {}, 'Front page'), b), e.n, h('div', { class: 'two' }, boxes));
+});
+
+// ---------------------------------------------------------------- readers
+const readersScreen = guarded(async () => {
+  loading('readers', 'Readers');
+  const { rows } = await call(() => request('GET', '/readers'));
+  const sum = (k, arm, day) => rows.reduce((n, r) => n + (r.k === k && (!arm || r.arm === arm) && (!day || r.day === day) ? r.n : 0), 0);
+  const share = (a, b) => (b ? Math.round((a * 100) / b) + '%' : '–'), per = (a, b) => (b ? (a / b).toFixed(1) : '–'), back = (arm, day) => sum('back_day', arm, day) + sum('back_week', arm, day);
+  const table = (head, body) => h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((x) => h('th', {}, x)))), h('tbody', {}, body.map((r) => h('tr', {}, r.map((x) => h('td', {}, String(x))))))));
+  const line = (name, arm, day) => { const v = sum('visits', arm, day); return [name, v, share(back(arm, day), v), sum('opens', arm, day), sum('reads', arm, day), per(sum('opens', arm, day), v)]; };
+  const COLS = ['Visits', 'Back within 7 days', 'Stories opened', 'Read through', 'Opened per visit'], days = [...new Set(rows.map((r) => r.day))];
+  frame('readers', h('h1', {}, 'Readers'), h('p', { class: 'hint' }, 'The last 30 days. Totals only: nothing here says who anyone is.'),
+    !rows.length ? h('p', { class: 'hint' }, 'No visits counted yet.') : [
+      h('section', { class: 'stack' }, h('h2', {}, 'Is For you helping?'), table(['Readers', ...COLS], [line('For you on', 'on'), line('Turned on, shown newest (test)', 'hold'), line('Not turned on', 'off'), line('Everyone')]),
+        h('p', { class: 'hint' }, 'Compare the first two rows. Wait until each has a few hundred visits.')),
+      h('section', { class: 'stack' }, h('h2', {}, 'By day'), table(['Day', ...COLS], days.map((d) => line(d, null, d))))]);
 });
 
 // ---------------------------------------------------------------- SEO

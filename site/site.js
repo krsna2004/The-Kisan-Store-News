@@ -1,6 +1,83 @@
 // Everything that moves on the public pages. The site works without it: links, sections and older pages are plain HTML.
-// It sends nothing anywhere. What a reader chooses stays in their own browser.
-const keep = { get: (k) => { try { return localStorage.getItem('tks-' + k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem('tks-' + k, v); } catch { /* private window */ } } };
+// What a reader chooses or reads stays in their own browser. The only thing sent out is a nameless count (see count below).
+// The builder puts rank.js in front of this file.
+const stored = (() => { try { localStorage.setItem('tks-x', '1'); localStorage.removeItem('tks-x'); return true; } catch { return false; } })();
+const memory = {}; // for a browser that stores nothing: kept until the page is left
+const keep = {
+  get: (k) => (stored ? localStorage.getItem('tks-' + k) : memory[k] ?? null),
+  set: (k, v) => { memory[k] = String(v); try { localStorage.setItem('tks-' + k, v); } catch { /* private window */ } },
+  drop: (k) => { delete memory[k]; try { localStorage.removeItem('tks-' + k); } catch { /* private window */ } },
+};
+const profile = () => { const raw = keep.get('foryou'); if (!raw) return null; const p = readProfile(raw, today(Date.now())); if (!p) keep.drop('foryou'); return p; };
+const save = (p) => keep.set('foryou', JSON.stringify(p));
+const chosen = () => new Set((keep.get('topics') || '').split(',').filter(Boolean));
+// Turning For you off deletes everything it kept.
+const forget = () => { keep.drop('foryou'); keep.drop('topics'); };
+
+// ---------------------------------------------------------------- counting
+// A count carries no name, ID or address: only what happened and whether For you is on. The server keeps daily totals.
+// Nothing is sent for readers who ask not to be tracked, who switched it off, or from anywhere but the real site.
+const counter = () => { const url = document.body.dataset.count; return url && stored && location.hostname === 'news.thekisanstore.in' && !navigator.webdriver && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1' && keep.get('nocount') !== '1' ? url : ''; };
+function count(e, more) { const url = counter(); if (url) try { navigator.sendBeacon(url, JSON.stringify({ e, a: profile()?.arm || 'off', ...more })); } catch { /* not counted */ } }
+// A visit ends after 30 quiet minutes. The time of the last one stays on the device; only "new" or "back after about this long" is sent.
+function visit() {
+  if (!counter()) return keep.drop('seen');
+  const now = Date.now(), last = +keep.get('seen'), gap = now - last;
+  if (!last || gap > 18e5) count('visit', { b: !last ? 'new' : gap < 864e5 ? 'day' : gap < 7 * 864e5 ? 'week' : 'later' });
+  keep.set('seen', now);
+}
+
+// ---------------------------------------------------------------- reading a story
+// Time counts only while the page is visible, and "read" time only if it was touched in the last 30 seconds.
+function watch(article) {
+  const list = (x) => (x || '').split('|').filter(Boolean), d = article.dataset, story = { id: d.id, s: d.s, t: list(d.t), g: list(d.g) };
+  const text = article.querySelector('.text'), need = Math.max(20, d.words / 3), events = ['scroll', 'pointerdown', 'pointermove', 'keydown', 'touchstart'];
+  let seen = 0, read = 0, far = 0, level = 0, touched = Date.now();
+  const touch = () => { touched = Date.now(); };
+  for (const e of events) addEventListener(e, touch, { passive: true });
+  const from = () => { try { const u = new URL(document.referrer); return u.origin === location.origin && u.pathname.endsWith('/for-you/') ? 1 : 0; } catch { return 0; } };
+  const reach = (l) => { if (l <= level) return; level = l; const p = profile(); if (p) save(note(p, story, l, today(Date.now()))); if (l === 1) count('open', { f: from() }); if (l === 3) count('read'); };
+  const timer = setInterval(() => {
+    if (!article.isConnected) { clearInterval(timer); for (const e of events) removeEventListener(e, touch); return; }
+    if (document.hidden) return;
+    seen++; if (Date.now() - touched < 3e4) read++;
+    if (text) { const r = text.getBoundingClientRect(); if (r.height) far = Math.max(far, Math.min(1, (innerHeight - r.top) / r.height)); }
+    if (seen >= 10) reach(1);
+    if (level && read >= need * 0.5 && far >= 0.6) reach(3); else if (level && read >= need * 0.2) reach(2);
+  }, 1000);
+  for (const b of article.querySelectorAll('.act button, .act a')) b.addEventListener('click', () => { const p = profile(); if (p) save(noteShare(p, story, today(Date.now()))); });
+}
+
+// ---------------------------------------------------------------- the For you page
+function forYou(box) {
+  const q = (s) => box.querySelector(s), feed = q('#feed'), topics = q('.topics'), ask = q('#fy-ask'), bar = q('#fy-bar'), list = (x) => (x || '').split('|').filter(Boolean);
+  if (!feed) return;
+  const rows = [...feed.children], byId = new Map(rows.map((r) => [r.dataset.id, r]));
+  const stories = rows.map((r) => ({ id: r.dataset.id, s: r.dataset.s, t: list(r.dataset.t), g: list(r.dataset.g), at: +r.dataset.at, e: +r.dataset.e }));
+  const chips = topics ? [...topics.querySelectorAll('[data-topic]')] : [];
+  const draw = () => {
+    const p = profile(), mine = chosen(), ids = order(stories, p, mine, Date.now()), day = today(Date.now());
+    if (p && p.used !== day) { p.used = day; save(p); } // opening this page counts as using it
+    for (const r of rows) r.hidden = true;
+    for (const id of ids) { const r = byId.get(id); r.hidden = false; feed.append(r); }
+    for (const c of chips) c.setAttribute('aria-pressed', String(mine.has(c.dataset.topic)));
+    ask.hidden = !!p; bar.hidden = !p; q('#fy-mine').hidden = p?.arm !== 'on'; q('#fy-test').hidden = p?.arm !== 'hold'; q('#fy-done').hidden = ids.length > 0 || !rows.length;
+  };
+  if (topics) topics.hidden = false;
+  for (const c of chips) c.onclick = () => { const mine = chosen(), k = c.dataset.topic; if (!mine.delete(k)) mine.add(k); if (mine.size) keep.set('topics', [...mine].join(',')); else keep.drop('topics'); draw(); };
+  // 1 in 10 keeps seeing the newest first, so that there is something to compare with. The notice says so.
+  q('#fy-on').onclick = () => { save(blank(Math.random() < 0.1 ? 'hold' : 'on', today(Date.now()))); draw(); };
+  q('#fy-off').onclick = () => { forget(); draw(); };
+  addEventListener('pageshow', () => { if (box.isConnected) draw(); });
+  draw();
+}
+
+// The two switches on the privacy page.
+function switches(root) {
+  const off = root.querySelector('#p-off'), counts = root.querySelector('#p-count');
+  if (off) { off.hidden = false; off.onclick = () => { forget(); off.textContent = off.dataset.done; off.disabled = true; }; }
+  if (counts) { const paint = () => { counts.textContent = keep.get('nocount') === '1' ? counts.dataset.on : counts.dataset.off; }; counts.hidden = false; paint(); counts.onclick = () => { if (keep.get('nocount') === '1') keep.drop('nocount'); else { keep.set('nocount', '1'); keep.drop('seen'); } paint(); }; }
+}
 
 function start(root) {
   const $ = (s, r = root) => r.querySelector(s), $$ = (s, r = root) => [...r.querySelectorAll(s)], lang = document.documentElement.lang, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,14 +100,12 @@ function start(root) {
       for (const [a, b] of [['pointerenter', 'pointerleave'], ['focusin', 'focusout'], ['touchstart', 'touchend']]) { show.addEventListener(a, () => { hold = true; }, { passive: true }); show.addEventListener(b, () => { hold = false; }, { passive: true }); }
       const timer = setInterval(() => { if (!show.isConnected) return clearInterval(timer); if (on && !hold && !document.hidden) go(at + 1); }, 7000); } }
 
-  // feed: small or large cards, chosen topics first, older stories loaded in place
-  const feed = $('#feed'), views = $('.views'), topics = $('.topics');
+  // feed: small or large cards, older stories loaded in place
+  const feed = $('#feed'), views = $('.views');
   if (feed && views) { const set = (v) => { feed.classList.toggle('big', v === 'large'); for (const b of $$('button', views)) b.setAttribute('aria-pressed', String(b.dataset.view === v)); }; views.hidden = false; set(keep.get('view') === 'large' ? 'large' : 'small'); for (const b of $$('button', views)) b.onclick = () => { keep.set('view', b.dataset.view); set(b.dataset.view); }; }
-  let mine = new Set((keep.get('topics') || '').split(',').filter(Boolean)), n = 0; const order = () => { const rows = [...feed.children]; for (const r of rows) r.dataset.n ??= n++; rows.sort((a, b) => mine.has(b.dataset.s) - mine.has(a.dataset.s) || a.dataset.n - b.dataset.n); feed.append(...rows); };
-  if (feed && topics) { topics.hidden = false; const chips = $$('[data-topic]', topics), paint = () => chips.forEach((c) => c.setAttribute('aria-pressed', String(mine.has(c.dataset.topic)))); paint(); order(); for (const c of chips) c.onclick = () => { const k = c.dataset.topic; if (!mine.delete(k)) mine.add(k); keep.set('topics', [...mine].join(',')); paint(); order(); }; }
   let next = $('.older a'), loaded = 0;
   if (feed && next) { const have = new Set($$('h2 a, h3 a').map((a) => a.pathname));
-    const load = async () => { const a = next; if (!a || a.dataset.busy) return; a.dataset.busy = '1'; try { const doc = new DOMParser().parseFromString(await (await fetch(a.href)).text(), 'text/html'); const rows = [...doc.querySelectorAll('.big, .mini, .fr')].filter((r) => r.matches('.fr')).filter((r) => !have.has(r.querySelector('h3 a').pathname)); rows.forEach((r) => have.add(r.querySelector('h3 a').pathname)); const add = rows.map((r) => document.importNode(r, true)); add.forEach((r) => { r.dataset.n = n++; times(r); }); feed.append(...add); const more = doc.querySelector('.older a'); if (more) { a.href = new URL(more.getAttribute('href'), location.origin); delete a.dataset.busy; } else { a.parentElement.remove(); next = null; } } catch { location.href = a.href; } };
+    const load = async () => { const a = next; if (!a || a.dataset.busy) return; a.dataset.busy = '1'; try { const doc = new DOMParser().parseFromString(await (await fetch(a.href)).text(), 'text/html'); const rows = [...doc.querySelectorAll('.big, .mini, .fr')].filter((r) => r.matches('.fr')).filter((r) => !have.has(r.querySelector('h3 a').pathname)); rows.forEach((r) => have.add(r.querySelector('h3 a').pathname)); const add = rows.map((r) => document.importNode(r, true)); add.forEach(times); feed.append(...add); const more = doc.querySelector('.older a'); if (more) { a.href = new URL(more.getAttribute('href'), location.origin); delete a.dataset.busy; } else { a.parentElement.remove(); next = null; } } catch { location.href = a.href; } };
     next.onclick = (e) => { e.preventDefault(); load(); };
     // The first two extra pages load by themselves while scrolling. After that the reader asks, so the end of the page stays within reach.
     if ('IntersectionObserver' in window) new IntersectionObserver((v, o) => { if (!next || loaded > 1) return o.disconnect(); if (v[0].isIntersecting) { loaded++; load(); } }, { rootMargin: '600px' }).observe(next); }
@@ -40,6 +115,10 @@ function start(root) {
 
   // share: the phone's own share sheet, or copy the link
   for (const b of $$('.share')) { b.hidden = false; b.onclick = async () => { const d = { title: b.dataset.title, url: b.dataset.url }; try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); const s = $('span', b), was = s.textContent; s.textContent = b.dataset.done; setTimeout(() => { s.textContent = was; }, 2500); } } catch { /* closed by the reader */ } }; }
+
+  const story = $('article[data-id]'); if (story) watch(story);
+  const fy = $('#fy'); if (fy) forYou(fy);
+  switches(root);
 
   weather($('#wx'), lang);
 }
@@ -52,4 +131,6 @@ async function weather(box, lang) {
     const c = keep.get('city'); if (c && w.c[c]) pick.value = c; pick.onchange = () => { keep.set('city', pick.value); draw(); }; draw();
   } catch { box.hidden = true; }
 }
+visit();
+document.addEventListener('visibilitychange', () => { if (document.hidden && counter()) keep.set('seen', Date.now()); });
 start(document);

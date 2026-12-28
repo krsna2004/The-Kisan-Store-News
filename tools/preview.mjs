@@ -8,7 +8,10 @@ const find = { hi: JSON.parse(fs.readFileSync(D + '/search.json')), en: JSON.par
 const css = rd('site/style.css').replace(/url\(\/static\/fonts\/([\w-]+\.woff2)\)/g, (_, f) => `url(data:font/woff2;base64,${b64(`${R}/site/static/fonts/${f}`)})`);
 const strip = (s) => s.replace(/^import .*$/gm, '').replace(/^export /gm, ''), j = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const search = rd('site/search.js').replace(/\(await \(await fetch\(out\.dataset\.index\)\)\.json\(\)\)/, 'FIND').replace('location.search', 'QUERY');
-const site = rd('site/site.js').replace('await (await fetch(box.dataset.src)).json()', 'WX').replace(/\nstart\(document\);\s*$/, '\n');
+const site = (strip(rd('site/rank.js')) + rd('site/site.js')).replace('await (await fetch(box.dataset.src)).json()', 'WX').replace(/\nstart\(document\);\s*$/, '\n');
+// The demo always gives For you, never the comparison group.
+const demoSite = site.replace("Math.random() < 0.1 ? 'hold' : 'on'", "'on'");
+if (demoSite === site) throw new Error('a script changed: update this file');
 if (!search.includes('FIND') || !search.includes('QUERY') || !site.includes('w = WX') || site.includes('start(document)')) throw new Error('a script changed: update this file');
 const wx = fs.existsSync(D + '/weather.json') ? JSON.parse(fs.readFileSync(D + '/weather.json')) : null;
 const out = process.argv[2]; fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -27,7 +30,7 @@ const draw=()=>{const n=names[+(location.hash.match(/^#page-(\\d+)$/)||[])[1]]||
 const go=u=>{const [p,s]=u.split('?');if(!PAGES[p])return false;q=s?'?'+s:'';const h='#page-'+names.indexOf(p);if(location.hash===h)draw();else location.hash=h;return true};
 site.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const u=a.getAttribute('href');if(!u)return;if(u.startsWith('/')){e.preventDefault();go(u)}else if(u[0]==='#')e.preventDefault()});
 site.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.matches('.pill')&&!f.q.id)go(f.getAttribute('action')+'?q='+encodeURIComponent(f.q.value))});addEventListener('hashchange',draw);
-${site}
+${demoSite}
 function runSearch(FIND,QUERY){${search}}
 const swap=p=>{document.getElementById('css-site').media=p?'not all':'all';document.getElementById('css-panel').media=p?'all':'not all';site.hidden=p;document.getElementById('panel').hidden=!p;document.getElementById('go-site').setAttribute('aria-pressed',!p);document.getElementById('go-panel').setAttribute('aria-pressed',p);document.getElementById('pvt').textContent=p?'Demo. Numbers are made up, nothing is saved.':'नमूना ख़बरें। Sample stories only.';document.documentElement.lang=p?'en':'hi';scrollTo(0,0)};
 document.getElementById('go-site').onclick=()=>swap(false);document.getElementById('go-panel').onclick=()=>swap(true);draw();

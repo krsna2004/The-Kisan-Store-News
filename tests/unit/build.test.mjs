@@ -43,3 +43,15 @@ test('a subject gets its page only with 3 stories, in each language by itself, a
 });
 test('the subject list is well formed', () => { const T = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/topics.json'))); assert.equal(new Set(T.map((t) => t.slug)).size, T.length); for (const t of T) { assert.match(t.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/); for (const k of ['hi', 'en', 'about_hi', 'about_en']) assert.ok(t[k], t.slug + k); assert.ok(t.tags.length > 2); } });
 test('each story says where it sits on the site, and offers the Google favourites link', () => { const h = build(real).read('news/sample-story-1/index.html'), ld = JSON.parse(h.match(/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.deepEqual(ld.map((x) => x['@type']), ['BreadcrumbList', 'NewsArticle']); assert.deepEqual(ld[0].itemListElement.map((x) => x.position), [1, 2, 3]); assert.equal(ld[0].itemListElement[2].item, 'https://news.thekisanstore.in/news/sample-story-1/'); assert.ok(h.includes('https://www.google.com/preferences/favorites?q=news.thekisanstore.in')); });
+test('For you is its own page, hidden from search engines, and the front page lists the latest', () => {
+  const r = build(real), f = r.read('for-you/index.html');
+  assert.match(f, /content="noindex"/); assert.match(f, /id="fy-on"[^>]*>[^<]*18/); assert.match(f, /data-id="sample-story-1" data-t="[^"]*" data-g="[^"]*" data-at="\d+" data-e="\d+"/); assert.ok(!r.read('sitemap.xml').includes('for-you'));
+  const home = r.read('index.html'); assert.ok(!home.includes('data-topic')); assert.match(home, /href="\/for-you\/"/);
+  assert.match(r.read('news/sample-story-1/index.html'), /<article data-id="sample-story-1" data-t="[^"]*" data-g="[^"]*" data-s="[a-z]+" data-words="\d+">/);
+});
+test('the counter address is on real pages only, and the privacy page tells what is kept', () => {
+  const r = build(real), h = r.read('index.html'), A = 'https://kisan-store-news-admin.krishnayadav422004.workers.dev';
+  assert.ok(h.includes(`data-count="${A}/count"`)); assert.ok(h.includes(`connect-src 'self' ${A};`));
+  const p = r.read('en/privacy/index.html'); for (const w of ['Do Not Track', 'For you', '18 or over', 'After 90 days', 'Data Protection Board']) assert.ok(p.includes(w), w); assert.ok(!p.includes('does not track you'));
+  const s = build(() => {}, ['--samples']); assert.ok(!s.read('index.html').includes('data-count'));
+});

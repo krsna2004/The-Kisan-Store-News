@@ -35,6 +35,7 @@ async function request(method, path, body, raw) {
   if (path === '/state') return { step: 'in', name: 'Demo owner', email: 'owner@example.com', role: 'owner', instant: false };
   if (path === '/security') return { events: [{ at: Date.now() - 36e5, kind: 'wrong password', email: 'someone@example.com', net: '203.0.113.0/24', agent: '' }], sessions: [{ email: 'owner@example.com', seen: Date.now(), agent: navigator.userAgent, net: '198.51.100.0/24' }] };
   if (path.startsWith('/seo/')) return demoSeo(path);
+  if (path === '/readers') { const arms = { on: 14, hold: 3, off: 83 }, rows = []; for (let i = 0; i < 7; i++) { const day = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); for (const [arm, w] of Object.entries(arms)) for (const [k, f] of Object.entries({ visits: 1, back_day: 0.14, back_week: 0.09, opens: 1.4, reads: 0.6 })) rows.push({ day, arm, k, n: Math.round(w * f * (arm === 'on' ? 1.1 : 1) * (7 - i) / 3) }); } return { rows }; }
   if ((m = path.match(/^\/media\/(.+)\/(\d+)\.jpg$/))) { demo.files[m[1]] = URL.createObjectURL(new Blob([raw], { type: 'image/jpeg' })); return { ok: true }; }
   if ((m = path.match(/^\/call\/(\w+)$/))) return structuredClone(demo.calls[m[1]](structuredClone(body || {})) ?? null);
   throw new ApiError('This works in the real panel, not in the preview');
