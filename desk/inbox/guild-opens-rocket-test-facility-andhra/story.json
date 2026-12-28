@@ -1,0 +1,83 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://www.newindianexpress.com/states/andhra-pradesh/2026/Dec/26/andhra-cm-inaugurates-ethereal-exploration-guilds-rocket-development-and-testing-facility",
+    "https://timesofindia.indiatimes.com/city/hyderabad/ethereal-exploration-guild-opens-150-acre-rocket-facility-in-naidupeta-ap/articleshow/137065265.cms",
+    "https://www.moneycontrol.com/science/near-isro-sriharikota-150-acre-facility-to-develop-india-s-reusable-razor-crest-mk-1-in-andra-pradesh-article-14111811.html"
+  ],
+  "tags": ["Space", "अंतरिक्ष", "Rocket", "Andhra Pradesh", "रॉकेट"],
+  "picture": "A tall reusable rocket standing on a test stand at a coastal facility at dawn, with clean concrete buildings around it.",
+  "picture_hi": "सुबह के समय समुद्र किनारे एक टेस्ट स्टैंड पर खड़ा ऊँचा दोबारा इस्तेमाल होने वाला रॉकेट और आसपास की साफ़ इमारतें",
+  "en": {
+    "title": "Space startup The Guild opens 150-acre rocket test facility near Sriharikota",
+    "summary": "The Anchorage in Naidupeta, Andhra Pradesh, will be the ground base for Razor Crest Mk-1, a rocket the Bengaluru company wants to reuse in full.",
+    "key": [
+      "Ethereal Exploration Guild opened **The Anchorage**, a **150-acre** rocket facility.",
+      "It is in Naidupeta, about **40 km** from ISRO's launch centre at Sriharikota.",
+      "It will support **Razor Crest Mk-1**, planned as a fully reusable medium-lift rocket.",
+      "Chief Minister N Chandrababu Naidu opened it on Saturday."
+    ],
+    "intro": "A private space company from Bengaluru has opened a large rocket testing site in Andhra Pradesh. Chief Minister **N Chandrababu Naidu** inaugurated The Anchorage, built by Ethereal Exploration Guild, known as The Guild, at Naidupeta on Saturday.",
+    "parts": [
+      {
+        "heading": "What the facility will do",
+        "text": [
+          "The 150-acre site will bring rocket engine testing, stage checks, manufacturing, vehicle assembly and refurbishment to one place. It lies about 40 kilometres from the Satish Dhawan Space Centre at Sriharikota.",
+          "The Anchorage will serve Razor Crest Mk-1, which The Guild describes as the world's first fully reusable medium-lift rocket. Both its booster and its upper stage are meant to be recovered and flown again."
+        ]
+      },
+      {
+        "heading": "Engines being tested",
+        "text": ["At the centre of the site is the Pegasus Horizontal Static Test Facility, which can test engines at a pressure of 210 bar."],
+        "list": [
+          "**Pegasus**: The Guild's 80 kN upper-stage engine",
+          "**Stallion**: a 1.2 MN booster engine, with a vertical test stand planned for it"
+        ]
+      },
+      {
+        "heading": "What people said",
+        "text": ["Former ISRO chairman S Somanath, who advises the state on space technology, said The Guild is building an engine more powerful than any ISRO has made so far. Co-founder and CEO Manu J Nair said reusable rockets need a full system of testing, manufacturing and refurbishment, not just the rocket itself."]
+      }
+    ],
+    "next": {
+      "heading": "Why it matters",
+      "text": "The Guild was founded in 2022 and aims to cut launch costs. Its new base also gives Andhra Pradesh a bigger role in India's growing private space industry."
+    }
+  },
+  "hi": {
+    "title": "स्पेस स्टार्टअप द गिल्ड ने श्रीहरिकोटा के पास खोली 150 एकड़ की रॉकेट टेस्ट साइट",
+    "summary": "आंध्र प्रदेश के नायडूपेटा में बनी द एंकरेज, रेज़र क्रेस्ट मार्क-1 रॉकेट का ज़मीनी अड्डा होगी। बेंगलुरु की यह कंपनी इस रॉकेट को पूरी तरह दोबारा इस्तेमाल करना चाहती है।",
+    "key": [
+      "एथेरियल एक्सप्लोरेशन गिल्ड ने **150 एकड़** की रॉकेट साइट **द एंकरेज** शुरू की।",
+      "यह नायडूपेटा में है, जो श्रीहरिकोटा के इसरो लॉन्च सेंटर से क़रीब **40 किलोमीटर** दूर है।",
+      "यह **रेज़र क्रेस्ट मार्क-1** के लिए है, जिसे पूरी तरह दोबारा इस्तेमाल होने वाला रॉकेट बनाया जा रहा है।",
+      "मुख्यमंत्री एन चंद्रबाबू नायडू ने शनिवार को इसका उद्घाटन किया।"
+    ],
+    "intro": "बेंगलुरु की एक निजी अंतरिक्ष कंपनी ने आंध्र प्रदेश में रॉकेट परखने की एक बड़ी साइट खोली है। मुख्यमंत्री **एन चंद्रबाबू नायडू** ने शनिवार को नायडूपेटा में द गिल्ड नाम से मशहूर एथेरियल एक्सप्लोरेशन गिल्ड की बनाई द एंकरेज का उद्घाटन किया।",
+    "parts": [
+      {
+        "heading": "यह साइट क्या करेगी",
+        "text": [
+          "150 एकड़ की इस साइट पर रॉकेट इंजन की जाँच, हिस्सों की परख, निर्माण, रॉकेट जोड़ने और मरम्मत का काम एक ही जगह होगा। यह सतीश धवन अंतरिक्ष केंद्र, श्रीहरिकोटा से क़रीब 40 किलोमीटर दूर है।",
+          "द एंकरेज रेज़र क्रेस्ट मार्क-1 के काम आएगी, जिसे द गिल्ड दुनिया का पहला पूरी तरह दोबारा इस्तेमाल होने वाला मध्यम वज़न का रॉकेट बताती है। इसके बूस्टर और ऊपरी हिस्से, दोनों को वापस लाकर फिर उड़ाने की योजना है।"
+        ]
+      },
+      {
+        "heading": "किन इंजनों की जाँच होगी",
+        "text": ["साइट के बीच में पेगासस हॉरिज़ॉन्टल स्टैटिक टेस्ट फ़ैसिलिटी है, जहाँ 210 बार के दबाव पर इंजन परखे जा सकते हैं।"],
+        "list": [
+          "**पेगासस**: द गिल्ड का 80 kN का ऊपरी हिस्से वाला इंजन",
+          "**स्टैलियन**: 1.2 MN का बूस्टर इंजन, जिसके लिए खड़ा टेस्ट स्टैंड बनाने की योजना है"
+        ]
+      },
+      {
+        "heading": "किसने क्या कहा",
+        "text": ["इसरो के पूर्व अध्यक्ष एस सोमनाथ, जो राज्य को अंतरिक्ष तकनीक पर सलाह देते हैं, ने कहा कि द गिल्ड ऐसा इंजन बना रही है जो इसरो के अब तक के किसी भी इंजन से ज़्यादा ताक़तवर है। सह-संस्थापक और सीईओ मनु जे नायर ने कहा कि दोबारा इस्तेमाल होने वाले रॉकेट के लिए सिर्फ़ रॉकेट नहीं, बल्कि जाँच, निर्माण और मरम्मत की पूरी व्यवस्था चाहिए।"]
+      }
+    ],
+    "next": {
+      "heading": "यह क्यों अहम है",
+      "text": "द गिल्ड की शुरुआत 2022 में हुई थी और इसका लक्ष्य लॉन्च का ख़र्च घटाना है। इस नए अड्डे से भारत के बढ़ते निजी अंतरिक्ष उद्योग में आंध्र प्रदेश की भूमिका भी बड़ी होगी।"
+    }
+  }
+}
