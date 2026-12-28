@@ -1,0 +1,88 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://www.thehindu.com/sci-tech/technology/gadgets/nothing-phone-4c-launched-for-under-25k-buyers-in-india/article71864270.ece",
+    "https://www.gadgets360.com/mobiles/news/nothing-phone-4c-price-in-india-launch-sale-date-specifications-features-12520367"
+  ],
+  "tags": ["Smartphone", "स्मार्टफ़ोन", "Nothing", "Nothing Phone (4c)", "नथिंग"],
+  "picture": "A sleek mid-range smartphone standing upright on a clean pastel studio table with soft shadows.",
+  "picture_hi": "साफ़ हल्के रंग की स्टूडियो मेज़ पर सीधा खड़ा एक सुंदर मिड-रेंज स्मार्टफ़ोन",
+  "en": {
+    "title": "Nothing Phone (4c) launched in India at ₹23,999, sale starts January 8",
+    "summary": "The London-based company's new phone starts a cheaper 'c' series. It comes in one version with 4GB of RAM and 128GB of storage.",
+    "key": [
+      "The Nothing Phone (4c) costs **₹23,999** in India.",
+      "It goes on sale from **January 8** on Flipkart and in shops.",
+      "It has a **5,200mAh** battery and a **50MP** main camera.",
+      "It will get two years of Android updates and four years of security updates."
+    ],
+    "intro": "Nothing launched the Phone (4c) in India on Monday, December 28. It is the first phone in the company's new 'c' series and is aimed at buyers who want to spend under ₹25K. The London-based brand said the phone is a more affordable way to get its design.",
+    "parts": [
+      {
+        "heading": "Price and where to buy",
+        "text": ["There is only one version, with 4GB of RAM and 128GB of storage, priced at **₹23,999**. It comes in black, white and blue. Sales begin on January 8 on Flipkart and at Croma, Reliance Digital and Vijay Sales. Gadgets 360 reports a bank offer of ₹2,000."]
+      },
+      {
+        "heading": "Main features",
+        "text": ["The phone runs on Nothing OS with Google Gemini built in. It has dual stereo speakers and a 3.5mm headphone jack. A charger does not come in the box."],
+        "table": {
+          "head": ["Feature", "Detail"],
+          "rows": [
+            ["Screen", "6.67-inch LCD, 120Hz"],
+            ["Processor", "MediaTek Dimensity 6300"],
+            ["Battery", "5,200mAh"],
+            ["Rear cameras", "50MP and 5MP"],
+            ["Front camera", "8MP"]
+          ]
+        }
+      },
+      {
+        "heading": "Storage and updates",
+        "text": ["Storage can be expanded up to 2TB with a microSD card. Nothing promises two years of major Android updates and four years of security updates. The company claims up to 22 hours of video playback on one charge."]
+      }
+    ],
+    "next": {
+      "heading": "Who it is for",
+      "text": "The Phone (4c) replaces the Phone (4b) as Nothing's most affordable phone in India, aimed at buyers in the mid-range segment."
+    }
+  },
+  "hi": {
+    "title": "नथिंग फ़ोन (4c) भारत में ₹23,999 में लॉन्च, 8 जनवरी से शुरू होगी बिक्री",
+    "summary": "लंदन की इस कंपनी का नया फ़ोन सस्ती 'c' सीरीज़ की शुरुआत है। यह सिर्फ़ एक मॉडल में आता है, जिसमें 4GB रैम और 128GB स्टोरेज है।",
+    "key": [
+      "भारत में नथिंग फ़ोन (4c) की क़ीमत **₹23,999** है।",
+      "इसकी बिक्री **8 जनवरी** से फ़्लिपकार्ट और दुकानों पर शुरू होगी।",
+      "इसमें **5,200mAh** की बैटरी और **50MP** का मुख्य कैमरा है।",
+      "इसे दो साल तक एंड्रॉयड अपडेट और चार साल तक सुरक्षा अपडेट मिलेंगे।"
+    ],
+    "intro": "नथिंग ने सोमवार, 28 दिसंबर को भारत में फ़ोन (4c) लॉन्च किया। यह कंपनी की नई 'c' सीरीज़ का पहला फ़ोन है और उन ख़रीदारों के लिए है जो ₹25K से कम ख़र्च करना चाहते हैं। लंदन की इस कंपनी ने कहा कि इस फ़ोन से उसका डिज़ाइन कम क़ीमत में मिल सकेगा।",
+    "parts": [
+      {
+        "heading": "क़ीमत और कहाँ मिलेगा",
+        "text": ["यह फ़ोन सिर्फ़ एक मॉडल में है, जिसमें 4GB रैम और 128GB स्टोरेज है और क़ीमत **₹23,999** है। यह काले, सफ़ेद और नीले रंग में आता है। बिक्री 8 जनवरी से फ़्लिपकार्ट के अलावा क्रोमा, रिलायंस डिजिटल और विजय सेल्स पर शुरू होगी। गैजेट्स 360 के मुताबिक़ ₹2,000 का बैंक ऑफ़र भी है।"]
+      },
+      {
+        "heading": "मुख्य ख़ूबियाँ",
+        "text": ["फ़ोन नथिंग ओएस पर चलता है और इसमें गूगल जेमिनी पहले से मौजूद है। इसमें दो स्टीरियो स्पीकर और 3.5mm का हेडफ़ोन जैक है। डिब्बे में चार्जर नहीं मिलता।"],
+        "table": {
+          "head": ["ख़ूबी", "जानकारी"],
+          "rows": [
+            ["स्क्रीन", "6.67 इंच एलसीडी, 120Hz"],
+            ["प्रोसेसर", "मीडियाटेक डाइमेंसिटी 6300"],
+            ["बैटरी", "5,200mAh"],
+            ["पीछे के कैमरे", "50MP और 5MP"],
+            ["सामने का कैमरा", "8MP"]
+          ]
+        }
+      },
+      {
+        "heading": "स्टोरेज और अपडेट",
+        "text": ["माइक्रोएसडी कार्ड से स्टोरेज 2TB तक बढ़ाई जा सकती है। नथिंग ने दो साल तक बड़े एंड्रॉयड अपडेट और चार साल तक सुरक्षा अपडेट का वादा किया है। कंपनी का दावा है कि एक बार चार्ज करने पर 22 घंटे तक वीडियो चलाया जा सकता है।"]
+      }
+    ],
+    "next": {
+      "heading": "यह किसके लिए है",
+      "text": "फ़ोन (4c) ने फ़ोन (4b) की जगह ली है और अब यह भारत में नथिंग का सबसे सस्ता फ़ोन है, जो मिड-रेंज ख़रीदारों के लिए बना है।"
+    }
+  }
+}
