@@ -1,0 +1,93 @@
+{
+ "section": "viral",
+ "sources": [
+  "https://apnews.com/article/severe-weather-rain-snow-3c6b66334a3cbdc896a82e4e8771250b",
+  "https://www.bbc.com/news/articles/c3x22jev7rpqo"
+ ],
+ "tags": [
+  "US weather",
+  "Storm",
+  "Snow",
+  "Travel",
+  "तूफ़ान",
+  "अमेरिका"
+ ],
+ "picture": "Crews clear snow from a station platform in New York during an earlier winter storm (file photo).",
+ "picture_hi": "न्यूयॉर्क में पहले आए एक बर्फ़ीले तूफ़ान के दौरान रेलवे प्लेटफ़ॉर्म से बर्फ़ हटाते कर्मचारी (फ़ाइल फ़ोटो)",
+ "en": {
+  "title": "Powerful nor'easter brings snow and rain to the US East Coast",
+  "summary": "The storm cancelled flights, cut power to hundreds of thousands and left drivers stuck in snow, while California also faced heavy rain.",
+  "key": [
+   "More than **800 flights** were cancelled by Monday morning.",
+   "Over **400,000** homes and businesses had no power.",
+   "Parts of western Virginia got **18 to 20 inches** of snow."
+  ],
+  "intro": "A strengthening storm hit the US East Coast on Monday with **heavy snow, rain and strong winds**. It disrupted people heading home after the Christmas holiday.",
+  "parts": [
+   {
+    "heading": "Flights and power hit",
+    "text": [
+     "The flight tracking service FlightAware reported more than **800 cancellations** and over **1,100 delays** in the US on Monday morning. Airports in New York, Boston and Washington saw dozens of flights affected.",
+     "More than **400,000** homes and businesses lost power. About 260,000 of them were in Virginia and 85,000 in West Virginia, according to poweroutage.us.",
+     "A day earlier, airlines JetBlue and Delta had said they would waive change and cancellation fees for affected passengers, the BBC reported."
+    ]
+   },
+   {
+    "heading": "Drivers stranded in the mountains",
+    "text": [
+     "In the southern Appalachians, travellers reported being stuck for hours on interstates 81 and 77 near Roanoke, Virginia. The state's governor, Abigail Spanberger, asked people to avoid travel.",
+     "Snowfall there reached 18 to 20 inches in places, the National Weather Service reported."
+    ]
+   },
+   {
+    "heading": "Who else is at risk",
+    "text": [
+     "The storm, called a nor'easter for its winds from the northeast, was expected to cover a region of about **60 million people** in at least 14 eastern states and the capital. Areas from North Carolina to Maine faced flooding again.",
+     "Forecasters expected this storm to be weaker in many places than last week's, but soaked ground could make trees fall more easily and flooded areas could fill again."
+    ]
+   }
+  ],
+  "next": {
+   "heading": "On the other coast",
+   "text": "Central and northern California faced a fresh round of rain and flooding in low areas, with heavy snow in the Sierra Nevada mountains."
+  }
+ },
+ "hi": {
+  "title": "अमेरिका के पूर्वी तट पर ताक़तवर तूफ़ान, भारी बर्फ़बारी और बारिश",
+  "summary": "तूफ़ान से उड़ानें रद्द हुईं, लाखों जगह बिजली गुल हुई और गाड़ियाँ बर्फ़ में फँस गईं। कैलिफ़ोर्निया में भी भारी बारिश का ख़तरा रहा।",
+  "key": [
+   "सोमवार सुबह तक **800 से ज़्यादा उड़ानें** रद्द हुईं।",
+   "**400,000 से ज़्यादा** घरों और दफ़्तरों में बिजली नहीं रही।",
+   "पश्चिमी वर्जीनिया के कुछ इलाक़ों में **18 से 20 इंच** बर्फ़ गिरी।"
+  ],
+  "intro": "सोमवार को अमेरिका के पूर्वी तट पर तेज़ होते तूफ़ान ने **भारी बर्फ़, बारिश और तेज़ हवाएँ** ला दीं। क्रिसमस की छुट्टी से घर लौट रहे लोग इससे परेशान हुए।",
+  "parts": [
+   {
+    "heading": "उड़ानें और बिजली प्रभावित",
+    "text": [
+     "उड़ानों पर नज़र रखने वाली सेवा FlightAware के अनुसार सोमवार सुबह अमेरिका में **800 से ज़्यादा** उड़ानें रद्द हुईं और **1,100 से ज़्यादा** देरी से चलीं। न्यूयॉर्क, बॉस्टन और वॉशिंगटन के हवाई अड्डों पर भी असर पड़ा।",
+     "**400,000 से ज़्यादा** घरों और दफ़्तरों की बिजली चली गई। poweroutage.us के अनुसार इनमें क़रीब 260,000 वर्जीनिया और 85,000 वेस्ट वर्जीनिया में थे।",
+     "बीबीसी के अनुसार एक दिन पहले JetBlue और Delta एयरलाइनों ने प्रभावित यात्रियों के लिए टिकट बदलने या रद्द करने का शुल्क माफ़ करने की बात कही थी।"
+    ]
+   },
+   {
+    "heading": "पहाड़ी रास्तों पर फँसे लोग",
+    "text": [
+     "दक्षिणी एपलाचियन पहाड़ों में रोआनोक के पास इंटरस्टेट 81 और 77 पर लोग घंटों फँसे रहे। राज्य की गवर्नर अबीगेल स्पैनबर्गर ने लोगों से यात्रा टालने को कहा।",
+     "मौसम विभाग के मुताबिक़ पश्चिमी वर्जीनिया के कुछ इलाक़ों में 18 से 20 इंच बर्फ़ पड़ी।"
+    ]
+   },
+   {
+    "heading": "और किन पर ख़तरा",
+    "text": [
+     "उत्तर-पूर्व से चलने वाली हवाओं के कारण इसे नॉरईस्टर कहा जाता है। अनुमान था कि यह कम से कम 14 पूर्वी राज्यों और राजधानी में क़रीब **60 मिलियन लोगों** के इलाक़े पर असर डालेगा। उत्तरी कैरोलाइना से मेन तक फिर बाढ़ का ख़तरा बना।",
+     "अनुमान था कि कई जगह यह तूफ़ान पिछले हफ़्ते वाले से हल्का रहेगा, पर गीली ज़मीन के कारण पेड़ आसानी से गिर सकते हैं और पहले डूबे इलाक़े फिर भर सकते हैं।"
+    ]
+   }
+  ],
+  "next": {
+   "heading": "दूसरे तट पर",
+   "text": "मध्य और उत्तरी कैलिफ़ोर्निया के निचले इलाक़ों में फिर बारिश और बाढ़ का ख़तरा रहा, जबकि सिएरा नेवादा पहाड़ों में भारी बर्फ़बारी हुई।"
+  }
+ }
+}
