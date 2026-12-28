@@ -1,0 +1,98 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://timesofindia.indiatimes.com/technology/aiq/who-is-responsible-when-ai-makes-a-dangerous-mistake-china-proposes-an-81-article-law-to-regulate-the-technology-set-safety-rules-and-hold-those-responsible-accountable/articleshow/137097031.cms",
+    "https://www.livemint.com/ai/china-moves-to-regulate-ai-draft-bill-sent-to-top-legislature-for-review-amid-rising-fears-of-ai-assisted-hacks-11798427740420.html"
+  ],
+  "tags": [
+    "AI",
+    "एआई",
+    "China",
+    "AI regulation",
+    "चीन"
+  ],
+  "picture": "A large glowing law book with circuit patterns on its cover resting on a marble table in a grand hall.",
+  "picture_hi": "भव्य हॉल में संगमरमर की मेज़ पर रखी बड़ी चमकती क़ानून की किताब, जिसके कवर पर सर्किट के निशान हैं",
+  "en": {
+    "title": "China sends its first draft AI law to its top legislature for a first review",
+    "summary": "The draft sets up a tiered system to regulate AI, names who is liable when safety duties are ignored and calls for fair global rules. It is still at an early stage.",
+    "key": [
+      "China's draft AI law was sent to the **National People's Congress** Standing Committee on December 28.",
+      "It has **six chapters** and **81 articles**, state-run Xinhua says.",
+      "It proposes **tiered rules** and legal liability for failing safety duties.",
+      "A first reading is an **early step**, not final approval."
+    ],
+    "intro": "China has taken a big step towards a full law on artificial intelligence. On December 28, the draft was handed to the NPC Standing Committee, which sits at the top of the country's lawmaking system, for a first reading, the Xinhua news agency reported.",
+    "parts": [
+      {
+        "heading": "What the draft covers",
+        "text": [
+          "According to Xinhua, the draft has six chapters and 81 articles. It covers overall policy, support for AI development, governance, international cooperation and legal liability.",
+          "One key idea is a national AI coordination mechanism, along with a system to track safety risks across the whole life of an AI product, not just when it reaches users."
+        ],
+        "list": [
+          "**Tiered rules**: AI tools would be grouped by category and level, so oversight is not the same for all",
+          "**Key AI**: special rules for what Xinhua calls key artificial intelligence",
+          "**Liability**: legal responsibility for failing safety duties or creating serious risks"
+        ]
+      },
+      {
+        "heading": "A push for global rules",
+        "text": [
+          "The draft also calls for fair and inclusive global AI governance rules, with wide participation by all countries. The Times of India notes that Xinhua's summary does not yet list penalties or explain which systems count as key AI."
+        ]
+      },
+      {
+        "heading": "Why now",
+        "text": [
+          "Mint links the move to rising worries about hacks carried out with the help of AI. It cites a Caixin report that hackers using AI broke into settlement accounts at more than 50 payment firms in China, and one company lost millions of yuan."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What it means for India",
+      "text": "India is also working on its approach. MeitY has released a consultation paper on regulating AI and is taking comments until January 31, 2027."
+    }
+  },
+  "hi": {
+    "title": "चीन ने अपने पहले एआई क़ानून का मसौदा पहली समीक्षा के लिए संसद को भेजा",
+    "summary": "इस मसौदे में एआई पर नज़र रखने के लिए स्तरों वाली व्यवस्था, सुरक्षा ज़िम्मेदारियाँ न निभाने पर जवाबदेही और दुनिया के लिए निष्पक्ष नियमों की बात है। यह अभी शुरुआती चरण में है।",
+    "key": [
+      "चीन का एआई क़ानून मसौदा 28 दिसंबर को **नेशनल पीपल्स कांग्रेस** की स्थायी समिति को भेजा गया।",
+      "सरकारी एजेंसी शिन्हुआ के मुताबिक़ इसमें **छह अध्याय** और **81 अनुच्छेद** हैं।",
+      "इसमें **स्तरों वाले नियम** और सुरक्षा ज़िम्मेदारी न निभाने पर क़ानूनी जवाबदेही का प्रस्ताव है।",
+      "पहली समीक्षा एक **शुरुआती क़दम** है, अंतिम मंज़ूरी नहीं।"
+    ],
+    "intro": "चीन ने आर्टिफ़िशियल इंटेलिजेंस पर पूरे क़ानून की ओर बड़ा क़दम बढ़ाया है। शिन्हुआ समाचार एजेंसी के मुताबिक़ 28 दिसंबर को एआई क़ानून का मसौदा देश की सबसे बड़ी विधायी संस्था, नेशनल पीपल्स कांग्रेस की स्थायी समिति को पहली समीक्षा के लिए सौंपा गया।",
+    "parts": [
+      {
+        "heading": "मसौदे में क्या है",
+        "text": [
+          "शिन्हुआ के अनुसार मसौदे में छह अध्याय और 81 अनुच्छेद हैं। इसमें कुल नीति, एआई के विकास में मदद, निगरानी, अंतरराष्ट्रीय सहयोग और क़ानूनी जवाबदेही शामिल हैं।",
+          "एक अहम सुझाव राष्ट्रीय स्तर पर एआई तालमेल की व्यवस्था बनाने का है। साथ ही एक ऐसी व्यवस्था होगी जो किसी एआई प्रोडक्ट के पूरे जीवन में सुरक्षा जोखिमों पर नज़र रखे, सिर्फ़ उसके यूज़र तक पहुँचने पर नहीं।"
+        ],
+        "list": [
+          "**स्तरों वाले नियम**: एआई टूल श्रेणी और स्तर के हिसाब से बाँटे जाएँगे, ताकि सब पर एक जैसी निगरानी न हो",
+          "**मुख्य एआई**: जिसे शिन्हुआ मुख्य आर्टिफ़िशियल इंटेलिजेंस कहता है, उसके लिए ख़ास नियम",
+          "**जवाबदेही**: सुरक्षा ज़िम्मेदारी न निभाने या गंभीर जोखिम पैदा करने पर क़ानूनी ज़िम्मेदारी"
+        ]
+      },
+      {
+        "heading": "दुनिया के नियमों पर ज़ोर",
+        "text": [
+          "मसौदे में सभी देशों की भागीदारी वाले निष्पक्ष और समावेशी वैश्विक एआई नियमों की भी माँग है। टाइम्स ऑफ़ इंडिया के मुताबिक़ शिन्हुआ के सार में अभी सज़ा की सूची नहीं है और यह भी नहीं बताया गया कि कौन से सिस्टम मुख्य एआई में गिने जाएँगे।"
+        ]
+      },
+      {
+        "heading": "अभी क्यों",
+        "text": [
+          "मिंट इस क़दम को एआई की मदद से होने वाली हैकिंग की बढ़ती चिंता से जोड़ता है। उसने काइशिन की एक रिपोर्ट का ज़िक्र किया, जिसके मुताबिक़ एआई इस्तेमाल करने वाले हैकरों ने चीन की 50 से ज़्यादा भुगतान कंपनियों के सेटलमेंट खातों में सेंध लगाई और एक कंपनी को लाखों युआन का नुक़सान हुआ।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "भारत के लिए इसका मतलब",
+      "text": "भारत भी अपना तरीक़ा तय कर रहा है। इलेक्ट्रॉनिक्स और आईटी मंत्रालय ने एआई के नियमों पर परामर्श पत्र जारी किया है और 31 जनवरी 2027 तक सुझाव ले रहा है।"
+    }
+  }
+}
