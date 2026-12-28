@@ -1,0 +1,90 @@
+{
+ "section": "technology",
+ "sources": [
+  "https://www.nasa.gov/blogs/spacestation/2026/12/27/spacewalkers-successfully-install-spare-pump-module/",
+  "https://www.indiatoday.in/science/story/two-spacewalks-in-three-days-indian-origin-astronaut-anil-menon-fixes-space-station-glitch-3069878-2026-12-28",
+  "https://www.theweek.in/wire-updates/international/2026/12/27/astronauts-menon-kutryk-on-another-spacewalk-to-repair-iss-cooling-system.html"
+ ],
+ "tags": [
+  "Anil Menon",
+  "NASA",
+  "ISS",
+  "Space",
+  "अंतरिक्ष",
+  "अनिल मेनन"
+ ],
+ "picture": "NASA astronaut Anil Menon rides the station's robotic arm during the December 27 spacewalk.",
+ "picture_hi": "27 दिसंबर के स्पेसवॉक के दौरान स्टेशन की रोबोटिक बाँह पर सवार अंतरिक्ष यात्री अनिल मेनन",
+ "en": {
+  "title": "Anil Menon and Joshua Kutryk fit a spare cooling pump on the space station",
+  "summary": "The Indian-origin NASA astronaut and his Canadian crewmate replaced the failed unit in their second spacewalk in three days. One more outing is needed to finish the job.",
+  "key": [
+   "The spacewalk lasted **6 hours and 9 minutes** and ended on December 27.",
+   "The crew took out a failed pump and bolted a **spare** into its place.",
+   "A third spacewalk is planned **no earlier than December 29**."
+  ],
+  "intro": "NASA astronaut **Anil Menon** and Canadian astronaut **Joshua Kutryk** have fitted a spare pump on the International Space Station. The pump serves one of the outside loops that keep the station cool.",
+  "parts": [
+   {
+    "heading": "What the crew did",
+    "text": [
+     "The pair first took apart a **bail handle**, a lever on one of the pipe connectors. That let them remove a jammed part that had stopped them during the spacewalk on December 24.",
+     "They then unhooked the remaining lines, loosened the bolts and moved the broken pump to a temporary bracket. The spare went into the empty slot, and they connected **five electrical cables**."
+    ]
+   },
+   {
+    "heading": "First test worked",
+    "text": [
+     "As the two returned to the airlock, ground teams briefly spun the motors of the new pump. NASA reported that this first check was successful. The station's official account on X also announced the end of the spacewalk.",
+     "It was Menon's **seventh** spacewalk and Kutryk's **fourth**. NASA counted it as the **288th** spacewalk to build, maintain or upgrade the station."
+    ]
+   },
+   {
+    "heading": "Why the pump matters",
+    "text": [
+     "The station depends on outside cooling loops to hold its equipment at safe temperatures. According to India Today, one loop shut down without warning, and crews had to switch off several pieces of equipment."
+    ]
+   }
+  ],
+  "next": {
+   "heading": "What happens next",
+   "text": "The new pump is not fully working yet. In the next spacewalk, two crew members will connect **four fluid lines** and shift the failed unit to a storage platform. NASA has set the start for 7:30 a.m. Eastern time, on December 29 at the earliest."
+  }
+ },
+ "hi": {
+  "title": "अनिल मेनन और जोशुआ कुट्रिक ने स्पेस स्टेशन पर अतिरिक्त कूलिंग पंप लगाया",
+  "summary": "भारतीय मूल के नासा अंतरिक्ष यात्री और उनके कनाडाई साथी ने तीन दिन में दूसरे स्पेसवॉक में ख़राब पंप बदल दिया। काम पूरा करने के लिए एक और स्पेसवॉक होगा।",
+  "key": [
+   "स्पेसवॉक **6 घंटे 9 मिनट** चला और 27 दिसंबर को ख़त्म हुआ।",
+   "दोनों ने ख़राब पंप हटाकर उसकी जगह **अतिरिक्त पंप** कस दिया।",
+   "तीसरा स्पेसवॉक **29 दिसंबर** से पहले नहीं होगा।"
+  ],
+  "intro": "नासा के अंतरिक्ष यात्री **अनिल मेनन** और कनाडा के **जोशुआ कुट्रिक** ने इंटरनेशनल स्पेस स्टेशन पर एक अतिरिक्त पंप लगा दिया है। यह पंप स्टेशन को ठंडा रखने वाले बाहरी कूलिंग लूप का हिस्सा है।",
+  "parts": [
+   {
+    "heading": "अंतरिक्ष में क्या काम हुआ",
+    "text": [
+     "दोनों ने पहले एक पाइप जोड़ पर लगा **बेल हैंडल** नाम का लीवर खोला। इससे वे उस अटके पुर्ज़े को निकाल सके, जिसने 24 दिसंबर के स्पेसवॉक में काम रोक दिया था।",
+     "इसके बाद बची हुई लाइनें अलग की गईं, बोल्ट ढीले किए गए और ख़राब पंप को कुछ समय के लिए एक ब्रैकेट पर रखा गया। अतिरिक्त पंप ख़ाली जगह पर लगाया गया और **पाँच बिजली के तार** जोड़े गए।"
+    ]
+   },
+   {
+    "heading": "पहली जाँच सफल",
+    "text": [
+     "जब दोनों एयरलॉक की ओर लौट रहे थे, तब धरती से टीम ने नए पंप की मोटर को थोड़ी देर चलाकर देखा। नासा के मुताबिक़ यह जाँच सफल रही। स्टेशन के आधिकारिक X खाते ने भी स्पेसवॉक पूरा होने की जानकारी दी।",
+     "यह मेनन का **सातवाँ** और कुट्रिक का **चौथा** स्पेसवॉक था। नासा की गिनती में स्टेशन को बनाने और सँभालने के लिए यह **288वाँ** स्पेसवॉक रहा।"
+    ]
+   },
+   {
+    "heading": "पंप क्यों ज़रूरी है",
+    "text": [
+     "स्टेशन के उपकरणों को सही तापमान पर रखने का काम बाहरी कूलिंग लूप करते हैं। इंडिया टुडे के अनुसार एक लूप अचानक बंद हो गया था, जिसके बाद कई उपकरण बंद करने पड़े।"
+    ]
+   }
+  ],
+  "next": {
+   "heading": "आगे क्या होगा",
+   "text": "नया पंप अभी पूरी तरह चालू नहीं है। अगले स्पेसवॉक में दो सदस्य **चार तरल लाइनें** जोड़ेंगे और ख़राब पंप को स्टोरेज प्लेटफ़ॉर्म पर ले जाएँगे। यह अमेरिकी पूर्वी समय के अनुसार सुबह 7:30 बजे, जल्द से जल्द 29 दिसंबर को शुरू होगा।"
+  }
+ }
+}
