@@ -1,0 +1,100 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://www.businesstoday.in/technology/story/indias-ai-report-card-2026-from-200-billion-in-pledges-to-homegrown-models-and-its-first-chip-575770-2026-12-27",
+    "https://www.indiatoday.in/technology/news/story/who-will-build-indias-first-frontier-ai-model-government-eyes-two-players-3069985-2026-12-28"
+  ],
+  "tags": [
+    "AI",
+    "एआई",
+    "Year ender 2026",
+    "IndiaAI Mission",
+    "Semiconductors"
+  ],
+  "picture": "A split scene of a green farm field under a weather screen and a calm clinic desk with a tablet, joined by soft glowing lines.",
+  "picture_hi": "एक तरफ़ मौसम स्क्रीन के नीचे हरा खेत और दूसरी तरफ़ टैबलेट वाली शांत क्लिनिक मेज़, जिन्हें हल्की चमकती रेखाएँ जोड़ती हैं",
+  "en": {
+    "title": "India's AI year in 2026: a global summit, homegrown models and its first chips",
+    "summary": "India hosted a major AI summit, released AI models trained at home and started shipping packaged chips this year. Business Today says the harder tests come in 2027.",
+    "key": [
+      "India hosted the **India AI Impact Summit 2026** at Bharat Mandapam in February.",
+      "The summit drew AI investment pledges of **over $200 billion**.",
+      "Nine startups have launched **15** home-built AI models under the IndiaAI Mission.",
+      "Gujarat's **Sanand** became the country's first commercial chip cluster."
+    ],
+    "intro": "For years, India's AI story was mostly about promise. In 2026 that began to change, with a global summit in New Delhi, models trained at home for Indian languages and the first commercial chip plants. Business Today calls it a year of strong momentum, with clear gaps still to close.",
+    "parts": [
+      {
+        "heading": "A summit in New Delhi",
+        "text": [
+          "In February, India hosted the India AI Impact Summit 2026 at Bharat Mandapam. It ended with the New Delhi Declaration, which 92 countries and international organisations endorsed.",
+          "India also worked with the WHO on a practical guide for AI in health and with the IEA on one for energy, and with the International Labour Organization on preparing workers for AI."
+        ]
+      },
+      {
+        "heading": "Models made in India",
+        "text": [
+          "Indian startups and university groups moved from adjusting foreign models to training their own from scratch for Indian languages and scripts. India Today reports that nine startups have launched 15 home-built models under the IndiaAI Mission, which was approved in March 2024 with an outlay of ₹10,371.92 crore."
+        ],
+        "list": [
+          "**Sarvam AI**: Sarvam 105B and Sarvam 30B, which run the Indus chat app",
+          "**BharatGen**: Param2 17B, which covers 22 Indian languages and English",
+          "**Next goal**: the Centre wants to back at least two firms to build a trillion-parameter model"
+        ]
+      },
+      {
+        "heading": "Chips and rules",
+        "text": [
+          "In July, the Union Cabinet approved Semicon 2.0, worth about ₹1.27 lakh crore. Micron, Kaynes Semicon and CG Semi now run plants in Sanand, but these only assemble, test and package chips made elsewhere. The Tata-PSMC plant in Dholera, India's first full chip factory, is now expected in 2028.",
+          "On December 10, the Reserve Bank of India issued its final guidance on the responsible use of AI in the financial sector."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "The tests for 2027",
+      "text": "Business Today says the two biggest tasks for next year are making Indian models more accurate, with fewer made-up answers, and moving from packaging imported chips to making them at home."
+    }
+  },
+  "hi": {
+    "title": "2026 में भारत का एआई साल: बड़ा शिखर सम्मेलन, देसी मॉडल और पहली चिप",
+    "summary": "इस साल भारत ने एआई पर बड़ा सम्मेलन किया, देश में बने एआई मॉडल जारी किए और तैयार चिप भेजनी शुरू कीं। बिज़नेस टुडे के मुताबिक़ असली परीक्षा 2027 में होगी।",
+    "key": [
+      "भारत ने फ़रवरी में भारत मंडपम में **इंडिया एआई इम्पैक्ट समिट 2026** की मेज़बानी की।",
+      "इस सम्मेलन में एआई में **$200 अरब से ज़्यादा** निवेश के वादे हुए।",
+      "इंडियाएआई मिशन के तहत नौ स्टार्टअप देश में बने **15** एआई मॉडल ला चुके हैं।",
+      "गुजरात का **साणंद** देश का पहला व्यावसायिक चिप केंद्र बना।"
+    ],
+    "intro": "कई सालों तक भारत की एआई कहानी ज़्यादातर उम्मीदों की कहानी थी। 2026 में यह बदलने लगी। नई दिल्ली में दुनिया भर का सम्मेलन हुआ, भारतीय भाषाओं के लिए देश में मॉडल बने और पहले व्यावसायिक चिप कारख़ाने शुरू हुए। बिज़नेस टुडे इसे तेज़ प्रगति का साल बताता है, हालाँकि कई कमियाँ अभी बाक़ी हैं।",
+    "parts": [
+      {
+        "heading": "नई दिल्ली में सम्मेलन",
+        "text": [
+          "फ़रवरी में भारत ने भारत मंडपम में इंडिया एआई इम्पैक्ट समिट 2026 की मेज़बानी की। इसके अंत में नई दिल्ली घोषणा आई, जिसका 92 देशों और अंतरराष्ट्रीय संगठनों ने समर्थन किया।",
+          "भारत ने विश्व स्वास्थ्य संगठन के साथ स्वास्थ्य में एआई पर और अंतरराष्ट्रीय ऊर्जा एजेंसी के साथ ऊर्जा पर काम की गाइड बनाई। अंतरराष्ट्रीय श्रम संगठन के साथ मिलकर कामगारों को एआई के बदलावों के लिए तैयार करने पर भी काम हुआ।"
+        ]
+      },
+      {
+        "heading": "भारत में बने मॉडल",
+        "text": [
+          "भारतीय स्टार्टअप और विश्वविद्यालयों के समूह विदेशी मॉडलों में फेरबदल करने की जगह भारतीय भाषाओं और लिपियों के लिए अपने मॉडल शुरू से बनाने लगे। इंडिया टुडे के मुताबिक़ इंडियाएआई मिशन के तहत नौ स्टार्टअप 15 देसी मॉडल ला चुके हैं। यह मिशन मार्च 2024 में ₹10,371.92 करोड़ के बजट के साथ मंज़ूर हुआ था।"
+        ],
+        "list": [
+          "**सर्वम एआई**: सर्वम 105B और सर्वम 30B, जिन पर इंडस चैट ऐप चलता है",
+          "**भारतजेन**: परम2 17B, जो 22 भारतीय भाषाओं और अंग्रेज़ी में काम करता है",
+          "**अगला लक्ष्य**: केंद्र कम से कम दो कंपनियों को ट्रिलियन पैरामीटर वाला मॉडल बनाने में मदद करना चाहता है"
+        ]
+      },
+      {
+        "heading": "चिप और नियम",
+        "text": [
+          "जुलाई में केंद्रीय मंत्रिमंडल ने क़रीब ₹1.27 लाख करोड़ की सेमीकॉन 2.0 योजना मंज़ूर की। माइक्रोन, केन्स सेमीकॉन और सीजी सेमी के कारख़ाने अब साणंद में चल रहे हैं, लेकिन ये बाहर बनी चिप को सिर्फ़ जोड़ने, जाँचने और पैक करने का काम करते हैं। देश का पहला पूरा चिप कारख़ाना, धोलेरा में टाटा और पीएसएमसी का प्लांट, अब 2028 में शुरू होने की उम्मीद है।",
+          "10 दिसंबर को भारतीय रिज़र्व बैंक ने वित्तीय क्षेत्र में एआई के ज़िम्मेदार इस्तेमाल पर अपनी अंतिम गाइडलाइन जारी की।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "2027 की परीक्षा",
+      "text": "बिज़नेस टुडे के मुताबिक़ अगले साल दो सबसे बड़े काम हैं: देसी मॉडलों को ज़्यादा सटीक बनाना ताकि वे कम ग़लत जवाब दें, और बाहर बनी चिप पैक करने से आगे बढ़कर देश में चिप बनाना।"
+    }
+  }
+}
