@@ -1,0 +1,91 @@
+{
+ "section": "technology",
+ "sources": [
+  "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+  "https://www.indiatoday.in/science/story/hubble-telescope-captures-a-sun-outside-solar-system-destroying-its-own-planet-3069919-2026-12-28"
+ ],
+ "tags": [
+  "NASA",
+  "Hubble",
+  "Space",
+  "Exoplanet",
+  "अंतरिक्ष",
+  "ग्रह"
+ ],
+ "picture": "NASA's Hubble Space Telescope in orbit (file photo).",
+ "picture_hi": "कक्षा में नासा का हबल स्पेस टेलीस्कोप (फ़ाइल फ़ोटो)",
+ "en": {
+  "title": "Hubble sees a young star pulling away its planet's atmosphere",
+  "summary": "Astronomers found that the star's magnetic field is funnelling gas from the planet towards itself, something not seen before.",
+  "key": [
+   "The planet **DS Tucanae A b** is about the size of Neptune.",
+   "It circles its star once every **eight days**.",
+   "It may lose more than **four Earth masses** every billion years."
+  ],
+  "intro": "Astronomers using NASA's **Hubble Space Telescope** have watched a star draw gas away from one of its own planets. The finding was published in **Nature Astronomy**.",
+  "parts": [
+   {
+    "heading": "A planet under stress",
+    "text": [
+     "DS Tucanae A b is a warm world that orbits very close to a young, Sun-like star. The system is about **140 light-years** from Earth.",
+     "NASA's TESS satellite discovered the planet in 2019. Its tight orbit made it a good place to look for escaping gas."
+    ]
+   },
+   {
+    "heading": "Gas moving the wrong way",
+    "text": [
+     "The team expected the star's radiation and winds to push the planet's gas outward. Hubble instead showed hydrogen also rushing **towards the star**.",
+     "The researchers concluded that the star's magnetic field captures the gas and guides it along its field lines. NASA calls it a first observed case of **magnetic siphoning**.",
+     "A team led by **Leonardo dos Santos** of the Space Telescope Science Institute first watched the planet with Hubble in 2020 and then asked for more observing time."
+    ]
+   },
+   {
+    "heading": "What could be left",
+    "text": [
+     "The planet has less than 15 times the mass of Earth. If the loss went on, the thick atmosphere could vanish and leave only a dense, rocky core."
+    ]
+   }
+  ],
+  "next": {
+   "heading": "A caution",
+   "text": "NASA says the rate of loss is likely to slow as the star grows older, so the final outcome is not certain."
+  }
+ },
+ "hi": {
+  "title": "हबल ने देखा, युवा तारा अपने ही ग्रह का वायुमंडल खींच रहा है",
+  "summary": "खगोलविदों के अनुसार तारे का चुंबकीय क्षेत्र ग्रह की गैस को अपनी ओर खींच रहा है, जो पहले कभी नहीं देखा गया।",
+  "key": [
+   "**DS Tucanae A b** ग्रह का आकार नेपच्यून जितना है।",
+   "यह हर **आठ दिन** में अपने तारे का चक्कर लगाता है।",
+   "यह हर अरब साल में **चार पृथ्वी** के बराबर से ज़्यादा द्रव्यमान खो सकता है।"
+  ],
+  "intro": "नासा के **हबल स्पेस टेलीस्कोप** से खगोलविदों ने एक तारे को अपने ही ग्रह की गैस खींचते देखा है। यह खोज **Nature Astronomy** में छपी है।",
+  "parts": [
+   {
+    "heading": "दबाव में ग्रह",
+    "text": [
+     "DS Tucanae A b एक गर्म ग्रह है जो सूरज जैसे युवा तारे के बहुत पास घूमता है। यह प्रणाली पृथ्वी से क़रीब **140 प्रकाश वर्ष** दूर है।",
+     "नासा के TESS उपग्रह ने 2019 में इस ग्रह को खोजा था। पास की कक्षा के कारण गैस के निकलने का अध्ययन करने के लिए यह अच्छा ठिकाना था।"
+    ]
+   },
+   {
+    "heading": "उलटी दिशा में गैस",
+    "text": [
+     "टीम को लगा था कि तारे का विकिरण और हवाएँ गैस को बाहर धकेलेंगी। पर हबल ने हाइड्रोजन को **तारे की ओर** भी भागते पाया।",
+     "शोधकर्ताओं का निष्कर्ष है कि तारे का चुंबकीय क्षेत्र गैस पकड़कर अपनी रेखाओं के साथ खींचता है। नासा ने इसे **मैग्नेटिक साइफ़निंग** का पहली बार देखा गया उदाहरण बताया है।",
+     "स्पेस टेलीस्कोप साइंस इंस्टीट्यूट के **लियोनार्डो दोस सांतोस** की टीम ने 2020 में पहली बार हबल से इस ग्रह को देखा और फिर और समय माँगा।"
+    ]
+   },
+   {
+    "heading": "आख़िर में क्या बचेगा",
+    "text": [
+     "ग्रह का द्रव्यमान पृथ्वी के 15 गुना से कम है। अगर नुक़सान जारी रहा तो घना वायुमंडल ख़त्म होकर सिर्फ़ ठोस चट्टानी कोर बच सकता है।"
+    ]
+   }
+  ],
+  "next": {
+   "heading": "एक सावधानी",
+   "text": "नासा के अनुसार तारे की उम्र बढ़ने पर गैस निकलने की रफ़्तार घट सकती है, इसलिए अंतिम नतीजा तय नहीं है।"
+  }
+ }
+}
