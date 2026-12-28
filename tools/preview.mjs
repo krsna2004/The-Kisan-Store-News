@@ -10,8 +10,8 @@ const strip = (s) => s.replace(/^import .*$/gm, '').replace(/^export /gm, ''), j
 const search = rd('site/search.js').replace(/\(await \(await fetch\(out\.dataset\.index\)\)\.json\(\)\)/, 'FIND').replace('location.search', 'QUERY');
 const site = (strip(rd('site/rank.js')) + rd('site/site.js')).replace('await (await fetch(box.dataset.src)).json()', 'WX').replace(/\nstart\(document\);\s*$/, '\n');
 // The demo always gives For you, never the comparison group.
-const demoSite = site.replace("Math.random() < 0.1 ? 'hold' : 'on'", "'on'");
-if (demoSite === site) throw new Error('a script changed: update this file');
+const demoSite = site.replace("Math.random() < 0.1 ? 'hold' : 'on'", "'on'").replace('const leave = (url) => location.replace(url);', 'const leave = () => {};'); // the preview follows links itself
+if (!demoSite.includes("const leave = () => {};") || demoSite.includes('0.1 ?')) throw new Error('a script changed: update this file');
 if (!search.includes('FIND') || !search.includes('QUERY') || !site.includes('w = WX') || site.includes('start(document)')) throw new Error('a script changed: update this file');
 const wx = fs.existsSync(D + '/weather.json') ? JSON.parse(fs.readFileSync(D + '/weather.json')) : null;
 const out = process.argv[2]; fs.mkdirSync(path.dirname(out), { recursive: true });

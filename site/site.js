@@ -72,6 +72,7 @@ function forYou(box) {
     q('#fy-mine').hidden = p?.arm !== 'on'; q('#fy-new').hidden = p?.arm === 'on'; q('#fy-done').hidden = ids.length > 0 || !rows.length;
   };
   addEventListener('pageshow', () => { if (box.isConnected) draw(); });
+  document.addEventListener('tks-changed', () => { if (box.isConnected) draw(); });
   draw();
 }
 
@@ -97,12 +98,64 @@ function settings(box) {
     for (const b of all('.switch[data-set]')) b.setAttribute('aria-checked', String(now[b.dataset.set]()));
     for (const b of all('[data-topic]')) b.setAttribute('aria-pressed', String(mine.has(b.dataset.topic)));
   };
-  for (const g of all('.seg[data-set]')) for (const b of g.children) b.onclick = () => { set[g.dataset.set](b.dataset.v); paint(); };
-  for (const b of all('.switch[data-set]')) b.onclick = () => { set[b.dataset.set](b.getAttribute('aria-checked') !== 'true'); paint(); };
-  for (const b of all('[data-topic]')) b.onclick = () => { const mine = chosen(), k = b.dataset.topic; if (!mine.delete(k)) mine.add(k); if (mine.size) keep.set('topics', [...mine].join(',')); else keep.drop('topics'); paint(); };
+  // A change shows on the page behind the panel at once.
+  const changed = () => { paint(); document.getElementById('feed')?.classList.toggle('big', now.view() === 'large'); document.dispatchEvent(new CustomEvent('tks-changed')); };
+  for (const g of all('.seg[data-set]')) for (const b of g.children) b.onclick = () => { set[g.dataset.set](b.dataset.v); changed(); };
+  for (const b of all('.switch[data-set]')) b.onclick = () => { set[b.dataset.set](b.getAttribute('aria-checked') !== 'true'); changed(); };
+  for (const b of all('[data-topic]')) b.onclick = () => { const mine = chosen(), k = b.dataset.topic; if (!mine.delete(k)) mine.add(k); if (mine.size) keep.set('topics', [...mine].join(',')); else keep.drop('topics'); changed(); };
   if (optedOut()) { if (one('[data-note="fy"]')) one('[data-note="fy"]').hidden = !!keep.get('fy'); const c = one('[data-set="count"]'); if (c) { c.disabled = true; one('[data-note="count"]').hidden = false; } }
   box.classList.add('ready');
+  box.parentElement.addEventListener('toggle', paint);
   paint();
+}
+
+// ---------------------------------------------------------------- panels that grow out of their icons
+// Menu, search, Settings and More. A second tap on the icon, a tap outside, Escape or the phone's Back button closes them.
+const leave = (url) => location.replace(url);
+function panels(root) {
+  const pops = [...root.querySelectorAll('details.pop')], prefs = root.querySelector('details.prefs');
+  let open = null, going = false;
+  const push = () => { if (!history.state?.pop) try { history.pushState({ pop: 1 }, ''); } catch { /* a frame that may not */ } };
+  // A circle that opens from the middle of the icon until it covers the panel, and back again to close.
+  const grow = (d, back) => {
+    const panel = d.lastElementChild;
+    if (!panel.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+    const i = d.firstElementChild.getBoundingClientRect(), p = panel.getBoundingClientRect(), x = i.left + i.width / 2 - p.left, y = i.top + i.height / 2 - p.top;
+    const at = `at ${x}px ${y}px`, far = Math.ceil(Math.hypot(Math.max(x, p.width - x), Math.max(p.height - y, y)));
+    const frames = [{ clipPath: `circle(${i.width / 2}px ${at})`, opacity: 0.3 }, { clipPath: `circle(${far}px ${at})`, opacity: 1 }];
+    return panel.animate(back ? frames.reverse() : frames, { duration: back ? 240 : 360, easing: 'cubic-bezier(.3,0,.2,1)', fill: back ? 'forwards' : 'none' });
+  };
+  const still = (d) => { d.lastElementChild.getAnimations?.().forEach((a) => a.cancel()); d.classList.remove('closing'); };
+  const shut = (d, now) => {
+    still(d); if (!d.open) return;
+    const done = () => { d.open = false; still(d); };
+    const a = now ? null : grow(d, true);
+    if (a) { d.classList.add('closing'); a.onfinish = done; } else done();
+  };
+  const show = (d) => {
+    if (open && open !== d) shut(open, true);
+    still(d); d.open = true; open = d; grow(d, false); push();
+    d.querySelector('input[type="search"]')?.focus();
+  };
+  // back: also remove the history entry that was added when the panel opened
+  const hide = (back = true) => {
+    const d = open; if (!d) return; open = null; shut(d);
+    if (back && history.state?.pop && !going) { going = true; history.back(); }
+  };
+  for (const d of pops) d.firstElementChild.addEventListener('click', (e) => { e.preventDefault(); if (open === d) hide(); else show(d); });
+  root.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[href]');
+    if (a?.getAttribute('href') === '#settings') { e.preventDefault(); if (prefs) show(prefs); return; }
+    if (!open || e.target.closest?.('details.pop > summary')) return;
+    if (!open.contains(e.target)) { e.preventDefault(); hide(); return; } // the first tap outside only closes
+    // Leaving the page from inside a panel takes the panel's place in history, so one Back returns to where the reader was.
+    if (a && history.state?.pop && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); leave(a.href); }
+  });
+  for (const f of root.querySelectorAll('.find form')) f.addEventListener('submit', (e) => { if (history.state?.pop) { e.preventDefault(); leave(`${f.getAttribute('action')}?q=${encodeURIComponent(f.q.value)}`); } });
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { const d = open; hide(); d.firstElementChild.focus(); } });
+  addEventListener('popstate', () => { if (going) { going = false; if (open) push(); } else hide(false); });
+  addEventListener('pageshow', (e) => { if (e.persisted && open) { shut(open, true); open = null; } });
+  if (history.state?.pop) history.replaceState(null, '');
 }
 
 function start(root) {
@@ -113,8 +166,7 @@ function start(root) {
   const times = (r) => { for (const t of $$('time', r)) { const m = Math.round((Date.now() - new Date(t.dateTime)) / 6e4); if (m >= 0 && m < 1440) { t.title ||= t.textContent; t.textContent = m < 60 ? ago.format(-Math.max(1, m), 'minute') : ago.format(-Math.round(m / 60), 'hour'); } } for (const n of $$('.new', r)) n.hidden = Date.now() - new Date(n.dataset.at) > 6 * 36e5; };
   times(root);
 
-  // menus close on Escape or a tap elsewhere
-  const pops = $$('.menu, .more'); root.addEventListener('click', (e) => { for (const p of pops) if (p.open && !p.contains(e.target)) p.open = false; }); root.addEventListener('keydown', (e) => { if (e.key === 'Escape') for (const p of pops) if (p.open) { p.open = false; $('summary', p).focus(); } });
+  panels(root);
 
   // top stories: swipe, arrows, and a slow change every 7 seconds that anyone can stop
   const show = $('.show');
@@ -123,6 +175,7 @@ function start(root) {
     const paint = () => { auto.classList.toggle('off', !on); auto.setAttribute('aria-label', on ? auto.dataset.on : auto.dataset.off); };
     if (all.length > 1) { count.hidden = false; $('.ctl', show).hidden = false; mark(); paint(); $('.prev', show).onclick = () => go(at - 1); $('.next', show).onclick = () => go(at + 1); auto.onclick = () => { on = !on; keep.set('auto', on ? 'on' : 'off'); paint(); };
       let wait; box.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => { const x = box.scrollLeft + all[0].offsetLeft; at = all.reduce((b, s, i) => (Math.abs(s.offsetLeft - x) < Math.abs(all[b].offsetLeft - x) ? i : b), 0); mark(); }, 120); }, { passive: true });
+      document.addEventListener('tks-changed', () => { on = !still && keep.get('auto') !== 'off'; paint(); });
       for (const [a, b] of [['pointerenter', 'pointerleave'], ['focusin', 'focusout'], ['touchstart', 'touchend']]) { show.addEventListener(a, () => { hold = true; }, { passive: true }); show.addEventListener(b, () => { hold = false; }, { passive: true }); }
       const timer = setInterval(() => { if (!show.isConnected) return clearInterval(timer); if (on && !hold && !document.hidden) go(at + 1); }, 7000); } }
 
