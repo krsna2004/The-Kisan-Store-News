@@ -1,0 +1,102 @@
+{
+ "section": "technology",
+ "sources": [
+  "https://www.ndtv.com/artificial-intelligence/satya-nadella-admits-he-sometimes-wonders-if-ai-will-leave-us-better-off-12520869",
+  "https://www.thehindubusinessline.com/info-tech/ai-progress-must-be-judged-by-real-world-impact-not-model-benchmarks-satya-nadella/article71863845.ece"
+ ],
+ "tags": [
+  "Satya Nadella",
+  "Microsoft",
+  "AI",
+  "एआई",
+  "सत्या नडेला"
+ ],
+ "picture": "Microsoft CEO Satya Nadella, in a file photo.",
+ "picture_hi": "माइक्रोसॉफ़्ट के सीईओ सत्या नडेला, फ़ाइल फ़ोटो",
+ "en": {
+  "title": "Satya Nadella says AI must be judged by how much it improves lives",
+  "summary": "In an essay shared on X, the Microsoft chief says smarter models alone will not build better societies and that people must stay in charge of AI.",
+  "key": [
+   "The essay is titled **A Golden Age for the Living**.",
+   "Nadella admits he sometimes **doubts** whether AI will leave people better off.",
+   "He sets out **five** lessons, including keeping humans in control."
+  ],
+  "intro": "Microsoft CEO **Satya Nadella** has written that the test for artificial intelligence is whether it helps people living today. He shared the long essay on X.",
+  "parts": [
+   {
+    "heading": "A lesson from the Renaissance",
+    "text": [
+     "Nadella draws on the book **Inventing the Renaissance** by historian Ada Palmer. Europe remembers that age for great art, but people who lived through it also faced plague and fighting.",
+     "He fears the AI years could look the same: praised later by historians, yet hard for those inside them. The aim, he writes, should be to help the **people who are here now**."
+    ]
+   },
+   {
+    "heading": "Five lessons he draws",
+    "text": [
+     "He lists what companies and governments should do with AI:"
+    ],
+    "list": [
+     "**Speed**: get inventions to people faster",
+     "**Results**: judge AI on real problems, not only test scores",
+     "**Control**: keep humans in charge",
+     "**Learning**: find and correct mistakes",
+     "**Cooperation**: get countries to work together"
+    ]
+   },
+   {
+    "heading": "Guardrails for AI agents",
+    "text": [
+     "AI agents are tools that carry out tasks for a user. Nadella wants each one to get only the access its task needs, with a record of its actions and an **emergency brake** that authorised people can use.",
+     "He also says people cannot hand over responsibility for what AI does in their name."
+    ]
+   }
+  ],
+  "next": {
+   "heading": "What the essay leaves open",
+   "text": "NDTV notes that the essay announces no cut in Microsoft's heavy spending on AI and gives no example of a person whose life the technology has already improved. It also does not directly address fears of job losses."
+  }
+ },
+ "hi": {
+  "title": "सत्या नडेला: AI को इस पर परखें कि उससे लोगों का जीवन कितना सुधरा",
+  "summary": "X पर साझा किए गए लेख में माइक्रोसॉफ़्ट के प्रमुख ने कहा कि सिर्फ़ ज़्यादा ताक़तवर मॉडल से बेहतर समाज नहीं बनेगा और AI पर इंसानों का नियंत्रण रहना चाहिए।",
+  "key": [
+   "लेख का नाम है **A Golden Age for the Living**।",
+   "नडेला मानते हैं कि उन्हें कभी-कभी **शक** होता है कि AI से लोगों का भला होगा या नहीं।",
+   "उन्होंने **पाँच** सीख गिनाई हैं, जिनमें इंसानी नियंत्रण भी शामिल है।"
+  ],
+  "intro": "माइक्रोसॉफ़्ट के सीईओ **सत्या नडेला** ने लिखा है कि आर्टिफ़िशियल इंटेलिजेंस की असली कसौटी यह है कि वह आज के लोगों के काम आए। उन्होंने यह लंबा लेख X पर साझा किया।",
+  "parts": [
+   {
+    "heading": "पुनर्जागरण से मिली सीख",
+    "text": [
+     "नडेला ने इतिहासकार एडा पामर की किताब **Inventing the Renaissance** का सहारा लिया है। यूरोप उस दौर को महान कला के लिए याद करता है, पर उसमें जीने वालों ने महामारी और लड़ाइयाँ भी झेलीं।",
+     "उन्हें डर है कि AI का दौर भी ऐसा न हो, जिसकी बाद में तारीफ़ हो पर जीने वालों के लिए कठिन रहे। उनके अनुसार लक्ष्य **आज के लोगों** की ज़िंदगी बेहतर करना होना चाहिए।"
+    ]
+   },
+   {
+    "heading": "पाँच सीख क्या हैं",
+    "text": [
+     "कंपनियों और सरकारों के लिए उन्होंने ये बातें रखी हैं:"
+    ],
+    "list": [
+     "**रफ़्तार**: आविष्कार लोगों तक जल्दी पहुँचें",
+     "**नतीजे**: सिर्फ़ टेस्ट स्कोर नहीं, असली समस्याओं पर परख हो",
+     "**नियंत्रण**: कमान इंसानों के हाथ में रहे",
+     "**सुधार**: ग़लतियाँ पकड़कर ठीक की जाएँ",
+     "**सहयोग**: देश मिलकर काम करें"
+    ]
+   },
+   {
+    "heading": "AI एजेंट पर लगाम",
+    "text": [
+     "AI एजेंट ऐसे टूल हैं जो यूज़र की ओर से काम करते हैं। नडेला चाहते हैं कि हर एजेंट को काम भर की ही पहुँच मिले, उसकी हर हरकत दर्ज हो और एक **इमरजेंसी ब्रेक** रहे जिसे अधिकृत लोग दबा सकें।",
+     "वे यह भी कहते हैं कि AI हमारे नाम पर जो करे, उसकी ज़िम्मेदारी से इंसान बच नहीं सकते।"
+    ]
+   }
+  ],
+  "next": {
+   "heading": "लेख में क्या नहीं है",
+   "text": "एनडीटीवी के मुताबिक़ लेख में AI पर माइक्रोसॉफ़्ट के भारी ख़र्च में कटौती की कोई बात नहीं है, न ही किसी ऐसे व्यक्ति का उदाहरण है जिसका जीवन इससे सुधरा हो। नौकरियाँ जाने के डर पर भी सीधी बात नहीं है।"
+  }
+ }
+}
