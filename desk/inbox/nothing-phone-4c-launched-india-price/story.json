@@ -2,9 +2,16 @@
   "section": "technology",
   "sources": [
     "https://www.thehindu.com/sci-tech/technology/gadgets/nothing-phone-4c-launched-for-under-25k-buyers-in-india/article71864270.ece",
-    "https://www.gadgets360.com/mobiles/news/nothing-phone-4c-price-in-india-launch-sale-date-specifications-features-12520367"
+    "https://www.livemint.com/technology/gadgets/nothing-phone-4c-with-google-gemini-50mp-camera-launched-in-india-check-price-and-sale-date-11798443758700.html",
+    "https://www.indiatoday.in/technology/news/story/nothing-phone-4c-launched-in-india-with-dimensity-6300-chip-50mp-camera-and-5200mah-battery-3069920-2026-12-28"
   ],
-  "tags": ["Smartphone", "स्मार्टफ़ोन", "Nothing", "Nothing Phone (4c)", "नथिंग"],
+  "tags": [
+    "Smartphone",
+    "स्मार्टफ़ोन",
+    "Nothing",
+    "Nothing Phone (4c)",
+    "नथिंग"
+  ],
   "picture": "A sleek mid-range smartphone standing upright on a clean pastel studio table with soft shadows.",
   "picture_hi": "साफ़ हल्के रंग की स्टूडियो मेज़ पर सीधा खड़ा एक सुंदर मिड-रेंज स्मार्टफ़ोन",
   "en": {
@@ -20,25 +27,49 @@
     "parts": [
       {
         "heading": "Price and where to buy",
-        "text": ["There is only one version, with 4GB of RAM and 128GB of storage, priced at **₹23,999**. It comes in black, white and blue. Sales begin on January 8 on Flipkart and at Croma, Reliance Digital and Vijay Sales. Gadgets 360 reports a bank offer of ₹2,000."]
+        "text": [
+          "There is only one version, with 4GB of RAM and 128GB of storage, priced at **₹23,999**. It comes in black, white and blue. Sales begin on January 8 on Flipkart and at Croma, Reliance Digital and Vijay Sales. Mint reports an instant bank discount of ₹2,000, which brings the price down to ₹21,999."
+        ]
       },
       {
         "heading": "Main features",
-        "text": ["The phone runs on Nothing OS with Google Gemini built in. It has dual stereo speakers and a 3.5mm headphone jack. A charger does not come in the box."],
+        "text": [
+          "The phone runs on Nothing OS with Google Gemini built in. It has dual stereo speakers and a 3.5mm headphone jack. A charger does not come in the box."
+        ],
         "table": {
-          "head": ["Feature", "Detail"],
+          "head": [
+            "Feature",
+            "Detail"
+          ],
           "rows": [
-            ["Screen", "6.67-inch LCD, 120Hz"],
-            ["Processor", "MediaTek Dimensity 6300"],
-            ["Battery", "5,200mAh"],
-            ["Rear cameras", "50MP and 5MP"],
-            ["Front camera", "8MP"]
+            [
+              "Screen",
+              "6.67-inch LCD, 120Hz"
+            ],
+            [
+              "Processor",
+              "MediaTek Dimensity 6300"
+            ],
+            [
+              "Battery",
+              "5,200mAh"
+            ],
+            [
+              "Rear cameras",
+              "50MP and 5MP"
+            ],
+            [
+              "Front camera",
+              "8MP"
+            ]
           ]
         }
       },
       {
         "heading": "Storage and updates",
-        "text": ["Storage can be expanded up to 2TB with a microSD card. Nothing promises two years of major Android updates and four years of security updates. The company claims up to 22 hours of video playback on one charge."]
+        "text": [
+          "Storage can be expanded up to 2TB with a microSD card. Nothing says the phone will get two big Android upgrades and four years of security patches. The company claims up to 22 hours of video playback on one charge."
+        ]
       }
     ],
     "next": {
@@ -59,25 +90,49 @@
     "parts": [
       {
         "heading": "क़ीमत और कहाँ मिलेगा",
-        "text": ["यह फ़ोन सिर्फ़ एक मॉडल में है, जिसमें 4GB रैम और 128GB स्टोरेज है और क़ीमत **₹23,999** है। यह काले, सफ़ेद और नीले रंग में आता है। बिक्री 8 जनवरी से फ़्लिपकार्ट के अलावा क्रोमा, रिलायंस डिजिटल और विजय सेल्स पर शुरू होगी। गैजेट्स 360 के मुताबिक़ ₹2,000 का बैंक ऑफ़र भी है।"]
+        "text": [
+          "यह फ़ोन सिर्फ़ एक मॉडल में है, जिसमें 4GB रैम और 128GB स्टोरेज है और क़ीमत **₹23,999** है। यह काले, सफ़ेद और नीले रंग में आता है। बिक्री 8 जनवरी से फ़्लिपकार्ट के अलावा क्रोमा, रिलायंस डिजिटल और विजय सेल्स पर शुरू होगी। मिंट के मुताबिक़ ₹2,000 की तुरंत बैंक छूट से क़ीमत ₹21,999 रह जाती है।"
+        ]
       },
       {
         "heading": "मुख्य ख़ूबियाँ",
-        "text": ["फ़ोन नथिंग ओएस पर चलता है और इसमें गूगल जेमिनी पहले से मौजूद है। इसमें दो स्टीरियो स्पीकर और 3.5mm का हेडफ़ोन जैक है। डिब्बे में चार्जर नहीं मिलता।"],
+        "text": [
+          "फ़ोन नथिंग ओएस पर चलता है और इसमें गूगल जेमिनी पहले से मौजूद है। इसमें दो स्टीरियो स्पीकर और 3.5mm का हेडफ़ोन जैक है। डिब्बे में चार्जर नहीं मिलता।"
+        ],
         "table": {
-          "head": ["ख़ूबी", "जानकारी"],
+          "head": [
+            "ख़ूबी",
+            "जानकारी"
+          ],
           "rows": [
-            ["स्क्रीन", "6.67 इंच एलसीडी, 120Hz"],
-            ["प्रोसेसर", "मीडियाटेक डाइमेंसिटी 6300"],
-            ["बैटरी", "5,200mAh"],
-            ["पीछे के कैमरे", "50MP और 5MP"],
-            ["सामने का कैमरा", "8MP"]
+            [
+              "स्क्रीन",
+              "6.67 इंच एलसीडी, 120Hz"
+            ],
+            [
+              "प्रोसेसर",
+              "मीडियाटेक डाइमेंसिटी 6300"
+            ],
+            [
+              "बैटरी",
+              "5,200mAh"
+            ],
+            [
+              "पीछे के कैमरे",
+              "50MP और 5MP"
+            ],
+            [
+              "सामने का कैमरा",
+              "8MP"
+            ]
           ]
         }
       },
       {
         "heading": "स्टोरेज और अपडेट",
-        "text": ["माइक्रोएसडी कार्ड से स्टोरेज 2TB तक बढ़ाई जा सकती है। नथिंग ने दो साल तक बड़े एंड्रॉयड अपडेट और चार साल तक सुरक्षा अपडेट का वादा किया है। कंपनी का दावा है कि एक बार चार्ज करने पर 22 घंटे तक वीडियो चलाया जा सकता है।"]
+        "text": [
+          "माइक्रोएसडी कार्ड से स्टोरेज 2TB तक बढ़ाई जा सकती है। नथिंग ने दो साल तक बड़े एंड्रॉयड अपडेट और चार साल तक सुरक्षा अपडेट का वादा किया है। कंपनी का दावा है कि एक बार चार्ज करने पर 22 घंटे तक वीडियो चलाया जा सकता है।"
+        ]
       }
     ],
     "next": {
