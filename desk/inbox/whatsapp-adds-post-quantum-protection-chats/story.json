@@ -1,8 +1,8 @@
 {
   "section": "technology",
   "sources": [
-    "https://indianexpress.com/article/technology/tech-news-technology/whatsapp-post-quantum-protection-to-chats-what-changes-why-11019267/",
-    "https://www.firstpost.com/tech/whatsapp-rolls-out-post-quantum-encryption-what-it-means-for-your-chats-and-do-you-need-to-enable-it-14069023.html"
+    "https://www.indiatoday.in/technology/news/story/whatsapp-is-rolling-out-post-quantum-encryption-to-lock-future-supercomputers-out-of-your-chats-3067928-2026-12-24",
+    "https://www.livemint.com/technology/whatsapp-quantum-safe-messaging-could-future-hackers-break-into-your-private-chats-here-s-meta-s-plan-11798375825473.html"
   ],
   "tags": [
     "Cybersecurity",
@@ -37,15 +37,15 @@
           "Security experts warn about a trick called store now, decrypt later. Hackers could save encrypted chats today and try to open them years from now with a powerful quantum computer. Recent progress in AI on hard maths problems has added to these worries, though officials say current encryption is not broken."
         ],
         "list": [
-          "**India**: WhatsApp's largest market, with more than **500 million** users",
-          "**Worldwide**: used by over three billion people every month",
+          "**Worldwide**: WhatsApp has more than three billion monthly users",
+          "**Calls**: voice and video calls are expected to get the protection in the coming months",
           "**Next**: more of Meta's platforms in the first half of 2027"
         ]
       },
       {
         "heading": "What users should do",
         "text": [
-          "Nothing special. The protection turns on by itself as it reaches each account. Keeping WhatsApp updated from the Play Store or App Store is the best way to get it sooner. There is no icon yet that shows whether a chat is covered."
+          "Nothing special. The protection turns on by itself as it reaches each account. Keeping WhatsApp updated from the Play Store or App Store is the best way to get it sooner."
         ]
       }
     ],
@@ -78,15 +78,15 @@
           "सुरक्षा विशेषज्ञ एक ख़तरे के बारे में चेताते हैं, जिसमें हैकर आज की एन्क्रिप्टेड चैट जमा कर लें और सालों बाद किसी ताक़तवर क्वांटम कंप्यूटर से उन्हें खोलने की कोशिश करें। गणित के कठिन सवालों पर एआई की हाल की तरक़्क़ी ने यह चिंता बढ़ाई है, हालाँकि अधिकारियों का कहना है कि मौजूदा एन्क्रिप्शन अभी टूटा नहीं है।"
         ],
         "list": [
-          "**भारत**: व्हाट्सऐप का सबसे बड़ा बाज़ार, जहाँ **500 मिलियन** से ज़्यादा यूज़र हैं",
-          "**दुनिया भर में**: हर महीने तीन अरब से ज़्यादा लोग इसे इस्तेमाल करते हैं",
+          "**दुनिया भर में**: व्हाट्सऐप के हर महीने तीन अरब से ज़्यादा यूज़र हैं",
+          "**कॉल**: आने वाले महीनों में वॉइस और वीडियो कॉल पर भी यह सुरक्षा आने की उम्मीद है",
           "**आगे**: 2027 की पहली छमाही में मेटा के और प्लेटफ़ॉर्म पर"
         ]
       },
       {
         "heading": "यूज़र को क्या करना है",
         "text": [
-          "कुछ ख़ास नहीं। यह सुरक्षा हर अकाउंट तक पहुँचते ही अपने आप चालू हो जाती है। प्ले स्टोर या ऐप स्टोर से व्हाट्सऐप अपडेट रखना इसे जल्दी पाने का सबसे अच्छा तरीक़ा है। अभी ऐसा कोई निशान नहीं है जिससे पता चले कि कोई चैट इसमें शामिल है या नहीं।"
+          "कुछ ख़ास नहीं। यह सुरक्षा हर अकाउंट तक पहुँचते ही अपने आप चालू हो जाती है। प्ले स्टोर या ऐप स्टोर से व्हाट्सऐप अपडेट रखना इसे जल्दी पाने का सबसे अच्छा तरीक़ा है।"
         ]
       }
     ],
