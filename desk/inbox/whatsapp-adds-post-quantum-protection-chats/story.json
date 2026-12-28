@@ -1,0 +1,98 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://indianexpress.com/article/technology/tech-news-technology/whatsapp-post-quantum-protection-to-chats-what-changes-why-11019267/",
+    "https://www.firstpost.com/tech/whatsapp-rolls-out-post-quantum-encryption-what-it-means-for-your-chats-and-do-you-need-to-enable-it-14069023.html"
+  ],
+  "tags": [
+    "Cybersecurity",
+    "साइबर सुरक्षा",
+    "WhatsApp",
+    "व्हाट्सऐप",
+    "Encryption"
+  ],
+  "picture": "A smartphone wrapped in layers of glowing protective glass shields on a dark desk.",
+  "picture_hi": "अंधेरी मेज़ पर चमकती सुरक्षा परतों से घिरा एक स्मार्टफ़ोन",
+  "en": {
+    "title": "WhatsApp starts adding quantum-safe protection to one-to-one chats, no setting needed",
+    "summary": "The new layer is meant to keep messages safe even from powerful quantum computers of the future. It switches on by itself, so users only need to keep the app updated.",
+    "key": [
+      "WhatsApp is adding **hybrid post-quantum encryption** to one-to-one chats.",
+      "It covers mobile phones and **WhatsApp Web** first.",
+      "Users do **not need to change any setting**; updating the app is enough.",
+      "Voice and video calls are expected to get the protection in the **coming months**."
+    ],
+    "intro": "WhatsApp has begun rolling out an extra layer of security for personal chats. Meta, which owns the app, announced the change on Monday, December 21. The new protection is meant to stop future quantum computers from unlocking messages that are sent today.",
+    "parts": [
+      {
+        "heading": "What is changing",
+        "text": [
+          "WhatsApp chats are already end-to-end encrypted, so only the sender and receiver can read them. The new system keeps that protection and adds a newer, quantum-resistant method on top. An attacker would have to break both.",
+          "Until now, WhatsApp used this hybrid method only for the link between the app and its servers. It is now being used for the messages themselves."
+        ]
+      },
+      {
+        "heading": "Why WhatsApp is doing this now",
+        "text": [
+          "Security experts warn about a trick called store now, decrypt later. Hackers could save encrypted chats today and try to open them years from now with a powerful quantum computer. Recent progress in AI on hard maths problems has added to these worries, though officials say current encryption is not broken."
+        ],
+        "list": [
+          "**India**: WhatsApp's largest market, with more than **500 million** users",
+          "**Worldwide**: used by over three billion people every month",
+          "**Next**: more of Meta's platforms in the first half of 2027"
+        ]
+      },
+      {
+        "heading": "What users should do",
+        "text": [
+          "Nothing special. The protection turns on by itself as it reaches each account. Keeping WhatsApp updated from the Play Store or App Store is the best way to get it sooner. There is no icon yet that shows whether a chat is covered."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What comes next",
+      "text": "Meta aims to move its main systems to post-quantum protection by the end of 2027, starting with its most important products."
+    }
+  },
+  "hi": {
+    "title": "व्हाट्सऐप की निजी चैट को मिली क्वांटम कंप्यूटर से बचाने वाली सुरक्षा",
+    "summary": "यह नई परत संदेशों को भविष्य के ताक़तवर क्वांटम कंप्यूटरों से भी सुरक्षित रखने के लिए है। यह अपने आप चालू होती है, यूज़र को बस ऐप अपडेट रखना है।",
+    "key": [
+      "व्हाट्सऐप की आमने-सामने वाली चैट में **हाइब्रिड पोस्ट-क्वांटम एन्क्रिप्शन** जोड़ा जा रहा है।",
+      "शुरुआत मोबाइल फ़ोन और **व्हाट्सऐप वेब** से हो रही है।",
+      "यूज़र को **कोई सेटिंग नहीं बदलनी**, बस ऐप अपडेट रखना काफ़ी है।",
+      "वॉयस और वीडियो कॉल को यह सुरक्षा **आने वाले महीनों** में मिलने की उम्मीद है।"
+    ],
+    "intro": "व्हाट्सऐप ने निजी चैट के लिए सुरक्षा की एक और परत शुरू की है। ऐप की मालिक कंपनी मेटा ने सोमवार, 21 दिसंबर को इसकी घोषणा की। इस नई सुरक्षा का मक़सद यह है कि आज भेजे गए संदेशों को भविष्य के क्वांटम कंप्यूटर भी न खोल सकें।",
+    "parts": [
+      {
+        "heading": "क्या बदल रहा है",
+        "text": [
+          "व्हाट्सऐप की चैट पहले से एंड-टू-एंड एन्क्रिप्टेड हैं, यानी उन्हें सिर्फ़ भेजने वाला और पाने वाला पढ़ सकता है। नई व्यवस्था यह सुरक्षा बनाए रखती है और उसके ऊपर क्वांटम से बचाने वाला नया तरीक़ा जोड़ती है। हमला करने वाले को दोनों तोड़ने होंगे।",
+          "अब तक व्हाट्सऐप यह मिला-जुला तरीक़ा सिर्फ़ ऐप और अपने सर्वर के बीच के जुड़ाव के लिए इस्तेमाल करता था। अब यही तरीक़ा ख़ुद संदेशों पर लागू हो रहा है।"
+        ]
+      },
+      {
+        "heading": "व्हाट्सऐप अभी यह क्यों कर रहा है",
+        "text": [
+          "सुरक्षा विशेषज्ञ एक ख़तरे के बारे में चेताते हैं, जिसमें हैकर आज की एन्क्रिप्टेड चैट जमा कर लें और सालों बाद किसी ताक़तवर क्वांटम कंप्यूटर से उन्हें खोलने की कोशिश करें। गणित के कठिन सवालों पर एआई की हाल की तरक़्क़ी ने यह चिंता बढ़ाई है, हालाँकि अधिकारियों का कहना है कि मौजूदा एन्क्रिप्शन अभी टूटा नहीं है।"
+        ],
+        "list": [
+          "**भारत**: व्हाट्सऐप का सबसे बड़ा बाज़ार, जहाँ **500 मिलियन** से ज़्यादा यूज़र हैं",
+          "**दुनिया भर में**: हर महीने तीन अरब से ज़्यादा लोग इसे इस्तेमाल करते हैं",
+          "**आगे**: 2027 की पहली छमाही में मेटा के और प्लेटफ़ॉर्म पर"
+        ]
+      },
+      {
+        "heading": "यूज़र को क्या करना है",
+        "text": [
+          "कुछ ख़ास नहीं। यह सुरक्षा हर अकाउंट तक पहुँचते ही अपने आप चालू हो जाती है। प्ले स्टोर या ऐप स्टोर से व्हाट्सऐप अपडेट रखना इसे जल्दी पाने का सबसे अच्छा तरीक़ा है। अभी ऐसा कोई निशान नहीं है जिससे पता चले कि कोई चैट इसमें शामिल है या नहीं।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे क्या होगा",
+      "text": "मेटा का लक्ष्य 2027 के आख़िर तक अपने मुख्य सिस्टम को पोस्ट-क्वांटम सुरक्षा पर ले जाना है, जिसकी शुरुआत सबसे अहम प्रोडक्ट से होगी।"
+    }
+  }
+}
