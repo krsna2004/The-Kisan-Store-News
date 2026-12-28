@@ -1,0 +1,94 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://www.thehindubusinessline.com/info-tech/we-are-working-to-support-at-least-two-players-to-build-one-trillion-parameter-ai-models-meity-secretary/article71861711.ece",
+    "https://www.moneycontrol.com/artificial-intelligence/india-sets-sights-on-its-first-trillion-parameter-ai-model-centre-looks-to-back-at-least-two-firms-article-14112234.html"
+  ],
+  "tags": ["AI", "एआई", "IndiaAI Mission", "Sarvam AI", "इंडियाएआई मिशन"],
+  "picture": "A huge glowing AI chip shaped like a brain resting on a circuit board, with soft orange and green light.",
+  "picture_hi": "सर्किट बोर्ड पर रखी दिमाग़ जैसी दिखने वाली एक बड़ी चमकती एआई चिप, हल्की नारंगी और हरी रोशनी के साथ",
+  "en": {
+    "title": "Centre plans to back at least two firms to build India's first trillion-parameter AI model",
+    "summary": "MeitY Secretary S Krishnan says the government wants Indian companies to build frontier AI models as large as the best in the world.",
+    "key": [
+      "The Centre wants to help **at least two** Indian firms build a **one trillion parameter** AI model.",
+      "Krishnan says **6-7** government-backed companies have already released good models.",
+      "The IndiaAI Mission has an outlay of **₹10,371.92 crore**.",
+      "The two companies and the money involved have **not been named** yet."
+    ],
+    "intro": "India wants to build its own frontier AI model, the kind of top-level system that rivals ChatGPT, Gemini and Claude. The Centre is working to support at least two homegrown companies to create the country's first model with one trillion parameters, MeitY Secretary **S Krishnan** told BusinessLine.",
+    "parts": [
+      {
+        "heading": "What the government said",
+        "text": [
+          "Krishnan said many companies backed under the IndiaAI Mission are on track, and 6-7 of them have already released high-quality models. The next aim is to help two of them reach the frontier level.",
+          "Moneycontrol notes that the report did not say which companies would get the support, how much money is involved or when such a model could arrive. Sarvam AI and Soket AI have each spoken of plans for trillion-parameter models."
+        ]
+      },
+      {
+        "heading": "India's AI push in numbers",
+        "text": ["The IndiaAI Mission was approved in March 2024. It gives startups and researchers access to computing power at low rates."],
+        "table": {
+          "head": ["Detail", "Figure"],
+          "rows": [
+            ["Mission outlay", "₹10,371.92 crore"],
+            ["Users approved for compute", "237"],
+            ["GPU hours allocated", "111.26 million"],
+            ["Startups with models", "9"],
+            ["Foundation models launched", "15"]
+          ]
+        }
+      },
+      {
+        "heading": "Models already out",
+        "text": ["The models launched so far include Sarvam 30B and Sarvam 105B, BharatGen's Param2-17B and Soket AI's EKA-1. A committee has been set up to test the supported models against benchmarks."]
+      }
+    ],
+    "next": {
+      "heading": "Why it matters",
+      "text": "A trillion-parameter model made in India would give the country its own advanced AI, instead of depending only on models built abroad."
+    }
+  },
+  "hi": {
+    "title": "भारत का पहला ट्रिलियन पैरामीटर वाला एआई मॉडल बनाने के लिए दो कंपनियों की मदद करेगी सरकार",
+    "summary": "इलेक्ट्रॉनिक्स और आईटी मंत्रालय के सचिव एस कृष्णन का कहना है कि सरकार चाहती है कि भारतीय कंपनियाँ दुनिया के सबसे बड़े मॉडलों जैसे फ़्रंटियर एआई मॉडल बनाएँ।",
+    "key": [
+      "सरकार **कम से कम दो** भारतीय कंपनियों को **एक ट्रिलियन पैरामीटर** वाला एआई मॉडल बनाने में मदद करना चाहती है।",
+      "कृष्णन के मुताबिक़ सरकार की मदद पाने वाली **6-7** कंपनियाँ अच्छे मॉडल जारी कर चुकी हैं।",
+      "इंडियाएआई मिशन का बजट **₹10,371.92 करोड़** है।",
+      "दोनों कंपनियों के नाम और रक़म **अभी तय नहीं** बताई गई है।"
+    ],
+    "intro": "भारत अपना फ़्रंटियर एआई मॉडल बनाना चाहता है, यानी ऐसा बड़ा सिस्टम जो चैटजीपीटी, जेमिनी और क्लॉड को टक्कर दे सके। आईटी मंत्रालय के सचिव **एस कृष्णन** ने बिज़नेसलाइन को बताया कि सरकार कम से कम दो देसी कंपनियों को देश का पहला एक ट्रिलियन पैरामीटर वाला मॉडल बनाने में मदद कर रही है।",
+    "parts": [
+      {
+        "heading": "सरकार ने क्या कहा",
+        "text": [
+          "कृष्णन ने कहा कि इंडियाएआई मिशन के तहत मदद पाने वाली कई कंपनियाँ सही रास्ते पर हैं, और उनमें से 6-7 अच्छे मॉडल जारी कर चुकी हैं। अगला लक्ष्य इनमें से दो को फ़्रंटियर स्तर तक पहुँचाना है।",
+          "मनीकंट्रोल के मुताबिक़ रिपोर्ट में यह नहीं बताया गया कि किन कंपनियों को मदद मिलेगी, कितना पैसा लगेगा या ऐसा मॉडल कब तक आ सकता है। सर्वम एआई और सॉकेट एआई दोनों ट्रिलियन पैरामीटर मॉडल की योजना की बात कर चुके हैं।"
+        ]
+      },
+      {
+        "heading": "आँकड़ों में भारत की एआई मुहिम",
+        "text": ["इंडियाएआई मिशन को मार्च 2024 में मंज़ूरी मिली थी। यह स्टार्टअप और शोधकर्ताओं को सस्ती दरों पर कंप्यूटिंग की सुविधा देता है।"],
+        "table": {
+          "head": ["जानकारी", "आँकड़ा"],
+          "rows": [
+            ["मिशन का बजट", "₹10,371.92 करोड़"],
+            ["कंप्यूटिंग के लिए मंज़ूर यूज़र", "237"],
+            ["दिए गए जीपीयू घंटे", "111.26 मिलियन"],
+            ["मॉडल वाले स्टार्टअप", "9"],
+            ["लॉन्च हुए फ़ाउंडेशन मॉडल", "15"]
+          ]
+        }
+      },
+      {
+        "heading": "अब तक आए मॉडल",
+        "text": ["अब तक लॉन्च हुए मॉडलों में सर्वम 30B और सर्वम 105B, भारतजेन का परम2-17B और सॉकेट एआई का EKA-1 शामिल हैं। मदद पाने वाले मॉडलों को मानकों पर परखने के लिए एक समिति भी बनाई गई है।"]
+      }
+    ],
+    "next": {
+      "heading": "यह क्यों अहम है",
+      "text": "भारत में बना ट्रिलियन पैरामीटर मॉडल देश को अपना उन्नत एआई देगा, ताकि उसे सिर्फ़ विदेश में बने मॉडलों पर निर्भर न रहना पड़े।"
+    }
+  }
+}
