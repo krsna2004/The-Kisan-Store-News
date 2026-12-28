@@ -2,10 +2,16 @@
   "section": "technology",
   "sources": [
     "https://www.thehindu.com/news/national/it-ministry-puts-out-ai-regulation-consultation-paper/article71853903.ece",
-    "https://www.ndtvprofit.com/technology/no-ai-law-yet-but-a-blueprint-seven-key-ideas-in-meitys-ai-consultation-paper-12509223",
-    "https://government.economictimes.indiatimes.com/news/digital-india/does-india-need-an-ai-law-meity-opens-debate-on-safety-accountability-and-innovation/137075751"
+    "https://www.livemint.com/news/india-proposes-oversight-ai-models-safety-framework-agents-meity-11798127579089.html",
+    "https://www.thehindubusinessline.com/info-tech/centre-releases-consultation-paper-on-ai-regulation/article71854127.ece"
   ],
-  "tags": ["AI", "एआई", "MeitY", "AI regulation", "एआई नियम"],
+  "tags": [
+    "AI",
+    "एआई",
+    "MeitY",
+    "AI regulation",
+    "एआई नियम"
+  ],
   "picture": "A glowing digital rulebook resting on a desk beside a small robot assistant in a modern government office.",
   "picture_hi": "आधुनिक सरकारी दफ़्तर में मेज़ पर रखी चमकती डिजिटल नियम-पुस्तिका और उसके पास एक छोटा रोबोट सहायक",
   "en": {
@@ -15,7 +21,7 @@
       "MeitY has put out a **consultation paper** on how India should regulate AI.",
       "It is a draft for discussion, **not a final decision** or a new law.",
       "Anyone can send comments until **January 31, 2027**.",
-      "Ideas include rules for AI agents, labels on deepfakes and an **India AI Safety Institute**."
+      "Ideas include rules for AI agents, checks on impersonation and fraud, and an **AI Safety Institute**."
     ],
     "intro": "The Ministry of Electronics and Information Technology (**MeitY**) has asked the public how India should handle the risks of artificial intelligence. Its consultation paper, called Regulatory Framework for Artificial Intelligence in India, was published on December 24, 2026. The government has not said it wants a sweeping AI law like the one in the European Union.",
     "parts": [
@@ -28,18 +34,22 @@
       },
       {
         "heading": "Main ideas on the table",
-        "text": ["NDTV Profit listed **seven** key ideas from the paper. These are the ones that matter most for ordinary users."],
+        "text": [
+          "The Hindu, Mint and BusinessLine have reported the main proposals. These are the ones that matter most for ordinary users."
+        ],
         "list": [
-          "**AI agents**: verified identity, limited permissions that can be taken back, logs of actions and human approval for big steps",
-          "**Deepfakes**: visible labels, watermarks and records that show where content came from",
-          "**Important decisions**: human review when AI is used in jobs, education, healthcare, finance and public services",
-          "**Safety institute**: an India AI Safety Institute that tests models and studies incidents",
-          "**Risk-based rules**: stricter duties for high-risk systems and fewer for low-risk tools"
+          "**AI agents**: checked identity, narrow permissions that can be withdrawn, records of every action and a person's approval before serious steps",
+          "**Fraud and impersonation**: safeguards when AI is used to pose as someone or to cheat people",
+          "**Important decisions**: extra protection when AI affects jobs, education, healthcare, finance or public services",
+          "**Safety institute**: an AI Safety Institute that could test powerful models before or after release",
+          "**Risk-based rules**: light duties for low-risk tools and stronger safeguards for systems that could cause serious harm"
         ]
       },
       {
         "heading": "Who would be responsible",
-        "text": ["The paper suggests that developers, model providers, app makers, platforms and businesses using AI could each carry duties. These would depend on how much control each one has over a system and how well it can prevent harm."]
+        "text": [
+          "The paper asks how words such as AI system, developer, provider and deployer should be defined. It also asks what extra duties should apply to foreign companies that offer AI in India, such as having a representative in the country."
+        ]
       }
     ],
     "next": {
@@ -54,7 +64,7 @@
       "मंत्रालय ने एआई के नियमों पर एक **परामर्श पत्र** जारी किया है।",
       "यह चर्चा के लिए मसौदा है, **अंतिम फ़ैसला** या नया क़ानून नहीं।",
       "कोई भी **31 जनवरी 2027** तक अपने सुझाव भेज सकता है।",
-      "इसमें एआई एजेंट के नियम, डीपफ़ेक पर लेबल और **भारतीय एआई सुरक्षा संस्थान** जैसे सुझाव हैं।"
+      "इसमें एआई एजेंट के नियम, धोखाधड़ी और नक़ली पहचान पर रोक और **एआई सुरक्षा संस्थान** जैसे सुझाव हैं।"
     ],
     "intro": "इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी मंत्रालय ने लोगों से पूछा है कि भारत को आर्टिफ़िशियल इंटेलिजेंस के ख़तरों से कैसे निपटना चाहिए। यह परामर्श पत्र 24 दिसंबर 2026 को जारी हुआ। सरकार ने यह नहीं कहा है कि वह यूरोपीय संघ जैसा बड़ा एआई क़ानून लाना चाहती है।",
     "parts": [
@@ -67,18 +77,22 @@
       },
       {
         "heading": "मुख्य सुझाव",
-        "text": ["एनडीटीवी प्रॉफ़िट ने पत्र से सात बड़े सुझाव गिनाए हैं। आम लोगों के लिए इनमें से ये सबसे अहम हैं।"],
+        "text": [
+          "द हिंदू, मिंट और बिज़नेसलाइन ने इसके मुख्य सुझावों की जानकारी दी है। आम लोगों के लिए इनमें से ये सबसे अहम हैं।"
+        ],
         "list": [
-          "**एआई एजेंट**: पक्की पहचान, सीमित और वापस ली जा सकने वाली अनुमति, हर काम का रिकॉर्ड और बड़े क़दम से पहले इंसान की मंज़ूरी",
-          "**डीपफ़ेक**: साफ़ दिखने वाले लेबल, वॉटरमार्क और यह रिकॉर्ड कि सामग्री कहाँ से आई",
-          "**अहम फ़ैसले**: नौकरी, शिक्षा, स्वास्थ्य, वित्त और सरकारी सेवाओं में एआई के इस्तेमाल पर इंसान की जाँच",
-          "**सुरक्षा संस्थान**: एक भारतीय एआई सुरक्षा संस्थान जो मॉडलों की जाँच करे और घटनाओं का अध्ययन करे",
-          "**जोखिम के हिसाब से नियम**: ज़्यादा जोखिम वाले सिस्टम पर कड़े और कम जोखिम वाले टूल पर हल्के नियम"
+          "**एआई एजेंट**: जाँची हुई पहचान, सीमित और वापस ली जा सकने वाली अनुमति, हर काम का रिकॉर्ड और गंभीर क़दम से पहले इंसान की मंज़ूरी",
+          "**धोखाधड़ी और नक़ली पहचान**: जब एआई से किसी और की पहचान बनाकर ठगी हो, तब के लिए बचाव",
+          "**अहम फ़ैसले**: नौकरी, शिक्षा, स्वास्थ्य, वित्त या सरकारी सेवाओं पर एआई के असर में ज़्यादा सुरक्षा",
+          "**सुरक्षा संस्थान**: एक एआई सुरक्षा संस्थान जो ताक़तवर मॉडलों को जारी होने से पहले या बाद में परख सके",
+          "**जोखिम के हिसाब से नियम**: कम जोखिम वाले टूल पर हल्के नियम और गंभीर नुक़सान कर सकने वाले सिस्टम पर कड़े बचाव"
         ]
       },
       {
         "heading": "ज़िम्मेदारी किसकी होगी",
-        "text": ["पत्र में सुझाव है कि एआई बनाने वाले, मॉडल देने वाले, ऐप बनाने वाले, प्लेटफ़ॉर्म और एआई इस्तेमाल करने वाले कारोबार, सभी की अपनी ज़िम्मेदारी हो। यह इस पर निर्भर करेगी कि किसका सिस्टम पर कितना नियंत्रण है और वह नुक़सान रोकने में कितना सक्षम है।"]
+        "text": [
+          "पत्र पूछता है कि एआई सिस्टम, उसे बनाने वाले, देने वाले और इस्तेमाल करने वाले जैसे शब्दों की परिभाषा कैसे तय हो। यह भी पूछा गया है कि भारत में एआई देने वाली विदेशी कंपनियों पर कौन सी अतिरिक्त ज़िम्मेदारियाँ हों, जैसे देश में अपना एक प्रतिनिधि रखना।"
+        ]
       }
     ],
     "next": {
