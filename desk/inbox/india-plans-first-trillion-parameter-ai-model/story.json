@@ -2,9 +2,15 @@
   "section": "technology",
   "sources": [
     "https://www.thehindubusinessline.com/info-tech/we-are-working-to-support-at-least-two-players-to-build-one-trillion-parameter-ai-models-meity-secretary/article71861711.ece",
-    "https://www.moneycontrol.com/artificial-intelligence/india-sets-sights-on-its-first-trillion-parameter-ai-model-centre-looks-to-back-at-least-two-firms-article-14112234.html"
+    "https://www.indiatoday.in/technology/news/story/who-will-build-indias-first-frontier-ai-model-government-eyes-two-players-3069985-2026-12-28"
   ],
-  "tags": ["AI", "एआई", "IndiaAI Mission", "Sarvam AI", "इंडियाएआई मिशन"],
+  "tags": [
+    "AI",
+    "एआई",
+    "IndiaAI Mission",
+    "Sarvam AI",
+    "इंडियाएआई मिशन"
+  ],
   "picture": "A huge glowing AI chip shaped like a brain resting on a circuit board, with soft orange and green light.",
   "picture_hi": "सर्किट बोर्ड पर रखी दिमाग़ जैसी दिखने वाली एक बड़ी चमकती एआई चिप, हल्की नारंगी और हरी रोशनी के साथ",
   "en": {
@@ -22,26 +28,48 @@
         "heading": "What the government said",
         "text": [
           "Krishnan said many companies backed under the IndiaAI Mission are on track, and 6-7 of them have already released high-quality models. The next aim is to help two of them reach the frontier level.",
-          "Moneycontrol notes that the report did not say which companies would get the support, how much money is involved or when such a model could arrive. Sarvam AI and Soket AI have each spoken of plans for trillion-parameter models."
+          "India Today notes that no company or timeline has been named officially. Sarvam AI and Soket AI have each spoken of plans for trillion-parameter models."
         ]
       },
       {
         "heading": "India's AI push in numbers",
-        "text": ["The IndiaAI Mission was approved in March 2024. It gives startups and researchers access to computing power at low rates."],
+        "text": [
+          "The IndiaAI Mission was approved in March 2024. It gives startups and researchers access to computing power at low rates."
+        ],
         "table": {
-          "head": ["Detail", "Figure"],
+          "head": [
+            "Detail",
+            "Figure"
+          ],
           "rows": [
-            ["Mission outlay", "₹10,371.92 crore"],
-            ["Users approved for compute", "237"],
-            ["GPU hours allocated", "111.26 million"],
-            ["Startups with models", "9"],
-            ["Foundation models launched", "15"]
+            [
+              "Mission outlay",
+              "₹10,371.92 crore"
+            ],
+            [
+              "Users approved for compute",
+              "237"
+            ],
+            [
+              "GPU hours allocated",
+              "111.26 million"
+            ],
+            [
+              "Startups with models",
+              "9"
+            ],
+            [
+              "Foundation models launched",
+              "15"
+            ]
           ]
         }
       },
       {
         "heading": "Models already out",
-        "text": ["The models launched so far include Sarvam 30B and Sarvam 105B, BharatGen's Param2-17B and Soket AI's EKA-1. A committee has been set up to test the supported models against benchmarks."]
+        "text": [
+          "The models launched so far include Sarvam 30B and Sarvam 105B, BharatGen's Param2-17B and Soket AI's EKA-1. A committee has been set up to test the supported models against benchmarks."
+        ]
       }
     ],
     "next": {
@@ -64,26 +92,48 @@
         "heading": "सरकार ने क्या कहा",
         "text": [
           "कृष्णन ने कहा कि इंडियाएआई मिशन के तहत मदद पाने वाली कई कंपनियाँ सही रास्ते पर हैं, और उनमें से 6-7 अच्छे मॉडल जारी कर चुकी हैं। अगला लक्ष्य इनमें से दो को फ़्रंटियर स्तर तक पहुँचाना है।",
-          "मनीकंट्रोल के मुताबिक़ रिपोर्ट में यह नहीं बताया गया कि किन कंपनियों को मदद मिलेगी, कितना पैसा लगेगा या ऐसा मॉडल कब तक आ सकता है। सर्वम एआई और सॉकेट एआई दोनों ट्रिलियन पैरामीटर मॉडल की योजना की बात कर चुके हैं।"
+          "इंडिया टुडे के मुताबिक़ अभी किसी कंपनी का नाम या समय-सीमा आधिकारिक तौर पर तय नहीं हुई है। सर्वम एआई और सॉकेट एआई दोनों ट्रिलियन पैरामीटर मॉडल की योजना की बात कर चुके हैं।"
         ]
       },
       {
         "heading": "आँकड़ों में भारत की एआई मुहिम",
-        "text": ["इंडियाएआई मिशन को मार्च 2024 में मंज़ूरी मिली थी। यह स्टार्टअप और शोधकर्ताओं को सस्ती दरों पर कंप्यूटिंग की सुविधा देता है।"],
+        "text": [
+          "इंडियाएआई मिशन को मार्च 2024 में मंज़ूरी मिली थी। यह स्टार्टअप और शोधकर्ताओं को सस्ती दरों पर कंप्यूटिंग की सुविधा देता है।"
+        ],
         "table": {
-          "head": ["जानकारी", "आँकड़ा"],
+          "head": [
+            "जानकारी",
+            "आँकड़ा"
+          ],
           "rows": [
-            ["मिशन का बजट", "₹10,371.92 करोड़"],
-            ["कंप्यूटिंग के लिए मंज़ूर यूज़र", "237"],
-            ["दिए गए जीपीयू घंटे", "111.26 मिलियन"],
-            ["मॉडल वाले स्टार्टअप", "9"],
-            ["लॉन्च हुए फ़ाउंडेशन मॉडल", "15"]
+            [
+              "मिशन का बजट",
+              "₹10,371.92 करोड़"
+            ],
+            [
+              "कंप्यूटिंग के लिए मंज़ूर यूज़र",
+              "237"
+            ],
+            [
+              "दिए गए जीपीयू घंटे",
+              "111.26 मिलियन"
+            ],
+            [
+              "मॉडल वाले स्टार्टअप",
+              "9"
+            ],
+            [
+              "लॉन्च हुए फ़ाउंडेशन मॉडल",
+              "15"
+            ]
           ]
         }
       },
       {
         "heading": "अब तक आए मॉडल",
-        "text": ["अब तक लॉन्च हुए मॉडलों में सर्वम 30B और सर्वम 105B, भारतजेन का परम2-17B और सॉकेट एआई का EKA-1 शामिल हैं। मदद पाने वाले मॉडलों को मानकों पर परखने के लिए एक समिति भी बनाई गई है।"]
+        "text": [
+          "अब तक लॉन्च हुए मॉडलों में सर्वम 30B और सर्वम 105B, भारतजेन का परम2-17B और सॉकेट एआई का EKA-1 शामिल हैं। मदद पाने वाले मॉडलों को मानकों पर परखने के लिए एक समिति भी बनाई गई है।"
+        ]
       }
     ],
     "next": {
