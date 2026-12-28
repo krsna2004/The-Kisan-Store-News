@@ -1,0 +1,91 @@
+{
+ "section": "sports",
+ "sources": [
+  "https://www.theguardian.com/sport/2026/dec/28/australia-new-zealand-third-test-boxing-day-three-report",
+  "https://www.indiatoday.in/amp/sports/cricket/story/tom-blundell-century-new-zealand-lead-australia-third-test-melbourne-3070001-2026-12-28"
+ ],
+ "tags": [
+  "Cricket",
+  "New Zealand",
+  "Australia",
+  "Tom Blundell",
+  "MCG",
+  "क्रिकेट"
+ ],
+ "picture": "An earlier Boxing Day Test at the Melbourne Cricket Ground (file photo).",
+ "picture_hi": "मेलबर्न क्रिकेट ग्राउंड पर पहले खेला गया बॉक्सिंग डे टेस्ट (फ़ाइल फ़ोटो)",
+ "en": {
+  "title": "Tom Blundell century puts New Zealand on top in Melbourne Test",
+  "summary": "The wicketkeeper's unbeaten hundred gave New Zealand a first innings lead of 118 runs over Australia on day three.",
+  "key": [
+   "New Zealand reached **346 for seven** at stumps.",
+   "They lead Australia by **118 runs** with three wickets left.",
+   "Blundell is unbeaten on **111**."
+  ],
+  "intro": "**Tom Blundell** has put New Zealand in a strong position in the third Test against Australia. His patient century came on a hot Monday at the Melbourne Cricket Ground.",
+  "parts": [
+   {
+    "heading": "A patient hundred",
+    "text": [
+     "New Zealand began the day on 109 for three, replying to Australia's **228** all out. Blundell finished on 111 not out from 195 balls, with nine fours and a six.",
+     "It was his eighth Test century. He is the first New Zealander to score **three** Test centuries in Australia."
+    ]
+   },
+   {
+    "heading": "How the day went",
+    "text": [
+     "Australia struck early when Michael Rae was run out. New Zealand were 174 for five at lunch.",
+     "Daryl Mitchell made 64 in a long partnership with Blundell. Travis Head dropped Blundell on 87, and Nathan Smith stayed with him until the close on 32."
+    ]
+   },
+   {
+    "heading": "History in sight",
+    "text": [
+     "A crowd of **56,659** watched. New Zealand have never won a Test at this ground, with two draws and two defeats in their previous four visits.",
+     "Blundell had also scored 121 on the same ground in 2019."
+    ]
+   }
+  ],
+  "next": {
+   "heading": "What comes next",
+   "text": "New Zealand still have three wickets in hand. Australia must first end the innings and then wipe out the lead."
+  }
+ },
+ "hi": {
+  "title": "टॉम ब्लंडेल के शतक से मेलबर्न टेस्ट में न्यूज़ीलैंड आगे",
+  "summary": "विकेटकीपर के नाबाद शतक से तीसरे दिन न्यूज़ीलैंड को ऑस्ट्रेलिया पर पहली पारी में 118 रन की बढ़त मिल गई।",
+  "key": [
+   "स्टंप्स पर न्यूज़ीलैंड **346 पर सात विकेट** पर था।",
+   "तीन विकेट बाक़ी रहते बढ़त **118 रन** की है।",
+   "ब्लंडेल **111** रन बनाकर नाबाद हैं।"
+  ],
+  "intro": "**टॉम ब्लंडेल** ने ऑस्ट्रेलिया के ख़िलाफ़ तीसरे टेस्ट में न्यूज़ीलैंड को मज़बूत कर दिया है। सोमवार की तेज़ गर्मी में मेलबर्न क्रिकेट ग्राउंड पर उन्होंने संयम से शतक लगाया।",
+  "parts": [
+   {
+    "heading": "धैर्य भरा शतक",
+    "text": [
+     "न्यूज़ीलैंड ने दिन की शुरुआत 109 पर तीन विकेट से की थी। ऑस्ट्रेलिया **228** पर आउट हुआ था। ब्लंडेल 195 गेंदों पर नौ चौकों और एक छक्के से 111 रन बनाकर नाबाद लौटे।",
+     "यह उनका आठवाँ टेस्ट शतक है। ऑस्ट्रेलिया में **तीन** टेस्ट शतक लगाने वाले वे पहले न्यूज़ीलैंड खिलाड़ी बने हैं।"
+    ]
+   },
+   {
+    "heading": "दिन कैसा रहा",
+    "text": [
+     "माइकल रे के रन आउट होने से ऑस्ट्रेलिया को जल्दी सफलता मिली। लंच पर स्कोर 174 पर पाँच विकेट था।",
+     "डेरिल मिचेल ने ब्लंडेल के साथ लंबी साझेदारी में 64 रन बनाए। 87 के स्कोर पर ट्रैविस हेड ने ब्लंडेल का कैच छोड़ा और नेथन स्मिथ 32 रन बनाकर आख़िर तक साथ रहे।"
+    ]
+   },
+   {
+    "heading": "इतिहास का मौक़ा",
+    "text": [
+     "मैदान पर **56,659** दर्शक थे। इस मैदान पर न्यूज़ीलैंड ने आज तक कोई टेस्ट नहीं जीता। पिछले चार मैचों में दो ड्रॉ रहे और दो में हार मिली।",
+     "ब्लंडेल 2019 में इसी मैदान पर 121 रन भी बना चुके हैं।"
+    ]
+   }
+  ],
+  "next": {
+   "heading": "आगे क्या",
+   "text": "न्यूज़ीलैंड के पास अभी तीन विकेट हैं। ऑस्ट्रेलिया को पहले पारी समेटनी होगी और फिर बढ़त पार करनी होगी।"
+  }
+ }
+}
