@@ -1,0 +1,97 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://www.theguardian.com/business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack",
+    "https://www.livemint.com/technology/vodafone-uk-suffers-cyber-attack-just-before-christmas-what-happened-to-customer-data-and-who-is-affected-11798390134115.html",
+    "https://www.ndtv.com/world-news/vodafone-uk-hit-by-cyberattack-but-says-limited-customer-data-was-accessed-12519069"
+  ],
+  "tags": [
+    "Cyber security",
+    "साइबर सुरक्षा",
+    "Vodafone",
+    "Data breach",
+    "वोडाफ़ोन"
+  ],
+  "picture": "A mobile network tower at dusk with a glowing broken digital lock floating beside it.",
+  "picture_hi": "शाम के समय एक मोबाइल टावर और उसके पास हवा में तैरता एक चमकता टूटा डिजिटल ताला",
+  "en": {
+    "title": "Vodafone says hackers reached limited data of some customers in a 22 December breach",
+    "summary": "The British telecom company says it took the affected systems offline at once. Calls and other services were not hit, and it has contacted the customers involved.",
+    "key": [
+      "Vodafone says an outside party reached **limited information** about some customers.",
+      "The breach happened on **22 December**.",
+      "The Guardian reports that **fewer than 25,000** customers were affected.",
+      "Phone and other **communication services** were not affected."
+    ],
+    "intro": "British telecom company **Vodafone** has said it was hit by a cyberattack just before Christmas. In a statement on Sunday, it said an unauthorised third party got into limited parts of its systems on 22 December and accessed some customer information.",
+    "parts": [
+      {
+        "heading": "What Vodafone said",
+        "text": [
+          "The company said it spotted the unauthorised access and took the affected systems offline right away to stop it. It has seen no further suspicious activity since then.",
+          "Vodafone said it has told each affected customer what information may have been seen and what steps they can take to stay safe. The details differ from customer to customer. It has also informed UK authorities and regulators."
+        ]
+      },
+      {
+        "heading": "How big the breach is",
+        "text": [
+          "According to The Guardian, fewer than 25,000 customers were affected. Vodafone runs the largest mobile network in the UK, with about 30 million customers, so the breach touched a small share of its users."
+        ]
+      },
+      {
+        "heading": "A wave of attacks",
+        "text": [
+          "Mint says Vodafone is the latest big British company to suffer a data breach during a growing wave of hacking. The Guardian reports that cybercriminals stepped up attacks on major UK businesses over the festive period."
+        ],
+        "list": [
+          "**Other UK targets**: Sainsbury's, Ryanair, Wizz Air and Premier Inn, The Guardian reports",
+          "**Rising numbers**: the UK data watchdog counted 3,270 reported hacks of personal information in the first nine months of this year"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What customers can do",
+      "text": "Vodafone customers should read any message the company sends them about the incident and follow the steps it suggests to protect their accounts."
+    }
+  },
+  "hi": {
+    "title": "वोडाफ़ोन ने कहा, 22 दिसंबर को हैकरों ने कुछ ग्राहकों की सीमित जानकारी तक पहुँच बनाई",
+    "summary": "ब्रिटेन की इस टेलीकॉम कंपनी का कहना है कि उसने प्रभावित सिस्टम तुरंत बंद कर दिए। कॉल और दूसरी सेवाओं पर असर नहीं पड़ा और कंपनी ने संबंधित ग्राहकों से संपर्क किया है।",
+    "key": [
+      "वोडाफ़ोन के मुताबिक़ एक बाहरी पक्ष ने कुछ ग्राहकों की **सीमित जानकारी** तक पहुँच बनाई।",
+      "यह सेंधमारी **22 दिसंबर** को हुई।",
+      "द गार्डियन के अनुसार **25,000 से कम** ग्राहक प्रभावित हुए।",
+      "फ़ोन और दूसरी **संचार सेवाओं** पर कोई असर नहीं पड़ा।"
+    ],
+    "intro": "ब्रिटेन की टेलीकॉम कंपनी **वोडाफ़ोन** ने बताया है कि क्रिसमस से ठीक पहले उस पर साइबर हमला हुआ। रविवार को जारी बयान में कंपनी ने कहा कि 22 दिसंबर को एक अनधिकृत तीसरे पक्ष ने उसके सिस्टम के कुछ हिस्सों में घुसकर ग्राहकों की कुछ जानकारी देखी।",
+    "parts": [
+      {
+        "heading": "वोडाफ़ोन ने क्या कहा",
+        "text": [
+          "कंपनी ने कहा कि उसने अनधिकृत पहुँच पकड़ते ही प्रभावित सिस्टम बंद कर दिए, ताकि घुसपैठ रुक सके। तब से कोई और संदिग्ध गतिविधि नहीं दिखी है।",
+          "वोडाफ़ोन ने हर प्रभावित ग्राहक को बताया है कि उसकी कौन सी जानकारी देखी गई हो सकती है और वह सुरक्षित रहने के लिए क्या कर सकता है। यह जानकारी हर ग्राहक के लिए अलग है। कंपनी ने ब्रिटेन के अधिकारियों और नियामकों को भी सूचना दी है।"
+        ]
+      },
+      {
+        "heading": "सेंधमारी कितनी बड़ी है",
+        "text": [
+          "द गार्डियन के मुताबिक़ 25,000 से कम ग्राहक प्रभावित हुए। वोडाफ़ोन ब्रिटेन का सबसे बड़ा मोबाइल नेटवर्क चलाती है, जिसके क़रीब 30 मिलियन ग्राहक हैं, यानी इसका असर बहुत छोटे हिस्से पर पड़ा।"
+        ]
+      },
+      {
+        "heading": "हमलों की लहर",
+        "text": [
+          "मिंट के मुताबिक़ हैकिंग की बढ़ती घटनाओं के बीच वोडाफ़ोन डेटा सेंधमारी झेलने वाली ब्रिटेन की ताज़ा बड़ी कंपनी है। द गार्डियन के अनुसार त्योहारों के दौरान साइबर अपराधियों ने ब्रिटेन के बड़े कारोबारों पर हमले तेज़ कर दिए।"
+        ],
+        "list": [
+          "**ब्रिटेन में दूसरे निशाने**: द गार्डियन के मुताबिक़ सेंसबरीज़, रायनएयर, विज़ एयर और प्रीमियर इन",
+          "**बढ़ते मामले**: ब्रिटेन की डेटा निगरानी संस्था ने इस साल के पहले नौ महीनों में निजी जानकारी हैक होने के 3,270 मामले गिने"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "ग्राहक क्या करें",
+      "text": "वोडाफ़ोन के ग्राहक इस घटना के बारे में कंपनी से आए किसी भी संदेश को ध्यान से पढ़ें और अपने अकाउंट को बचाने के लिए बताए गए क़दम उठाएँ।"
+    }
+  }
+}
