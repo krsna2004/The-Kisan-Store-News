@@ -1,0 +1,92 @@
+{
+ "section": "viral",
+ "sources": [
+  "https://www.bbc.com/news/articles/ckz66p2x3lzeo",
+  "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration"
+ ],
+ "tags": [
+  "Cuba",
+  "United States",
+  "Trump",
+  "Havana",
+  "World",
+  "क्यूबा",
+  "अमेरिका"
+ ],
+ "picture": "A view of Havana harbour in Cuba (file photo).",
+ "picture_hi": "क्यूबा का हवाना बंदरगाह (फ़ाइल फ़ोटो)",
+ "en": {
+  "title": "US strikes Cuban military site in Havana, Trump says",
+  "summary": "Washington says it hit a military facility and a naval shipyard. Cuba calls the action unjustified and rejects the US claims.",
+  "key": [
+   "Trump says the target was Cuba's **drone and missile programme**.",
+   "Cuba's president says **one person** was injured.",
+   "Trump said **32 bombs** were dropped."
+  ],
+  "intro": "The United States struck targets in **Havana** early on Monday. President **Donald Trump** said a military facility and a naval shipyard in the Cuban capital were destroyed.",
+  "parts": [
+   {
+    "heading": "What Washington says",
+    "text": [
+     "Trump described it as a precision operation by the US military and its Southern Command. He accused Cuba of developing and testing drones, missiles and underwater attack systems there.",
+     "Defence Secretary **Pete Hegseth** said F-35 fighter jets carried out the mission. Trump said Cuban forces did not fire back. The BBC has not been able to verify the claims about the weapons on its own."
+    ]
+   },
+   {
+    "heading": "What Havana says",
+    "text": [
+     "President **Miguel Díaz-Canel** called the attack limited but wholly unjustified. In a statement on X, he said the American reason for it was false and denied building weapons to target the US.",
+     "He reported damage to the site and a small fire that had been put out. His government, he added, would do everything it could to keep the crisis from growing."
+    ]
+   },
+   {
+    "heading": "Warnings and reactions",
+    "text": [
+     "Trump warned that any retaliation would meet a much bigger response. Russia condemned the attack as illegal, while the Italian foreign minister asked Washington to refrain from further action.",
+     "Inside the US, Democrats and some Republicans have questioned whether the operation was justified."
+    ]
+   }
+  ],
+  "next": {
+   "heading": "What led to this",
+   "text": "Relations between the neighbours had sunk to their lowest in decades. The US has kept an oil blockade on Cuba since January, squeezing fuel supplies on an island about 90 miles from Florida."
+  }
+ },
+ "hi": {
+  "title": "हवाना में क्यूबा के सैन्य ठिकाने पर अमेरिकी हमला, ट्रंप का दावा",
+  "summary": "अमेरिका का कहना है कि उसने एक सैन्य परिसर और नौसेना के शिपयार्ड को निशाना बनाया। क्यूबा ने कार्रवाई को अनुचित बताया है।",
+  "key": [
+   "ट्रंप के अनुसार निशाना क्यूबा का **ड्रोन और मिसाइल कार्यक्रम** था।",
+   "क्यूबा के राष्ट्रपति के मुताबिक़ **एक व्यक्ति** घायल हुआ।",
+   "ट्रंप ने कहा कि **32 बम** गिराए गए।"
+  ],
+  "intro": "अमेरिका ने सोमवार तड़के **हवाना** में ठिकानों पर हमला किया। राष्ट्रपति **डोनाल्ड ट्रंप** ने कहा कि क्यूबा की राजधानी में एक सैन्य परिसर और नौसेना का शिपयार्ड तबाह कर दिया गया।",
+  "parts": [
+   {
+    "heading": "अमेरिका क्या कहता है",
+    "text": [
+     "ट्रंप ने इसे अमेरिकी सेना और उसकी सदर्न कमांड का सटीक अभियान बताया। उन्होंने आरोप लगाया कि क्यूबा वहाँ ड्रोन, मिसाइल और पानी के नीचे हमला करने वाली प्रणालियाँ बना और परख रहा था।",
+     "रक्षा मंत्री **पीट हेगसेथ** ने कहा कि F-35 लड़ाकू विमानों ने यह अभियान पूरा किया। ट्रंप के अनुसार क्यूबा की सेना ने जवाबी गोलीबारी नहीं की। बीबीसी हथियारों से जुड़े दावों की अपनी ओर से पुष्टि नहीं कर पाया है।"
+    ]
+   },
+   {
+    "heading": "क्यूबा क्या कहता है",
+    "text": [
+     "राष्ट्रपति **मिगेल डियाज़-कनेल** ने हमले को सीमित पर पूरी तरह अनुचित कहा। एक्स पर जारी बयान में उन्होंने अमेरिका की दलील को झूठा बताया और अमेरिका को निशाना बनाने वाले हथियार बनाने से इनकार किया।",
+     "उन्होंने परिसर को नुक़सान और एक छोटी आग की बात कही, जिसे बुझा दिया गया। उनकी सरकार ने कहा कि वह हालात को और बिगड़ने से रोकने की पूरी कोशिश करेगी।"
+    ]
+   },
+   {
+    "heading": "चेतावनी और प्रतिक्रिया",
+    "text": [
+     "ट्रंप ने चेताया कि जवाबी कार्रवाई हुई तो कहीं बड़ा जवाब मिलेगा। रूस ने हमले को अवैध बताकर निंदा की, जबकि इटली के विदेश मंत्री ने अमेरिका से आगे कोई कार्रवाई न करने को कहा।",
+     "अमेरिका के भीतर डेमोक्रेट और कुछ रिपब्लिकन नेताओं ने अभियान के औचित्य पर सवाल उठाए हैं।"
+    ]
+   }
+  ],
+  "next": {
+   "heading": "पृष्ठभूमि",
+   "text": "दोनों पड़ोसियों के रिश्ते दशकों के सबसे निचले स्तर पर थे। जनवरी से अमेरिका ने क्यूबा पर तेल की नाकेबंदी लगा रखी है, जिससे फ़्लोरिडा से क़रीब 90 मील दूर इस द्वीप में ईंधन की तंगी बढ़ी है।"
+  }
+ }
+}
