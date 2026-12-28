@@ -1,0 +1,2 @@
+// Runs before the page is drawn, so a reader who picked a theme never sees the other one flash.
+try { const t = localStorage.getItem('tks-theme'); if (t === 'light' || t === 'dark') { document.documentElement.dataset.theme = t; for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = t === 'dark' ? '#000000' : '#f5f5f7'; } } catch { /* nothing is stored: follow the device */ }

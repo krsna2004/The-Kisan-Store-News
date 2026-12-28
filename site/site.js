@@ -8,8 +8,18 @@ const keep = {
   set: (k, v) => { memory[k] = String(v); try { localStorage.setItem('tks-' + k, v); } catch { /* private window */ } },
   drop: (k) => { delete memory[k]; try { localStorage.removeItem('tks-' + k); } catch { /* private window */ } },
 };
-const profile = () => { const raw = keep.get('foryou'); if (!raw) return null; const p = readProfile(raw, today(Date.now())); if (!p) keep.drop('foryou'); return p; };
 const save = (p) => keep.set('foryou', JSON.stringify(p));
+const optedOut = () => !!navigator.globalPrivacyControl || navigator.doNotTrack === '1';
+// For you is on unless the reader switched it off. A browser that asks not to be tracked starts with it off.
+const fyOn = () => { const v = keep.get('fy'); return v ? v === 'on' : !optedOut(); };
+// What For you keeps, started on first use. 1 in 10 keeps seeing the newest first, so that there is something to compare with.
+const profile = () => {
+  if (!fyOn()) return null;
+  const day = today(Date.now()), raw = keep.get('foryou');
+  let p = raw ? readProfile(raw, day) : null;
+  if (!p) { p = blank(Math.random() < 0.1 ? 'hold' : 'on', day); save(p); }
+  return p;
+};
 const chosen = () => new Set((keep.get('topics') || '').split(',').filter(Boolean));
 // Turning For you off deletes everything it kept.
 const forget = () => { keep.drop('foryou'); keep.drop('topics'); };
@@ -17,7 +27,7 @@ const forget = () => { keep.drop('foryou'); keep.drop('topics'); };
 // ---------------------------------------------------------------- counting
 // A count carries no name, ID or address: only what happened and whether For you is on. The server keeps daily totals.
 // Nothing is sent for readers who ask not to be tracked, who switched it off, or from anywhere but the real site.
-const counter = () => { const url = document.body.dataset.count; return url && stored && location.hostname === 'news.thekisanstore.in' && !navigator.webdriver && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1' && keep.get('nocount') !== '1' ? url : ''; };
+const counter = () => { const url = document.body.dataset.count; return url && stored && location.hostname === 'news.thekisanstore.in' && !navigator.webdriver && !optedOut() && keep.get('nocount') !== '1' ? url : ''; };
 function count(e, more) { const url = counter(); if (url) try { navigator.sendBeacon(url, JSON.stringify({ e, a: profile()?.arm || 'off', ...more })); } catch { /* not counted */ } }
 // A visit ends after 30 quiet minutes. The time of the last one stays on the device; only "new" or "back after about this long" is sent.
 function visit() {
@@ -50,33 +60,49 @@ function watch(article) {
 
 // ---------------------------------------------------------------- the For you page
 function forYou(box) {
-  const q = (s) => box.querySelector(s), feed = q('#feed'), topics = q('.topics'), ask = q('#fy-ask'), bar = q('#fy-bar'), list = (x) => (x || '').split('|').filter(Boolean);
+  const q = (s) => box.querySelector(s), feed = q('#feed'), list = (x) => (x || '').split('|').filter(Boolean);
   if (!feed) return;
   const rows = [...feed.children], byId = new Map(rows.map((r) => [r.dataset.id, r]));
   const stories = rows.map((r) => ({ id: r.dataset.id, s: r.dataset.s, t: list(r.dataset.t), g: list(r.dataset.g), at: +r.dataset.at, e: +r.dataset.e }));
-  const chips = topics ? [...topics.querySelectorAll('[data-topic]')] : [];
   const draw = () => {
-    const p = profile(), mine = chosen(), ids = order(stories, p, mine, Date.now()), day = today(Date.now());
+    const p = profile(), ids = order(stories, p, chosen(), Date.now()), day = today(Date.now());
     if (p && p.used !== day) { p.used = day; save(p); } // opening this page counts as using it
     for (const r of rows) r.hidden = true;
     for (const id of ids) { const r = byId.get(id); r.hidden = false; feed.append(r); }
-    for (const c of chips) c.setAttribute('aria-pressed', String(mine.has(c.dataset.topic)));
-    ask.hidden = !!p; bar.hidden = !p; q('#fy-mine').hidden = p?.arm !== 'on'; q('#fy-test').hidden = p?.arm !== 'hold'; q('#fy-done').hidden = ids.length > 0 || !rows.length;
+    q('#fy-mine').hidden = p?.arm !== 'on'; q('#fy-new').hidden = p?.arm === 'on'; q('#fy-done').hidden = ids.length > 0 || !rows.length;
   };
-  if (topics) topics.hidden = false;
-  for (const c of chips) c.onclick = () => { const mine = chosen(), k = c.dataset.topic; if (!mine.delete(k)) mine.add(k); if (mine.size) keep.set('topics', [...mine].join(',')); else keep.drop('topics'); draw(); };
-  // 1 in 10 keeps seeing the newest first, so that there is something to compare with. The notice says so.
-  q('#fy-on').onclick = () => { save(blank(Math.random() < 0.1 ? 'hold' : 'on', today(Date.now()))); draw(); };
-  q('#fy-off').onclick = () => { forget(); draw(); };
   addEventListener('pageshow', () => { if (box.isConnected) draw(); });
   draw();
 }
 
-// The two switches on the privacy page.
-function switches(root) {
-  const off = root.querySelector('#p-off'), counts = root.querySelector('#p-count');
-  if (off) { off.hidden = false; off.onclick = () => { forget(); off.textContent = off.dataset.done; off.disabled = true; }; }
-  if (counts) { const paint = () => { counts.textContent = keep.get('nocount') === '1' ? counts.dataset.on : counts.dataset.off; }; counts.hidden = false; paint(); counts.onclick = () => { if (keep.get('nocount') === '1') keep.drop('nocount'); else { keep.set('nocount', '1'); keep.drop('seen'); } paint(); }; }
+// ---------------------------------------------------------------- settings
+function settings(box) {
+  const all = (s) => [...box.querySelectorAll(s)], one = (s) => box.querySelector(s);
+  const theme = (v) => {
+    if (v) { keep.set('theme', v); document.documentElement.dataset.theme = v; } else { keep.drop('theme'); delete document.documentElement.dataset.theme; }
+    for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = (v || (m.getAttribute('media').includes('dark') ? 'dark' : 'light')) === 'dark' ? '#000000' : '#f5f5f7';
+  };
+  const now = {
+    theme: () => keep.get('theme') || '', view: () => (keep.get('view') === 'large' ? 'large' : 'small'),
+    auto: () => keep.get('auto') !== 'off', fy: fyOn, count: () => !optedOut() && keep.get('nocount') !== '1',
+  };
+  const set = {
+    theme, view: (v) => keep.set('view', v), auto: (on) => keep.set('auto', on ? 'on' : 'off'),
+    fy: (on) => { keep.set('fy', on ? 'on' : 'off'); if (on) profile(); else forget(); },
+    count: (on) => { if (on) keep.drop('nocount'); else { keep.set('nocount', '1'); keep.drop('seen'); } },
+  };
+  const paint = () => {
+    const mine = chosen();
+    for (const g of all('.seg[data-set]')) for (const b of g.children) b.setAttribute('aria-pressed', String(b.dataset.v === now[g.dataset.set]()));
+    for (const b of all('.switch[data-set]')) b.setAttribute('aria-checked', String(now[b.dataset.set]()));
+    for (const b of all('[data-topic]')) b.setAttribute('aria-pressed', String(mine.has(b.dataset.topic)));
+  };
+  for (const g of all('.seg[data-set]')) for (const b of g.children) b.onclick = () => { set[g.dataset.set](b.dataset.v); paint(); };
+  for (const b of all('.switch[data-set]')) b.onclick = () => { set[b.dataset.set](b.getAttribute('aria-checked') !== 'true'); paint(); };
+  for (const b of all('[data-topic]')) b.onclick = () => { const mine = chosen(), k = b.dataset.topic; if (!mine.delete(k)) mine.add(k); if (mine.size) keep.set('topics', [...mine].join(',')); else keep.drop('topics'); paint(); };
+  if (optedOut()) { if (one('[data-note="fy"]')) one('[data-note="fy"]').hidden = !!keep.get('fy'); const c = one('[data-set="count"]'); if (c) { c.disabled = true; one('[data-note="count"]').hidden = false; } }
+  box.classList.add('ready');
+  paint();
 }
 
 function start(root) {
@@ -88,7 +114,7 @@ function start(root) {
   times(root);
 
   // menus close on Escape or a tap elsewhere
-  const pops = $$('.menu, .more, .topics'); root.addEventListener('click', (e) => { for (const p of pops) if (p.open && !p.contains(e.target)) p.open = false; }); root.addEventListener('keydown', (e) => { if (e.key === 'Escape') for (const p of pops) if (p.open) { p.open = false; $('summary', p).focus(); } });
+  const pops = $$('.menu, .more'); root.addEventListener('click', (e) => { for (const p of pops) if (p.open && !p.contains(e.target)) p.open = false; }); root.addEventListener('keydown', (e) => { if (e.key === 'Escape') for (const p of pops) if (p.open) { p.open = false; $('summary', p).focus(); } });
 
   // top stories: swipe, arrows, and a slow change every 7 seconds that anyone can stop
   const show = $('.show');
@@ -100,9 +126,9 @@ function start(root) {
       for (const [a, b] of [['pointerenter', 'pointerleave'], ['focusin', 'focusout'], ['touchstart', 'touchend']]) { show.addEventListener(a, () => { hold = true; }, { passive: true }); show.addEventListener(b, () => { hold = false; }, { passive: true }); }
       const timer = setInterval(() => { if (!show.isConnected) return clearInterval(timer); if (on && !hold && !document.hidden) go(at + 1); }, 7000); } }
 
-  // feed: small or large cards, older stories loaded in place
-  const feed = $('#feed'), views = $('.views');
-  if (feed && views) { const set = (v) => { feed.classList.toggle('big', v === 'large'); for (const b of $$('button', views)) b.setAttribute('aria-pressed', String(b.dataset.view === v)); }; views.hidden = false; set(keep.get('view') === 'large' ? 'large' : 'small'); for (const b of $$('button', views)) b.onclick = () => { keep.set('view', b.dataset.view); set(b.dataset.view); }; }
+  // feed: small or large cards as chosen in Settings, older stories loaded in place
+  const feed = $('#feed');
+  if (feed) feed.classList.toggle('big', keep.get('view') === 'large');
   let next = $('.older a'), loaded = 0;
   if (feed && next) { const have = new Set($$('h2 a, h3 a').map((a) => a.pathname));
     const load = async () => { const a = next; if (!a || a.dataset.busy) return; a.dataset.busy = '1'; try { const doc = new DOMParser().parseFromString(await (await fetch(a.href)).text(), 'text/html'); const rows = [...doc.querySelectorAll('.big, .mini, .fr')].filter((r) => r.matches('.fr')).filter((r) => !have.has(r.querySelector('h3 a').pathname)); rows.forEach((r) => have.add(r.querySelector('h3 a').pathname)); const add = rows.map((r) => document.importNode(r, true)); add.forEach(times); feed.append(...add); const more = doc.querySelector('.older a'); if (more) { a.href = new URL(more.getAttribute('href'), location.origin); delete a.dataset.busy; } else { a.parentElement.remove(); next = null; } } catch { location.href = a.href; } };
@@ -118,7 +144,7 @@ function start(root) {
 
   const story = $('article[data-id]'); if (story) watch(story);
   const fy = $('#fy'); if (fy) forYou(fy);
-  switches(root);
+  const prefs = $('.settings'); if (prefs) settings(prefs);
 
   weather($('#wx'), lang);
 }

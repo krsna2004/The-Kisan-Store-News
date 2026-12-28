@@ -25,7 +25,7 @@ This repository is public. Nothing secret belongs in it, and the design assumes 
 
 ### Readers: For you and the counter
 
-- What a reader reads or chooses stays in their browser (`site/rank.js`). No account, ID or cookie.
+- What a reader reads or chooses stays in their browser (`site/rank.js`). No account, ID or cookie. For you is on by default and keeps reading history on the device until it is switched off in Settings. India’s data protection rules (in force from about May 2027) may treat that as needing consent, and bar behaviour tracking of under-18s: review before then.
 - `POST /count` is open to anyone, so it can only add 1 to a few fixed totals (`admin/src/hit.js`). It stores no name, ID or address. Cloudflare’s per-request log, which would hold the address, is off for the whole backend (`observability.logs.invocation_logs`).
 - Someone determined can inflate the counts, and a flood uses up the same daily allowance as the panel. Treat the numbers as estimates. `"count": false` in `site/config.json` switches counting off.
 

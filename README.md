@@ -8,7 +8,7 @@ A Hindi and English news site at news.thekisanstore.in, with its own newsroom. I
 | Newsroom backend and admin panel | A Cloudflare Worker, `kisan-store-news-admin` | Sign-in, writing, review, scheduling, publishing, pictures, staff, backups. |
 | Database, accounts, pictures | A Supabase project of its own, `kisan store news` | Holds everything and enforces who may do what. |
 
-The front page has moving top stories, a numbered trending list, the latest stories, and weather for 32 cities. **For you** (`/for-you/`) orders stories on the reader’s own device, only after they turn it on; the sections they choose move up. The **Readers** tab in the panel shows daily totals and compares readers with For you on against a 1 in 10 test group. The privacy page in `site/build.mjs` says what is kept: change it together with any change to that. Editors choose the top and trending stories in the panel under **Front page**. Left empty, breaking and newest stories fill those places.
+The front page has moving top stories, a numbered trending list, the latest stories, and weather for 32 cities. **For you** (`/for-you/`) orders stories on the reader’s own device. It is on from the first visit, except in browsers that send Do Not Track or Global Privacy Control; readers switch it off, choose topics and pick the light or dark (pure black) theme on the **Settings** page (`/settings/`). The **Readers** tab in the panel shows daily totals and compares readers with For you on against a 1 in 10 test group. The privacy page in `site/build.mjs` says what is kept: change it together with any change to that. Editors choose the top and trending stories in the panel under **Front page**. Left empty, breaking and newest stories fill those places.
 
 A story goes: draft, review, then published or scheduled. Every 15 minutes GitHub asks the newsroom whether anything changed and rebuilds the site if so. GitHub can run that late, so allow about half an hour.
 
@@ -76,4 +76,4 @@ node tools/preview.mjs preview/index.html
 
 `tests/security` attacks a local copy of the whole system. It refuses to run against anything but localhost. Read [SECURITY.md](SECURITY.md) before changing anything in `admin/` or `supabase/`.
 
-Font: Anek Devanagari, SIL Open Font License. Weather: MET Norway, CC BY 4.0, fetched by the site builder. Sample photos keep the credits listed in `samples/feed.json`.
+Fonts: the reader’s own system fonts, plus Inter on wide screens (SIL Open Font License), as on The Kisan Store’s site. Covers use the fonts beside them in `site/static/fonts`. Weather: MET Norway, CC BY 4.0, fetched by the site builder. Sample photos keep the credits listed in `samples/feed.json`.

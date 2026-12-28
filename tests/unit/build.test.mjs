@@ -10,7 +10,7 @@ test('hostile words everywhere never become code', () => {
   assert.ok(r.ok, r.err);
   for (const f of files(r.dir)) { const t = fs.readFileSync(f, 'utf8'); if (/\.json$/.test(f)) { JSON.parse(t); continue; }
     assert.ok(!/<[^>]*\bonerror/i.test(t.replace(/"[^"]*"/g, '""')) && !/<script>/.test(t), f); assert.ok(!/href="javascript:/i.test(t), f);
-    if (/html$/.test(f)) { for (const m of t.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) assert.ok(/^ src="\/static\/(search|site)\.[0-9a-f]+\.js" defer$/.test(m[1]) || (m[1] === ' type="application/ld+json"' && JSON.parse(m[2])), f + m[1]); assert.match(t, /default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'/); assert.ok(!/ on[a-z]+=/.test(t.replace(/"[^"]*"/g, '""').replace(/>[^<]*/g, '>')), f); } }
+    if (/html$/.test(f)) { for (const m of t.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) assert.ok(/^ src="\/static\/(search|site)\.[0-9a-f]+\.js" defer$/.test(m[1]) || /^ src="\/static\/theme\.[0-9a-f]+\.js"$/.test(m[1]) || (m[1] === ' type="application/ld+json"' && JSON.parse(m[2])), f + m[1]); assert.match(t, /default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'/); assert.ok(!/ on[a-z]+=/.test(t.replace(/"[^"]*"/g, '""').replace(/>[^<]*/g, '>')), f); } }
 });
 test('bad addresses stop the build instead of writing outside the site', () => { for (const c of [(f) => (f.articles[0].slug = '../../x'), (f) => (f.sections[0].slug = 'en'), (f) => (f.sections[0].slug = '../a'), (f) => (f.media[0].id = '../../etc'), (f) => (f.articles[0].published_at = 'x'), (f) => delete f.settings]) assert.equal(build((f) => { real(f); c(f); }).ok, false, String(c)); });
 test('sample stories never reach a real build', () => { const r = build(() => {}); assert.ok(r.ok); for (const f of files(r.dir)) assert.ok(!/sample-story|नमूना/.test(fs.readFileSync(f, 'utf8')), f); assert.ok(!fs.existsSync(r.dir + '/news')); });
@@ -45,7 +45,7 @@ test('the subject list is well formed', () => { const T = JSON.parse(fs.readFile
 test('each story says where it sits on the site, and offers the Google favourites link', () => { const h = build(real).read('news/sample-story-1/index.html'), ld = JSON.parse(h.match(/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.deepEqual(ld.map((x) => x['@type']), ['BreadcrumbList', 'NewsArticle']); assert.deepEqual(ld[0].itemListElement.map((x) => x.position), [1, 2, 3]); assert.equal(ld[0].itemListElement[2].item, 'https://news.thekisanstore.in/news/sample-story-1/'); assert.ok(h.includes('https://www.google.com/preferences/favorites?q=news.thekisanstore.in')); });
 test('For you is its own page, hidden from search engines, and the front page lists the latest', () => {
   const r = build(real), f = r.read('for-you/index.html');
-  assert.match(f, /content="noindex"/); assert.match(f, /id="fy-on"[^>]*>[^<]*18/); assert.match(f, /data-id="sample-story-1" data-t="[^"]*" data-g="[^"]*" data-at="\d+" data-e="\d+"/); assert.ok(!r.read('sitemap.xml').includes('for-you'));
+  assert.match(f, /content="noindex"/); assert.ok(!/data-set=|data-topic|id="fy-(on|off|ask)"/.test(f), 'the For you page has no switches');assert.match(f, /data-id="sample-story-1" data-t="[^"]*" data-g="[^"]*" data-at="\d+" data-e="\d+"/); assert.ok(!r.read('sitemap.xml').includes('for-you'));
   const home = r.read('index.html'); assert.ok(!home.includes('data-topic')); assert.match(home, /href="\/for-you\/"/);
   assert.match(r.read('news/sample-story-1/index.html'), /<article data-id="sample-story-1" data-t="[^"]*" data-g="[^"]*" data-s="[a-z]+" data-words="\d+">/);
 });
@@ -54,4 +54,10 @@ test('the counter address is on real pages only, and the privacy page tells what
   assert.ok(h.includes(`data-count="${A}/count"`)); assert.ok(h.includes(`connect-src 'self' ${A};`));
   const p = r.read('en/privacy/index.html'); for (const w of ['Do Not Track', 'For you', '18 or over', 'After 90 days', 'Data Protection Board']) assert.ok(p.includes(w), w); assert.ok(!p.includes('does not track you'));
   const s = build(() => {}, ['--samples']); assert.ok(!s.read('index.html').includes('data-count'));
+});
+test('one Settings page holds every choice, and the theme is set before anything is drawn', () => {
+  const r = build(real), s = r.read('settings/index.html');
+  assert.match(s, /content="noindex"/); for (const k of ['theme', 'view', 'auto', 'fy', 'count']) assert.ok(s.includes(`data-set="${k}"`), k); assert.match(s, /data-topic="business"/); assert.ok(!r.read('sitemap.xml').includes('settings'));
+  for (const p of ['index.html', 'en/news/sample-story-1/index.html']) { const h = r.read(p); assert.match(h, /class="gear" href="(\/en)?\/settings\/"/); assert.ok(h.indexOf('/static/theme.') < h.indexOf('rel="stylesheet"'), 'theme before styles'); assert.ok(!h.includes('data-set=')); }
+  const css = fs.readdirSync(r.dir + '/static').find((f) => /^style\..*\.css$/.test(f)), c = r.read('static/' + css); assert.match(c, /prefers-color-scheme:dark/); assert.match(c, /:root\[data-theme=dark\]\{[^}]*--ground:#000;/);
 });
