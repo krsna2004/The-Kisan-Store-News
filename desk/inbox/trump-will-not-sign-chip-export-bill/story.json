@@ -1,0 +1,92 @@
+{
+ "section": "business",
+ "sources": [
+  "https://www.bbc.com/news/articles/cr4ggw79p2qvo",
+  "https://www.theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation",
+  "https://www.thehindu.com/news/international/donald-trump-wont-sign-china-ai-chip-bill-but-will-let-it-become-law/article71863136.ece"
+ ],
+ "tags": [
+  "Chips",
+  "Semiconductor",
+  "Trump",
+  "China",
+  "AI",
+  "चिप"
+ ],
+ "picture": "Chip industry analyst Dan Hutcheson holds a silicon wafer, in a file photo.",
+ "picture_hi": "सिलिकॉन वेफ़र थामे चिप उद्योग विश्लेषक डैन हचेसन, फ़ाइल फ़ोटो",
+ "en": {
+  "title": "Trump will not sign US chip export bill but will let it move ahead",
+  "summary": "The US President calls the curbs on chip sales harmful to ties with China. He will not veto the bill, so it can still become law, and Beijing has warned of a response.",
+  "key": [
+   "Donald Trump said on Sunday that he will **not sign** the bill and will not veto it.",
+   "The House passed it **331-0**, and the Senate approved it unanimously.",
+   "**China** has warned that it will respond, and the EU has voiced regret."
+  ],
+  "intro": "US President **Donald Trump** has said he will not put his signature on a bill that tightens controls on computer chip exports. He will also not block it, which allows the measure to become law.",
+  "parts": [
+   {
+    "heading": "What the bill does",
+    "text": [
+     "The **Export Controls Modernization Act** limits sales of chip-making machines to China and other countries that the US sees as rivals. It also targets exports of advanced AI chips.",
+     "It asks companies to track products so that chips are not smuggled, and it pushes US allies to adopt similar limits."
+    ]
+   },
+   {
+    "heading": "Why Trump objects",
+    "text": [
+     "In a post on his Truth Social platform, Trump called the law unnecessary and said it damages relations with China. He argued that China would speed up its own chip making and that American farmers could pay a price.",
+     "This reverses his stand from a few days earlier, when he had told NBC News that he would sign it."
+    ]
+   },
+   {
+    "heading": "How others reacted",
+    "text": [
+     "China urged the US to stop using trade and technology as weapons and said it would protect its interests. Japan and the European Union also criticised the move.",
+     "Dutch company **ASML**, which makes the most advanced chip-making machines, said the law could disturb global supply and worsen shortages."
+    ]
+   }
+  ],
+  "next": {
+   "heading": "What to watch",
+   "text": "Attention now turns to Beijing's answer. One expert quoted by the BBC expects China may restrict exports of **rare earths**, the minerals used in most electronics."
+  }
+ },
+ "hi": {
+  "title": "ट्रंप चिप निर्यात बिल पर दस्तख़त नहीं करेंगे, पर उसे आगे बढ़ने देंगे",
+  "summary": "अमेरिकी राष्ट्रपति का कहना है कि चिप बिक्री पर ये पाबंदियाँ चीन से रिश्ते बिगाड़ती हैं। वे बिल को वीटो भी नहीं करेंगे, इसलिए यह क़ानून बन सकता है।",
+  "key": [
+   "डोनाल्ड ट्रंप ने रविवार को कहा कि वे बिल पर **दस्तख़त नहीं** करेंगे और वीटो भी नहीं लगाएँगे।",
+   "हाउस ने इसे **331-0** से पास किया और सीनेट ने सर्वसम्मति से मंज़ूरी दी।",
+   "**चीन** ने जवाब देने की चेतावनी दी है, जबकि यूरोपीय संघ ने अफ़सोस जताया है।"
+  ],
+  "intro": "अमेरिकी राष्ट्रपति **डोनाल्ड ट्रंप** ने कहा है कि वे कंप्यूटर चिप के निर्यात पर सख़्ती करने वाले बिल पर हस्ताक्षर नहीं करेंगे। वे इसे रोकेंगे भी नहीं, जिससे यह क़ानून बन सकता है।",
+  "parts": [
+   {
+    "heading": "बिल में क्या है",
+    "text": [
+     "**एक्सपोर्ट कंट्रोल्स मॉडर्नाइज़ेशन एक्ट** चीन और अमेरिका के विरोधी माने जाने वाले दूसरे देशों को चिप बनाने वाली मशीनों की बिक्री सीमित करता है। यह उन्नत AI चिप के निर्यात पर भी लगाम लगाता है।",
+     "कंपनियों को अपने उत्पादों पर नज़र रखनी होगी ताकि चिप की तस्करी न हो। सहयोगी देशों से भी ऐसी ही पाबंदियाँ लगाने को कहा गया है।"
+    ]
+   },
+   {
+    "heading": "ट्रंप को आपत्ति क्यों",
+    "text": [
+     "अपने ट्रुथ सोशल मंच पर ट्रंप ने इस क़ानून को ग़ैर-ज़रूरी बताया और कहा कि इससे चीन के साथ रिश्तों को नुक़सान होगा। उनके मुताबिक़ चीन अपनी चिप बनाने की रफ़्तार बढ़ा देगा और अमेरिकी किसानों को क़ीमत चुकानी पड़ सकती है।",
+     "कुछ दिन पहले उन्होंने एनबीसी न्यूज़ से कहा था कि वे दस्तख़त करेंगे, यानी अब उन्होंने रुख़ बदल लिया है।"
+    ]
+   },
+   {
+    "heading": "दुनिया की प्रतिक्रिया",
+    "text": [
+     "चीन ने अमेरिका से व्यापार और तकनीक को हथियार न बनाने को कहा और अपने हित बचाने की बात कही। जापान और यूरोपीय संघ ने भी इस क़दम की आलोचना की है।",
+     "चिप बनाने की सबसे उन्नत मशीनें बनाने वाली डच कंपनी **ASML** ने कहा कि इससे दुनिया की सप्लाई बिगड़ सकती है और कमी बढ़ सकती है।"
+    ]
+   }
+  ],
+  "next": {
+   "heading": "अब नज़र किस पर",
+   "text": "अब सबकी नज़र चीन के जवाब पर है। बीबीसी से बात करने वाले एक जानकार को लगता है कि चीन **रेयर अर्थ** के निर्यात पर रोक लगा सकता है। ये खनिज ज़्यादातर इलेक्ट्रॉनिक सामान में लगते हैं।"
+  }
+ }
+}
