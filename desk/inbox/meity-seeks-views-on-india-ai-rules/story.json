@@ -1,0 +1,89 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://www.thehindu.com/news/national/it-ministry-puts-out-ai-regulation-consultation-paper/article71853903.ece",
+    "https://www.ndtvprofit.com/technology/no-ai-law-yet-but-a-blueprint-seven-key-ideas-in-meitys-ai-consultation-paper-12509223",
+    "https://government.economictimes.indiatimes.com/news/digital-india/does-india-need-an-ai-law-meity-opens-debate-on-safety-accountability-and-innovation/137075751"
+  ],
+  "tags": ["AI", "एआई", "MeitY", "AI regulation", "एआई नियम"],
+  "picture": "A glowing digital rulebook resting on a desk beside a small robot assistant in a modern government office.",
+  "picture_hi": "आधुनिक सरकारी दफ़्तर में मेज़ पर रखी चमकती डिजिटल नियम-पुस्तिका और उसके पास एक छोटा रोबोट सहायक",
+  "en": {
+    "title": "IT Ministry asks for views on India's AI rules, comments open until January 31",
+    "summary": "MeitY's consultation paper does not propose a new AI law yet. It asks the public and industry where current laws fall short and how risky AI should be checked.",
+    "key": [
+      "MeitY has put out a **consultation paper** on how India should regulate AI.",
+      "It is a draft for discussion, **not a final decision** or a new law.",
+      "Anyone can send comments until **January 31, 2027**.",
+      "Ideas include rules for AI agents, labels on deepfakes and an **India AI Safety Institute**."
+    ],
+    "intro": "The Ministry of Electronics and Information Technology (**MeitY**) has asked the public how India should handle the risks of artificial intelligence. Its consultation paper, called Regulatory Framework for Artificial Intelligence in India, was published on December 24, 2026. The government has not said it wants a sweeping AI law like the one in the European Union.",
+    "parts": [
+      {
+        "heading": "What the paper asks",
+        "text": [
+          "The paper says existing laws give a base, but it points to gaps. These include weak preventive safeguards, little monitoring of powerful and autonomous AI systems, and few ways for people to get a remedy when they are harmed.",
+          "MeitY wants people to explain which harms need attention and which current laws or bodies can deal with them. Any new measure should be judged on cost, fairness, effect on innovation and whether it can be enforced."
+        ]
+      },
+      {
+        "heading": "Main ideas on the table",
+        "text": ["NDTV Profit listed **seven** key ideas from the paper. These are the ones that matter most for ordinary users."],
+        "list": [
+          "**AI agents**: verified identity, limited permissions that can be taken back, logs of actions and human approval for big steps",
+          "**Deepfakes**: visible labels, watermarks and records that show where content came from",
+          "**Important decisions**: human review when AI is used in jobs, education, healthcare, finance and public services",
+          "**Safety institute**: an India AI Safety Institute that tests models and studies incidents",
+          "**Risk-based rules**: stricter duties for high-risk systems and fewer for low-risk tools"
+        ]
+      },
+      {
+        "heading": "Who would be responsible",
+        "text": ["The paper suggests that developers, model providers, app makers, platforms and businesses using AI could each carry duties. These would depend on how much control each one has over a system and how well it can prevent harm."]
+      }
+    ],
+    "next": {
+      "heading": "What comes next",
+      "text": "Industry, startups, researchers, civil society and members of the public can send comments until January 31, 2027. MeitY will use them to decide whether India needs new rules or a separate AI law."
+    }
+  },
+  "hi": {
+    "title": "एआई के नियमों पर आईटी मंत्रालय ने मांगी लोगों की राय, 31 जनवरी तक भेज सकते हैं सुझाव",
+    "summary": "इलेक्ट्रॉनिक्स और आईटी मंत्रालय के परामर्श पत्र में अभी कोई नया एआई क़ानून प्रस्तावित नहीं है। इसमें लोगों और उद्योग से पूछा गया है कि मौजूदा क़ानूनों में कहाँ कमी है और जोखिम वाले एआई पर कैसे नज़र रखी जाए।",
+    "key": [
+      "मंत्रालय ने एआई के नियमों पर एक **परामर्श पत्र** जारी किया है।",
+      "यह चर्चा के लिए मसौदा है, **अंतिम फ़ैसला** या नया क़ानून नहीं।",
+      "कोई भी **31 जनवरी 2027** तक अपने सुझाव भेज सकता है।",
+      "इसमें एआई एजेंट के नियम, डीपफ़ेक पर लेबल और **भारतीय एआई सुरक्षा संस्थान** जैसे सुझाव हैं।"
+    ],
+    "intro": "इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी मंत्रालय ने लोगों से पूछा है कि भारत को आर्टिफ़िशियल इंटेलिजेंस के ख़तरों से कैसे निपटना चाहिए। यह परामर्श पत्र 24 दिसंबर 2026 को जारी हुआ। सरकार ने यह नहीं कहा है कि वह यूरोपीय संघ जैसा बड़ा एआई क़ानून लाना चाहती है।",
+    "parts": [
+      {
+        "heading": "पत्र में क्या पूछा गया है",
+        "text": [
+          "पत्र के मुताबिक़ मौजूदा क़ानून एक आधार देते हैं, लेकिन कुछ कमियाँ हैं। जैसे पहले से बचाव के इंतज़ाम कमज़ोर हैं, ताक़तवर और ख़ुद काम करने वाले एआई पर निगरानी कम है, और नुक़सान होने पर लोगों को राहत के रास्ते कम हैं।",
+          "मंत्रालय चाहता है कि लोग बताएँ कि किन नुक़सानों पर ध्यान देना ज़रूरी है और कौन से मौजूदा क़ानून या संस्थाएँ उनसे निपट सकती हैं। किसी भी नए उपाय को ख़र्च, निष्पक्षता, नवाचार पर असर और लागू हो पाने के आधार पर परखा जाना चाहिए।"
+        ]
+      },
+      {
+        "heading": "मुख्य सुझाव",
+        "text": ["एनडीटीवी प्रॉफ़िट ने पत्र से सात बड़े सुझाव गिनाए हैं। आम लोगों के लिए इनमें से ये सबसे अहम हैं।"],
+        "list": [
+          "**एआई एजेंट**: पक्की पहचान, सीमित और वापस ली जा सकने वाली अनुमति, हर काम का रिकॉर्ड और बड़े क़दम से पहले इंसान की मंज़ूरी",
+          "**डीपफ़ेक**: साफ़ दिखने वाले लेबल, वॉटरमार्क और यह रिकॉर्ड कि सामग्री कहाँ से आई",
+          "**अहम फ़ैसले**: नौकरी, शिक्षा, स्वास्थ्य, वित्त और सरकारी सेवाओं में एआई के इस्तेमाल पर इंसान की जाँच",
+          "**सुरक्षा संस्थान**: एक भारतीय एआई सुरक्षा संस्थान जो मॉडलों की जाँच करे और घटनाओं का अध्ययन करे",
+          "**जोखिम के हिसाब से नियम**: ज़्यादा जोखिम वाले सिस्टम पर कड़े और कम जोखिम वाले टूल पर हल्के नियम"
+        ]
+      },
+      {
+        "heading": "ज़िम्मेदारी किसकी होगी",
+        "text": ["पत्र में सुझाव है कि एआई बनाने वाले, मॉडल देने वाले, ऐप बनाने वाले, प्लेटफ़ॉर्म और एआई इस्तेमाल करने वाले कारोबार, सभी की अपनी ज़िम्मेदारी हो। यह इस पर निर्भर करेगी कि किसका सिस्टम पर कितना नियंत्रण है और वह नुक़सान रोकने में कितना सक्षम है।"]
+      }
+    ],
+    "next": {
+      "heading": "आगे क्या होगा",
+      "text": "उद्योग, स्टार्टअप, शोधकर्ता, नागरिक संगठन और आम लोग 31 जनवरी 2027 तक अपने सुझाव भेज सकते हैं। मंत्रालय इन्हीं के आधार पर तय करेगा कि भारत को नए नियम चाहिए या अलग एआई क़ानून।"
+    }
+  }
+}
