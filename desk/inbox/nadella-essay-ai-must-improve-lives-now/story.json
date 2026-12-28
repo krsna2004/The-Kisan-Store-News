@@ -1,8 +1,8 @@
 {
  "section": "technology",
  "sources": [
-  "https://www.ndtv.com/artificial-intelligence/satya-nadella-admits-he-sometimes-wonders-if-ai-will-leave-us-better-off-12520869",
-  "https://www.thehindubusinessline.com/info-tech/ai-progress-must-be-judged-by-real-world-impact-not-model-benchmarks-satya-nadella/article71863845.ece"
+  "https://www.thehindubusinessline.com/info-tech/ai-progress-must-be-judged-by-real-world-impact-not-model-benchmarks-satya-nadella/article71863845.ece",
+  "https://www.indiatoday.in/technology/news/story/satya-nadella-questions-ais-golden-age-calls-for-emergency-brake-on-agents-3069794-2026-12-28"
  ],
  "tags": [
   "Satya Nadella",
@@ -52,8 +52,8 @@
    }
   ],
   "next": {
-   "heading": "What the essay leaves open",
-   "text": "NDTV notes that the essay announces no cut in Microsoft's heavy spending on AI and gives no example of a person whose life the technology has already improved. It also does not directly address fears of job losses."
+   "heading": "What Microsoft wants from lawmakers",
+   "text": "The essay also points to a safety plan that Microsoft President **Brad Smith** set out on December 8. It asks the US Congress to pass laws in the first half of 2027, with government tests for top models before release and formal reporting of incidents."
   }
  },
  "hi": {
@@ -95,8 +95,8 @@
    }
   ],
   "next": {
-   "heading": "लेख में क्या नहीं है",
-   "text": "एनडीटीवी के मुताबिक़ लेख में AI पर माइक्रोसॉफ़्ट के भारी ख़र्च में कटौती की कोई बात नहीं है, न ही किसी ऐसे व्यक्ति का उदाहरण है जिसका जीवन इससे सुधरा हो। नौकरियाँ जाने के डर पर भी सीधी बात नहीं है।"
+   "heading": "सांसदों से माइक्रोसॉफ़्ट की माँग",
+   "text": "लेख में उस सुरक्षा योजना का भी ज़िक्र है जिसे माइक्रोसॉफ़्ट के प्रेसिडेंट **ब्रैड स्मिथ** ने 8 दिसंबर को रखा था। इसमें अमेरिकी कांग्रेस से 2027 के पहले छह महीनों में क़ानून बनाने, बड़े मॉडलों की रिलीज़ से पहले सरकारी जाँच और घटनाओं की औपचारिक रिपोर्टिंग की माँग की गई है।"
   }
  }
 }
