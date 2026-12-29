@@ -1,0 +1,125 @@
+{
+  "section": "india",
+  "sources": [
+    "https://www.thehindu.com/news/national/indias-tfr-20-as-per-nfhs-6-no-panel-set-up-on-declining-fertility-nadda/article71868311.ece",
+    "https://www.thehindubusinessline.com/news/indias-tfr-20-as-per-nfhs-6-no-panel-set-up-on-declining-fertility-nadda/article71868262.ece"
+  ],
+  "tags": [
+    "J.P. Nadda",
+    "NFHS-6",
+    "Health",
+    "जे.पी. नड्डा",
+    "एनएफएचएस-6",
+    "स्वास्थ्य"
+  ],
+  "picture": "A realistic 3D editorial illustration of a brass and teal balance scale beside downward-stepping ivory bar columns on a dark slate plinth.",
+  "picture_hi": "गहरे स्लेट आधार पर नीचे की ओर घटते हाथीदांत रंग के स्तंभों के पास पीतल और गहरे नीले-हरे रंग के तराजू का 3डी संपादकीय चित्र।",
+  "en": {
+    "title": "India's fertility rate stands at 2.0 in NFHS-6 with no panel formed, says Nadda",
+    "summary": "Union Health Minister J.P. Nadda told the Rajya Sabha that India's Total Fertility Rate is 2.0 under NFHS-6, with no panel formed yet to review falling fertility.",
+    "key": [
+      "India's Total Fertility Rate stands at 2.0 in NFHS-6 (2023-24), below the 2.1 replacement mark.",
+      "The Health Ministry has formed no expert panel or inter-ministerial group on declining fertility.",
+      "Bihar recorded the top rate at 2.7, while Andaman and Nicobar Islands stood lowest at 0.9.",
+      "Manipur's NFHS-6 figure was marked not available in the data tabled in Parliament."
+    ],
+    "intro": "India's Total Fertility Rate (TFR) stands at **2.0** in the National Family Health Survey-6 (**NFHS-6**) covering 2023-24. That figure sits below the **2.1** replacement benchmark. Union Health Minister **J.P. Nadda** gave this official update to the Rajya Sabha on Tuesday, December 29, 2026.",
+    "parts": [
+      {
+        "heading": "No panel yet on falling fertility",
+        "text": [
+          "Lawmakers questioned the government about declining fertility across the country. In response, **J.P. Nadda** said the Health Ministry has not set up any expert committee to examine the downward trend.",
+          "The minister added that the government has also formed no inter-ministerial group for this review. His response came with updated regional readings tabled before the upper house, comparing the latest survey against earlier NFHS-5 figures."
+        ]
+      },
+      {
+        "heading": "Wide gaps across regions",
+        "text": [
+          "The submitted data shows sharp variation across the country. **Bihar** posted the top fertility figure among reporting regions, even after a drop from the earlier NFHS-5 round. **Andaman and Nicobar Islands** logged the lowest reading, followed closely by **Sikkim** and **Arunachal Pradesh**.",
+          "Four regions recorded identical readings slightly above the replacement mark. While **Jharkhand**, **Uttar Pradesh**, and **Meghalaya** saw their rates ease downward compared with NFHS-5, **Lakshadweep** moved sharply upward. Both **Madhya Pradesh** and **Rajasthan** ticked slightly higher to sit right on the replacement level.",
+          "Data for **Manipur** in the latest NFHS-6 round was recorded as not available in the parliamentary statement."
+        ],
+        "table": {
+          "head": [
+            "Region",
+            "NFHS-6",
+            "NFHS-5"
+          ],
+          "rows": [
+            ["Bihar", "2.7", "3.0"],
+            ["Jharkhand", "2.2", "2.3"],
+            ["Uttar Pradesh", "2.2", "2.4"],
+            ["Meghalaya", "2.2", "2.9"],
+            ["Lakshadweep", "2.2", "1.4"],
+            ["Madhya Pradesh", "2.1", "2.0"],
+            ["Rajasthan", "2.1", "2.0"],
+            ["Arunachal Pradesh", "1.5", "—"],
+            ["Sikkim", "1.0", "1.1"],
+            ["Andaman and Nicobar Islands", "0.9", "1.3"]
+          ]
+        }
+      },
+      {
+        "heading": "Current family planning focus",
+        "text": [
+          "Members also asked what policy measures the government is pursuing in view of these numbers. **Nadda** explained that official efforts focus on encouraging healthy timing and adequate gaps between pregnancies, aimed at protecting the well-being of mothers and children.",
+          "He specifically pointed to **Mission Parivar Vikas**, which operates across districts showing high unfulfilled demand for family planning services. Under that programme, the government provides a broader set of contraceptive options for families."
+        ]
+      }
+    ]
+  },
+  "hi": {
+    "title": "एनएफएचएस-6 में भारत की प्रजनन दर 2.0, गिरावट पर अभी कोई समिति नहीं: नड्डा",
+    "summary": "केंद्रीय स्वास्थ्य मंत्री जे.पी. नड्डा ने राज्यसभा में बताया कि एनएफएचएस-6 के अनुसार भारत की कुल प्रजनन दर 2.0 है और गिरावट की समीक्षा के लिए अभी कोई समिति नहीं बनी है।",
+    "key": [
+      "एनएफएचएस-6 (2023-24) में भारत की कुल प्रजनन दर 2.0 है, जो 2.1 के प्रतिस्थापन स्तर से नीचे है।",
+      "स्वास्थ्य मंत्रालय ने घटती प्रजनन दर की जांच के लिए कोई विशेषज्ञ समिति या अंतर-मंत्रालयी समूह नहीं बनाया है।",
+      "बिहार में सबसे अधिक 2.7 और अंडमान व निकोबार द्वीप समूह में सबसे कम 0.9 दर दर्ज हुई।",
+      "संसद में रखे गए आंकड़ों में मणिपुर का एनएफएचएस-6 डेटा उपलब्ध नहीं बताया गया।"
+    ],
+    "intro": "राष्ट्रीय परिवार स्वास्थ्य सर्वेक्षण-6 (**एनएफएचएस-6**, 2023-24) के अनुसार भारत की कुल प्रजनन दर (**टीएफआर**) अब **2.0** पर आ गई है। यह आंकड़ा **2.1** के प्रतिस्थापन स्तर से कम है। केंद्रीय स्वास्थ्य मंत्री **जे.पी. नड्डा** ने मंगलवार, 29 दिसंबर 2026 को राज्यसभा में यह जानकारी दी।",
+    "parts": [
+      {
+        "heading": "घटती प्रजनन दर पर कोई समिति नहीं",
+        "text": [
+          "सदन में सदस्यों ने देश में गिरती प्रजनन दर को लेकर सवाल पूछे थे। जवाब में **जे.पी. नड्डा** ने साफ किया कि स्वास्थ्य मंत्रालय ने इस गिरावट का अध्ययन करने के लिए अभी तक कोई विशेषज्ञ समिति गठित नहीं की है।",
+          "उन्होंने यह भी बताया कि इस विषय पर कोई अंतर-मंत्रालयी समूह भी नहीं बनाया गया है। मंत्री के जवाब के साथ राज्यवार आंकड़े सदन के पटल पर रखे गए, जिनमें नए सर्वेक्षण की तुलना पिछले एनएफएचएस-5 से की गई है।"
+        ]
+      },
+      {
+        "heading": "राज्यों और केंद्रशासित प्रदेशों में बड़ा अंतर",
+        "text": [
+          "संसद में पेश आंकड़ों से साफ है कि अलग-अलग राज्यों और केंद्रशासित प्रदेशों की स्थिति काफी भिन्न है। पिछले एनएफएचएस-5 के मुकाबले कमी आने के बावजूद **बिहार** अब भी सबसे ऊपर है। वहीं **अंडमान व निकोबार द्वीप समूह** में सबसे कम दर रही, जिसके बाद **सिक्किम** और **अरुणाचल प्रदेश** हैं।",
+          "चार क्षेत्रों में एक समान दर प्रतिस्थापन स्तर से मामूली ऊपर दर्ज की गई। एनएफएचएस-5 की तुलना में **झारखंड**, **उत्तर प्रदेश** और **मेघालय** में गिरावट आई, जबकि **लक्षद्वीप** का आंकड़ा तेजी से बढ़ा है। **मध्य प्रदेश** और **राजस्थान** मामूली बढ़त के साथ प्रतिस्थापन स्तर पर पहुंच गए।",
+          "ताजा एनएफएचएस-6 दौर में **मणिपुर** से जुड़े आंकड़े उपलब्ध नहीं बताए गए हैं।"
+        ],
+        "table": {
+          "head": [
+            "राज्य या केंद्रशासित प्रदेश",
+            "एनएफएचएस-6",
+            "एनएफएचएस-5"
+          ],
+          "rows": [
+            ["बिहार", "2.7", "3.0"],
+            ["झारखंड", "2.2", "2.3"],
+            ["उत्तर प्रदेश", "2.2", "2.4"],
+            ["मेघालय", "2.2", "2.9"],
+            ["लक्षद्वीप", "2.2", "1.4"],
+            ["मध्य प्रदेश", "2.1", "2.0"],
+            ["राजस्थान", "2.1", "2.0"],
+            ["अरुणाचल प्रदेश", "1.5", "—"],
+            ["सिक्किम", "1.0", "1.1"],
+            ["अंडमान व निकोबार द्वीप समूह", "0.9", "1.3"]
+          ]
+        }
+      },
+      {
+        "heading": "परिवार नियोजन नीति पर सरकार का जोर",
+        "text": [
+          "नीतिगत कदमों के सवाल पर **नड्डा** ने कहा कि सरकार मां और बच्चे की सेहत के लिए गर्भधारण के सही समय और दो बच्चों के बीच सुरक्षित अंतर को बढ़ावा देने पर ध्यान दे रही है।",
+          "उन्होंने **मिशन परिवार विकास** योजना का जिक्र किया, जो उन जिलों में चलाई जा रही है जहां परिवार नियोजन सेवाओं की जरूरत अभी पूरी नहीं हो पाई है। इस योजना के तहत गर्भनिरोधक विकल्पों का विस्तार किया जाता है।"
+        ]
+      }
+    ]
+  }
+}
