@@ -1,0 +1,102 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://www.livemint.com/technology/gadgets/nothing-phone-4c-with-google-gemini-50mp-camera-launched-in-india-check-price-and-sale-date-11798443758700.html",
+    "https://tech.hindustantimes.com/tech/news/nothing-launches-phone-4c-in-india-at-rs-23-999-heres-what-the-affordable-phone-offers-71798441997115.html"
+  ],
+  "tags": [
+    "Nothing",
+    "Phone 4c",
+    "Smartphone",
+    "Technology",
+    "नथिंग",
+    "स्मार्टफोन",
+    "तकनीक"
+  ],
+  "picture": "Official photo of the Nothing Phone 4c in black, blue and white showing its textured back and diagonal dual camera design.",
+  "picture_hi": "नथिंग फोन 4c के ब्लैक, ब्लू और व्हाइट मॉडल की असली तस्वीर, जिसमें इसका टेक्सचर्ड बैक और डुअल कैमरा डिजाइन दिख रहा है।",
+  "en": {
+    "title": "Nothing Launches Affordable Phone 4c Smartphone in India",
+    "summary": "Nothing has launched the Phone 4c in India at ₹23,999 with a 50MP camera and a 5,200mAh battery.",
+    "key": [
+      "The Phone 4c is priced at ₹23,999 for the 4GB RAM and 128GB storage model.",
+      "The device is powered by the MediaTek Dimensity 6300 processor with a 5,200mAh battery.",
+      "Sales begin on January 8 across Flipkart and leading retail stores."
+    ],
+    "intro": "Technology brand Nothing has officially launched the Phone 4c in India, expanding its product line into a more budget-friendly segment. The new smartphone combines a high-refresh display with dual rear cameras and built-in AI tools, targeting buyers seeking the companys software design at a lower cost.",
+    "parts": [
+      {
+        "heading": "Pricing and availability in India",
+        "text": [
+          "Nothing has set the official price of the Phone 4c at **₹23,999** for the single option carrying **4GB** of RAM and **128GB** of storage. A bank discount of **₹2,000** brings the effective purchase cost down to **₹21,999** for early shoppers.",
+          "The handset goes on sale on **January 8** across **Flipkart** as well as retail outlets including **Croma**, **Reliance Digital**, and **Vijay Sales**. Buyers can choose from three colour finishes: **Black**, **Blue**, and **White**."
+        ]
+      },
+      {
+        "heading": "Display and hardware specifications",
+        "text": [
+          "The smartphone carries a **6.67-inch** LCD screen with a **120Hz** refresh rate for fluid scrolling. It runs on the **MediaTek Dimensity 6300** processor, delivering dependable 5G performance.",
+          "Storage can be expanded up to **2TB** with a microSD card. The device operates Nothing OS based on **Android 16**, backed by a promise of **two** years of system updates and **four** years of security support."
+        ],
+        "table": {
+          "head": ["Feature", "Specification"],
+          "rows": [
+            ["Screen size", "6.67-inch"],
+            ["Refresh rate", "120Hz"],
+            ["Processor", "MediaTek Dimensity 6300"],
+            ["Battery capacity", "5,200mAh"]
+          ]
+        }
+      },
+      {
+        "heading": "Camera setup and battery endurance",
+        "text": [
+          "The rear camera module pairs a **50MP** main sensor with a **5MP** ultra-wide lens. For front-facing portraits and calls, the handset includes an **8MP** sensor.",
+          "Battery life is supported by a large **5,200mAh** pack that Nothing states delivers up to **22** hours of video playback. The device supports **18W** wired charging and carries an **IP54** rating for everyday dust and water resistance."
+        ]
+      }
+    ]
+  },
+  "hi": {
+    "title": "नथिंग ने भारत में किफायती फोन 4c स्मार्टफोन लॉन्च किया",
+    "summary": "नथिंग ने भारत में ₹23,999 की कीमत पर फोन 4c लॉन्च किया है, जिसमें 50MP कैमरा और 5,200mAh बैटरी दी गई है।",
+    "key": [
+      "फोन 4c की शुरुआती कीमत 4GB रैम और 128GB स्टोरेज के लिए ₹23,999 रखी गई है।",
+      "यह स्मार्टफोन मीडियाटेक डाइमेंसिटी 6300 प्रोसेसर और 5,200mAh बैटरी से लैस है।",
+      "इसकी बिक्री 8 जनवरी से फ्लिपकार्ट और प्रमुख स्टोर्स पर शुरू होगी।"
+    ],
+    "intro": "लंदन स्थित तकनीकी कंपनी नथिंग ने भारत में अपना नया फोन 4c लॉन्च कर दिया है। कंपनी ने इसे अपने सबसे किफायती स्मार्टफोन के तौर पर पेश किया है। इसमें 120Hz रिफ्रेश रेट वाला डिस्प्ले, दमदार बैटरी और आधुनिक कैमरा सेटअप दिया गया है।",
+    "parts": [
+      {
+        "heading": "भारत में कीमत और उपलब्धता",
+        "text": [
+          "नथिंग ने इस स्मार्टफोन के **4GB** रैम और **128GB** स्टोरेज वाले मॉडल की कीमत **₹23,999** तय की है। बैंक ऑफर के तहत **₹2,000** की छूट मिलने के बाद इसकी प्रभावी कीमत **₹21,999** हो जाएगी।",
+          "यह फोन **8 जनवरी** से **फ्लिपकार्ट**, क्रोमा, रिलायंस डिजिटल और विजय सेल्स पर बिक्री के लिए उपलब्ध होगा। इसे काले, नीले और सफेद रंगों में खरीदा जा सकता है।"
+        ]
+      },
+      {
+        "heading": "डिस्प्ले और प्रोसेसर के फीचर्स",
+        "text": [
+          "फोन में **6.67-इंच** का एलसीडी डिस्प्ले दिया गया है, जो **120Hz** रिफ्रेश रेट को सपोर्ट करता है। बेहतर परफॉर्मेंस के लिए इसमें **मीडियाटेक डाइमेंसिटी 6300** चिपसेट लगाया गया है।",
+          "माइक्रोएसडी कार्ड के जरिए इसकी स्टोरेज को **2TB** तक बढ़ाया जा सकता है। फोन **एंड्रॉयड 16** पर आधारित नथिंग ओएस पर काम करता है और कंपनी ने **दो** साल के एंड्रॉयड अपडेट का वादा किया है।"
+        ],
+        "table": {
+          "head": ["फीचर", "विवरण"],
+          "rows": [
+            ["डिस्प्ले", "6.67-इंच"],
+            ["रिफ्रेश रेट", "120Hz"],
+            ["प्रोसेसर", "मीडियाटेक डाइमेंसिटी 6300"],
+            ["बैटरी", "5,200mAh"]
+          ]
+        }
+      },
+      {
+        "heading": "कैमरा और बैटरी बैकअप",
+        "text": [
+          "फोटोग्राफी के लिए फोन के पिछले हिस्से में **50MP** का मुख्य कैमरा और **5MP** का अल्ट्रा-वाइड लेंस मौजूद है। सेल्फी और वीडियो कॉल के लिए फ्रंट में **8MP** का कैमरा दिया गया है।",
+          "फोन में **5,200mAh** की बड़ी बैटरी है, जो कंपनी के अनुसार **22** घंटे तक लगातार वीडियो प्लेबैक दे सकती है। यह फोन **18W** वायर्ड चार्जिंग को सपोर्ट करता है।"
+        ]
+      }
+    ]
+  }
+}
