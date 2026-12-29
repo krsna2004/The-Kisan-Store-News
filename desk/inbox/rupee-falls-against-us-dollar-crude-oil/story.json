@@ -1,0 +1,117 @@
+{
+  "section": "business",
+  "sources": [
+    "https://www.deccanherald.com/business/markets/rupee-slips-2-paise-to-9360-against-us-dollar-as-crude-prices-rise-4271169",
+    "https://www.thehindubusinessline.com/markets/forex/rupee-edges-closer-to-94-against-us-dollar-as-oil-prices-corporate-demand-weigh/article71868306.ece",
+    "https://www.thehindu.com/business/markets/rupee-slumps-50-paise-to-close-at-9351-against-us-dollar/article71864810.ece"
+  ],
+  "tags": [
+    "Rupee",
+    "Dollar",
+    "Crude Oil",
+    "Forex",
+    "रुपया",
+    "डॉलर",
+    "कच्चा तेल"
+  ],
+  "picture": "A brass and dark stone balance scale weighs a black oil barrel with a drop of crude against a stack of unmarked gold discs.",
+  "picture_hi": "पीतल और गहरे पत्थर की एक तराजू में एक तरफ काले कच्चे तेल का बैरल और तेल की बूंद, जबकि दूसरी तरफ बिना निशान वाले सुनहरे सिक्कों का ढेर रखा है।",
+  "en": {
+    "title": "Rupee weakens against US dollar as crude oil prices climb",
+    "summary": "India's rupee weakened on Tuesday as higher crude oil, corporate dollar demand and global tensions pressured the currency.",
+    "key": [
+      "**Deccan Herald** cited a provisional close of **93.60**, while **BusinessLine** reported **93.5725**.",
+      "**Brent crude** near **$91** and Gulf shipping attacks added pressure.",
+      "State bank dollar sales and foreign inflows curbed deeper losses.",
+      "Traders await **Wednesday's Federal Reserve minutes** for rate clues."
+    ],
+    "intro": "India's rupee hovered near a one-month low on Tuesday, December 29, 2026. Firmer crude oil, a strong greenback and month-end dollar demand weighed on trading, though state-run lenders limited losses.",
+    "parts": [
+      {
+        "heading": "Tuesday close and market figures",
+        "text": [
+          "Reports differed slightly on the close. **Deccan Herald** gave a provisional Tuesday finish of **93.60**, down **2 paise** across a **93.42-93.78** range. **BusinessLine** cited **93.5725** after touching **93.7825**, barely off **93.4950**. For Monday, **The Hindu** reported **93.51** while **Deccan Herald** cited **93.58**. Tuesday market figures from **Deccan Herald** appear below."
+        ],
+        "table": {
+          "head": ["Indicator", "Value", "Change"],
+          "rows": [
+            ["Dollar Index", "106.45", "+0.05%"],
+            ["Brent crude", "$90.95", "+0.89%"],
+            ["Sensex", "82,181.98", "-337.10"],
+            ["Nifty", "25,274.85", "-115.80"]
+          ]
+        }
+      },
+      {
+        "heading": "Drivers behind the slide",
+        "text": [
+          "Shipping attacks in the **Strait of Hormuz** and Gulf tensions pushed oil higher, straining India's import bill. The dollar stayed near a **21-month high** after US President **Donald Trump** said he ordered **Cuba** strikes over a \"direct threat\". Corporates and state refiners also bought dollars for month-end payments, dividends and royalties."
+        ]
+      },
+      {
+        "heading": "What limited steeper losses",
+        "text": [
+          "Late dollar sales by state banks eased the decline as corporate demand cooled. **Choice Broking** analyst **Kaveri More** pointed to services exports and remittances as key buffers. Friday's **RBI** data showed forex reserves rose **$3.454 billion** to **$702.042 billion** for the week ending December 11, ending four weekly drops."
+        ],
+        "list": [
+          "**FII flows**: Bought **₹1,297.94 crore** net Monday after selling **₹1,855.15 crore** on December 24.",
+          "**May low**: **Geojit Investments** strategist **V K Vijayakumar** noted a **96.84** low in May.",
+          "**Prior reserves**: Fell **$802 million** to **$698.588 billion** the week before."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "Levels and triggers ahead",
+      "text": "Traders await **Wednesday's minutes** from the **Federal Reserve's** December meeting, pricing an **81.5%** chance of a quarter-point January rate hike. A hedge fund trader told **BusinessLine** the **RBI** must defend **94**, while **HDFC Securities** analyst **Dilip Parmar** saw **94.30** resistance and **93.15** support."
+    }
+  },
+  "hi": {
+    "title": "कच्चे तेल की बढ़त से अमेरिकी डॉलर के मुकाबले रुपया कमजोर हुआ",
+    "summary": "कच्चे तेल के बढ़ते भाव, कंपनियों की डॉलर मांग और वैश्विक तनाव के कारण मंगलवार को रुपया दबाव में रहा।",
+    "key": [
+      "**डेक्कन हेराल्ड** ने मंगलवार का अस्थायी बंद भाव **93.60** बताया, जबकि **बिजनेसलाइन** ने **93.5725** दर्ज किया।",
+      "**91 डॉलर** के पास पहुंचे **ब्रेंट क्रूड** और खाड़ी क्षेत्र में जहाजों पर हमलों से दबाव बढ़ा।",
+      "सरकारी बैंकों की डॉलर बिक्री और विदेशी निवेश से बड़ी गिरावट थमी।",
+      "कारोबारियों की नजर अब **बुधवार** को आने वाले **फेडरल रिजर्व** के मिनट्स पर है।"
+    ],
+    "intro": "मंगलवार, 29 दिसंबर 2026 को भारतीय रुपया एक महीने से अधिक के निचले स्तर के आसपास रहा। महंगा कच्चा तेल, मजबूत अमेरिकी डॉलर और महीने के अंत की डॉलर मांग से रुपये पर दबाव रहा, हालांकि सरकारी बैंकों की बिकवाली से नुकसान सीमित रहा।",
+    "parts": [
+      {
+        "heading": "मंगलवार का बंद भाव और बाजार के आंकड़े",
+        "text": [
+          "मंगलवार के बंद भाव को लेकर खबरों में थोड़ा अंतर रहा। **डेक्कन हेराल्ड** के मुताबिक रुपया **2 पैसे** गिरकर **93.60** (अस्थायी) पर बंद हुआ और कारोबार में **93.42-93.78** के बीच रहा। **बिजनेसलाइन** ने बंद स्तर **93.5725** बताया, जो पिछले **93.4950** के करीब था और दिन में **93.7825** तक फिसला। सोमवार के लिए **द हिंदू** ने **93.51** और **डेक्कन हेराल्ड** ने **93.58** लिखा। **डेक्कन हेराल्ड** के मंगलवार के अन्य आंकड़े नीचे तालिका में हैं।"
+        ],
+        "table": {
+          "head": ["संकेतक", "स्तर", "बदलाव"],
+          "rows": [
+            ["डॉलर इंडेक्स", "106.45", "+0.05%"],
+            ["ब्रेंट क्रूड", "$90.95", "+0.89%"],
+            ["सेंसेक्स", "82,181.98", "-337.10"],
+            ["निफ्टी", "25,274.85", "-115.80"]
+          ]
+        }
+      },
+      {
+        "heading": "रुपये में गिरावट की मुख्य वजहें",
+        "text": [
+          "**होर्मुज जलडमरूमध्य** में जहाजों पर हमलों और खाड़ी के तनाव से कच्चा तेल महंगा हुआ, जिससे भारत का आयात बिल बढ़ने का दबाव बना। अमेरिकी राष्ट्रपति **डोनाल्ड ट्रंप** के यह कहने के बाद कि **क्यूबा** 'सीधा खतरा' था इसलिए हमले का आदेश दिया गया, डॉलर **21 महीने** के ऊपरी स्तर के करीब बना रहा। बड़ी कंपनियों और सरकारी रिफाइनरियों ने भी महीने के अंत के भुगतान, लाभांश और रॉयल्टी के लिए डॉलर खरीदे।"
+        ]
+      },
+      {
+        "heading": "किन वजहों से थमी बड़ी गिरावट",
+        "text": [
+          "कारोबारी सत्र के दूसरे हिस्से में कॉर्पोरेट मांग घटने और सरकारी बैंकों की डॉलर बिक्री से रुपये को सहारा मिला। **चॉइस ब्रोकिंग** की विश्लेषक **कावेरी मोरे** के अनुसार मजबूत सेवा निर्यात और विदेश से आने वाली रकम ने झटका संभाला। शुक्रवार के **RBI** आंकड़ों के मुताबिक 11 दिसंबर को समाप्त सप्ताह में विदेशी मुद्रा भंडार **$3.454 बिलियन** बढ़कर **$702.042 बिलियन** हो गया।"
+        ],
+        "list": [
+          "**विदेशी निवेश**: सोमवार को विदेशी संस्थागत निवेशकों ने **₹1,297.94 करोड़** की शुद्ध खरीदारी की, जबकि 24 दिसंबर को **₹1,855.15 करोड़** की बिकवाली हुई थी।",
+          "**मई का निचला स्तर**: **जियोजीत इन्वेस्टमेंट्स** के रणनीतिकार **वी के विजयकुमार** ने याद दिलाया कि मई में रुपया **96.84** तक गया था।",
+          "**पिछला भंडार**: इससे एक हफ्ते पहले विदेशी मुद्रा भंडार **$802 मिलियन** घटकर **$698.588 बिलियन** रह गया था।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे किन स्तरों और संकेतों पर रहेगी नजर",
+      "text": "निवेशकों को **बुधवार** को जारी होने वाले **फेडरल रिजर्व** की दिसंबर बैठक के मिनट्स का इंतजार है। कारोबारी जनवरी में चौथाई प्रतिशत ब्याज बढ़ोतरी की **81.5%** संभावना मान रहे हैं। एक विदेशी हेज फंड कारोबारी ने **बिजनेसलाइन** से कहा कि **RBI** को **94** का स्तर बचाना होगा, जबकि **एचडीएफसी सिक्योरिटीज** के विश्लेषक **दिलीप परमार** ने **94.30** को बाधा और **93.15** को अहम सहारा बताया।"
+    }
+  }
+}
