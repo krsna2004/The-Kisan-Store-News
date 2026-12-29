@@ -1,0 +1,99 @@
+{
+  "section": "sports",
+  "sources": [
+    "https://www.thehindu.com/sport/world-rapid-chess-championship-pranav-crowned-champion/article71866364.ece",
+    "https://www.tribuneindia.com/news/sports/pranav-venkatesh-crowned-2026-world-rapid-champion-becomes-second-indian-after-viswanathan-anand/"
+  ],
+  "tags": [
+    "Pranav Venkatesh",
+    "Viswanathan Anand",
+    "Chess",
+    "प्रणव वेंकटेश",
+    "विश्वनाथन आनंद",
+    "शतरंज"
+  ],
+  "picture": "A professional chess board with finely carved wooden pieces and a golden king under soft light.",
+  "picture_hi": "सफेद और काले मोहरों वाला शतरंज बोर्ड और सुनहरे रंग का राजा।",
+  "en": {
+    "title": "Pranav Venkatesh Wins World Rapid Chess Championship in Istanbul",
+    "summary": "Indias 20-year-old Pranav Venkatesh finished undefeated across 13 rounds to claim the World Rapid title after Viswanathan Anand.",
+    "key": [
+      "Pranav Venkatesh became only the second Indian man to win the World Rapid title after Viswanathan Anand.",
+      "The 20-year-old player finished undefeated with 10 points across 13 rounds.",
+      "Defending champion Magnus Carlsen was held to a draw by Nodirbek Abdusattorov in the final round."
+    ],
+    "intro": "Indian chess star Pranav Venkatesh has won the World Rapid Chess Championship in Istanbul, becoming only the second Indian to claim the prestigious open title after the legendary Viswanathan Anand. The 20-year-old remained undefeated throughout the tournament, securing the championship in a dramatic final round.",
+    "parts": [
+      {
+        "heading": "Historic victory in the final round",
+        "text": [
+          "Pranav sealed the title on Monday with a victory over compatriot **R. Praggnanandhaa** in the final round of the open championship. At the same time, defending champion **Magnus Carlsen** was held to a draw by **Nodirbek Abdusattorov**, allowing the young Indian to finish alone at the top.",
+          "The victory marks an extraordinary rise for Pranav, who entered the contest as the **45th** seed. He finished his campaign unbeaten across **13** rounds with a winning tally of **10** points."
+        ]
+      },
+      {
+        "heading": "Standings and key results",
+        "text": [
+          "Pranav finished half-a-point ahead of Carlsen, who ended on **9.5** points alongside Nodirbek Abdusattorov and several other contenders. Compatriot Praggnanandhaa finished in eighth place with **9** points."
+        ],
+        "table": {
+          "head": ["Player", "Points"],
+          "rows": [
+            ["V. Pranav", "10"],
+            ["Magnus Carlsen", "9.5"],
+            ["Nodirbek Abdusattorov", "9.5"],
+            ["R. Praggnanandhaa", "9"]
+          ]
+        }
+      },
+      {
+        "heading": "Performances in the womens event",
+        "text": [
+          "In the womens championship, Chinas **Lei Tingjie** secured the crown after finishing on **9** points, ahead of second-placed Kateryna Lagno on **8.5** points.",
+          "Indias **Koneru Humpy** finished fifth after tiebreak scores were applied, concluding her campaign with **8** points."
+        ]
+      }
+    ]
+  },
+  "hi": {
+    "title": "प्रणव वेंकटेश ने इस्तांबुल में विश्व रैपिड शतरंज चैंपियनशिप जीती",
+    "summary": "भारत के 20 वर्षीय प्रणव वेंकटेश ने इस्तांबुल में 13 राउंड में अजेय रहते हुए विश्व रैपिड शतरंज का खिताब अपने नाम किया।",
+    "key": [
+      "प्रणव वेंकटेश विश्वनाथन आनंद के बाद विश्व रैपिड खिताब जीतने वाले दूसरे भारतीय बने।",
+      "20 वर्षीय ग्रैंडमास्टर ने 13 राउंड में अजेय रहते हुए 10 अंक हासिल किए।",
+      "अंतिम राउंड में मैग्नस कार्लसन के ड्रॉ खेलने के बाद प्रणव अकेले शीर्ष पर रहे।"
+    ],
+    "intro": "भारत के युवा खिलाड़ी प्रणव वेंकटेश ने इस्तांबुल में विश्व रैपिड शतरंज चैंपियनशिप का खिताब जीत लिया है। वह महान विश्वनाथन आनंद के बाद इस ओपन चैंपियनशिप को जीतने वाले केवल दूसरे भारतीय खिलाड़ी बन गए हैं। 20 वर्षीय प्रणव पूरे टूर्नामेंट में अजेय रहे और सोमवार को शानदार खेल दिखाते हुए चैंपियन बने।",
+    "parts": [
+      {
+        "heading": "अंतिम राउंड में निर्णायक जीत",
+        "text": [
+          "प्रणव ने अंतिम राउंड में हमवतन **आर प्रज्ञानानंद** को हराकर खिताब सुनिश्चित किया। इसी दौरान खिताब के सबसे बड़े दावेदार **मैग्नस कार्लसन** को नोदिरबेक अब्दुसत्तोरोव ने ड्रॉ पर रोक दिया, जिससे प्रणव आधे अंक की बढ़त के साथ चैंपियन बन गए।",
+          "टूर्नामेंट में **45वीं** वरीयता के साथ शुरुआत करने वाले प्रणव ने कुल **13** राउंड में अजेय रहते हुए **10** अंक जुटाए और ऐतिहासिक जीत दर्ज की।"
+        ]
+      },
+      {
+        "heading": "अंक तालिका और मुख्य परिणाम",
+        "text": [
+          "प्रणव ने मैग्नस कार्लसन से आधा अंक आगे रहकर पहला स्थान हासिल किया। कार्लसन और अब्दुसत्तोरोव **9.5** अंकों पर रहे, जबकि प्रज्ञानानंद **9** अंकों के साथ आठवें स्थान पर रहे।"
+        ],
+        "table": {
+          "head": ["खिलाड़ी", "अंक"],
+          "rows": [
+            ["वी प्रणव", "10"],
+            ["मैग्नस कार्लसन", "9.5"],
+            ["नोदिरबेक अब्दुसत्तोरोव", "9.5"],
+            ["आर प्रज्ञानानंद", "9"]
+          ]
+        }
+      },
+      {
+        "heading": "महिला वर्ग के नतीजे",
+        "text": [
+          "महिला वर्ग में चीन की **लेई तिंगजी** ने **9** अंकों के साथ खिताब जीता। रूस की कतेरीना लागनो **8.5** अंकों के साथ दूसरे स्थान पर रहीं।",
+          "भारत की पूर्व चैंपियन **कोनेरू हम्पी** टाईब्रेक के बाद **8** अंकों के साथ पांचवें स्थान पर रहीं।"
+        ]
+      }
+    ]
+  }
+}
