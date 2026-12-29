@@ -355,13 +355,13 @@ const deskScreen = guarded(async () => {
     if (!(await ask('Turn on the AI desk?', `AI will write stories and publish them on your site without asking you first.${waiting ? ` The ${waiting} finished ${waiting === 1 ? 'story' : 'stories'} listed on this page ${waiting === 1 ? 'goes' : 'go'} out at the next run.` : ''} You can turn it off here at any time.`, 'Turn on', 'go'))) return;
     await set({ on: true, publish: true }, 'The AI desk is on.');
   } catch (x) { if (x.code !== 'cancelled') throw x; } });
-  const n = h('select', { onchange: guarded(async () => set({ per_day: Number(n.value) }, 'Saved')) }, [1, 2, 3, 4, 5, 6].map((i) => h('option', { value: i, selected: i === d.per_day }, `${i} a day`)));
+  const n = h('select', { onchange: guarded(async () => set({ per_day: Number(n.value) }, 'Saved')) }, [1, 2, 3, 4, 5, 6].map((i) => h('option', { value: i, selected: i === d.per_day }, `Up to ${i} a day`)));
   const auto = h('input', { type: 'checkbox', checked: d.publish, onchange: guarded(async () => { try { await call(() => request('POST', '/desk', { publish: auto.checked })); toast(auto.checked ? 'Stories go out by themselves' : 'Stories wait for you as drafts'); } catch (x) { auto.checked = !auto.checked; throw x; } }) });
   frame('desk', h('h1', {}, 'AI desk'),
     h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('h2', {}, d.on ? 'It is on' : 'It is off'), flip), e.n,
       h('p', {}, 'While it is on, stories that Gemini writes in Google Antigravity are checked against their sources and published. A story that fails a check stays in your drafts with a note.'),
       h('p', { class: 'hint' }, 'It leaves out elections, religion, crime, deaths, health advice and share tips. The last check uses the free daily allowance of your Cloudflare account.')),
-    h('div', { class: 'card stack' }, field('New stories', n, 'For the daily run. Stories you ask Antigravity for yourself go out at once and do not count'), h('label', { class: 'c' }, auto, h('span', {}, 'Publish without asking me ', h('small', { class: 'hint' }, 'Untick to keep them as drafts')))),
+    h('div', { class: 'card stack' }, field('New stories', n, 'The most the daily run may publish. It writes as many as its message asks for. Stories you ask Antigravity for yourself go out at once, with no number a day'), h('label', { class: 'c' }, auto, h('span', {}, 'Publish without asking me ', h('small', { class: 'hint' }, 'Untick to keep them as drafts')))),
     waiting > 0 && h('div', { class: 'card stack' }, h('h2', {}, d.on ? 'Going out at the next run' : 'Finished and waiting'), h('div', { class: 'list' }, d.ready.map((a) => h('button', { class: 'item draft', onclick: () => editScreen(a.id) }, h('b', { lang: 'hi' }, a.title_hi || a.title_en))))),
     h('div', { class: 'card stack' }, h('h2', {}, 'What it did'), d.log.length ? h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, ['When', 'Result', 'Story', 'Why'].map((t) => h('th', {}, t))), d.log.map((x) => h('tr', {}, [when(x.at), KIND[x.kind] || x.kind, x.title, x.reason].map((t) => h('td', {}, t)))))) : h('p', { class: 'hint' }, 'Nothing yet.')));
 });
