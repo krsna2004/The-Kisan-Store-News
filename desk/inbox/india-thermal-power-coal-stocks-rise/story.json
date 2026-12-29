@@ -1,0 +1,119 @@
+{
+  "section": "business",
+  "sources": [
+    "https://www.hindustantimes.com/business/coal-supply-to-power-plants-hits-record-2-778-mt-in-a-day-stocks-cross-27-mt-101798538326340.html",
+    "https://www.thehindu.com/business/Economy/thermal-power-plants-coal-stocks-rise-to-272-mt-critical-units-decline-to-55/article71865661.ece"
+  ],
+  "tags": [
+    "Coal Ministry",
+    "Indian Railways",
+    "Power",
+    "कोयला मंत्रालय",
+    "भारतीय रेलवे",
+    "बिजली"
+  ],
+  "picture": "A freight train carrying black coal approaches modern thermal power station cooling towers under a deep twilight sky.",
+  "picture_hi": "गोधूलि के गहरे आकाश के नीचे काले कोयले से लदी एक मालगाड़ी आधुनिक ताप बिजलीघर के कूलिंग टावरों की ओर बढ़ती हुई।",
+  "en": {
+    "title": "Coal stocks at Indian thermal power plants hit 27.214 MT as daily additions rise",
+    "summary": "Domestic thermal plants reached 27.214 MT in coal stocks on December 27 after record daily deliveries and stronger rail supply.",
+    "key": [
+      "Stations received a record **2.778 MT** on December 27, lifting reserves by **0.425 MT**.",
+      "Daily coal rakes averaged **482** through December 27, topping **500** four times.",
+      "Net daily stock additions rose to **0.171 MT**, from **0.160 MT** in November.",
+      "Critical-stock stations fell to **55** on December 27, down from **59** earlier."
+    ],
+    "intro": "India's thermal power stations held **27.214 million tonnes (MT)** of coal on Sunday, December 27, the **Coal Ministry** stated on Monday. That total covers station inventory ready for use and excludes fuel at pitheads or in transit. On December 27, power plants also received a record **2.778 MT** in a single day, boosting reserves by **0.425 MT**. The single-day addition was also the highest ever recorded at thermal power stations.",
+    "parts": [
+      {
+        "heading": "Rail dispatches drive December buildup",
+        "text": [
+          "The ministry credited strong rake availability and close coordination among coal firms, **Indian Railways**, and utilities across production, dispatch, movement, and unloading. Daily dispatches averaged **482** coal rakes through December 27.",
+          "Rakes topped 500 on four days in December 2026. Compared with November's **0.160 MT** daily pace, net stock gains after consumption rose to an average of **0.171 MT** per day between December 1 and 27."
+        ],
+        "table": {
+          "head": ["December date", "Rakes dispatched"],
+          "rows": [
+            ["December 11", "501"],
+            ["December 13", "500"],
+            ["December 21", "512"],
+            ["December 25", "505"]
+          ]
+        }
+      },
+      {
+        "heading": "Critical stations ease amid daily demand",
+        "text": [
+          "**Central Electricity Authority (CEA)** data puts daily fuel demand for domestic coal-based stations at **2.93 MT**. A unit is marked critical when its inventory drops below **25%** of normative requirements.",
+          "As of Sunday, **55** domestic coal-based stations stood at critical levels, easing from **59** on December 20. The steadier trend indicates a stronger buffer against future supply disruptions and swings in power demand."
+        ]
+      },
+      {
+        "heading": "Minister explains recent inventory strain",
+        "text": [
+          "In a separate written reply on Monday, Minister of State for Power **Shripad Naik** noted that **59** domestic coal-based plants, representing around **71,480 MW** of installed capacity, held average stocks sufficient for roughly four days at an **85%** plant load factor."
+        ],
+        "list": [
+          "**Rising electricity demand**: Higher consumption pushed up coal use.",
+          "**Lower hydropower output**: El Niño conditions curbed hydro generation.",
+          "**Supply chain constraints**: Production and delivery limits hit the September-end quarter."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What comes next",
+      "text": "The **Coal Ministry** said it will keep working to sustain coal output, improve evacuation routes, and maintain reliable fuel supplies for utilities and other consumers."
+    }
+  },
+  "hi": {
+    "title": "भारत के ताप बिजलीघरों में कोयला भंडार 27.214 मिलियन टन पहुंचा",
+    "summary": "27 दिसंबर 2026 को एक दिन में रिकॉर्ड कोयला आपूर्ति और बेहतर रेलवे रैक उपलब्धता के बाद देश के ताप बिजलीघरों का भंडार 27.214 मिलियन टन हो गया।",
+    "key": [
+      "27 दिसंबर को बिजलीघरों को रिकॉर्ड **2.778 मिलियन टन** कोयला मिला, जिससे भंडार **0.425 मिलियन टन** बढ़ा।",
+      "दिसंबर में 27 तारीख तक औसतन **482** कोयला रैक रोजाना भेजे गए, जो चार दिन **500** के पार गए।",
+      "रोजाना औसत भंडार बढ़त नवंबर के **0.160 मिलियन टन** से बढ़कर **0.171 मिलियन टन** हो गई।",
+      "गंभीर भंडार स्तर वाले बिजलीघरों की संख्या 20 दिसंबर के **59** से घटकर **55** रह गई।"
+    ],
+    "intro": "भारत के ताप बिजलीघरों के पास रविवार 27 दिसंबर को **27.214 मिलियन टन** कोयला भंडार था। **कोयला मंत्रालय** ने सोमवार को बताया कि इस आंकड़े में केवल बिजलीघरों में रखा वह कोयला शामिल है जो तुरंत उपयोग के लिए उपलब्ध है, न कि खदानों के पास या रास्ते में पड़ा कोयला। 27 दिसंबर को एक दिन में सबसे ज्यादा **2.778 मिलियन टन** कोयला पहुंचा और इसी दिन भंडार में **0.425 मिलियन टन** की रिकॉर्ड बढ़ोतरी हुई।",
+    "parts": [
+      {
+        "heading": "रेलवे रैक से दिसंबर में आपूर्ति हुई तेज",
+        "text": [
+          "मंत्रालय के अनुसार बेहतर रैक उपलब्धता और कोयला कंपनियों, **भारतीय रेलवे** तथा बिजली कंपनियों के बीच तालमेल से उत्पादन, ढुलाई और उतराई आसान हुई। दिसंबर में 27 तारीख तक रोजाना औसतन **482** रैक बिजली क्षेत्र को भेजे गए।",
+          "दिसंबर 2026 में चार दिन रैक की संख्या 500 से ऊपर रही। खपत के बाद रोजाना भंडार में जुड़ने वाला औसत कोयला 1 से 27 दिसंबर के बीच **0.171 मिलियन टन** रहा, जो नवंबर में **0.160 मिलियन टन** प्रतिदिन था।"
+        ],
+        "table": {
+          "head": ["दिसंबर की तारीख", "भेजे गए रैक"],
+          "rows": [
+            ["11 दिसंबर", "501"],
+            ["13 दिसंबर", "500"],
+            ["21 दिसंबर", "512"],
+            ["25 दिसंबर", "505"]
+          ]
+        }
+      },
+      {
+        "heading": "गंभीर भंडार वाले बिजलीघरों की संख्या घटी",
+        "text": [
+          "**केंद्रीय विद्युत प्राधिकरण** के आंकड़ों के मुताबिक घरेलू कोयले पर चलने वाले ताप बिजलीघरों को फिलहाल रोजाना **2.93 मिलियन टन** कोयले की जरूरत है। जब किसी बिजलीघर का भंडार तय जरूरत के **25%** से नीचे चला जाता है, तो उसे गंभीर श्रेणी में रखा जाता है।",
+          "रविवार को ऐसे **55** घरेलू कोयला बिजलीघर गंभीर स्थिति में थे, जबकि 20 दिसंबर को यह संख्या **59** थी। अधिकारियों का मानना है कि लगातार बढ़त से मांग में उतार-चढ़ाव और आपूर्ति संकट से निपटने की तैयारी मजबूत होती है।"
+        ]
+      },
+      {
+        "heading": "मंत्री ने बताई भंडार घटने की वजह",
+        "text": [
+          "सोमवार को एक अलग लिखित जवाब में बिजली राज्य मंत्री **श्रीपद नाइक** ने बताया कि लगभग **71,480 मेगावाट** क्षमता वाले **59** घरेलू कोयला बिजलीघरों के पास **85%** संयंत्र भार पर औसतन करीब चार दिन का कोयला बचा था।"
+        ],
+        "list": [
+          "**बिजली की बढ़ती मांग**: ज्यादा खपत के कारण बिजलीघरों में कोयले का इस्तेमाल बढ़ा।",
+          "**पनबिजली में कमी**: अल नीनो हालात में कम पनबिजली बनने से ताप बिजलीघरों पर दबाव पड़ा।",
+          "**आपूर्ति बाधाएं**: सितंबर तिमाही में उत्पादन और ढुलाई की दिक्कतों से कोयला समय पर नहीं पहुंचा।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे की योजना",
+      "text": "**कोयला मंत्रालय** ने कहा कि वह कोयला उत्पादन बनाए रखने, निकासी सुविधा बढ़ाने और देश की ऊर्जा जरूरत पूरी करने के लिए बिजलीघरों व अन्य उपभोक्ताओं को नियमित आपूर्ति जारी रखेगा।"
+    }
+  }
+}
