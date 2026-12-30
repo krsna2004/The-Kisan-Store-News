@@ -6,7 +6,7 @@
 //   ... send <slug> --draft               the same, but kept in the drafts for the owner to publish when they want
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 import { headlines, group, get, strip } from './run.mjs'; import { sectionOf } from './sources.mjs';
-import { inspect, pages, kind, trusted } from './inbox.mjs';
+import { inspect, pages, kind, trusted } from './inbox.mjs'; import { forWriter } from '../admin/public/seo.js';
 
 const [what, ...rest] = process.argv.slice(2), HERE = import.meta.dirname, SITE = 'https://news.thekisanstore.in', TODAY = path.join(HERE, 'today'), t0 = Date.now();
 const took = () => `${((Date.now() - t0) / 1000).toFixed(0)} seconds`;
@@ -32,7 +32,11 @@ if (what === 'today') {
   const c = ['png', 'jpg', 'jpeg', 'webp'].map((x) => 'cover.' + x).find((f) => fs.existsSync(path.join(dir, f)));
   if (c && (!kind(fs.readFileSync(path.join(dir, c))) || fs.statSync(path.join(dir, c)).size > 9_000_000)) fail(['The cover must be a real PNG, JPEG or WebP file under 9 MB']);
   s.slug = slug; const x = await inspect(s), blind = x.fatal && x.src?.length === 0 && /could not be reached/.test(x.bad.join());
-  if (blind) console.log('This computer cannot open the sources, so they are compared after sending.'); else if (x.bad.length) fail(x.bad);
+  if (blind) console.log('This computer cannot open the sources, so they are compared after sending.');
+  // What helps readers find the story on Google is asked for once. It never costs a story: the next send goes out with whatever is left.
+  const asked = path.join(TODAY, `seo-${slug}.asked`); let search = [];
+  if ((blind || x.story) && !fs.existsSync(asked)) { search = forWriter(s); fs.mkdirSync(TODAY, { recursive: true }); fs.writeFileSync(asked, ''); }
+  const bad = [...(blind ? [] : x.bad), ...search]; if (bad.length) fail(search.length ? [...bad, '(The points about Google are asked once. If only they are left, send again: it will go.)'] : bad);
   // The commit is made beside the working folder, so several stories can be sent at the same moment without touching each other.
   const index = path.join(HERE, 'today', `.index-${slug}`), id = { GIT_AUTHOR_NAME: 'Antigravity', GIT_AUTHOR_EMAIL: 'noreply@github.com', GIT_COMMITTER_NAME: 'Antigravity', GIT_COMMITTER_EMAIL: 'noreply@github.com' };
   const git = (...a) => execFileSync('git', a, { cwd: path.join(HERE, '..'), env: { ...process.env, ...id, GIT_INDEX_FILE: index }, stdio: ['ignore', 'pipe', 'pipe'] }).toString().trim();

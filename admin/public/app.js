@@ -279,7 +279,7 @@ const readersScreen = guarded(async () => {
 });
 
 // ---------------------------------------------------------------- SEO
-// Reads the live stories and says what would help readers find them on Google. It never changes a story by itself.
+// Reads the live stories and says what would help readers find them on Google. This tab never changes a story by itself.
 const seoRead = new Map(); let seoLive = null, seoPics = new Map();
 const liveStories = async () => { const [rows, pics] = await Promise.all([rpc('article_list', { p_status: 'published' }), rpc('media_list')]); seoPics = new Map(pics.map((m) => [m.id, m])); return (seoLive = rows.filter((a) => a.live && !a.is_sample)); };
 const readStory = async (a) => { const k = a.id + '|' + a.version; if (!seoRead.has(k)) seoRead.set(k, await rpc('article_get', { p_id: a.id })); return seoRead.get(k); };
@@ -287,9 +287,7 @@ const seoGet = (path) => call(() => request('GET', '/seo' + path));
 const nice = (n) => new Intl.NumberFormat('en-IN').format(Math.round(n)), headline = (a) => h('b', { lang: a.title_hi ? 'hi' : 'en' }, a.title_hi || a.title_en);
 const count = (f) => { const x = f.filter((y) => y.level === 'fix').length, t = f.length - x; return !f.length ? 'Good' : [x && `${x} to fix`, t && `${t} ${t === 1 ? 'tip' : 'tips'}`].filter(Boolean).join(', '); };
 // A finding with the button that takes the person to the place where it can be put right.
-const doIt = (a, f) => { if (!a.id) return null; const to = f.link && seoLive?.find((x) => x.slug === f.link);
-  if (to) return h('button', { type: 'button', class: 'btn small main', onclick: () => editScreen(a.id, (s) => { for (const l of ['hi', 'en']) if (s['body_' + l]) s['body_' + l] = seo.addLink(s['body_' + l], l, to); toast('Link added. Read it, then press Update live story.'); }) }, 'Add the link for me');
-  return h('button', { type: 'button', class: 'btn small', onclick: () => editScreen(a.id) }, 'Open the story'); };
+const doIt = (a) => (a.id ? h('button', { type: 'button', class: 'btn small', onclick: () => editScreen(a.id) }, 'Open the story') : null);
 const finding = (f, button) => h('li', { class: f.level }, h('div', {}, h('span', { class: 'lv' }, f.level === 'fix' ? 'Fix' : 'Tip'), h('strong', {}, f.text)), h('p', {}, f.how), button);
 const snippet = (a, l) => h('div', { class: 'snip', lang: l }, h('small', {}, `TKS News, ${seo.address(a.slug || '…', l).replace('https://', '')}`), h('b', {}, seo.cut(a['title_' + l], 60)), h('span', {}, seo.cut(a['summary_' + l], 155)));
 function googleCheck(now) {
@@ -303,10 +301,11 @@ const seoScreen = guarded(async (many = 20) => {
   for (let i = 0; i < part.length; i += 5) { full.push(...(await Promise.all(part.slice(i, i + 5).map(readStory)))); if (wait?.isConnected) wait.textContent = `Reading your stories, ${full.length} of ${part.length}`; }
   if (wait && !wait.isConnected) return;   // the person has moved on to another page
   const found = new Map(full.map((a) => [a.slug, seo.check(a, { all, pics: seoPics })])), todo = h('div', { class: 'stack' }), nums = h('div', { class: 'stack' }, h('p', { class: 'hint' }, 'Asking Google…')), site = h('div', {}, h('p', { class: 'hint' }, 'Looking at your site…'));
-  const drawJobs = (g) => { const js = seo.jobs(full, found, g); todo.replaceChildren(js.length ? h('ol', { class: 'order' }, js.map((j) => h('li', {}, headline(j.a), h('span', {}, j.text), h('p', { class: 'hint' }, j.how), h('div', { class: 'row' }, doIt(j.a, j), h('button', { class: 'btn small', onclick: () => seoStory(j.a, found.get(j.a.slug), g) }, 'See everything'))))) : h('p', { class: 'msg ok' }, full.length ? 'Nothing needs you today.' : 'Your live stories will be checked here.')); };
+  const drawJobs = (g) => { const js = seo.jobs(full, found, g); todo.replaceChildren(js.length ? h('ol', { class: 'order' }, js.map((j) => h('li', {}, headline(j.a), h('span', {}, j.text), h('p', { class: 'hint' }, j.how), h('div', { class: 'row' }, doIt(j.a), h('button', { class: 'btn small', onclick: () => seoStory(j.a, found.get(j.a.slug), g) }, 'See everything'))))) : h('p', { class: 'msg ok' }, full.length ? 'Nothing needs you today.' : 'Your live stories will be checked here.')); };
   let google = null; drawJobs(null);
   frame('seo', h('h1', {}, 'SEO'),
     h('section', { class: 'card stack' }, h('h2', {}, 'Do these first'), todo),
+    h('section', { class: 'card stack' }, h('h2', {}, 'Fixed by itself'), h('ul', { class: 'ticks' }, ['A story page links to another story on the same subject, when there is a clear one.', 'A new AI story is sent back to its writer to fix the headline, summary or tags before it goes out.', 'The sitemaps, topic pages and labels for Google are rebuilt with the site.'].map((t) => h('li', { class: 'ok' }, t)))),
     h('section', { class: 'card stack' }, h('h2', {}, 'Your numbers on Google'), nums),
     h('section', { class: 'card stack' }, h('h2', {}, 'Can Google find your site?'), site),
     h('section', { class: 'stack' }, h('div', { class: 'row between' }, h('h2', {}, 'Your live stories'), h('span', { class: 'hint' }, `${full.length} checked`)), h('div', { class: 'list' }, full.map((a) => { const f = found.get(a.slug); return h('button', { class: 'item ' + (!f.length ? 'published' : f[0].level === 'fix' ? 'unpublished' : 'review'), onclick: () => seoStory(a, f, google) }, headline(a), h('span', { class: 'st' }, count(f)), h('span', {}, sections.find((s) => s.slug === a.section)?.name_en || a.section), h('span', {}, when(a.publish_at))); })), all.length > part.length && h('div', {}, h('button', { class: 'btn', onclick: () => seoScreen(many + 20) }, 'Check older stories'))));
@@ -335,7 +334,7 @@ const numbers = (g, all) => {
 const seoStory = guarded(async (a, f, google) => {
   const page = h('div', {}, h('p', { class: 'hint' }, 'Opening the live page…')), said = (google?.queries || []).filter((r) => seo.slugOf(r.keys[0]) === a.slug).sort((x, y) => y.impressions - x.impressions).slice(0, 8);
   frame('seo', h('div', { class: 'row between' }, h('h1', {}, 'Story check'), h('button', { class: 'btn small', onclick: () => seoScreen() }, 'Back to SEO')), h('h2', { lang: a.title_hi ? 'hi' : 'en' }, a.title_hi || a.title_en), a.changed_since_live && h('p', { class: 'msg warn' }, 'This story has changes that are not live yet. The check reads the changed text.'),
-    h('section', { class: 'card stack' }, h('h2', {}, 'What to improve'), f.length ? h('ul', { class: 'finds' }, f.map((x) => finding(x, x === f.find((y) => !y.link) || x.link ? doIt(a, x) : null))) : h('p', { class: 'msg ok' }, 'Nothing to improve. This story has what Google and readers need.')),
+    h('section', { class: 'card stack' }, h('h2', {}, 'What to improve'), f.length ? h('ul', { class: 'finds' }, f.map((x) => finding(x, x === f[0] ? doIt(a) : null))) : h('p', { class: 'msg ok' }, 'Nothing to improve. This story has what Google and readers need.')),
     h('section', { class: 'card stack' }, h('h2', {}, 'About how it looks on Google'), ['hi', 'en'].filter((l) => a['title_' + l]).map((l) => snippet(a, l)), h('p', { class: 'hint' }, 'Google chooses the final words itself and may use others.')),
     h('section', { class: 'card stack' }, h('h2', {}, 'The live page'), page),
     google && h('section', { class: 'card stack' }, h('h2', {}, 'Searches that show this story'), said.length ? h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, ['Search', 'Shown', 'Opened', 'Place'].map((t) => h('th', {}, t))), said.map((r) => h('tr', {}, [r.keys[1], nice(r.impressions), nice(r.clicks), r.position.toFixed(0)].map((t) => h('td', {}, t)))))) : h('p', { class: 'hint' }, 'None yet.')));

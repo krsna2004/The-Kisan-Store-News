@@ -3,7 +3,7 @@
 // Everything that came from the database is treated as untrusted text and escaped on the way in.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 import { esc, toHtml, words, safeUrl, heads } from '../admin/public/story.js';
-import { checkJpeg } from '../admin/src/jpeg.js'; import { icon, ICONS } from './icons.mjs'; import { CITIES, KINDS, okRows } from './weather.mjs';
+import { autoLink } from '../admin/public/seo.js'; import { checkJpeg } from '../admin/src/jpeg.js'; import { icon, ICONS } from './icons.mjs'; import { CITIES, KINDS, okRows } from './weather.mjs';
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : process.argv[i + 1]; };
 const HERE = import.meta.dirname, OUT = path.resolve(arg('out', 'dist')), MEDIA = path.resolve(arg('media', 'media')), SAMPLES = process.argv.includes('--samples');
@@ -187,7 +187,7 @@ ${stream.length ? `<section class="stream">${feedHead(t.latest)}<ul class="feed"
   { const list = TREND.filter((a) => has(a, l)), show = list.length ? list : mine.slice(0, 20), name = list.length ? t.trending : t.latest, secs = feed.sections.filter((s) => show.some((a) => a.section === s.slug));
     page({ l, at: b + '/trending/', title: name, desc: t.trendSub, current: 'trending', noindex: !show.length,
       body: `<div class="cols one"><div class="band"><h1>${name}</h1>${list.length ? `<p>${t.trendSub}</p>` : ''}</div>${show.length ? `<div class="side box"><div class="filter" role="group" aria-label="${t.sections}"><button data-f="" aria-pressed="true">${t.all}</button>${secs.map((s) => `<button class="t${secOf.get(s.slug).tone}" data-f="${s.slug}" aria-pressed="false">${secIcon(s.slug)}${esc(s['name_' + l])}</button>`).join('')}</div></div><ol class="box ranks">${show.map((a, i) => { const r = near(a, mine, 3); return `<li class="t${a.sec.tone}" data-s="${esc(a.section)}"><b class="n">${i + 1}</b><div><p class="sec">${flag(a, l)}${secIcon(a.section)}${esc(a.sec['name_' + l])}${isNew(a, l)}</p>${head(a, l, 'h2')}<p class="sum">${esc(a['summary_' + l])}</p>${r.length ? `<details class="rel"><summary>${icon('doc')}${t.related}${icon('down')}</summary><ul>${r.map((x) => `<li><a href="${link(x, l)}">${esc(x['title_' + l])}</a></li>`).join('')}</ul></details>` : ''}</div>${thumb(a, l, '(min-width:48rem) 17rem, 8rem', i === 0)}</li>`; }).join('')}</ol>` : `<p class="empty">${t.none}</p>`}</div>` }); }
-  for (const a of mine) {
+  for (const [i, a] of mine.entries()) {
     const url = SITE + link(a, l), changed = a.up - a.at > 6e5, more = near(a, mine, 6), strip = [...new Set([...tops, ...mine])].filter((x) => x !== a).slice(0, 8), fix = str(a['correction_' + l]);
     const src = (Array.isArray(a.sources) ? a.sources : []).map((s) => ({ u: safeUrl(s.url), t: str(s.title) })).filter((s) => s.u);
     page({ l, at: link(a, l), alt: has(a, l === 'hi' ? 'en' : 'hi') ? undefined : null, title: a['title_' + l], desc: a['summary_' + l], type: 'article', image: pics.has(a.hero) ? `/media/${a.hero}/1600.jpg` : null, current: a.section, cls: 'story', noindex: a.is_sample,
@@ -199,7 +199,7 @@ ${stream.length ? `<section class="stream">${feedHead(t.latest)}<ul class="feed"
 ${pics.has(a.hero) ? `<figure class="hero"><a href="/media/${a.hero}/1600.jpg" aria-label="${t.bigger}">${pic(a.hero, l, { size: '(min-width:68rem) 47rem, 100vw', eager: true })}</a><figcaption>${pics.get(a.hero).rights !== 'ai_generated' && pics.get(a.hero)['alt_' + l] ? esc(pics.get(a.hero)['alt_' + l]) + '. ' : ''}${credit(a.hero, l)}</figcaption></figure>` : ''}
 ${fix ? `<aside class="fix"><strong>${t.fix}:</strong> ${esc(fix)}</aside>` : ''}
 <div class="text">
-${toHtml(a['body_' + l], (id, alt) => (pics.has(id) ? `<figure>${pic(id, l, { size: '(min-width:68rem) 47rem, 100vw', alt })}<figcaption>${credit(id, l)}</figcaption></figure>` : ''), toc(a['body_' + l], l))}
+${toHtml(autoLink(a, l, mine.slice(Math.max(0, i - 150), i + 150)), (id, alt) => (pics.has(id) ? `<figure>${pic(id, l, { size: '(min-width:68rem) 47rem, 100vw', alt })}<figcaption>${credit(id, l)}</figcaption></figure>` : ''), toc(a['body_' + l], l))}
 </div>
 ${a.ai ? `<p class="ai">${t.ai} <a href="${b}/contact/">${t.aiTell}</a>${l === 'hi' ? '।' : '.'}</p>` : ''}
 ${src.length ? `<section class="src"><h2>${t.sources}</h2><ul>${src.map((s) => `<li><a href="${esc(s.u)}" rel="nofollow noopener noreferrer">${esc(s.t || new URL(s.u).hostname)}</a> <span>${esc(new URL(s.u).hostname.replace(/^www\./, ''))}</span></li>`).join('')}</ul></section>` : ''}

@@ -39,7 +39,14 @@ Actions, AI desk, Run workflow: mode **check** shows what would happen to the st
 
 ## SEO
 
-The **SEO** tab in the admin panel (editors and owners) checks each live story with plain rules, in `admin/public/seo.js`: complete in both languages, subject early in the headline, summary, headings, picture size, sources, tags, links to related stories, two stories on one subject. It picks at most three jobs, and every change waits for a person to press **Update live story**. The same check is in the editor, under **Google check**. It also looks at the public site the way Google does: robots.txt, both sitemaps and the page of each story.
+The **SEO** tab in the admin panel (editors and owners) checks each live story with plain rules, in `admin/public/seo.js`: complete in both languages, subject early in the headline, summary, headings, picture size, sources, tags, links to related stories, two stories on one subject. It picks at most three jobs. The tab never changes a story by itself: a change made from it waits for a person to press **Update live story**. The same check is in the editor, under **Google check**. It also looks at the public site the way Google does: robots.txt, both sitemaps and the page of each story.
+
+Two things are put right with no one asked:
+
+- **Related links.** The site builder adds a “Read also” line to a story that links to no other live story, when another is clearly on the same subject (`autoLink` in `admin/public/seo.js`). The saved story is not changed.
+- **New AI stories.** `node desk/tool.mjs send` asks the writer once to mend a long or clickbait headline, a subject that Google would cut off, a thin summary or a missing Hindi tag, before the story is sent.
+
+What stays with a person: anything that needs a new fact, a second source, a photo, or a choice between two stories.
 
 **Topic pages** live at `/topic/<name>/` and `/en/topic/<name>/`. The subjects and the tags that lead to them are in `site/topics.json`. A page appears by itself once 3 live stories in that language belong to it, and goes when there are fewer. Stories, the front page and the sitemap link to it. **Add to favorites on Google** under each story is a plain link; `favorites` in `site/config.json` switches it off.
 

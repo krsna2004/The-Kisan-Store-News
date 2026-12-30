@@ -1,6 +1,6 @@
 // The SEO tab: its advice, the way it reads our pages and Google's numbers, and who may ask.
 import test from 'node:test'; import assert from 'node:assert/strict'; import crypto from 'node:crypto'; import { register } from 'node:module';
-import { check, related, addLink, jobs, totals, slugOf, address, cut } from '../../admin/public/seo.js';
+import { check, related, addLink, autoLink, forWriter, jobs, totals, slugOf, address, cut } from '../../admin/public/seo.js';
 import * as back from '../../admin/src/seo.js';
 register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s,c,n){return s==='cloudflare:workers'?{url:'data:text/javascript,export class DurableObject{constructor(c,e){this.ctx=c;this.env=e}}',shortCircuit:true}:n(s,c)}`));
 const worker = (await import('../../admin/src/index.js')).default;
@@ -21,14 +21,35 @@ test('each gap is named', () => {
 test('related stories are found, and unrelated ones are left alone', () => {
   const next = story({ slug: 'b', title_en: 'Tilak Varma backs Iyer before the last Sri Lanka match in Pune', title_hi: 'पुणे में आख़िरी मैच से पहले तिलक वर्मा का अय्यर को समर्थन', tags: ['Tilak Varma', 'Ishan Kishan', 'Pune'] }), other = story({ slug: 'c', title_en: 'RBI rule brings money back after online fraud', title_hi: 'ऑनलाइन ठगी में गए पैसे नए नियम से वापस मिलेंगे', tags: ['RBI', 'UPI', 'ठगी'] });
   assert.deepEqual(related(story(), [story(), next, other]).map((x) => x.b.slug), ['b']);
-  assert.equal(check(story(), { all: [next, other], pics })[0].link, 'b'); assert.equal(says(other, { all: [story(), next] }), '');
+  assert.equal(says(story(), { all: [next, other] }), '', 'the site links related stories itself, so nothing is asked');
+  assert.equal(says(other, { all: [story(), next] }), '');
   assert.match(says(story({ slug: 'd' }), { all: [story()] }), /almost the same thing/);
-  const body_en = addLink(story().body_en, 'en', next); assert.equal(says(story({ body_en }), { all: [next] }), '', 'once linked, the advice goes');
 });
 test('the link goes between the parts of a story, once, and only as a safe address', () => {
   const to = { slug: 'b', title_en: 'A [strange] title', title_hi: '' }, out = addLink(story().body_en, 'en', to), at = out.indexOf('**Read also:** [A  strange  title](https://news.thekisanstore.in/en/news/b/)');
   assert.ok(at > out.indexOf('## First part') && at < out.indexOf('## Second part')); assert.equal(addLink(out, 'en', to), out); assert.equal(addLink('x', 'hi', to), 'x'); assert.match(addLink('One short text', 'en', to), /^One short text\n\n\*\*Read also/);
   assert.equal(out.replace(/\*\*Read also.*\n\n/, ''), story().body_en, 'nothing else in the story changes');
+});
+test('the site adds one related link by itself, never to a missing page or a twin, and never a second one', () => {
+  const next = story({ slug: 'b', title_en: 'Tilak Varma backs Iyer before the last Sri Lanka match in Pune', title_hi: 'पुणे में आख़िरी मैच से पहले तिलक वर्मा का अय्यर को समर्थन', tags: ['Tilak Varma', 'Ishan Kishan', 'Pune'] }), a = story();
+  const out = autoLink(a, 'en', [a, next]); assert.match(out, /\*\*Read also:\*\* \[Tilak Varma[^\]]*\]\(https:\/\/news\.thekisanstore\.in\/en\/news\/b\/\)/); assert.equal(a.body_en, story().body_en, 'the saved story is not changed');
+  assert.equal(autoLink({ ...a, body_en: out }, 'en', [next]), out);
+  assert.equal(autoLink(a, 'en', [a, { ...next, body_en: '' }]), a.body_en, 'no link to a language that has no page');
+  assert.equal(autoLink(a, 'en', [a, story({ slug: 'd' })]), a.body_en, 'two stories on one subject are left alone');
+});
+test('a writer is told only what they can mend before sending', () => {
+  const s = (en = {}, tags = ['Ishan Kishan', 'क्रिकेट']) => ({ en: { title: story().title_en, summary: story().summary_en, ...en }, hi: { title: story().title_hi, summary: story().summary_hi }, tags });
+  assert.deepEqual(forWriter(s()), []);
+  assert.match(forWriter(s({ title: 'Kishan ' + 'word '.repeat(20) })).join(), /90 or fewer/);
+  assert.match(forWriter(s({ title: 'A very long way of saying what took place yesterday evening in the city by Kishan' })).join(), /first 60 letters/);
+  assert.match(forWriter(s({ title: 'Shocking 82 from Kishan leaves everyone stunned' })).join(), /clickbait/);
+  assert.match(forWriter(s({ summary: 'Short.' })).join(), /English summary/);
+  assert.match(forWriter(s({}, ['Ishan Kishan'])).join(), /in Hindi/);
+  assert.match(forWriter(s({}, ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'क्रिकेट'])).join(), /in Hindi/, 'a ninth tag is dropped, so it does not count');
+});
+test('a short headline is never said to be cut, and a two-letter name counts', () => {
+  assert.doesNotMatch(says(story({ title_en: 'Why the last match in Pune still matters for Kishan', tags: ['Kishan', 'T20', 'क्रिकेट'] })), /start with the subject/);
+  assert.doesNotMatch(says(story({ title_en: 'AI chatbots often give up safe medical advice when patients push back, study finds', tags: ['AI', 'ChatGPT', 'एआई'] })), /start with the subject/);
 });
 test('addresses and cutting', () => { assert.equal(slugOf(address('a-b', 'en')), 'a-b'); assert.equal(slugOf('https://news.thekisanstore.in.evil.com/news/a/'), null); assert.equal(slugOf('https://news.thekisanstore.in/india/'), null); assert.equal(cut('one two three', 8), 'one two …'); assert.equal(cut('श्रीलंका', 20), 'श्रीलंका'); });
 

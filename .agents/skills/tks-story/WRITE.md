@@ -17,7 +17,7 @@ Save `desk/inbox/<slug>/story.json` in one go. The slug is 4 to 8 plain lowercas
 ```
 {"section":"india | business | technology | sports | entertainment | viral",
  "sources":["the addresses from the brief"],
- "tags":["4 to 7: the main names, the subject in one word such as Cricket or AI, and both again in Hindi"],
+ "tags":["4 to 7: the main names, the subject in one word such as Cricket or AI, and at least one of them again in Hindi"],
  "picture":"one English sentence that says what the cover shows", "picture_hi":"the same in Hindi",
  "en":{"title":"","summary":"","key":["3 or 4 lines"],"intro":"",
        "parts":[{"heading":"","text":["one or two short paragraphs"],"list":["**Name**: detail"]},
@@ -29,7 +29,7 @@ Save `desk/inbox/<slug>/story.json` in one go. The slug is 4 to 8 plain lowercas
 `list`, `table` and `next` are optional: a list or table only for several items or figures, and it never repeats its paragraphs. A table cell holds one plain figure. 3 parts are enough.
 
 - **Only what the brief says.** Every name and figure comes from it, copied exactly and never rounded. Nothing from memory, no opinion, no guess. If the pages disagree, leave it out or name who says what.
-- **Title:** says exactly what happened, no question, no clickbait, 45 to 95 letters in English and 35 to 90 in Hindi. A figure in it must be in two of the sources.
+- **Title:** says exactly what happened, no question, no clickbait, 45 to 90 letters in English and 35 to 90 in Hindi. The main name comes in the first 60 letters, because Google cuts the rest. A figure in it must be in two of the sources.
 - **Plans and claims stay plans and claims** in the title too: "proposes", "plans to", "the makers say".
 - **Your own words.** Never more than 6 words in a row from a source, apart from names.
 - **English:** 250 to 400 words, short sentences, active voice, headings in sentence case. The key figure or name of a paragraph in `**bold**`. No links, no HTML.
@@ -43,6 +43,6 @@ node desk/tool.mjs send <slug>
 
 If your message ends with `--extra` or `--draft`, add the same word at the end: `node desk/tool.mjs send <slug> --extra`.
 
-It compares the story with its sources in a few seconds and sends it. If it names a problem, mend only that and send once more. If it still says no, drop the story. Do not re-read or polish a story that was sent.
+It compares the story with its sources in a few seconds and sends it. If it names a problem, mend only that and send once more. If it still says no, drop the story. Points about Google (title, summary, tags) never drop a story: they are asked once, and the next send goes. Do not re-read or polish a story that was sent.
 
 Answer with one line: the English title and SENT, or why not.

@@ -8,8 +8,9 @@ export const slugOf = (url) => String(url).match(/^https:\/\/news\.thekisanstore
 export const LANG = { hi: 'Hindi', en: 'English' };
 const SEEN = 60;   // about how many letters of a headline Google shows on a phone or computer before it cuts the rest
 const has = (a, l) => !!(a['title_' + l] && a['summary_' + l] && a['body_' + l]);
-const size = (s) => [...new Intl.Segmenter('hi', { granularity: 'grapheme' }).segment(String(s || ''))].length;
-export const cut = (s, n) => { const g = [...new Intl.Segmenter('hi', { granularity: 'grapheme' }).segment(String(s || ''))].map((x) => x.segment); if (g.length <= n) return g.join(''); const t = g.slice(0, n).join(''); return t.slice(0, Math.max(t.lastIndexOf(' '), n / 2)).trim() + ' …'; };
+const graphemes = new Intl.Segmenter('hi', { granularity: 'grapheme' });
+const size = (s) => [...graphemes.segment(String(s || ''))].length;
+export const cut = (s, n) => { const g = [...graphemes.segment(String(s || ''))].map((x) => x.segment); if (g.length <= n) return g.join(''); const t = g.slice(0, n).join(''); return t.slice(0, Math.max(t.lastIndexOf(' '), n / 2)).trim() + ' …'; };
 
 // ---------------------------------------------------------------- which stories belong together
 const flat = (s) => String(s || '').toLowerCase().normalize('NFKC').replace(/[’‘`´']s?\b/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
@@ -20,9 +21,16 @@ const tags = (a) => new Set((a.tags || []).map(flat).filter((t) => t && !COMMON.
 export function closeness(a, b) {
   const t = shared(tags(a), tags(b)), en = [keys(a.title_en), keys(b.title_en)], hi = [keys(a.title_hi), keys(b.title_hi)], n = Math.max(shared(...en), shared(...hi));
   const same = [en, hi].some(([x, y]) => { const s = shared(x, y); return s >= 4 && s / Math.min(x.size, y.size) >= 0.6; });
-  return { score: t * 2 + n, same };
+  return { score: t * 2 + n, same, words: n };
 }
 export const related = (a, all) => all.filter((b) => b.slug !== a.slug).map((b) => ({ b, ...closeness(a, b) })).filter((x) => x.score >= 3).sort((x, y) => y.score - x.score).slice(0, 3);
+// True when a headline is long enough to be cut and every name it shares with the tags comes after the cut.
+function hidden(title, list) {
+  if (size(title) <= SEEN) return false;
+  const all = ' ' + flat(title) + ' ', start = ' ' + flat([...graphemes.segment(title)].slice(0, SEEN).map((x) => x.segment).join('')) + ' ';
+  const names = [...tags({ tags: list })].flatMap((t) => t.split(' ')).filter((w) => w.length > 1 && !COMMON.has(w)).map((w) => (w.length > 2 ? ' ' + w : ' ' + w + ' ')).filter((w) => all.includes(w));
+  return names.length > 0 && !names.some((w) => start.includes(w));
+}
 const linked = (body) => { const out = new Set(), walk = (ns) => { for (const n of ns) if (typeof n === 'object') { if (n.t === 'a') { const s = slugOf(n.href); if (s) out.add(s); } walk(n.c || []); } }; for (const b of parse(body)) walk(b.c || (b.items || b.rows?.flat() || []).flat()); return out; };
 
 // Puts a "read also" line before the second heading that is not the key points, or at the end of a short story.
@@ -34,6 +42,38 @@ export function addLink(body, l, to) {
   return at < 1 ? body.trimEnd() + '\n\n' + line : [...parts.slice(0, at), line, ...parts.slice(at)].join('\n\n');
 }
 
+// No person looks at an automatic link, so it asks for more than the advice did. Two stories must share a name
+// (a subject as wide as cricket or AI is not one) and a section, or two names, or three words of the headline.
+const WIDE = new Set('cricket ai space cinema football sports cybersecurity technology business world viral क्रिकेट एआई अंतरिक्ष सिनेमा फ़ुटबॉल खेल साइबर सुरक्षा टेक्नोलॉजी कारोबार दुनिया वायरल'.normalize('NFKC').split(' ').map(flat));
+const names = (a) => [...tags(a)].filter((t) => !t.split(' ').every((w) => WIDE.has(w)));
+const strong = (a, x) => { const n = shared(new Set(names(a)), new Set(names(x.b))); return x.words >= 3 || n >= 2 || (n === 1 && a.section === x.b.section) ? n * 10 + x.score : 0; };
+
+// The story as the public site shows it: a "read also" line to the closest related story, unless it already links to one.
+// Only the page gets the line. The saved story stays as it was written.
+export function autoLink(a, l, all) {
+  const body = a['body_' + l];
+  if (linked(body).size) return body;
+  const pages = all.filter((b) => b.slug !== a.slug && has(b, l));
+  const best = pages.map((b) => ({ b, ...closeness(a, b) })).filter((x) => !x.same && x.score >= 3).map((x) => ({ b: x.b, rank: strong(a, x) })).filter((x) => x.rank).sort((x, y) => y.rank - x.rank)[0];
+  return best ? addLink(body, l, best.b) : body;
+}
+
+// ---------------------------------------------------------------- what a writer can put right before a story goes out
+const BAIT = /!{2,}|shocking|you won.t believe|चौंक जाएंगे|यकीन नहीं करेंगे|उड़ जाएंगे होश/i;
+// `s` is a story file as the writer saves it: en and hi with a title and a summary, and the tags.
+export function forWriter(s) {
+  const out = [], list = (s.tags || []).slice(0, 8);
+  for (const l of ['en', 'hi']) {
+    const title = s[l]?.title || '', sum = s[l]?.summary || '', L = LANG[l];
+    if (size(title) > 90) out.push(`${L} title: ${size(title)} letters. Make it 90 or fewer`);
+    else if (hidden(title, list)) out.push(`${L} title: move the main name into the first ${SEEN} letters`);
+    if (BAIT.test(title.normalize('NFKC'))) out.push(`${L} title: it sounds like clickbait. Say plainly what happened`);
+    if (size(sum) < 50 || flat(sum) === flat(title)) out.push(`${L} summary: one or two full sentences that add to the title`);
+  }
+  if (!list.some((t) => /[\u0900-\u097f]/.test(t))) out.push('tags: add the main name or subject in Hindi among the first 8');
+  return out;
+}
+
 // ---------------------------------------------------------------- one story
 // `all` is the list of live stories, `pics` the picture library by id. Leave either out when it is not known.
 export function check(a, { all = [], pics = null } = {}) {
@@ -41,15 +81,14 @@ export function check(a, { all = [], pics = null } = {}) {
   for (const l of ['hi', 'en']) if (!has(a, l)) add('fix', `The ${LANG[l]} version is not complete`, `It needs a headline, a summary and the full story. Without them there is no ${LANG[l]} page for Google to show.`);
   for (const l of full) {
     const title = a['title_' + l], sum = a['summary_' + l], body = a['body_' + l], n = words(body).split(/\s+/).filter(Boolean).length, L = LANG[l];
-    const mine = (a.tags || []).filter((t) => (l === 'hi' ? /[\u0900-\u097f]/.test(t) || flat(title).includes(flat(t)) : !/[\u0900-\u097f]/.test(t))), start = flat([...title].slice(0, SEEN).join(''));
-    if (mine.length && !mine.some((t) => flat(t).split(' ').some((w) => w.length > 2 && start.includes(w)))) add('tip', `The ${L} headline does not start with the subject`, `Google cuts a headline after about ${SEEN} letters. Put the name people would search for near the start.`);
+    if (hidden(title, a.tags)) add('tip', `The ${L} headline does not start with the subject`, `Google cuts a headline after about ${SEEN} letters. Put the name people would search for near the start.`);
     if (size(title) > 90) add('tip', `The ${L} headline is long (${size(title)} letters)`, `Google shows about ${SEEN}. Shorten it, or make sure the first ${SEEN} make sense alone.`);
     if (size(title) < 20) add('tip', `The ${L} headline is very short`, 'Say who did what, so that people and Google know what the story is about.');
     if (size(sum) < 50) add('tip', `The ${L} summary is very short`, 'Google often shows it under the headline. One or two full sentences give a reason to open the story.');
     if (flat(sum) === flat(title)) add('fix', `The ${L} summary only repeats the headline`, 'Add the next most useful fact in its place.');
     if (n < 120) add('fix', `The ${L} story has only ${n} words`, 'A page this short rarely answers what people search for. Add what the sources say, never filler.');
     else if (n > 250 && !heads(body).length) add('tip', `The ${L} story has no headings`, 'Headings help readers find their answer, and Google can link to a part of the page.');
-    if (/!{2,}|shocking|you won.t believe|चौंक जाएंगे|यकीन नहीं करेंगे|उड़ जाएंगे होश/i.test(title.normalize('NFKC'))) add('fix', `The ${L} headline sounds like clickbait`, 'Google Discover asks for headlines that do not hold back or exaggerate. Say plainly what happened.');
+    if (BAIT.test(title.normalize('NFKC'))) add('fix', `The ${L} headline sounds like clickbait`, 'Google Discover asks for headlines that do not hold back or exaggerate. Say plainly what happened.');
   }
   const m = pics && pics.get(a.hero);
   if (!a.hero) add('fix', 'There is no main picture', 'Discover and the big news cards need one.');
@@ -58,10 +97,8 @@ export function check(a, { all = [], pics = null } = {}) {
   if (!(a.sources || []).length) add('fix', 'No source is listed', 'A story cannot go live without one.'); else if (a.sources.length < 2) add('tip', 'Only one source is listed', 'A second source makes the story safer and easier to trust.');
   if ((a.tags || []).length < 3) add('tip', 'There are fewer than 3 tags', 'Tags tie this story to others on the same subject.');
   else if (has(a, 'hi') && !a.tags.some((t) => /[\u0900-\u097f]/.test(t))) add('tip', 'There is no Hindi tag', 'Add the main name in Hindi as well, since many readers search in Hindi.');
-  const near = related(a, all), twin = near.find((x) => x.same), links = full.length ? new Set(full.flatMap((l) => [...linked(a['body_' + l])])) : new Set();
+  const twin = related(a, all).find((x) => x.same);
   if (twin) add('tip', 'Another live story is about almost the same thing', `“${twin.b.title_en || twin.b.title_hi}”. Two pages on one subject compete with each other. Next time, update the first one with the new facts.`, { open: twin.b.id });
-  const to = near.filter((x) => !x.same && !links.has(x.b.slug))[0]?.b;
-  if (to && !near.some((x) => links.has(x.b.slug))) add('tip', 'It does not link to your related story', `“${to.title_en || to.title_hi}”. A link inside the text helps readers go on and helps Google see that the two belong together.`, { link: to.slug });
   return out.sort((x, y) => (x.level === y.level ? 0 : x.level === 'fix' ? -1 : 1));
 }
 
@@ -78,7 +115,7 @@ export function jobs(stories, found, google) {
     const dull = google.pages.filter((r) => r.position <= 10 && r.impressions >= 100 && r.ctr < 0.015).map((r) => ({ w: r.impressions, slug: slugOf(r.keys[0]), text: `Google showed this story ${Math.round(r.impressions)} times and ${r.clicks ? Math.round(r.clicks) : 'nobody'} opened it`, how: 'Write a clearer headline and summary. Say plainly what the reader will learn.' }));
     for (const j of [...near, ...dull].filter((x) => x.slug).sort((p, q) => q.w - p.w)) if (out.length < 3) put(j.slug, j);
   }
-  const rest = stories.filter((a) => found.get(a.slug)?.length).map((a) => ({ a, f: found.get(a.slug) })).sort((p, q) => q.f.filter((x) => x.level === 'fix').length - p.f.filter((x) => x.level === 'fix').length || !!q.f.find((x) => x.link) - !!p.f.find((x) => x.link) || String(q.a.publish_at).localeCompare(String(p.a.publish_at)));
-  for (const { a, f } of rest) if (out.length < 3) { const x = f[0].level === 'fix' ? f[0] : f.find((y) => y.link) || f[0]; put(a.slug, x); }
+  const rest = stories.filter((a) => found.get(a.slug)?.length).map((a) => ({ a, f: found.get(a.slug) })).sort((p, q) => q.f.filter((x) => x.level === 'fix').length - p.f.filter((x) => x.level === 'fix').length || String(q.a.publish_at).localeCompare(String(p.a.publish_at)));
+  for (const { a, f } of rest) if (out.length < 3) put(a.slug, f[0]);
   return out;
 }
