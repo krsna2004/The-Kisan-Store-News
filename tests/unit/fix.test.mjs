@@ -35,8 +35,16 @@ test('a refused line is asked for once more, with the reason, and the key goes o
   for (const [u, o] of sent) { assert.equal(u, `https://generativelanguage.googleapis.com/v1beta/models/${MODELS[0]}:generateContent`); assert.equal(o.headers['x-goog-api-key'], 'test-key'); assert.equal(o.redirect, 'manual'); }
 });
 test('problems with Gemini are said in plain words', async () => {
-  for (const [status, message, code] of [[429, 'quota', 'limit'], [400, 'API key not valid', 'key'], [403, 'x', 'key'], [500, 'x', 'ai']]) { globalThis.fetch = async () => new Response(JSON.stringify({ error: { message } }), { status }); await assert.rejects(propose(env, story()), (e) => e.code === code && !/test-key/.test(e.message)); }
+  for (const [status, message, code] of [[429, 'quota', 'limit'], [400, 'API key not valid', 'key'], [403, 'x', 'key'], [500, 'x', 'busy']]) { globalThis.fetch = async () => new Response(JSON.stringify({ error: { message } }), { status }); await assert.rejects(propose(env, story()), (e) => e.code === code && !/test-key/.test(e.message)); }
   const tried = []; globalThis.fetch = async (u) => { tried.push(u); return new Response('{}', { status: 404 }); }; await assert.rejects(propose(env, story()), /no longer offers/); assert.equal(tried.length, MODELS.length);
+});
+test('a model that is used up or busy hands over to the next one', async () => {
+  const tried = []; globalThis.fetch = async (u) => { tried.push(String(u).match(/models\/([^:]+)/)[1]); return tried.length < 3 ? new Response('{}', { status: tried.length === 1 ? 429 : 503 }) : says({ title_en: SHORT, tags: ['क्रिकेट'] }); };
+  assert.deepEqual((await propose(env, story())).refused, []); assert.deepEqual(tried, MODELS);
+});
+test('a line that passed is kept when the limit ends the second try', async () => {
+  let n = 0; globalThis.fetch = async () => (n++ ? new Response('{}', { status: 429 }) : says({ title_en: SHORT, tags: ['Gambhir'] }));
+  const r = await propose(env, story()); assert.deepEqual(r.values, { title_en: SHORT }); assert.equal(r.refused[0][0], 'tags');
 });
 test('one press saves and publishes only the lines that passed, and leaves unfinished edits alone', async () => {
   globalThis.fetch = async () => says({ title_en: SHORT, tags: ['Gambhir'] });

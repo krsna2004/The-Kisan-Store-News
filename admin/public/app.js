@@ -310,37 +310,70 @@ async function undo(a, done) {
   await rpc('article_move', { p_id: a.id, p_version: saved.version, p_to: 'publish', p_opts: {} });
 }
 const keySteps = () => [h('p', {}, 'Auto fix needs a free Gemini key. You do this once:'), h('ol', {}, ['In Google AI Studio (aistudio.google.com/apikey), press Create API key and copy it.', 'In Cloudflare, open Workers & Pages, kisan-store-news-admin, Settings, Variables and Secrets.', 'Add a variable of the type Secret, name it GEMINI_KEY, paste the key and deploy.', 'Come back here and press Auto fix.'].map((t) => h('li', {}, t))), h('p', { class: 'hint' }, 'Never send the key in a chat or a mail.')];
+// The person ticks the stories. Finding them only reads this site's own database; Gemini is asked for the ticked ones
+// only, one story at a time, and each row then shows what happened.
+const tipped = (a) => [...new Set(seo.check(a).filter((f) => f.field).map((f) => FIELD[f.field]))];
 function autoFix() {
-  const out = h('div', { class: 'stack' }), say = h('p', { class: 'hint', role: 'status' }), e = errorBox(), wait = (ms) => new Promise((z) => setTimeout(z, ms));
-  const run = async () => {
-    out.replaceChildren(); say.textContent = 'Reading your stories…';
-    const all = await liveStories(), todo = [];
-    for (let i = 0; i < all.length; i += 5) { todo.push(...(await Promise.all(all.slice(i, i + 5).map(readStory))).filter((a) => !a.changed_since_live && seo.check(a).some((f) => f.field))); if (!out.isConnected) return; say.textContent = `Reading your stories, ${Math.min(i + 5, all.length)} of ${all.length}`; }
-    let fixed = 0, left = 0;
-    for (const [i, a] of todo.entries()) {
-      let r;
-      for (let tries = 0; !r; tries++) {
-        if (!out.isConnected) return;   // the person has moved on
-        say.textContent = `Fixing ${i + 1} of ${todo.length}. Keep this page open`;
-        try { r = await call(() => request('POST', '/seo/fix', { id: a.id })); } catch (x) {
-          if (x.code === 'nokey') { say.textContent = ''; out.replaceChildren(...keySteps()); return; }
-          if (x.code === 'limit' && tries < 2) { say.textContent = 'Waiting a minute for the free Gemini limit…'; await wait(65_000); continue; }
-          if (['limit', 'key', 'cancelled'].includes(x.code)) { say.textContent = `${fixed} fixed. Stopped: ${x.message}. Press Auto fix later for the rest.`; return; }
-          r = { failed: x.message };
+  const list = h('div', {}), say = h('p', { class: 'hint', role: 'status' }), e = errorBox(), wait = (ms) => new Promise((z) => setTimeout(z, ms));
+  let rows = [], running = false, stop = false;
+  const picked = () => rows.filter((r) => r.box.checked && !r.done);
+  const go = h('button', { type: 'button', class: 'btn main' }, 'Fix ticked'), halt = h('button', { type: 'button', class: 'btn', hidden: true }, 'Stop');
+  const every = h('button', { type: 'button', class: 'btn small' }, 'Tick all'), bar = h('div', { class: 'row', hidden: true }, go, halt, every);
+  const tally = () => { const n = picked().length, open = rows.filter((r) => !r.done); go.textContent = n ? `Fix ${n} ticked` : 'Fix ticked'; go.disabled = running || !n; every.disabled = running || !open.length; every.textContent = open.length && n === open.length ? 'Untick all' : 'Tick all'; for (const r of rows) r.box.disabled = running || r.done; };
+  const row = (a) => { const r = { a, done: false, box: h('input', { type: 'checkbox', onchange: () => tally() }), out: h('div', { class: 'tight' }) };
+    r.el = h('div', { class: 'pickrow' }, h('label', { class: 'pick' }, r.box, h('span', {}, headline(a), h('span', { class: 'hint' }, `To fix: ${tipped(a).join(', ')}`))), r.out); return r; };
+  const openIt = (a) => h('button', { type: 'button', class: 'btn small', onclick: () => editScreen(a.id) }, 'Open the story');
+
+  const find = async () => {
+    list.replaceChildren(); rows = []; bar.hidden = true; say.textContent = 'Reading your stories…';
+    const all = await liveStories(), full = [];
+    for (let i = 0; i < all.length; i += 5) { full.push(...(await Promise.all(all.slice(i, i + 5).map(readStory)))); if (!list.isConnected) return; say.textContent = `Reading your stories, ${full.length} of ${all.length}`; }
+    const some = full.filter((a) => tipped(a).length), held = some.filter((a) => a.changed_since_live);
+    rows = some.filter((a) => !a.changed_since_live).map(row);
+    list.replaceChildren(...rows.map((r) => r.el), ...held.map((a) => h('div', { class: 'pickrow' }, headline(a), h('p', { class: 'hint' }, 'It has changes that are not live yet. Open it and press Update live story first.'), h('div', {}, openIt(a)))));
+    bar.hidden = !rows.length;
+    say.textContent = rows.length ? `${rows.length} ${rows.length === 1 ? 'story' : 'stories'} can be fixed. Tick the ones you want.` : 'Nothing here can be fixed by rewriting. Any tip left below needs a new fact, a source, a photo or your choice.';
+    tally();
+  };
+
+  const fix = async () => {
+    const todo = picked(); let fixed = 0, left = 0, done = 0, ended = '';
+    for (const r of todo) {
+      if (stop || !list.isConnected) break;
+      let res = null;
+      for (let tries = 0; !res && !ended; tries++) {
+        say.textContent = `Fixing ${done + 1} of ${todo.length}. Keep this page open`;
+        r.out.replaceChildren(h('p', { class: 'hint' }, 'Asking Gemini…'));
+        try { res = await call(() => request('POST', '/seo/fix', { id: r.a.id })); } catch (x) {
+          if (x.code === 'nokey') { r.out.replaceChildren(...keySteps()); say.textContent = ''; return; }
+          if ((x.code === 'limit' && tries < 2) || (x.code === 'busy' && tries < 1)) {
+            say.textContent = x.code === 'limit' ? 'Waiting a minute for the free Gemini limit…' : 'Gemini is busy. Trying once more in half a minute…';
+            await wait(x.code === 'limit' ? 65_000 : 30_000); if (!list.isConnected) return; if (stop) break; continue;
+          }
+          if (['limit', 'busy', 'key', 'cancelled'].includes(x.code)) ended = x.message; else res = { failed: x.message };
         }
       }
-      const why = r.failed || r.skipped, refused = r.refused || [];
-      if (r.changed?.length) fixed++;
-      if (why || refused.length) left++;
-      if (r.changed?.length) { const b = h('button', { type: 'button', class: 'btn small', onclick: () => busy(b, e, async () => { await undo(a, r); b.textContent = 'Taken back'; b.onclick = null; }) }, 'Undo');
-        out.append(h('div', { class: 'tight' }, headline(a), ...r.changed.map((c) => h('p', {}, h('strong', {}, FIELD[c.field] + ': '), h('s', { class: 'hint' }, shown(c.was)), ' ', shown(c.now))), h('div', {}, b))); }
-      if (why || refused.length) out.append(h('div', { class: 'tight' }, headline(a), h('p', { class: 'hint' }, why ? `Left as it was: ${why}.` : `Left as it was: ${refused.map(([k, w]) => `${FIELD[k]} (${w})`).join(', ')}.`), h('div', {}, h('button', { type: 'button', class: 'btn small', onclick: () => editScreen(a.id) }, 'Open the story'))));
+      if (!res) { r.out.replaceChildren(h('p', { class: 'hint' }, 'Not done. It stays ticked.')); break; }
+      done++; r.box.checked = false;
+      const why = res.failed || res.skipped, refused = res.refused || [], out = [];
+      if (res.changed?.length) {
+        fixed++; r.done = true;
+        const b = h('button', { type: 'button', class: 'btn small', onclick: () => busy(b, e, async () => { await undo(r.a, res); b.textContent = 'Taken back'; b.onclick = null; }) }, 'Undo');
+        out.push(...res.changed.map((c) => h('p', {}, h('strong', {}, FIELD[c.field] + ': '), h('s', { class: 'hint' }, shown(c.was)), ' ', shown(c.now))), h('div', {}, b));
+      }
+      if (why || refused.length) { left++; out.push(h('p', { class: 'hint' }, why ? `Left as it was: ${why}.` : `Left as it was: ${refused.map(([k, w]) => `${FIELD[k]} (${w})`).join(', ')}.`), h('div', {}, openIt(r.a))); }
+      r.out.replaceChildren(...out);
     }
-    say.textContent = !todo.length ? 'Nothing here can be fixed by rewriting. Any tip left below needs a new fact, a source, a photo or your choice.' : `${fixed} ${fixed === 1 ? 'story' : 'stories'} fixed and updating on the site.${left ? ` ${left} left as they were, see below.` : ''}`;
-    if (fixed) out.append(h('div', {}, h('button', { type: 'button', class: 'btn', onclick: () => seoScreen() }, 'Check again')));
+    if (!list.isConnected) return;
+    const sum = `${fixed} ${fixed === 1 ? 'story' : 'stories'} fixed and updating on the site.${left ? ` ${left} had something left as it was.` : ''}`;
+    say.textContent = ended ? `${sum} Stopped: ${ended}. The rest stay ticked, so press Fix again later.` : stop ? `${sum} You stopped it.` : sum;
   };
-  const b = h('button', { class: 'btn main', onclick: () => busy(b, e, run) }, 'Auto fix');
-  return h('section', { class: 'card stack' }, h('h2', {}, 'Auto fix'), h('p', { class: 'hint' }, 'Gemini rewrites the headlines, summaries and tags that have a tip, and they go live. You see every change and can undo it. Tips that need a new fact, a source or a photo stay with you.'), h('div', {}, b), e.n, say, out);
+
+  const b = h('button', { type: 'button', class: 'btn', onclick: () => busy(b, e, async () => { await find(); b.textContent = 'Read again'; }) }, 'Show stories to fix');
+  go.onclick = async () => { running = true; stop = false; halt.hidden = false; halt.disabled = false; b.disabled = true; tally(); await busy(go, e, fix); running = false; halt.hidden = true; b.disabled = false; tally(); };
+  halt.onclick = () => { stop = true; halt.disabled = true; say.textContent = 'Stopping after this story…'; };
+  every.onclick = () => { const on = every.textContent === 'Tick all'; for (const r of rows) if (!r.done) r.box.checked = on; tally(); };
+  return h('section', { class: 'card stack' }, h('h2', {}, 'Auto fix'), h('p', { class: 'hint' }, 'Tick the stories you want. Gemini rewrites their headlines, summaries or tags, and they go live. You see every change and can undo it. Listing the stories does not use Gemini.'), h('div', {}, b), e.n, say, bar, list);
 }
 const seoScreen = guarded(async (many = 20) => {
   loading('seo', 'SEO'); const all = await liveStories(), part = all.slice(0, many), full = [], wait = app.querySelector('main .hint');
