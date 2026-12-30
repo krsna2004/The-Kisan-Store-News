@@ -35,6 +35,8 @@ This repository is public. Nothing secret belongs in it, and the design assumes 
 - The Google key belongs to an account that owns one property in Search Console, this site, and nothing else. The code asks Google for view-only passes, apart from the owner's **Connect** button. The key stays in Cloudflare and is never sent to the panel or written to a log. Whoever stole it could change this site's Search Console settings: delete the key in Google Cloud and take its code off the front page.
 - Search words come from strangers, so the panel shows them as plain text like everything else.
 
+- **Auto fix** works only for a signed-in editor or owner, with that person’s own database rights. It sends a published story to the Gemini API with the `GEMINI_KEY` secret, which stays in Cloudflare. Gemini’s answer is treated as untrusted text: only a headline, a summary or tags that pass the checks in `admin/src/fix.js` are saved, never the story text.
+
 ## What this cannot protect against
 
 - **A mistake in a story that plain comparison cannot see**, such as a sentence that turns a fact around without changing a name or figure. No second AI reads the stories any more. Look over what goes out, take a wrong story down, and publish a correction.

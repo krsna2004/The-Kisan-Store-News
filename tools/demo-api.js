@@ -34,6 +34,10 @@ async function request(method, path, body, raw) {
   await new Promise((z) => setTimeout(z, 120)); let m;
   if (path === '/state') return { step: 'in', name: 'Demo owner', email: 'owner@example.com', role: 'owner', instant: false };
   if (path === '/security') return { events: [{ at: Date.now() - 36e5, kind: 'wrong password', email: 'someone@example.com', net: '203.0.113.0/24', agent: '' }], sessions: [{ email: 'owner@example.com', seen: Date.now(), agent: navigator.userAgent, net: '198.51.100.0/24' }] };
+  // Auto fix in the demo: a stand-in for Gemini that adds one tag, so that the list of changes and Undo can be seen.
+  if (path === '/seo/fix') { const s = demo.calls.article_get({ p_id: body.id }), tags = [...s.tags, 'डेमो'].slice(-8), p = Object.fromEntries(['slug', 'section', 'title_hi', 'title_en', 'summary_hi', 'summary_en', 'body_hi', 'body_en', 'hero', 'sources', 'breaking', 'is_sample'].map((k) => [k, s[k]]));
+    const saved = demo.calls.article_save({ p_id: s.id, p_version: s.version, p: { ...p, tags } }); demo.calls.article_move({ p_id: s.id, p_version: saved.version, p_to: 'publish', p_opts: {} });
+    return { changed: [{ field: 'tags', was: s.tags, now: tags }], refused: [], version: demo.calls.article_get({ p_id: body.id }).version }; }
   if (path.startsWith('/seo/')) return demoSeo(path);
   if (path === '/readers') { const arms = { on: 14, hold: 3, off: 83 }, rows = []; for (let i = 0; i < 7; i++) { const day = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); for (const [arm, w] of Object.entries(arms)) for (const [k, f] of Object.entries({ visits: 1, back_day: 0.14, back_week: 0.09, opens: 1.4, reads: 0.6 })) rows.push({ day, arm, k, n: Math.round(w * f * (arm === 'on' ? 1.1 : 1) * (7 - i) / 3) }); } return { rows }; }
   if ((m = path.match(/^\/media\/(.+)\/(\d+)\.jpg$/))) { demo.files[m[1]] = URL.createObjectURL(new Blob([raw], { type: 'image/jpeg' })); return { ok: true }; }
