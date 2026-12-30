@@ -9,7 +9,7 @@ export const LANG = { hi: 'Hindi', en: 'English' };
 const SEEN = 60;   // about how many letters of a headline Google shows on a phone or computer before it cuts the rest
 const has = (a, l) => !!(a['title_' + l] && a['summary_' + l] && a['body_' + l]);
 const graphemes = new Intl.Segmenter('hi', { granularity: 'grapheme' });
-export const size = (s) => [...graphemes.segment(String(s || ''))].length;
+const size = (s) => [...graphemes.segment(String(s || ''))].length;
 export const cut = (s, n) => { const g = [...graphemes.segment(String(s || ''))].map((x) => x.segment); if (g.length <= n) return g.join(''); const t = g.slice(0, n).join(''); return t.slice(0, Math.max(t.lastIndexOf(' '), n / 2)).trim() + ' …'; };
 
 // ---------------------------------------------------------------- which stories belong together
@@ -81,23 +81,22 @@ export function check(a, { all = [], pics = null } = {}) {
   for (const l of ['hi', 'en']) if (!has(a, l)) add('fix', `The ${LANG[l]} version is not complete`, `It needs a headline, a summary and the full story. Without them there is no ${LANG[l]} page for Google to show.`);
   for (const l of full) {
     const title = a['title_' + l], sum = a['summary_' + l], body = a['body_' + l], n = words(body).split(/\s+/).filter(Boolean).length, L = LANG[l];
-    const head = { field: 'title_' + l }, under = { field: 'summary_' + l };   // `field` marks what Auto fix can rewrite
-    if (hidden(title, a.tags)) add('tip', `The ${L} headline does not start with the subject`, `Google cuts a headline after about ${SEEN} letters. Put the name people would search for near the start.`, head);
-    if (size(title) > 90) add('tip', `The ${L} headline is long (${size(title)} letters)`, `Google shows about ${SEEN}. Shorten it, or make sure the first ${SEEN} make sense alone.`, head);
-    if (size(title) < 20) add('tip', `The ${L} headline is very short`, 'Say who did what, so that people and Google know what the story is about.', head);
-    if (size(sum) < 50) add('tip', `The ${L} summary is very short`, 'Google often shows it under the headline. One or two full sentences give a reason to open the story.', under);
-    if (flat(sum) === flat(title)) add('fix', `The ${L} summary only repeats the headline`, 'Add the next most useful fact in its place.', under);
+    if (hidden(title, a.tags)) add('tip', `The ${L} headline does not start with the subject`, `Google cuts a headline after about ${SEEN} letters. Put the name people would search for near the start.`);
+    if (size(title) > 90) add('tip', `The ${L} headline is long (${size(title)} letters)`, `Google shows about ${SEEN}. Shorten it, or make sure the first ${SEEN} make sense alone.`);
+    if (size(title) < 20) add('tip', `The ${L} headline is very short`, 'Say who did what, so that people and Google know what the story is about.');
+    if (size(sum) < 50) add('tip', `The ${L} summary is very short`, 'Google often shows it under the headline. One or two full sentences give a reason to open the story.');
+    if (flat(sum) === flat(title)) add('fix', `The ${L} summary only repeats the headline`, 'Add the next most useful fact in its place.');
     if (n < 120) add('fix', `The ${L} story has only ${n} words`, 'A page this short rarely answers what people search for. Add what the sources say, never filler.');
     else if (n > 250 && !heads(body).length) add('tip', `The ${L} story has no headings`, 'Headings help readers find their answer, and Google can link to a part of the page.');
-    if (BAIT.test(title.normalize('NFKC'))) add('fix', `The ${L} headline sounds like clickbait`, 'Google Discover asks for headlines that do not hold back or exaggerate. Say plainly what happened.', head);
+    if (BAIT.test(title.normalize('NFKC'))) add('fix', `The ${L} headline sounds like clickbait`, 'Google Discover asks for headlines that do not hold back or exaggerate. Say plainly what happened.');
   }
   const m = pics && pics.get(a.hero);
   if (!a.hero) add('fix', 'There is no main picture', 'Discover and the big news cards need one.');
   else if (m) { if (m.width < 1200) add('fix', `The picture is only ${m.width} dots wide`, 'Google asks for at least 1200 for its large cards. Upload a bigger one.');
     for (const l of full) if (!m['alt_' + l]) add('tip', `The picture has no ${LANG[l]} description`, 'It tells Google Images, and people who cannot see it, what the picture shows.'); }
   if (!(a.sources || []).length) add('fix', 'No source is listed', 'A story cannot go live without one.'); else if (a.sources.length < 2) add('tip', 'Only one source is listed', 'A second source makes the story safer and easier to trust.');
-  if ((a.tags || []).length < 3) add('tip', 'There are fewer than 3 tags', 'Tags tie this story to others on the same subject.', { field: 'tags' });
-  else if (has(a, 'hi') && !a.tags.some((t) => /[\u0900-\u097f]/.test(t))) add('tip', 'There is no Hindi tag', 'Add the main name in Hindi as well, since many readers search in Hindi.', { field: 'tags' });
+  if ((a.tags || []).length < 3) add('tip', 'There are fewer than 3 tags', 'Tags tie this story to others on the same subject.');
+  else if (has(a, 'hi') && !a.tags.some((t) => /[\u0900-\u097f]/.test(t))) add('tip', 'There is no Hindi tag', 'Add the main name in Hindi as well, since many readers search in Hindi.');
   const twin = related(a, all).find((x) => x.same);
   if (twin) add('tip', 'Another live story is about almost the same thing', `“${twin.b.title_en || twin.b.title_hi}”. Two pages on one subject compete with each other. Next time, update the first one with the new facts.`, { open: twin.b.id });
   return out.sort((x, y) => (x.level === y.level ? 0 : x.level === 'fix' ? -1 : 1));

@@ -6,7 +6,6 @@ import { checkJpeg } from './jpeg.js';
 import { isOurWorkflow } from './oidc.js';
 import { think, paint, CALLS_A_DAY } from './desk.js';
 import * as seo from './seo.js';
-import * as fix from './fix.js';
 import { Counts } from './counts.js';
 import { parseHit } from './hit.js';
 export { Guard, Counts };
@@ -264,19 +263,6 @@ async function api(req, env, ctx, url) {
     const { key, ...rest } = r.data;
     if (key) await guard.setDesk(key); else if (!rest.on) await guard.setDesk(null);
     return json(rest);
-  }
-
-  // Auto fix, one story a call. It runs as the person who pressed the button, so the database's own rules apply.
-  if (path === '/seo/fix' && req.method === 'POST') {
-    const id = text((await readJson(req, 200)).id, 36);
-    if (!new RegExp(`^${UUID}$`).test(id)) throw new Refuse(400, 'Bad request');
-    const as = async (name, body) => { const r = await rpc(env, name, body, s.access); if (!r.ok) throw dbError(r); return r.data; };
-    if (!['editor', 'owner'].includes((await as('whoami', {})).role)) throw new Refuse(403, 'Only editors can open this');
-    try {
-      const r = await fix.apply(env, await as('article_get', { p_id: id }), as);
-      if (r.version) ctx.waitUntil(rebuild(env).catch(() => {}));
-      return json(r);
-    } catch (e) { throw e instanceof seo.SeoError ? new Refuse(502, e.message, e.code) : e; }
   }
 
   // The SEO tab reads our own public pages and our own numbers at Google. An owner can also join the Google key to the site.

@@ -279,10 +279,9 @@ const readersScreen = guarded(async () => {
 });
 
 // ---------------------------------------------------------------- SEO
-// Reads the live stories and says what would help readers find them on Google. Nothing changes until someone presses a button.
+// Reads the live stories and says what would help readers find them on Google. This tab never changes a story by itself.
 const seoRead = new Map(); let seoLive = null, seoPics = new Map();
-const allPublished = async () => { const out = []; for (let before = null; out.length < 2000; ) { const rows = await rpc('article_list', { p_status: 'published', p_before: before }); out.push(...rows); if (rows.length < 50) break; before = rows.at(-1).updated_at; } return out.sort((a, b) => String(b.publish_at).localeCompare(String(a.publish_at))); };
-const liveStories = async () => { const [rows, pics] = await Promise.all([allPublished(), rpc('media_list')]); seoPics = new Map(pics.map((m) => [m.id, m])); return (seoLive = rows.filter((a) => a.live && !a.is_sample)); };
+const liveStories = async () => { const [rows, pics] = await Promise.all([rpc('article_list', { p_status: 'published' }), rpc('media_list')]); seoPics = new Map(pics.map((m) => [m.id, m])); return (seoLive = rows.filter((a) => a.live && !a.is_sample)); };
 const readStory = async (a) => { const k = a.id + '|' + a.version; if (!seoRead.has(k)) seoRead.set(k, await rpc('article_get', { p_id: a.id })); return seoRead.get(k); };
 const seoGet = (path) => call(() => request('GET', '/seo' + path));
 const nice = (n) => new Intl.NumberFormat('en-IN').format(Math.round(n)), headline = (a) => h('b', { lang: a.title_hi ? 'hi' : 'en' }, a.title_hi || a.title_en);
@@ -297,51 +296,6 @@ function googleCheck(now) {
   const d = h('details', { class: 'card' }, h('summary', {}, 'Google check'), box); d.addEventListener('toggle', () => { if (d.open) run(); }); return d;
 }
 
-// One press: every tip that rewriting can mend (headline, summary, tags) is rewritten, checked and put live, one story
-// at a time. It lists what changed, with a way to take each change back.
-const FIELD = { title_hi: 'Hindi headline', title_en: 'English headline', summary_hi: 'Hindi summary', summary_en: 'English summary', tags: 'Tags' };
-const shown = (v) => (Array.isArray(v) ? v.join(', ') : v);
-async function undo(a, done) {
-  const s = await rpc('article_get', { p_id: a.id });
-  if (s.version !== done.version) throw new Error('This story has changed since. Open it and use Earlier versions');
-  const p = Object.fromEntries(['slug', 'section', 'title_hi', 'title_en', 'summary_hi', 'summary_en', 'body_hi', 'body_en', 'hero', 'tags', 'sources', 'breaking', 'is_sample'].map((k) => [k, s[k]]));
-  for (const c of done.changed) p[c.field] = c.was;
-  const saved = await rpc('article_save', { p_id: a.id, p_version: s.version, p });
-  await rpc('article_move', { p_id: a.id, p_version: saved.version, p_to: 'publish', p_opts: {} });
-}
-const keySteps = () => [h('p', {}, 'Auto fix needs a free Gemini key. You do this once:'), h('ol', {}, ['In Google AI Studio (aistudio.google.com/apikey), press Create API key and copy it.', 'In Cloudflare, open Workers & Pages, kisan-store-news-admin, Settings, Variables and Secrets.', 'Add a variable of the type Secret, name it GEMINI_KEY, paste the key and deploy.', 'Come back here and press Auto fix.'].map((t) => h('li', {}, t))), h('p', { class: 'hint' }, 'Never send the key in a chat or a mail.')];
-function autoFix() {
-  const out = h('div', { class: 'stack' }), say = h('p', { class: 'hint', role: 'status' }), e = errorBox(), wait = (ms) => new Promise((z) => setTimeout(z, ms));
-  const run = async () => {
-    out.replaceChildren(); say.textContent = 'Reading your stories…';
-    const all = await liveStories(), todo = [];
-    for (let i = 0; i < all.length; i += 5) { todo.push(...(await Promise.all(all.slice(i, i + 5).map(readStory))).filter((a) => !a.changed_since_live && seo.check(a).some((f) => f.field))); if (!out.isConnected) return; say.textContent = `Reading your stories, ${Math.min(i + 5, all.length)} of ${all.length}`; }
-    let fixed = 0, left = 0;
-    for (const [i, a] of todo.entries()) {
-      let r;
-      for (let tries = 0; !r; tries++) {
-        if (!out.isConnected) return;   // the person has moved on
-        say.textContent = `Fixing ${i + 1} of ${todo.length}. Keep this page open`;
-        try { r = await call(() => request('POST', '/seo/fix', { id: a.id })); } catch (x) {
-          if (x.code === 'nokey') { say.textContent = ''; out.replaceChildren(...keySteps()); return; }
-          if (x.code === 'limit' && tries < 2) { say.textContent = 'Waiting a minute for the free Gemini limit…'; await wait(65_000); continue; }
-          if (['limit', 'key', 'cancelled'].includes(x.code)) { say.textContent = `${fixed} fixed. Stopped: ${x.message}. Press Auto fix later for the rest.`; return; }
-          r = { failed: x.message };
-        }
-      }
-      const why = r.failed || r.skipped, refused = r.refused || [];
-      if (r.changed?.length) fixed++;
-      if (why || refused.length) left++;
-      if (r.changed?.length) { const b = h('button', { type: 'button', class: 'btn small', onclick: () => busy(b, e, async () => { await undo(a, r); b.textContent = 'Taken back'; b.onclick = null; }) }, 'Undo');
-        out.append(h('div', { class: 'tight' }, headline(a), ...r.changed.map((c) => h('p', {}, h('strong', {}, FIELD[c.field] + ': '), h('s', { class: 'hint' }, shown(c.was)), ' ', shown(c.now))), h('div', {}, b))); }
-      if (why || refused.length) out.append(h('div', { class: 'tight' }, headline(a), h('p', { class: 'hint' }, why ? `Left as it was: ${why}.` : `Left as it was: ${refused.map(([k, w]) => `${FIELD[k]} (${w})`).join(', ')}.`), h('div', {}, h('button', { type: 'button', class: 'btn small', onclick: () => editScreen(a.id) }, 'Open the story'))));
-    }
-    say.textContent = !todo.length ? 'Nothing here can be fixed by rewriting. Any tip left below needs a new fact, a source, a photo or your choice.' : `${fixed} ${fixed === 1 ? 'story' : 'stories'} fixed and updating on the site.${left ? ` ${left} left as they were, see below.` : ''}`;
-    if (fixed) out.append(h('div', {}, h('button', { type: 'button', class: 'btn', onclick: () => seoScreen() }, 'Check again')));
-  };
-  const b = h('button', { class: 'btn main', onclick: () => busy(b, e, run) }, 'Auto fix');
-  return h('section', { class: 'card stack' }, h('h2', {}, 'Auto fix'), h('p', { class: 'hint' }, 'Gemini rewrites the headlines, summaries and tags that have a tip, and they go live. You see every change and can undo it. Tips that need a new fact, a source or a photo stay with you.'), h('div', {}, b), e.n, say, out);
-}
 const seoScreen = guarded(async (many = 20) => {
   loading('seo', 'SEO'); const all = await liveStories(), part = all.slice(0, many), full = [], wait = app.querySelector('main .hint');
   for (let i = 0; i < part.length; i += 5) { full.push(...(await Promise.all(part.slice(i, i + 5).map(readStory)))); if (wait?.isConnected) wait.textContent = `Reading your stories, ${full.length} of ${part.length}`; }
@@ -350,7 +304,6 @@ const seoScreen = guarded(async (many = 20) => {
   const drawJobs = (g) => { const js = seo.jobs(full, found, g); todo.replaceChildren(js.length ? h('ol', { class: 'order' }, js.map((j) => h('li', {}, headline(j.a), h('span', {}, j.text), h('p', { class: 'hint' }, j.how), h('div', { class: 'row' }, doIt(j.a), h('button', { class: 'btn small', onclick: () => seoStory(j.a, found.get(j.a.slug), g) }, 'See everything'))))) : h('p', { class: 'msg ok' }, full.length ? 'Nothing needs you today.' : 'Your live stories will be checked here.')); };
   let google = null; drawJobs(null);
   frame('seo', h('h1', {}, 'SEO'),
-    autoFix(),
     h('section', { class: 'card stack' }, h('h2', {}, 'Do these first'), todo),
     h('section', { class: 'card stack' }, h('h2', {}, 'Fixed by itself'), h('ul', { class: 'ticks' }, ['A story page links to another story on the same subject, when there is a clear one.', 'A new AI story is sent back to its writer to fix the headline, summary or tags before it goes out.', 'The sitemaps, topic pages and labels for Google are rebuilt with the site.'].map((t) => h('li', { class: 'ok' }, t)))),
     h('section', { class: 'card stack' }, h('h2', {}, 'Your numbers on Google'), nums),

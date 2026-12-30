@@ -20,5 +20,4 @@
   // Secrets, set in the Cloudflare dashboard and never in this file:
   //   SUPABASE_URL, SUPABASE_KEY (the publishable key), optional GITHUB_TOKEN,
   //   optional GOOGLE_KEY (the view-only key file for the SEO tab, see README)
-  //   optional GEMINI_KEY (a free Google AI Studio key for Auto fix in the SEO tab, see README)
 }

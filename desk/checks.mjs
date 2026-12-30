@@ -55,8 +55,8 @@ export const alike = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++
 const BAD = [/\bas an ai\b/i, /\blanguage model\b/i, /\bin conclusion\b/i, /\bprovided (facts|sources?)\b/i, /\bfact \d/i, /\bsource \d/i, /\[\d+\]/, /lorem ipsum/i, /https?:\/\//i, /<\/?[a-z][^>]*>/i, /\bundefined\b|\bnull\b/, /दिए गए तथ्य/, /\{|\}/];
 
 // The headline is what most people read, so it is held to more than the rest of the story.
-export const SOFT = /\b(propos\w*|draft|likely|might|could|plan(s|ned|ning)?|expect(s|ed)?|set to|claim(s|ed)?|reportedly|rumou?r\w*|consider(s|ing)|mull(s|ing)?|seek(s|ing)?|eye(s|ing)|aim(s|ing)?|target(s|ing)?)\b/i;
-export const SOFTER = /\b(will|would|may|to|says?|said|makers?|report(s|ed)?|according)\b/i;
+const SOFT = /\b(propos\w*|draft|likely|might|could|plan(s|ned|ning)?|expect(s|ed)?|set to|claim(s|ed)?|reportedly|rumou?r\w*|consider(s|ing)|mull(s|ing)?|seek(s|ing)?|eye(s|ing)|aim(s|ing)?|target(s|ing)?)\b/i;
+const SOFTER = /\b(will|would|may|to|says?|said|makers?|report(s|ed)?|according)\b/i;
 export function headline(s, sources) {
   const out = [], top = `${s.title_en} . ${s.summary_en}`, en = `${top} . ${s.body_en}`;
   // A main figure that only one publisher prints is often the one that is wrong.
