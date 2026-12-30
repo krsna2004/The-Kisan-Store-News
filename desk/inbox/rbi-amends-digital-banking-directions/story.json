@@ -1,0 +1,85 @@
+{
+  "section": "business",
+  "sources": [
+    "https://www.thehindu.com/business/rbi-issues-issues-amended-directions-to-curb-digital-frauds/article71870174.ece",
+    "https://www.thehindubusinessline.com/money-and-banking/cyberattacks-on-banks-rbi-issues-digital-banking-amendment-directions/article71869779.ece"
+  ],
+  "tags": [
+    "RBI",
+    "Cybersecurity",
+    "Banking",
+    "आरबीआई",
+    "साइबर सुरक्षा",
+    "बैंकिंग"
+  ],
+  "picture": "A circular metallic bank vault door illuminated with blue digital circuit patterns on a pedestal.",
+  "picture_hi": "नीले डिजिटल सर्किट पैटर्न से प्रकाशित एक गोलाकार धातु बैंक वॉल्ट का दरवाजा।",
+  "en": {
+    "title": "RBI amends digital banking directions to curb cyber fraud",
+    "summary": "The Reserve Bank of India has updated its digital banking rules, ordering commercial banks to tighten cybersecurity, monitor outsourcing risks, and curb online fraud.",
+    "key": [
+      "The updated directions on digital banking channels take effect immediately across banks",
+      "Lenders must establish board-approved policies before outsourcing any financial services",
+      "Senior management must run contingency tests and report cyber fraud incidents promptly",
+      "The central bank highlighted risks from mule accounts and AI-led cyber attacks"
+    ],
+    "intro": "The **Reserve Bank of India** has issued updated directions for lenders running digital banking channels, tightening oversight following a wave of cyber threats. Commercial banks must now strictly follow central guidelines covering information technology outsourcing, cybersecurity, digital payment security controls, and fraud risk management.",
+    "parts": [
+      {
+        "heading": "Strict oversight on vendor outsourcing",
+        "text": [
+          "Under the amended rules, any bank planning to outsource financial services must institute an outsourcing policy approved by its **board**. This framework must lay down explicit benchmarks for picking vendors, define material outsourcing, and establish clear systems to monitor external partners continuously.",
+          "The central bank placed direct responsibility on **senior management** to examine both current and future contracts. Leaders must test contingency plans against disruptive scenarios, ensure independent audits, and brief the board promptly on emerging operational hazards."
+        ]
+      },
+      {
+        "heading": "Action against mule accounts and fraud",
+        "text": [
+          "The updated instructions also strengthen mechanisms for early detection, prevention, and fast reporting of fraud to **Law Enforcement Agencies** and the regulator. Rapid growth in digital transactions has amplified the need to secure payment systems against sophisticated financial crimes.",
+          "Regulators cautioned that criminals frequently exploit intermediary bank accounts, known as **mule accounts**, to layer illicit money. These intermediary accounts help fraudsters move stolen funds across institutions before converting or withdrawing the proceeds."
+        ]
+      },
+      {
+        "heading": "Immediate effect for revised framework",
+        "text": [
+          "These instructions update the **2025** directions on digital banking channels following consolidated technical guidelines released by the Department of Supervision. The regulator noted that expanding technological adoption and automated attacks require heightened vigilance.",
+          "All commercial banks must comply with the revised standards with **immediate effect** to ensure robust defenses across electronic payment networks."
+        ]
+      }
+    ]
+  },
+  "hi": {
+    "title": "आरबीआई ने साइबर धोखाधड़ी रोकने के लिए डिजिटल बैंकिंग नियम बदले",
+    "summary": "भारतीय रिजर्व बैंक ने साइबर हमलों और वित्तीय धोखाधड़ी पर लगाम लगाने के लिए डिजिटल बैंकिंग और आउटसोर्सिंग से जुड़े नियमों में तत्काल संशोधन किया है।",
+    "key": [
+      "डिजिटल बैंकिंग चैनलों से जुड़े नए निर्देश तत्काल प्रभाव से लागू कर दिए गए हैं",
+      "बैंकों को वित्तीय सेवाओं की आउटसोर्सिंग के लिए बोर्ड से मंजूर नीति बनानी होगी",
+      "वरिष्ठ प्रबंधन को आकस्मिक योजनाओं का परीक्षण और धोखाधड़ी की त्वरित सूचना देनी होगी",
+      "केंद्रीय बैंक ने म्यूल खातों और डिजिटल भुगतान से जुड़े खतरों पर सतर्क किया"
+    ],
+    "intro": "भारतीय रिजर्व बैंक (**RBI**) ने साइबर हमलों और बढ़ती धोखाधड़ी के मद्देनजर डिजिटल बैंकिंग चैनलों के लिए संशोधित निर्देश जारी किए हैं। इसके तहत डिजिटल बैंकिंग सेवाएं देने वाले सभी बैंकों को सूचना प्रौद्योगिकी आउटसोर्सिंग, साइबर सुरक्षा, डिजिटल भुगतान नियंत्रण और धोखाधड़ी जोखिम प्रबंधन से जुड़े दिशानिर्देशों का कड़ाई से पालन करना होगा।",
+    "parts": [
+      {
+        "heading": "आउटसोर्सिंग के लिए बोर्ड की मंजूरी जरूरी",
+        "text": [
+          "नए निर्देशों के अनुसार किसी भी वित्तीय सेवा को आउटसोर्स करने से पहले बैंक को अपने **बोर्ड** द्वारा स्वीकृत एक व्यापक नीति तैयार करनी होगी। इसमें सेवा प्रदाताओं के चयन के मानक, महत्वपूर्ण आउटसोर्सिंग के मानदंड और इन गतिविधियों की निगरानी की स्पष्ट व्यवस्था शामिल होनी चाहिए।",
+          "बैंक के **वरिष्ठ प्रबंधन** को आउटसोर्सिंग से जुड़े जोखिमों की नियमित समीक्षा करने की जिम्मेदारी दी गई है। इसके अलावा संभावित संकट से निपटने की योजनाओं का परीक्षण करने और स्वतंत्र ऑडिट सुनिश्चित करने के निर्देश दिए गए हैं।"
+        ]
+      },
+      {
+        "heading": "म्यूल खातों और धोखाधड़ी पर सख्त निगरानी",
+        "text": [
+          "संशोधित रूपरेखा का उद्देश्य धोखाधड़ी की घटनाओं की जल्द पहचान करना और उनकी सूचना जांच एजेंसियों तथा नियामक को समय पर देना है। डिजिटल भुगतान के तेजी से बढ़ते प्रसार के बीच साइबर अपराधों से सुरक्षा के पुख्ता इंतजाम करने पर जोर दिया गया है।",
+          "केंद्रीय बैंक ने बताया कि धोखेबाज अवैध धन को छिपाने और स्थानांतरित करने के लिए मध्यवर्ती बैंक खातों यानी **म्यूल खातों** का उपयोग करते हैं। इन खातों के जरिए अवैध रकम को दूसरी जगह भेजने या निकालने से पहले कई चरणों में घुमाया जाता है।"
+        ]
+      },
+      {
+        "heading": "नए निर्देश तत्काल प्रभाव से लागू",
+        "text": [
+          "ये निर्देश पर्यवेक्षण विभाग द्वारा जारी समेकित तकनीकी दिशानिर्देशों के तहत वर्ष **2025** के नियमों को अपडेट करते हुए जारी किए गए हैं। केंद्रीय बैंक ने तकनीकी नवाचारों और साइबर खतरों की बारीकी से निगरानी करने की आवश्यकता जताई है।",
+          "डिजिटल बैंकिंग सेवाएं प्रदान करने वाले वाणिज्यिक बैंकों पर यह व्यवस्था **तुरंत लागू** हो गई है ताकि डिजिटल भुगतान नेटवर्क को पूरी तरह सुरक्षित रखा जा सके।"
+        ]
+      }
+    ]
+  }
+}
