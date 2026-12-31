@@ -1,0 +1,113 @@
+{
+  "section": "india",
+  "sources": [
+    "https://indianexpress.com/article/cities/ahmedabad/uks-university-of-surrey-to-launch-gift-city-campus-in-jan-11027609/",
+    "https://timesofindia.indiatimes.com/india/2-uk-universities-get-nod-to-open-campuses-in-india/articleshow/124439066.cms"
+  ],
+  "tags": [
+    "University of Surrey",
+    "GIFT City",
+    "Higher Education",
+    "Gujarat",
+    "गिफ्ट सिटी",
+    "सरे विश्वविद्यालय"
+  ],
+  "picture": "An architectural model of a modern university building placed alongside academic books.",
+  "picture_hi": "एक आधुनिक विश्वविद्यालय भवन का वास्तुशिल्प मॉडल और उसके पास रखी पुस्तकें।",
+  "en": {
+    "title": "University of Surrey to Launch GIFT City Campus in Gujarat",
+    "summary": "The UK institution will start operations at Gandhinagar on January 28, becoming the fourth foreign university to establish an international branch campus at the finance hub.",
+    "key": [
+      "Undergraduate and postgraduate programmes will commence from July.",
+      "The campus will offer courses in business management, data science, and analytics.",
+      "The university follows Australian and British institutions already operating in Gandhinagar."
+    ],
+    "intro": "The University of Surrey is preparing to open its international branch campus at Gujarat International Finance Tec-City in Gandhinagar on January 28, 2027.",
+    "parts": [
+      {
+        "heading": "Launch date and academic programmes",
+        "text": [
+          "Surrey vice chancellor Prof **Stephen Jarvis** will formally inaugurate the Gandhinagar site on January 28, 2027. It will become the second British university to establish an international branch campus at GIFT City.",
+          "Teaching will start in July with three-year undergraduate degrees and one-year postgraduate programmes. Undergraduate students can enrol in business management, international business management, and business analytics."
+        ]
+      },
+      {
+        "heading": "Postgraduate programmes and tuition fees",
+        "text": [
+          "The institution ranks **246th** in the QS World University Rankings 2027 and 237th in the Times Higher Education World University Rankings 2027. Dean **Abhijit Sengupta** will oversee operations, bringing focus to fintech, data science, and artificial intelligence."
+        ],
+        "table": {
+          "head": [
+            "Programme",
+            "Estimated annual fee"
+          ],
+          "rows": [
+            [
+              "Data Science",
+              "₹11.82 lakh"
+            ],
+            [
+              "Business Analytics",
+              "₹17.5 lakh"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Foreign universities in Gujarat",
+        "text": [
+          "Surrey will be the fourth foreign university to begin operations in the finance zone. Australian universities **Deakin** and Wollongong opened their branch campuses in 2025, followed by Queen's University Belfast in February 2026.",
+          "Additional Chief Secretary **Mukesh Kumar** stated that more foreign institutions are in the pipeline. The state education department will also host discussions on foreign universities at the Vibrant Gujarat Global Summit 2027, featuring over 25 foreign delegates and 120 industry representatives."
+        ]
+      }
+    ]
+  },
+  "hi": {
+    "title": "सरे विश्वविद्यालय गुजरात की गिफ्ट सिटी में शुरू करेगा नया कैंपस",
+    "summary": "ब्रिटेन का सरे विश्वविद्यालय 28 जनवरी को गांधीनगर में अपना अंतरराष्ट्रीय परिसर शुरू करेगा, जो गिफ्ट सिटी में स्थापित होने वाला चौथा विदेशी विश्वविद्यालय होगा।",
+    "key": [
+      "जुलाई से स्नातक और स्नातकोत्तर पाठ्यक्रमों की पढ़ाई शुरू होगी।",
+      "परिसर में डेटा साइंस, बिजनेस एनालिटिक्स और मैनेजमेंट के कोर्स मिलेंगे।",
+      "यह गिफ्ट सिटी में शाखा खोलने वाला ब्रिटेन का दूसरा विश्वविद्यालय बनेगा।"
+    ],
+    "intro": "ब्रिटेन का सरे विश्वविद्यालय गुजरात के गांधीनगर स्थित गिफ्ट सिटी में 28 जनवरी 2027 को अपना अंतरराष्ट्रीय शाखा परिसर शुरू करने की तैयारी कर रहा है।",
+    "parts": [
+      {
+        "heading": "शुरुआत की तारीख और पाठ्यक्रम",
+        "text": [
+          "सरे विश्वविद्यालय के अध्यक्ष और कुलपति प्रो **स्टीफन जार्विस** जनवरी 2027 में इस नए परिसर का उद्घाटन करेंगे। यह गांधीनगर की गिफ्ट सिटी में स्थापित होने वाला ब्रिटेन का दूसरा विश्वविद्यालय होगा।",
+          "यहां कक्षाएं जुलाई से शुरू होंगी, जिनमें तीन वर्ष के स्नातक और एक वर्ष के स्नातकोत्तर पाठ्यक्रम शामिल हैं। छात्र बिजनेस मैनेजमेंट, इंटरनेशनल बिजनेस मैनेजमेंट और बिजनेस एनालिटिक्स की पढ़ाई कर सकेंगे।"
+        ]
+      },
+      {
+        "heading": "स्नातकोत्तर पाठ्यक्रम और फीस",
+        "text": [
+          "विश्वविद्यालय को क्यूएस वर्ल्ड यूनिवर्सिटी रैंकिंग 2027 में **246वां** और टाइम्स हायर एजुकेशन रैंकिंग 2027 में 237वां स्थान मिला है। गिफ्ट सिटी परिसर के डीन **अभिजीत सेनगुप्ता** फिनटेक, डेटा साइंस और आर्टिफिशियल इंटेलिजेंस के अध्ययन का नेतृत्व करेंगे।"
+        ],
+        "table": {
+          "head": [
+            "पाठ्यक्रम",
+            "अनुमानित वार्षिक शुल्क"
+          ],
+          "rows": [
+            [
+              "डेटा साइंस",
+              "₹11.82 लाख"
+            ],
+            [
+              "बिजनेस एनालिटिक्स",
+              "₹17.5 लाख"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "गुजरात में विदेशी संस्थान",
+        "text": [
+          "सरे विश्वविद्यालय गिफ्ट सिटी में आने वाला चौथा विदेशी शैक्षणिक संस्थान बन जाएगा। इससे पहले 2025 में ऑस्ट्रेलिया के **डीकिन** और वोलांगोंग विश्वविद्यालय, और फरवरी 2026 में क्वींस यूनिवर्सिटी बेलफास्ट ने अपने परिसर शुरू किए थे।",
+          "अपर मुख्य सचिव **मुकेश कुमार** ने बताया कि कई अन्य विदेशी संस्थानों को मंजूरी देने की प्रक्रिया चल रही है। राज्य का शिक्षा विभाग वाइब्रेंट गुजरात ग्लोबल समिट 2027 में एक विशेष सत्र आयोजित करेगा, जिसमें 25 विदेशी प्रतिनिधि और 120 उद्योग प्रतिनिधि भाग लेंगे।"
+        ]
+      }
+    ]
+  }
+}
