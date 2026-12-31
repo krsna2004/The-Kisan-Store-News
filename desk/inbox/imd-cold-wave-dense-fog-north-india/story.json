@@ -1,0 +1,100 @@
+{
+  "section": "india",
+  "sources": [
+    "https://www.livemint.com/news/india/delhi-braces-for-cold-new-year-imd-warns-of-severe-cold-wave-dense-fog-across-north-india-11798688071314.html",
+    "https://www.indiatoday.in/science/story/north-india-cold-wave-dense-fog-imd-weather-forecast-new-year-2027-3071722-2026-12-31"
+  ],
+  "tags": ["Weather", "Cold Wave", "Delhi", "मौसम", "भारत"],
+  "picture": "A peaceful winter avenue shrouded in dense morning mist and fog across northern plains.",
+  "picture_hi": "सुबह के घने कोहरे और धुंध की चादर में लिपटा शांत मैदानी रास्ता",
+  "en": {
+    "title": "IMD warns of severe cold wave and dense fog across North India for New Year",
+    "summary": "The weather office forecast minimum temperatures between 4 and 6 degrees Celsius in Delhi alongside thick fog across northern plains.",
+    "key": [
+      "Delhi minimum temperatures forecast between **4 and 6 degrees Celsius**.",
+      "Dense fog warned across **Punjab, Haryana, Delhi, and Uttar Pradesh**.",
+      "A fresh western disturbance is expected between **January 2 and 4**."
+    ],
+    "intro": "The **India Meteorological Department** has warned that parts of northwest India will experience severe cold-wave conditions and dense fog as the country welcomes the New Year.",
+    "parts": [
+      {
+        "heading": "Temperature drop in Delhi",
+        "text": [
+          "The national capital recorded its first cold wave of the season as Safdarjung registered a low of **5.2 degrees Celsius**.",
+          "Meteorologists forecast that night temperatures across Delhi will stay between **4 and 6 degrees Celsius** through New Year's Day, accompanied by shallow to moderate morning fog."
+        ],
+        "table": {
+          "head": ["Weather indicator", "Reading"],
+          "rows": [
+            ["Safdarjung minimum", "5.2 degrees Celsius"],
+            ["Safdarjung maximum", "18.5 degrees Celsius"],
+            ["Palam minimum", "2.8 degrees Celsius"]
+          ]
+        }
+      },
+      {
+        "heading": "Thick fog across northern plains",
+        "text": [
+          "The weather department warned of dense to very dense fog across **Punjab**, **Haryana**, **Chandigarh**, **Delhi**, **Uttar Pradesh**, and **Bihar**.",
+          "Low visibility is expected to impact early morning transportation networks across the northern agricultural heartland."
+        ]
+      },
+      {
+        "heading": "Western disturbance approaching",
+        "text": [
+          "A fresh western disturbance is projected to influence the Western Himalayan region between **January 2 and 4**.",
+          "The weather system is anticipated to bring snowfall to mountain regions and scattered showers across northern plains, before temperatures gradually rise."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What comes next",
+      "text": "The weather bureau stated that morning visibility conditions will be monitored continuously across regional transport hubs."
+    }
+  },
+  "hi": {
+    "title": "मौसम विभाग ने नए साल पर उत्तर भारत में भीषण शीतलहर और घने कोहरे की चेतावनी दी",
+    "summary": "मौसम विभाग के अनुसार दिल्ली में न्यूनतम तापमान 4 से 6 डिग्री सेल्सियस रहने का अनुमान है, जबकि मैदानी इलाक़ों में घना कोहरा छाएगा।",
+    "key": [
+      "दिल्ली में न्यूनतम तापमान **4 से 6 डिग्री सेल्सियस** रहने का अनुमान।",
+      "**पंजाब, हरियाणा, दिल्ली और उत्तर प्रदेश** में घने कोहरे का अलर्ट।",
+      "**2 से 4 जनवरी** के बीच नया पश्चिमी विक्षोभ सक्रिय होने की संभावना।"
+    ],
+    "intro": "भारतीय मौसम विज्ञान विभाग (**IMD**) ने नए साल के अवसर पर उत्तर-पश्चिम भारत के कई राज्यों में भीषण शीतलहर और घने कोहरे की चेतावनी जारी की है।",
+    "parts": [
+      {
+        "heading": "दिल्ली में तापमान में गिरावट",
+        "text": [
+          "सफ़दरजंग वेधशाला में न्यूनतम तापमान **5.2 डिग्री सेल्सियस** दर्ज किया गया, जो इस मौसम की पहली शीतलहर है।",
+          "मौसम विभाग का अनुमान है कि नए साल के पहले दिन तक दिल्ली में रात का तापमान **4 से 6 डिग्री सेल्सियस** के बीच बना रहेगा।"
+        ],
+        "table": {
+          "head": ["स्थान", "तापमान"],
+          "rows": [
+            ["सफ़दरजंग न्यूनतम", "5.2 डिग्री सेल्सियस"],
+            ["सफ़दरजंग अधिकतम", "18.5 डिग्री सेल्सियस"],
+            ["पालम न्यूनतम", "2.8 डिग्री सेल्सियस"]
+          ]
+        }
+      },
+      {
+        "heading": "मैदानी इलाक़ों में घना कोहरा",
+        "text": [
+          "विभाग ने **पंजाब**, **हरियाणा**, **चंडीगढ़**, **दिल्ली**, **उत्तर प्रदेश** और **बिहार** में बहुत घने कोहरे की संभावना जताई है।",
+          "सुबह के समय दृश्यता बेहद कम रहने से सड़क और रेल यातायात प्रभावित होने की आशंका है।"
+        ]
+      },
+      {
+        "heading": "नए पश्चिमी विक्षोभ का आगमन",
+        "text": [
+          "मौसम विज्ञानियों के अनुसार **2 से 4 जनवरी** के बीच एक नया पश्चिमी विक्षोभ उत्तर-पश्चिम भारत को प्रभावित करेगा।",
+          "इसके असर से पहाड़ी इलाक़ों में बर्फ़बारी और कुछ मैदानी राज्यों में हल्की बारिश हो सकती है, जिसके बाद तापमान में धीरे-धीरे सुधार होगा।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे क्या होगा",
+      "text": "मौसम विभाग ने यात्रियों को सुबह के समय कोहरे को देखते हुए सावधानी बरतने और ताज़ा मौसम बुलेटिन देखने की सलाह दी है।"
+    }
+  }
+}
