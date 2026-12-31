@@ -1,0 +1,121 @@
+{
+  "section": "india",
+  "sources": [
+    "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357079",
+    "https://www.hindustantimes.com/cities/chandigarh-news/ht-explainer-india-s-first-hydrogen-train-all-you-need-to-know-101784125929165.html",
+    "https://www.thehindu.com/sci-tech/explained-how-indias-first-hydrogen-powered-train-works/article71232664.ece"
+  ],
+  "tags": [
+    "Indian Railways",
+    "Hydrogen Train",
+    "Green Energy",
+    "Ashwini Vaishnaw",
+    "भारतीय रेलवे",
+    "हाइड्रोजन ट्रेन"
+  ],
+  "picture": "A modern Indian Railways passenger express train stationed along a platform.",
+  "picture_hi": "प्लेटफ़ॉर्म पर खड़ी भारतीय रेलवे की एक आधुनिक एक्सप्रेस पैसेंजर ट्रेन।",
+  "picture_rights": "creative_commons",
+  "picture_credit": "Sameer2905 / Wikimedia Commons (CC BY-SA 4.0)",
+  "picture_source_url": "https://commons.wikimedia.org/wiki/File:Kalaburagi_-_SMVT_Bengaluru_Vande_Bharat_Express.jpg",
+  "en": {
+    "title": "Indian Railways completes testing of indigenous hydrogen train on Sonipat section",
+    "summary": "Indian Railways has completed extensive trials of its first indigenous hydrogen-powered train on the Jind-Sonipat section, producing zero emissions and emitting only water vapour.",
+    "key": [
+      "Indian Railways completed trials of its first **hydrogen-powered train** on the **89-km** route.",
+      "The rake features two power cars delivering **1,200 kW** each using fuel cell technology.",
+      "The train has **10 coaches** designed to carry up to **2,600 passengers** with zero emissions."
+    ],
+    "intro": "Indian Railways has concluded comprehensive operational testing of its first indigenous hydrogen-powered passenger train on the Northern Railway network. The zero-emission train underwent trials on the 89-km Jind-Sonipat section in Haryana, marking a milestone in sustainable rail transport.",
+    "parts": [
+      {
+        "heading": "Clean propulsion technology",
+        "text": [
+          "The train utilizes Proton Exchange Membrane fuel cells that combine stored hydrogen with atmospheric oxygen to generate electrical power for traction.",
+          "Unlike conventional diesel engines, the fuel cell propulsion system produces zero carbon emissions, with pure water vapour and heat being the only byproducts."
+        ]
+      },
+      {
+        "heading": "Capacity and route details",
+        "text": [
+          "The hydrogen train configuration consists of 10 coaches designed to accommodate approximately 2,600 passengers across regional commuter routes.",
+          "Indian Railways established dedicated fueling infrastructure at Jind with storage capacity of 3,000 kg of hydrogen fuel to support daily train operations."
+        ],
+        "table": {
+          "head": ["Parameter", "Specification"],
+          "rows": [
+            ["Route distance", "89 km Jind-Sonipat section"],
+            ["Passenger capacity", "2,600 passengers in 10 coaches"],
+            ["Fuel cell output", "1,200 kW per power car"],
+            ["Hydrogen storage", "3,000 kg capacity at Jind"]
+          ]
+        }
+      },
+      {
+        "heading": "Project milestones",
+        "text": [
+          "Following the successful completion of technical trials, the passenger train is scheduled to undergo statutory safety inspections before starting regular commercial service."
+        ],
+        "list": [
+          "**Operating route**: 89 km section between Jind and Sonipat",
+          "**Train formation**: 10 coaches with dual power cars",
+          "**Environmental impact**: Zero carbon emissions with water vapour exhaust"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "Looking ahead",
+      "text": "Indian Railways plans to expand hydrogen train operations to heritage and suburban mountain rail routes across India as part of its zero-carbon commitment."
+    }
+  },
+  "hi": {
+    "title": "भारतीय रेलवे ने सोनीपत खंड पर पहली स्वदेशी हाइड्रोजन ट्रेन का परीक्षण पूरा किया",
+    "summary": "भारतीय रेलवे ने जींद-सोनीपत रेल खंड पर अपनी पहली स्वदेशी हाइड्रोजन ट्रेन का सफल परीक्षण पूरा कर लिया है, जिससे केवल जलवाष्प निकलेगा और प्रदूषण नहीं होगा।",
+    "key": [
+      "भारतीय रेलवे ने **89 किमी** लंबे रेल मार्ग पर अपनी पहली **हाइड्रोजन ट्रेन** का सफल परीक्षण किया।",
+      "ट्रेन में दो ड्राइविंग पावर कारें लगी हैं, जिनमें से प्रत्येक **1,200 किलोवाट** क्षमता की हैं।",
+      "इस ट्रेन में **10 कोच** हैं, जिनमें **2,600 यात्री** बिना किसी कार्बन उत्सर्जन के यात्रा कर सकेंगे।"
+    ],
+    "intro": "भारतीय रेलवे ने उत्तर रेलवे नेटवर्क पर अपनी पहली स्वदेशी हाइड्रोजन संचालित पैसेंजर ट्रेन का व्यापक परिचालन परीक्षण पूरा कर लिया है। शून्य उत्सर्जन वाली इस ट्रेन का परीक्षण हरियाणा के जींद-सोनीपत के बीच 89 किलोमीटर लंबे रेल खंड पर किया गया।",
+    "parts": [
+      {
+        "heading": "प्रदूषण मुक्त ईंधन तकनीक",
+        "text": [
+          "यह ट्रेन प्रोटॉन एक्सचेंज मेम्ब्रेन फ़्यूल सेल तकनीक का उपयोग करती है, जिसमें हाइड्रोजन और ऑक्सीजन मिलकर बिजली बनाते हैं।",
+          "पारंपरिक डीज़ल इंजनों के विपरीत इस प्रणोदन प्रणाली से कोई धुआँ या हानिकारक गैस नहीं निकलती और सिर्फ़ भाप बनती है।"
+        ]
+      },
+      {
+        "heading": "यात्री क्षमता और रूट का विवरण",
+        "text": [
+          "इस हाइड्रोजन ट्रेन में 10 कोच शामिल हैं, जिनमें लगभग 2,600 यात्रियों के बैठने और सफ़र करने की व्यवस्था है।",
+          "ट्रेन के नियमित संचालन के लिए जींद में 3,000 किलोग्राम हाइड्रोजन भंडारण क्षमता वाला ईंधन केंद्र बनाया गया है।"
+        ],
+        "table": {
+          "head": ["विवरण", "क्षमता"],
+          "rows": [
+            ["रूट की दूरी", "89 किमी जींद-सोनीपत खंड"],
+            ["यात्री क्षमता", "2,600 यात्री और 10 कोच"],
+            ["फ़्यूल सेल क्षमता", "1,200 किलोवाट प्रति पावर कार"],
+            ["ईंधन भंडारण", "जींद में 3,000 किलो क्षमता"]
+          ]
+        }
+      },
+      {
+        "heading": "परियोजना के प्रमुख पड़ाव",
+        "text": [
+          "तकनीकी परीक्षण पूरे होने के बाद अब इस पैसेंजर ट्रेन का संरक्षा निरीक्षण कराया जाएगा, जिसके बाद इसे यात्रियों के लिए शुरू किया जाएगा।"
+        ],
+        "list": [
+          "**संचालन मार्ग**: जींद और सोनीपत के बीच 89 किमी खंड",
+          "**ट्रेन बनावट**: दो पावर कारों के साथ 10 कोच",
+          "**पर्यावरण लाभ**: केवल जलवाष्प उत्सर्जन और शून्य प्रदूषण"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे की योजना",
+      "text": "भारतीय रेलवे अपने शून्य-कार्बन लक्ष्य के तहत आने वाले समय में देश के अन्य ऐतिहासिक और पहाड़ी रेल मार्गों पर भी हाइड्रोजन ट्रेनें चलाने की योजना बना रहा है।"
+    }
+  }
+}
