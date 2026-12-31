@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { repeats, shorter, within, missingNumbers, quoted, copied, strangers, hindi, keys, alike, problems } from '../../desk/checks.mjs';
-import { allows, markdown, money, parse } from '../../desk/run.mjs'; import { NEVER, OFFICIAL } from '../../desk/sources.mjs'; import { answer } from '../../admin/src/desk.js';
+import { allows, markdown, money, parse, article } from '../../desk/run.mjs'; import { NEVER, OFFICIAL } from '../../desk/sources.mjs'; import { answer } from '../../admin/src/desk.js';
 
 test('figures must come from the sources', () => {
   const src = 'The bank paid Rs 1,02,300 crore on 24 December to three firms, up 8.5%.';
@@ -26,3 +26,10 @@ test('a complaint must quote the story', () => { assert.ok(within('“Mandhana *
 test('money is written one way', () => { assert.equal(money('Rs 49.50 crore and Rs. 5', 'en'), '₹49.50 crore and ₹5'); assert.equal(money('Rs 49.50 crore, ₹188.30 करोड़ रुपये, 8 million', 'hi'), '₹49.50 करोड़, ₹188.30 करोड़, 8 मिलियन'); });
 test('a bad story is stopped', () => { const p = problems({ title_en: 'Short', title_hi: 'x', summary_en: '', summary_hi: '', body_en: 'As an AI I say 999', body_hi: 'English' }, [{ name: 'A', title: 'T', text: 'nothing' }]); assert.ok(p.length >= 6); });
 test('model answers in any shape', () => { assert.equal(answer({ response: 'a' }), 'a'); assert.equal(answer({ choices: [{ message: { content: 'b' } }] }), 'b'); assert.equal(answer({ output: [{ type: 'reasoning' }, { type: 'message', content: [{ text: 'c' }] }] }), 'c'); assert.equal(answer({ response: { x: 1 } }), '{"x":1}'); assert.equal(answer(null), ''); });
+test('article preserves ASP.NET form releases and extracts Next.js body JSON', () => {
+  const pibHtml = '<html><body><form id="form1"><p>The President of India inaugurated the 25th national sports event at Bhubaneswar today with over 1200 athletes taking part.</p></form></body></html>';
+  assert.match(article(pibHtml), /25th national sports event/);
+  const longBody = '<p>' + 'Atal Pension Yojana crossed 10 crore enrolments in the current financial year as subscriber additions accelerated across states. '.repeat(8) + '</p>';
+  const nextHtml = `<html><body><script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { body: longBody } })}</script></body></html>`;
+  assert.match(article(nextHtml), /Atal Pension Yojana crossed 10 crore/);
+});

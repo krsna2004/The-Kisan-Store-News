@@ -53,7 +53,18 @@ export async function get(url, ms = 15_000) {
   let r = await fetch(url, { headers: { 'user-agent': AGENT, accept: 'text/html,application/xml,application/rss+xml;q=0.9,*/*;q=0.5', 'accept-language': 'en-IN,en' }, signal: AbortSignal.timeout(ms) });
   if (r.status === 403) {
     try {
-      const r2 = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', accept: 'text/html,application/xml,application/rss+xml;q=0.9,*/*;q=0.5', 'accept-language': 'en-IN,en' }, signal: AbortSignal.timeout(ms) });
+      const r2 = await fetch(url, {
+        headers: {
+          'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+          accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+          'accept-language': 'en-IN,en-US;q=0.9,en;q=0.8',
+          'sec-fetch-dest': 'document',
+          'sec-fetch-mode': 'navigate',
+          'sec-fetch-site': 'none',
+          'upgrade-insecure-requests': '1',
+        },
+        signal: AbortSignal.timeout(ms),
+      });
       if (r2.ok) r = r2;
     } catch { /* fallback error */ }
   }
@@ -110,9 +121,24 @@ export function group({ items, heat }, recent) {
 export function article(html) {
   let best = '';
   for (const m of html.matchAll(/"articleBody"\s*:\s*("(?:[^"\\]|\\.)*")/g)) { try { const t = strip(JSON.parse(m[1])); if (t.length > best.length) best = t; } catch { /* broken data */ } }
-  const clean = html.replace(/<(script|style|noscript|svg|nav|footer|header|aside|form|figure|iframe)\b[\s\S]*?<\/\1>/gi, ' ');
+  const clean = html.replace(/<(script|style|noscript|svg|nav|footer|header|aside|figure|iframe)\b[\s\S]*?<\/\1>/gi, ' ');
   const paras = [...clean.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => strip(m[1])).filter((t) => t.length > 45 && !/(subscribe|sign in|also read|read more|click here|download the app|whatsapp channel|all rights reserved|cookies)/i.test(t));
-  const t = paras.join('\n'); return (best.length > t.length * 0.7 ? best : t).slice(0, 6000);
+  const t = paras.join('\n');
+  let out = best.length > t.length * 0.7 ? best : t;
+  if (out.length < 600) {
+    let jsonBody = '';
+    for (const m of html.matchAll(/"body"\s*:\s*("(?:[^"\\]|\\.)*")/g)) {
+      try {
+        const parsed = JSON.parse(m[1]);
+        if (typeof parsed === 'string' && /<p\b|<div\b|<br\b/i.test(parsed)) {
+          const s = strip(parsed);
+          if (s.length > jsonBody.length) jsonBody = s;
+        }
+      } catch { /* broken data */ }
+    }
+    if (jsonBody.length > out.length) out = jsonBody;
+  }
+  return out.slice(0, 6000);
 }
 
 // ---------------------------------------------------------------- 4. the story, in the one shape the site uses
@@ -140,7 +166,27 @@ export const compose = (en, hi, section, src) => ({ slug: tokens(String(en.slug 
 const STYLE = 'Premium editorial news cover illustration, realistic 3D render, soft studio light, rich deep colours, clean uncluttered background, one clear subject slightly right of centre, wide 16:9 composition, sharp detail. No text, no letters, no numbers, no logos, no watermark, no flags, no maps, no human faces.';
 export const LOOK = 'You check pictures for a news site. JSON: {"writing":true if any readable or garbled letters or numbers appear,"faces":true if a human face is clearly visible,"broken":true if something looks deformed or impossible,"fits":true if it suits the description,"shows_en":"what it shows, 5 to 14 words","shows_hi":"वही बात आसान हिंदी में"}';
 export function jpegs(file, to) {
-  for (const n of [1600, 800]) { const f = path.join(to, n + '.jpg'); execFileSync('convert', [file, '-resize', `${n}x${n * 9 / 16}^`, '-gravity', 'center', '-extent', `${n}x${n * 9 / 16}`, '-strip', '-interlace', 'none', '-sampling-factor', '4:2:0', '-quality', '80', f]); const bad = checkJpeg(fs.readFileSync(f), n); if (bad) throw new Error(bad); }
+  const raw = String(file).replace(/^(?:jpeg|png|webp):/, '').replace(/\[0\]$/, '');
+  const py = `
+import sys
+from PIL import Image, ImageOps
+src, dst, w, h = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+with Image.open(src) as im:
+    im = ImageOps.exif_transpose(im).convert("RGB")
+    im = ImageOps.fit(im, (w, h), Image.Resampling.LANCZOS)
+    im.save(dst, "JPEG", quality=80, subsampling=2, progressive=False)
+`;
+  for (const n of [1600, 800]) {
+    const f = path.join(to, n + '.jpg');
+    try {
+      execFileSync('convert', [file, '-resize', `${n}x${n * 9 / 16}^`, '-gravity', 'center', '-extent', `${n}x${n * 9 / 16}`, '-strip', '-interlace', 'none', '-sampling-factor', '4:2:0', '-quality', '80', f]);
+    } catch (e) {
+      if (e.code !== 'ENOENT') throw e;
+      execFileSync('python3', ['-c', py, raw, f, String(n), String(n * 9 / 16)]);
+    }
+    const bad = checkJpeg(fs.readFileSync(f), n);
+    if (bad) throw new Error(bad);
+  }
 }
 export async function draw(scene, to, tries = 3) {
   fs.mkdirSync(to, { recursive: true }); let last;
@@ -148,7 +194,7 @@ export async function draw(scene, to, tries = 3) {
     const r = await back('POST', 'paint', { prompt: `${STYLE} Scene: ${scene}`.slice(0, 1900) }); if (!r.image) { last = 'no picture came back'; continue; }
     const raw = path.join(to, `raw${i}`); fs.writeFileSync(raw, Buffer.from(r.image, 'base64')); jpegs(raw, to);
     const v = await ask('write', LOOK, 'Description: ' + scene, { max: 300, image: fs.readFileSync(path.join(to, '800.jpg')).toString('base64') });
-    if (!v.writing && !v.faces && !v.broken && v.fits !== false) return { alt_en: one(v.shows_en).slice(0, 290) || scene.slice(0, 290), alt_hi: one(v.shows_hi).slice(0, 290) };
+    if (!v.writing && !v.faces && !v.broken && v.fits !== false) return { alt_en: one(v.shows_en).slice(0, 290) || scene.slice(0, 290), alt_hi: one(v.shows_hi).slice(0, 290), credit: 'TKS News', rights: 'ai_generated', source_url: '' };
     last = Object.entries(v).filter(([k, x]) => (k === 'fits' ? x === false : x === true)).map(([k]) => k).join(', '); log(`   picture ${i} refused: ${last}`);
   }
   throw new Error('No good picture: ' + last);

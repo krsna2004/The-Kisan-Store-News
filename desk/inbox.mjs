@@ -8,25 +8,47 @@
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 import { OFFICIAL, NEVER, TRUSTED } from './sources.mjs';
 import { problems, headline, numbers, keys, alike } from './checks.mjs';
-import { log, note, rpc, get, may, strip, article, one, compose, jpegs, draw, upload, unreachable } from './run.mjs';
+import { kind, dimensions, inspectImageDetail, MIN_JPG800_BYTES } from './photo.mjs';
+import { log, note, rpc, get, may, strip, article, one, compose, jpegs, upload, unreachable } from './run.mjs';
 
+export { kind };
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+){2,11}$/, BRANCH = /^bot\/(news|extra|draft)-[a-z0-9-]{3,90}$/, MAX_JSON = 60_000, MAX_COVER = 9_000_000, FRESH = 40 * 36e5;
 export const KIND = { news: 'daily', extra: 'extra', draft: 'draft' };
 export const SECTIONS = ['india', 'business', 'technology', 'sports', 'entertainment', 'viral'];
+export const RIGHTS = ['press_release', 'creative_commons', 'public_domain', 'permission', 'own', 'ai_generated'];
+export const NEED_SOURCE_URL = new Set(['creative_commons', 'public_domain', 'press_release']);
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
 const known = (h) => Object.keys(TRUSTED).filter((k) => h === k || h.endsWith('.' + k)).sort((a, b) => b.length - a.length)[0];
 export const trusted = (url) => !!known(host(url)) || OFFICIAL.test(host(url));
 export const nameOf = (url) => TRUSTED[known(host(url))] || host(url);
+export const validHttpsUrl = (u) => {
+  if (typeof u !== 'string') return false;
+  try {
+    const x = new URL(u);
+    return x.protocol === 'https:' && u.length <= 490 && !x.username && !x.port && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(x.hostname);
+  } catch {
+    return false;
+  }
+};
 
 // ---------------------------------------------------------------- the shape of a story file
 export function shapeProblems(s) {
   const out = [], text = (x, n = 1, m = 3000) => typeof x === 'string' && x.trim().length >= n && x.length <= m, list = (x, a, b) => Array.isArray(x) && x.length >= a && x.length <= b;
   if (!s || typeof s !== 'object' || Array.isArray(s)) return ['story.json is not one JSON object'];
   if (!SECTIONS.includes(s.section)) out.push(`section must be one of ${SECTIONS.join(', ')}`);
-  if (!list(s.sources, 1, 5) || !s.sources.every((u) => { try { const x = new URL(u); return x.protocol === 'https:' && u.length <= 490 && !x.username && !x.port && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(x.hostname); } catch { return false; } })) out.push('sources must be a list of 1 to 5 full https addresses');
+  if (!list(s.sources, 1, 5) || !s.sources.every(validHttpsUrl)) out.push('sources must be a list of 1 to 5 full https addresses');
   if (!list(s.tags, 1, 8) || !s.tags.every((t) => text(t, 2, 40))) out.push('tags must be a list of 1 to 8 short names');
   if (!text(s.picture, 10, 400)) out.push('picture must be one English sentence that describes the cover');
   if (s.picture_hi !== undefined && !text(s.picture_hi, 5, 400)) out.push('picture_hi must be the same sentence in Hindi');
+  if (s.picture_rights !== undefined) {
+    if (!RIGHTS.includes(s.picture_rights)) out.push(`picture_rights must be one of ${RIGHTS.join(', ')}`);
+    else {
+      if (s.picture_rights !== 'ai_generated' && !text(s.picture_credit, 2, 160)) out.push('picture_credit must name the photographer or agency (2 to 160 chars) for non-AI photos');
+      if (NEED_SOURCE_URL.has(s.picture_rights) && !validHttpsUrl(s.picture_source_url)) out.push('picture_source_url must be a full https page address where the licensed or official photo came from');
+    }
+  }
+  if (s.picture_credit !== undefined && !text(s.picture_credit, 2, 160)) out.push('picture_credit must be 2 to 160 characters');
+  if (s.picture_source_url !== undefined && s.picture_source_url !== '' && !validHttpsUrl(s.picture_source_url)) out.push('picture_source_url must be a full https address');
   for (const l of ['en', 'hi']) {
     const x = s[l]; if (!x || typeof x !== 'object') { out.push(`"${l}" is missing`); continue; }
     if (!text(x.title, 10, 200) || !text(x.summary, 20, 500)) out.push(`${l}: title or summary is missing`);
@@ -74,16 +96,35 @@ export async function inspect(s, open = pages) {
 }
 
 // ---------------------------------------------------------------- the cover
-export const kind = (b) => (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff ? 'jpeg' : b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10])) ? 'png' : b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WEBP' ? 'webp' : null);
 export function cover(bytes, to) {
-  const k = kind(bytes); if (!k) throw new Error('The cover is not a JPEG, PNG or WebP picture');
-  fs.mkdirSync(to, { recursive: true }); const f = path.join(to, 'sent'); fs.writeFileSync(f, bytes);
-  const [w, h] = execFileSync('identify', ['-format', '%w %h\n', `${k}:${f}[0]`], { timeout: 20_000 }).toString().split(/\s+/).map(Number);
+  const dim = dimensions(bytes);
+  if (!dim) throw new Error('The cover is not a JPEG, PNG or WebP picture');
+  const { kind: k, width: w, height: h } = dim;
   if (w < 1000 || h < 560 || w > 8000 || h > 8000) throw new Error(`The cover is ${w} by ${h}. It must be at least 1000 by 560`);
+  fs.mkdirSync(to, { recursive: true });
+  const f = path.join(to, 'sent');
+  fs.writeFileSync(f, bytes);
   jpegs(`${k}:${f}[0]`, to);
+  const small = path.join(to, '800.jpg');
+  const detail = inspectImageDetail(small);
+  if (fs.statSync(small).size < MIN_JPG800_BYTES || (detail.checked && detail.blank)) {
+    throw new Error('The cover looks blank or like a plain color gradient. Use a real photograph or proper illustration');
+  }
 }
-// The writer describes the cover, so no second model has to look at it.
-export const altOf = (s) => ({ alt_en: one(s.picture).slice(0, 290), alt_hi: one(s.picture_hi || `सांकेतिक तस्वीर: ${s.hi.title}`).slice(0, 290) });
+// The writer describes the cover and carries its license/credit metadata.
+export const altOf = (s) => {
+  const rights = RIGHTS.includes(s.picture_rights) ? s.picture_rights : 'ai_generated';
+  const credit = (rights === 'ai_generated' ? (one(s.picture_credit) || 'TKS News') : one(s.picture_credit)).slice(0, 160);
+  const source_url = rights === 'ai_generated' ? '' : String(s.picture_source_url || '').trim().slice(0, 490);
+  const fallbackHi = rights === 'ai_generated' ? `सांकेतिक तस्वीर: ${s.hi.title}` : s.hi.title;
+  return {
+    alt_en: one(s.picture).slice(0, 290),
+    alt_hi: one(s.picture_hi || fallbackHi).slice(0, 290),
+    credit,
+    rights,
+    source_url,
+  };
+};
 
 // ---------------------------------------------------------------- the branches
 const git = (...a) => execFileSync('git', a, { maxBuffer: 20_000_000, timeout: 60_000 });
@@ -114,8 +155,10 @@ export async function inbox(st, dry = false) {
       const k = keys(x.story.title_en), twin = st.recent.find((r) => { const m = alike(keys(r.title), k); return m.n >= 4 && m.share >= 0.6; }); if (twin) throw new Error(`We already have this story: ${twin.title}`);
       x.story.slug = a.slug;
       if (dry) { let c = 'no cover sent'; try { if (a.cover) { cover(blob(a.cover, MAX_COVER), path.resolve('out', a.slug)); c = 'the cover is usable'; } } catch (e) { c = e.message; } done.add(a.slug); tell(a.slug, `DRY RUN, nothing saved. ${x.bad.length ? 'Would be kept back: ' + x.bad.join(' | ').slice(0, 900) : a.kind === 'draft' ? 'Would wait in your drafts' : 'Would be published'}. Compared with ${x.src.map((y) => y.name).join(' and ')}, ${c}. Took ${((Date.now() - t0) / 1000).toFixed(1)} seconds`); continue; }
-      const dir = path.resolve('out', a.slug); let alt;
-      try { if (!a.cover) throw new Error('No cover was sent'); cover(blob(a.cover, MAX_COVER), dir); alt = altOf(s); } catch (e) { tell(a.slug, `${e.message}. Drawing one here instead`); alt = await draw(s.picture, dir); }
+      const dir = path.resolve('out', a.slug);
+      if (!a.cover) throw new Error('No cover image was sent. Attach a real licensed photo with credits (or an explicit AI fallback)');
+      cover(blob(a.cover, MAX_COVER), dir);
+      const alt = altOf(s);
       const r = await rpc('story', { p: { ...x.story, kind: a.kind, hero: await upload(dir, alt), note: x.bad.length ? 'The checks kept this back. ' + x.bad.join(' | ').slice(0, 900) : '' } });
       done.add(a.slug); st.recent.push({ slug: a.slug, title: x.story.title_en }); if (daily) room--; tell(a.slug, x.bad.length ? `kept as a draft: ${x.bad.join(' | ').slice(0, 900)}` : `${r.status} after ${((Date.now() - t0) / 1000).toFixed(1)} seconds`);
     } catch (e) {
