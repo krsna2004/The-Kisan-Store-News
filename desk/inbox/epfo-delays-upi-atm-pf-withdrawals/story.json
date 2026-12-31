@@ -1,0 +1,96 @@
+{
+  "section": "business",
+  "sources": [
+    "https://www.livemint.com/money/personal-finance/epfo-3-0-delayed-upi-and-atm-based-pf-withdrawals-miss-december-2026-target-when-will-new-facilities-launch-in-2027-11798616127756.html",
+    "https://www.livemint.com/money/personal-finance/rbi-banking-rulebook-2026-8-key-updates-on-digital-fraud-upi-sms-alerts-atms-and-fds-whats-in-store-for-new-year-11798191232164.html"
+  ],
+  "tags": [
+    "EPFO",
+    "UPI",
+    "ATM",
+    "Retirement",
+    "ईपीएफओ",
+    "बैंकिंग"
+  ],
+  "picture": "A steel security lock and neat stack of coins placed in front of a digital screen.",
+  "picture_hi": "डिजिटल स्क्रीन के सामने रखा सुरक्षा ताला और सिक्कों की ढेरी।",
+  "picture_rights": "ai_generated",
+  "picture_credit": "TKS News (AI illustration)",
+  "picture_source_url": "",
+  "en": {
+    "title": "EPFO UPI and ATM Provident Fund Withdrawals Delayed",
+    "summary": "The retirement fund body misses its late December target for instant claim settlements as backend banking integrations require extra testing.",
+    "key": [
+      "The planned facility allowing members to withdraw funds through UPI and ATMs missed its late December 2026 launch target.",
+      "Officials shifted the nationwide rollout of the EPFO 3.0 digital upgrade to February 2027 to finish banking trials.",
+      "The digital initiative aims to settle emergency claims within minutes for more than 60 million active formal workers.",
+      "Existing claim settlement channels on the member e-Sewa portal and the UMANG mobile app remain fully operational."
+    ],
+    "intro": "The retirement fund organisation has postponed the introduction of automated cash machine and digital payments withdrawal options until early 2027.",
+    "parts": [
+      {
+        "heading": "Technical trials pause year-end rollout",
+        "text": [
+          "The **Employees Provident Fund Organisation** planned to deliver new instant withdrawal capabilities by late **December 2026**. The update forms a primary element of the broader **EPFO 3.0** technological transition across India.",
+          "Operational readiness evaluations and banking network links demand additional verification before public availability. Consequently, authorities rescheduled the feature introduction to **February 2027** to complete rigorous backend trials."
+        ]
+      },
+      {
+        "heading": "Direct payments for formal sector subscribers",
+        "text": [
+          "Under the modernised system, workers can draw eligible balances straight into **Aadhaar**-linked bank accounts. Members will authorise transactions by scanning a dynamic **QR** code or entering **UAN** credentials.",
+          "The streamlined process is engineered to compress claim turnaround intervals from several days down to a few minutes. This automated framework eliminates complex paperwork to serve over **60 million** active employees."
+        ]
+      },
+      {
+        "heading": "Regular settlement portals remain accessible",
+        "text": [
+          "While members await the instant withdrawal release, existing digital services continue handling regular claims without interruption.",
+          "Subscribers can submit advance withdrawal forms and monitor account balances through the **UMANG** mobile platform or the official member **e-Sewa** portal."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "Expected launch in the new year",
+      "text": "Subscribers can expect the launch of UPI-linked provident fund claims in early **2027** following regulatory and banking clearances."
+    }
+  },
+  "hi": {
+    "title": "ईपीएफओ ने टाली यूपीआई और एटीएम से पीएफ निकासी की सुविधा",
+    "summary": "कर्मचारी भविष्य निधि संगठन ने तकनीकी परीक्षण और बैंक प्रणाली के तालमेल के चलते दिसंबर 2026 की समयसीमा आगे बढ़ा दी है।",
+    "key": [
+      "यूपीआई और एटीएम के जरिए सीधे भविष्य निधि खाते से पैसे निकालने की सुविधा दिसंबर 2026 में शुरू नहीं हो सकी।",
+      "प्रणाली के परीक्षण और बैंकों के साथ जुड़ाव के कारण इस सेवा की शुरुआत अब फ़रवरी 2027 में होने की उम्मीद है।",
+      "इस नई व्यवस्था का उद्देश्य देश के 60 मिलियन से अधिक औपचारिक क्षेत्र के कामगारों को मिनटों में निकासी देना है।",
+      "उमंग ऐप और ई-सेवा पोर्टल पर दावे निपटाने की मौजूदा ऑनलाइन व्यवस्था पहले की तरह सुचारू रूप से जारी है।"
+    ],
+    "intro": "कर्मचारी भविष्य निधि संगठन ने डिजिटल माध्यमों और नकद मशीनों से तुरंत पैसे निकालने की नई व्यवस्था की शुरुआत को 2027 की शुरुआत तक टाल दिया है।",
+    "parts": [
+      {
+        "heading": "तकनीकी परीक्षण के चलते समयसीमा बढ़ी",
+        "text": [
+          "**कर्मचारी भविष्य निधि संगठन** ने **दिसंबर 2026** के आखिर तक यूपीआई और एटीएम से निकासी सेवा शुरू करने की तैयारी की थी। यह पहल संस्थान के व्यापक **ईपीएफओ 3.0** डिजिटल बदलाव का एक प्रमुख हिस्सा है।",
+          "प्रणाली की तैयारियों और बैंकिंग साझेदारों के साथ तकनीकी तालमेल की समीक्षा के बाद अतिरिक्त परीक्षण की ज़रूरत महसूस हुई। इसके बाद इस सेवा को **फ़रवरी 2027** में शुरू करने का फ़ैसला लिया गया ताकि नेटवर्क पूरी तरह सुरक्षित रहे।"
+        ]
+      },
+      {
+        "heading": "करोड़ों कामगारों को त्वरित भुगतान का लाभ",
+        "text": [
+          "नई प्रणाली शुरू होने के बाद सदस्य अपने **आधार** से जुड़े बैंक खातों में तुरंत पात्र राशि प्राप्त कर सकेंगे। खाताधारक सुरक्षित **क्यूआर** कोड स्कैन करके या **यूएएन** विवरण दर्ज करके निकासी कर पाएंगे।",
+          "इस व्यवस्था से दावा निपटान का समय कई दिनों से घटकर कुछ मिनट रह जाएगा। आपातकालीन जरूरतों के लिए कागजी प्रक्रिया खत्म होगी, जिससे देश के **60 मिलियन** सक्रिय कामगारों को सीधा लाभ मिलेगा।"
+        ]
+      },
+      {
+        "heading": "मौजूदा पोर्टल पर सेवाएं रहेंगी जारी",
+        "text": [
+          "नई यूपीआई सुविधा के आने तक नियमित भविष्य निधि दावों के निपटान की प्रक्रिया सामान्य रूप से काम करती रहेगी।",
+          "सदस्य **उमंग** ऐप और ईपीएफओ के आधिकारिक **ई-सेवा** पोर्टल के जरिए अपनी अग्रिम निकासी और दावों के आवेदन पहले की तरह कर सकते हैं।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "नए साल में शुरुआत की योजना",
+      "text": "सभी तकनीकी और बैंकिंग जांच पूरी होने के बाद **2027** की शुरुआत में खाताधारकों के लिए यह सुविधा शुरू की जाएगी।"
+    }
+  }
+}
