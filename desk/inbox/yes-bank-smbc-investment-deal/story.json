@@ -1,0 +1,102 @@
+{
+  "section": "business",
+  "sources": [
+    "https://www.thehindubusinessline.com/money-and-banking/japans-smbcto-up-stake-in-yes-bank-from-2490-to-62/article71872487.ece",
+    "https://www.thehindu.com/business/yes-bank-board-approves-53180-crore-investment-by-japans-smbc/article71873557.ece"
+  ],
+  "tags": ["Banking", "Investment", "Yes Bank", "यस बैंक", "व्यापार"],
+  "picture": "A modern architectural banking facade with illuminated glass towers under soft evening twilight.",
+  "picture_hi": "शाम की हल्की रोशनी में आधुनिक बैंक भवन और रोशनी से जगमगाते काँच के टॉवर",
+  "en": {
+    "title": "Japan’s SMBC to invest ₹53,180 crore in Yes Bank to raise stake to 62%",
+    "summary": "The investment makes the SMBC banking group the promoter of Yes Bank and marks the largest primary equity infusion in an Indian financial institution.",
+    "key": [
+      "SMBC will invest **₹53,180 crore** in fresh equity.",
+      "The institution will raise its stake from **24.9% to 62%**.",
+      "Yes Bank’s net worth will jump to **₹1.2 lakh crore**."
+    ],
+    "intro": "Japan’s Sumitomo Mitsui Banking Corporation has announced a plan to acquire majority control of **Yes Bank** through an investment of up to **₹53,180 crore**. The Board of Directors of Yes Bank approved the composite scheme on Wednesday.",
+    "parts": [
+      {
+        "heading": "Details of the transaction",
+        "text": [
+          "The three-part agreement will increase SMBC’s shareholding from **24.9% to 62%** on a fully diluted basis, making it the new promoter of the private lender.",
+          "As part of the plan, SMBC will merge its **4 onshore branches** in India into Yes Bank. In addition, the institution will issue an open offer to public shareholders for up to **26%** of expanded shares at an offer price of **₹22.10** per share."
+        ],
+        "table": {
+          "head": ["Key measure", "Target figure"],
+          "rows": [
+            ["Fresh capital infusion", "₹53,180 crore"],
+            ["SMBC target stake", "62%"],
+            ["Open offer price per share", "₹22.10"],
+            ["Pro forma net worth", "₹1.2 lakh crore"]
+          ]
+        }
+      },
+      {
+        "heading": "Growth into top private banks",
+        "text": [
+          "The fresh equity infusion is set to expand Yes Bank’s capital base substantially. Its net worth will rise from **₹53,268 crore** to approximately **₹1.2 lakh crore** upon completion.",
+          "This balance sheet expansion will position Yes Bank as the **fifth-largest** private sector bank in India by total assets. Yes Bank will continue to trade publicly as a listed company on Indian exchanges."
+        ]
+      },
+      {
+        "heading": "Branch amalgamation across key cities",
+        "text": [
+          "The deal integrates SMBC’s existing corporate presence in India into Yes Bank’s nationwide retail franchise.",
+          "SMBC currently operates four full-service commercial branches located in **Mumbai**, **Delhi**, **Chennai**, and **Bengaluru**. These operations will be fully folded into Yes Bank’s branch network."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What comes next",
+      "text": "The transaction will now move to financial authorities and market regulators for statutory approvals before the scheme takes effect."
+    }
+  },
+  "hi": {
+    "title": "जापान का एसएमबीसी यस बैंक में ₹53,180 करोड़ निवेश कर हिस्सेदारी 62% करेगा",
+    "summary": "यह सौदा भारत के वित्तीय क्षेत्र में अब तक का सबसे बड़ा प्रत्यक्ष विदेशी निवेश है, जिससे यस बैंक देश का पाँचवाँ सबसे बड़ा निजी बैंक बन जाएगा।",
+    "key": [
+      "एसएमबीसी यस बैंक में **₹53,180 करोड़** का ताज़ा निवेश करेगा।",
+      "जापानी बैंक अपनी हिस्सेदारी **24.9% से बढ़ाकर 62%** करेगा।",
+      "यस बैंक की कुल संपत्ति बढ़कर **₹1.2 लाख करोड़** हो जाएगी।"
+    ],
+    "intro": "जापान के सुमितोमो मित्सुई बैंकिंग कॉर्पोरेशन ने **यस बैंक** में बहुलांश हिस्सेदारी ख़रीदने का फ़ैसला किया है। यस बैंक के निदेशक मंडल ने बुधवार को इस योजना को मंज़ूरी दे दी, जिसके तहत बैंक में **₹53,180 करोड़** की नई पूँजी डाली जाएगी।",
+    "parts": [
+      {
+        "heading": "सौदे की मुख्य शर्तें",
+        "text": [
+          "इस समझौते के पूरा होने के बाद यस बैंक में एसएमबीसी की हिस्सेदारी **24.9% से बढ़कर 62%** हो जाएगी, जिससे जापानी बैंक इसका नया प्रमोटर बन जाएगा।",
+          "इस योजना के तहत एसएमबीसी भारत में अपनी **4 शाखाओं** का विलय यस बैंक में करेगा। इसके अलावा, वह आम शेयरधारकों के लिए **₹22.10** प्रति शेयर के भाव पर **26%** शेयरों की ख़रीद का ओपन ऑफ़र भी लाएगा।"
+        ],
+        "table": {
+          "head": ["विवरण", "आँकड़ा"],
+          "rows": [
+            ["ताज़ा पूँजी निवेश", "₹53,180 करोड़"],
+            ["एसएमबीसी की हिस्सेदारी", "62%"],
+            ["ओपन ऑफ़र का भाव", "₹22.10"],
+            ["नया कुल मूल्य", "₹1.2 लाख करोड़"]
+          ]
+        }
+      },
+      {
+        "heading": "पाँचवाँ सबसे बड़ा निजी बैंक बनेगा",
+        "text": [
+          "नई पूँजी मिलने से यस बैंक की वित्तीय स्थिति काफ़ी मज़बूत होगी। बैंक की कुल संपत्ति **₹53,268 करोड़** से बढ़कर लगभग **₹1.2 लाख करोड़** हो जाएगी।",
+          "इस विस्तार के बाद यस बैंक संपत्ति के हिसाब से भारत का **पाँचवाँ** सबसे बड़ा निजी बैंक बन जाएगा। यस बैंक शेयर बाज़ार में एक सूचीबद्ध कंपनी के तौर पर अपना काम जारी रखेगा।"
+        ]
+      },
+      {
+        "heading": "चार बड़े शहरों की शाखाओं का विलय",
+        "text": [
+          "इस सौदे से एसएमबीसी के वैश्विक नेटवर्क और यस बैंक के विशाल भारतीय नेटवर्क को एक साथ जोड़ा जाएगा।",
+          "एसएमबीसी की भारत में अभी चार प्रमुख शाखाएँ हैं, जो **मुंबई**, **दिल्ली**, **चेन्नई** और **बेंगलुरु** में स्थित हैं। इन सभी शाखाओं को यस बैंक के कारोबार में शामिल कर लिया जाएगा।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे क्या होगा",
+      "text": "इस विलय योजना को लागू करने से पहले भारतीय रिज़र्व बैंक और बाज़ार नियामक से ज़रूरी मंज़ूरी ली जाएगी।"
+    }
+  }
+}
