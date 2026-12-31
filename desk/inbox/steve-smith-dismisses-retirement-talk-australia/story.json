@@ -1,0 +1,101 @@
+{
+  "section": "sports",
+  "sources": [
+    "https://www.indiatoday.in/sports/cricket/story/coach-andrew-mcdonald-plea-steve-smith-retirement-india-vs-australia-tests-3072352-2026-12-31",
+    "https://www.hindustantimes.com/cricket/steve-smith-puts-retirement-rumours-to-rest-but-unsure-if-hell-return-to-mcg-101798602327638.html",
+    "https://www.thehindu.com/sport/cricket/steve-smith-dismisses-retirement-speculations-says-its-all-news-to-me/article71871364.ece"
+  ],
+  "tags": ["Cricket", "Steve Smith", "Australia", "क्रिकेट", "खेल"],
+  "picture": "An empty international cricket stadium ground under soft evening twilight with pristine grass and stadium stands.",
+  "picture_hi": "शाम की हल्की रोशनी में ख़ाली बड़ा क्रिकेट मैदान और चारों तरफ़ फैली हरी घास",
+  "en": {
+    "title": "Steve Smith dismisses retirement rumours after scoring 84 in Boxing Day Test",
+    "summary": "The Australian batter put speculation to rest following a fighting knock at the MCG as coach Andrew McDonald backed him for the upcoming tour of India.",
+    "key": [
+      "Steve Smith scored **84 runs** against New Zealand at the MCG.",
+      "He surpassed Allan Border with **5,744 Test runs** in Australia.",
+      "Coach Andrew McDonald **urged him to tour India**."
+    ],
+    "intro": "Australian batter **Steve Smith** has dismissed speculation regarding his retirement from Test cricket, stating that talk of him stepping down was completely unfounded after scoring a resolute **84 runs** against New Zealand in Melbourne.",
+    "parts": [
+      {
+        "heading": "Resolute knock at the MCG",
+        "text": [
+          "Smith anchored Australia’s second innings on the fifth day of the Boxing Day Test at the Melbourne Cricket Ground, helping his side battle hard before rain brought a draw.",
+          "During the knock of **84**, Smith became the second-highest Test run-scorer at the MCG behind Donald Bradman. He also passed Allan Border to become Australia’s second-most prolific batter at home with **5,744 runs**, behind only Ricky Ponting's tally of **7,578**."
+        ],
+        "table": {
+          "head": ["Milestone", "Record runs"],
+          "rows": [
+            ["Second innings score", "84"],
+            ["Career home Test runs", "5,744"],
+            ["Leader Ricky Ponting", "7,578"]
+          ]
+        }
+      },
+      {
+        "heading": "Batter rejects talk of quitting",
+        "text": [
+          "Speaking after the match, Smith said reports suggesting the upcoming Sydney Test would be his final appearance came as a surprise.",
+          "The batter said he remains in good physical condition, is enjoying his batting, and is looking forward to playing at his home ground in Sydney next week."
+        ]
+      },
+      {
+        "heading": "Coach pitches for India tour",
+        "text": [
+          "Australia head coach Andrew McDonald emphasized Smith's importance to the squad, praising his technical ability against spin bowling.",
+          "McDonald publicly urged Smith to remain available for the demanding five-match Test series in India, describing the veteran as a vital component for the subcontinent tour."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What comes next",
+      "text": "Australia will face New Zealand in the fourth and final Test in Sydney starting on January 3."
+    }
+  },
+  "hi": {
+    "title": "स्टीव स्मिथ ने संन्यास की अटकलें ख़ारिज कीं, बॉक्सिंग डे टेस्ट में 84 रन बनाए",
+    "summary": "मेलबर्न में शानदार पारी खेलने के बाद ऑस्ट्रेलियाई बल्लेबाज़ ने कहा कि वह खेल का आनंद ले रहे हैं, जबकि कोच ने भारत दौरे पर जाने का आग्रह किया।",
+    "key": [
+      "स्टीव स्मिथ ने मेलबर्न टेस्ट में **84 रन** की जुझारू पारी खेली।",
+      "घरेलू टेस्ट में **5,744 रन** बनाकर एलन बॉर्डर को पीछे छोड़ा।",
+      "कोच एंड्रयू मैकडोनाल्ड ने **भारत दौरे पर खेलने की अपील** की।"
+    ],
+    "intro": "ऑस्ट्रेलिया के अनुभवी बल्लेबाज़ **स्टीव स्मिथ** ने टेस्ट क्रिकेट से अपने संन्यास की अफ़वाहों को ख़ारिज कर दिया है। न्यूज़ीलैंड के ख़िलाफ़ मेलबर्न में **84 रन** की जुझारू पारी खेलने के बाद उन्होंने कहा कि संन्यास की ख़बरें उनके लिए पूरी तरह नई हैं।",
+    "parts": [
+      {
+        "heading": "मेलबर्न में ऐतिहासिक पारी",
+        "text": [
+          "बॉक्सिंग डे टेस्ट के पाँचवें दिन स्मिथ ने ऑस्ट्रेलिया की दूसरी पारी को सँभाला और **84 रन** बनाए। बाद में बारिश के कारण मैच ड्रॉ पर समाप्त हुआ।",
+          "इस पारी के साथ स्मिथ एमसीजी पर डॉन ब्रैडमैन के बाद दूसरे सबसे ज़्यादा टेस्ट रन बनाने वाले बल्लेबाज़ बन गए। उन्होंने घरेलू मैदानों पर **5,744 रन** पूरे कर एलन बॉर्डर को पीछे छोड़ दिया, जहाँ रिकी पोंटिंग **7,578 रन** के साथ शीर्ष पर हैं।"
+        ],
+        "table": {
+          "head": ["उपलब्धि", "आँकड़ा"],
+          "rows": [
+            ["दूसरी पारी का स्कोर", "84"],
+            ["घरेलू टेस्ट के कुल रन", "5,744"],
+            ["शीर्ष पर रिकी पोंटिंग", "7,578"]
+          ]
+        }
+      },
+      {
+        "heading": "संन्यास की अफ़वाहों से इनकार",
+        "text": [
+          "मैच के बाद स्मिथ ने कहा कि सिडनी में होने वाले अगले टेस्ट के बाद संन्यास लेने की अटकलें पूरी तरह बेबुनियाद हैं।",
+          "उन्होंने बताया कि वह फ़िलहाल अपनी बल्लेबाज़ी का पूरा मज़ा ले रहे हैं और अगले हफ़्ते अपने घरेलू मैदान सिडनी में खेलने के लिए पूरी तरह तैयार हैं।"
+        ]
+      },
+      {
+        "heading": "कोच ने भारत दौरे पर ज़ोर दिया",
+        "text": [
+          "ऑस्ट्रेलिया के मुख्य कोच एंड्रयू मैकडोनाल्ड ने कहा कि स्पिन के ख़िलाफ़ स्मिथ का अनुभव टीम के लिए बेहद मूल्यवान है।",
+          "कोच ने सार्वजनिक तौर पर अपील की कि स्मिथ को आगामी पाँच मैचों की टेस्ट सीरीज़ के लिए भारतीय दौरे पर ज़रूर जाना चाहिए।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे क्या होगा",
+      "text": "ऑस्ट्रेलिया और न्यूज़ीलैंड के बीच चौथा और अंतिम टेस्ट 3 जनवरी से सिडनी में खेला जाएगा।"
+    }
+  }
+}
