@@ -1,0 +1,85 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://timesofindia.indiatimes.com/city/chennai/iit-madras-turns-lab-grown-diamonds-into-potential-quantum-sensors/articleshow/137178783.cms",
+    "https://economictimes.indiatimes.com/news/science/iit-madras-advances-indigenous-diamond-technology-for-quantum-sensing-diamontronics/articleshow/137164803.cms"
+  ],
+  "tags": [
+    "IIT Madras",
+    "InCent-LGD",
+    "Quantum Sensing",
+    "Technology",
+    "आईआईटी मद्रास",
+    "क्वांटम सेंसिंग"
+  ],
+  "picture": "A lab-grown diamond crystal glowing with laser light for quantum sensing experiments.",
+  "picture_hi": "क्वांटम सेंसिंग प्रयोगों के लिए लेजर रोशनी में चमकता लैब में बना हीरा।",
+  "en": {
+    "title": "IIT Madras develops lab-grown diamonds for quantum sensing",
+    "summary": "Researchers at IIT Madras are controlling atomic defects in lab-grown diamond crystals to build quantum sensors that can detect tiny magnetic signals.",
+    "key": [
+      "Researchers at IIT Madras are engineering atomic-scale defects in lab-grown diamonds for quantum sensing.",
+      "The team demonstrated the controlled creation of nitrogen-vacancy centres that detect magnetic field changes at room temperature.",
+      "In one experiment, an indigenous reactor ran continuously for 165 hours to produce a single-crystal diamond layer.",
+      "The technology aims to support navigation where satellite signals fail and detect magnetic signals from the human heart."
+    ],
+    "intro": "Researchers at **IIT Madras** are using lab-grown diamonds with atomic-scale imperfections to create advanced quantum devices. While natural gems are prized for perfection, tiny atomic gaps inside diamond crystal lattices allow these stones to detect slight shifts in magnetic fields even at room temperature.",
+    "parts": [
+      {
+        "heading": "Turning diamond flaws into sensors",
+        "text": [
+          "The work is guided by the India Centre for Lab Grown Diamond, known as **InCent-LGD**, with backing from the Union Ministry of Commerce and Industry. Scientists aim to build domestic quantum sensors for medical tools that record heartbeat signals and navigation systems that function without satellite signals.",
+          "Prof M S Ramachandra Rao noted that diamonds do not need to be flawless to hold technological value. The team focuses on mastering these imperfections to advance information processing, high-frequency devices, and next-generation electronics."
+        ]
+      },
+      {
+        "heading": "Controlling electron spin with light",
+        "text": [
+          "The research team demonstrated the controlled formation of nitrogen-vacancy centres, where a nitrogen atom rests beside an empty carbon site. Microwaves help manipulate the electron spin at these defect sites, while laser beams read the quantum state.",
+          "When hit by green laser light, the diamond releases red light that varies in brightness according to the state of the defect. This interaction enables each defect to act as a **qubit**, providing the foundational unit of information for quantum computing and sensitive field measurement."
+        ]
+      },
+      {
+        "heading": "Growing crystals in indigenous reactors",
+        "text": [
+          "To produce the required diamond wafers, the institute built a specialised reactor named **VajraTara**. In an experimental run, the custom reactor functioned continuously for **165 hours** to grow a diamond layer roughly **2.5 mm** thick over a **1 cm** by **1 cm** substrate.",
+          "Co-principal investigator Sathyan Subbiah noted that the team relies on microwave plasma chemical vapour deposition to grow high-purity diamond seeds. Controlling these defect structures will help establish indigenous technologies in quantum sensing and power electronics."
+        ]
+      }
+    ]
+  },
+  "hi": {
+    "title": "आईआईटी मद्रास ने क्वांटम सेंसिंग के लिए लैब में विकसित किए हीरे",
+    "summary": "आईआईटी मद्रास के वैज्ञानिक लैब में विकसित हीरों में बारीक बदलाव नियंत्रित कर क्वांटम सेंसर बना रहे हैं, जो चुंबकीय संकेत पहचान सकते हैं।",
+    "key": [
+      "आईआईटी मद्रास के शोधकर्ता क्वांटम सेंसिंग के लिए लैब में बने हीरों में परमाणविक स्तर के बदलाव तैयार कर रहे हैं।",
+      "टीम ने नाइट्रोजन-वेकेंसी केंद्र बनाए हैं, जो कमरे के तापमान पर भी चुंबकीय क्षेत्र में बदलाव पकड़ सकते हैं।",
+      "एक प्रयोग में स्वदेशी रिएक्टर लगातार 165 घंटे चला और सिंगल-क्रिस्टल हीरे की परत तैयार की।",
+      "यह तकनीक उपग्रह सिग्नल न मिलने पर दिशा खोजने और मानव दिल के चुंबकीय संकेत पहचानने में मदद कर सकती है।"
+    ],
+    "intro": "**आईआईटी मद्रास** के शोधकर्ता लैब में तैयार होने वाले हीरों की मदद से आधुनिक क्वांटम सेंसर विकसित कर रहे हैं। इन हीरों में मौजूद परमाणविक स्तर की कमियां चुंबकीय क्षेत्र में होने वाले सूक्ष्म बदलावों को पकड़ने में सक्षम हैं।",
+    "parts": [
+      {
+        "heading": "कमियों से बने उपयोगी सेंसर",
+        "text": [
+          "केंद्रीय वाणिज्य और उद्योग मंत्रालय के सहयोग से संचालित **आईआईटी मद्रास** का इनसेंट-एलजीडी केंद्र इस शोध का नेतृत्व कर रहा है। शोधकर्ताओं का उद्देश्य ऐसी घरेलू तकनीक तैयार करना है जिससे दिल से निकलने वाले चुंबकीय संकेतों को पकड़ा जा सके और बिना उपग्रह वाले इलाकों में नेविगेशन हो सके।",
+          "प्रोफेसर एम एस रामचंद्र राव ने बताया कि तकनीकी उपयोग के लिए हीरे का बेदाग होना जरूरी नहीं है। वैज्ञानिकों का ध्यान इन कमियों को समझकर नियंत्रित करने पर है ताकि क्वांटम सूचना प्रसंस्करण और आधुनिक इलेक्ट्रॉनिक्स को बढ़ावा मिले।"
+        ]
+      },
+      {
+        "heading": "लेजर और माइक्रोवेव से नियंत्रण",
+        "text": [
+          "वैज्ञानिकों ने हीरे की संरचना में नाइट्रोजन-वेकेंसी केंद्र बनाने में सफलता हासिल की है। इस प्रक्रिया में एक कार्बन परमाणु की जगह खाली रहती है और पास में नाइट्रोजन परमाणु जुड़ जाता है।",
+          "माइक्रोवेव के जरिए इलेक्ट्रॉन स्पिन को नियंत्रित किया जाता है और लेजर रोशनी से उसकी स्थिति मापी जाती है। हरे रंग की लेजर पड़ने पर हीरा लाल रोशनी छोड़ता है, जिससे यह क्यूबिट की तरह काम करने लगता है।"
+        ]
+      },
+      {
+        "heading": "स्वदेशी रिएक्टर से उत्पादन",
+        "text": [
+          "संस्थान ने इन विशेष हीरों को तैयार करने के लिए **वज्रतारा** नाम से एक स्वदेशी रिएक्टर विकसित किया है। एक परीक्षण के दौरान यह रिएक्टर लगातार **165 घंटे** चला और **1 सेमी** चौड़े आधार पर करीब **2.5 मिमी** मोटी परत तैयार की।",
+          "सथ्यन सुब्बैया ने बताया कि टीम माइक्रोवेव प्लाज्मा केमिकल वेपर डिपॉजिशन तकनीक से उच्च शुद्धता वाले हीरे विकसित कर रही है। विशेषज्ञों का कहना है कि यह शोध देश को क्वांटम कंप्यूटिंग और उन्नत इलेक्ट्रॉनिक्स में आत्मनिर्भर बनाने में मदद करेगा।"
+        ]
+      }
+    ]
+  }
+}
