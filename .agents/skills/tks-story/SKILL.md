@@ -1,11 +1,11 @@
 ---
 name: tks-story
-description: Pick today's big and viral news, have several stories for TKS News written at the same time in Hindi and English with real credited photos (AI fallback only when none found), supervise writers, verify everything, and send them. Use it whenever a story, article, blog or the day's news is asked for in this repository.
+description: Pick today's high-reach news from the 24 authentic sources, have several stories for TKS News written at the same time in Hindi and English with real credited photos (AI fallback only when none found), supervise writers, verify everything, and send them. Use it whenever a story, article, blog or the day's news is asked for in this repository.
 ---
 
 # TKS News Orchestrator Runbook
 
-Before starting, also read [WORKFLOW.md](WORKFLOW.md) for the full pipeline architecture, real-photo-first credit rules, reliable publisher list, error recovery playbook, and anti-loop supervision rules.
+Before starting, also read [WORKFLOW.md](WORKFLOW.md) for the full pipeline architecture, **24 authentic sources** table, **reach & traffic selection strategy**, real-photo-first credit rules, error recovery playbook, and anti-loop supervision rules.
 
 Default: **4 stories** (daily ceiling set in the admin panel, normally 4).
 
@@ -22,22 +22,25 @@ Default: **4 stories** (daily ceiling set in the admin panel, normally 4).
    ```bash
    node desk/tool.mjs today
    ```
-   It reads major publishers and Google Trends, skips stories already on `news.thekisanstore.in`, skips `CI_BLOCKED` WAF-403 hosts, and writes briefs to `desk/today/`.
+   It pulls feeds strictly from the **24 approved authentic sources** (plus official RBI) and Google Trends India, skips stories already live OR pushed on `origin/bot/*`, filters out `CI_BLOCKED` hosts from primary pairs, scores clusters by **trends + reach + publisher consensus + freshness**, and writes up to 8,000 chars per source into `desk/today/`.
 3. Ensure at least **`target + 2` usable briefs** exist after applying the leave-out list in step 2 (so backup stories are ready if a writer hits a blocker or duplicate).
-   - Missing viral story, missing requested topic, or fewer than `target + 2` eligible briefs? Do **one** web search, pick **2 links from different reliable publishers** (see `WORKFLOW.md` §3 — avoid `timesofindia.indiatimes.com`, `indianexpress.com`, `business-standard.com`), and run `node desk/tool.mjs brief <url> <url>`.
-   - If `tool.mjs` cannot reach news sites at all, do **one** web search for today's India headlines from reliable publishers and pass 2 links per story directly to each writer.
+   - Missing high-reach/viral story, missing requested topic, or fewer than `target + 2` eligible briefs? Do **one** `google_search`, pick **at least 2 full article URLs from different CI-readable authentic sources** (see `WORKFLOW.md` §3 — never rely solely on `CI_BLOCKED` hosts like Reuters, AP, WSJ, FT, Economist, Bloomberg, PTI, Times of India, or Dainik Bhaskar; never pass section homepages or `/videos/` URLs), and run `node desk/tool.mjs brief <url> <url>`.
+   - If `tool.mjs` cannot reach news sites at all (restricted VM egress), use `google_search` + **`google:browse`** to fetch and read the **FULL article text** from at least 2 CI-readable authentic sources (or 1 official page) per story, save them into `desk/today/<n>.md` using the exact brief format (`section:`, `sources:`, optional `official_sources:`, full body text), and pass that brief to each writer. Never write from 2-line search snippets!
 
-## 2. Choose `target` stories + `2` backups
+## 2. Choose `target` high-reach stories + `2` backups
 
-Pick from distinct sections (`india`, `business`, `technology`, `sports`, `entertainment`, `viral`), useful or fun for ordinary people across India, about something definite that has happened (include one viral story if a good one exists). Confirm none duplicate the live feed.
+Prioritize stories built to maximize website reach & Google Discover / Search CTR (see `WORKFLOW.md` §3B):
+- Look for `trending` and `high-reach` tags printed by `node desk/tool.mjs today`.
+- Pick from distinct sections (`india`, `business`, `technology`, `sports`, `entertainment`, `viral`), prioritizing everyday utility (RBI/UPI/EPFO/gold/railways/weather/farming), major AI/tech launches, cricket/sports milestones, blockbuster entertainment, and big global stories affecting India/readers. Include at least 1 viral or trending story when eligible.
+- Confirm none duplicate `news.thekisanstore.in/en/search.json` or recent `origin/bot/*` branches.
 
-**Strictly leave out:** party politics, elections, religion, caste, crime, courts, accusations, deaths, accidents, war, health claims, share tips, private lives, gossip, opinion.
+**Strictly leave out:** party politics, elections, religion, caste, crime, legal courts, accusations, deaths, accidents, war, unverified health claims, share tips, private lives, gossip, opinion.
 
 ## 3. Dispatch parallel writers
 
 Start one `self` subagent (`Model: "inherit"`, `Workspace: "inherit"`) per chosen story in a single `invoke_subagent` call. Give each writer only:
 
-> Follow `.agents/skills/tks-story/WRITE.md` for `desk/today/<n>.md` [add `--extra` or `--draft` if required]. Prefer a real licensed photo with credits (`node desk/tool.mjs photo` + `fetch-photo` + `view_file`); use `generate_image` AI fallback ONLY after 2 real-photo searches return no matching clean photo. Never send without a cover or with a blank/gradient image. Cap retries at 2 per step and reply `BLOCKED | <slug or brief> | <exact error>` immediately if stuck.
+> Follow `.agents/skills/tks-story/WRITE.md` for `desk/today/<n>.md` [add `--extra` or `--draft` if required]. Use only the approved authentic sources in the brief (full article text read — never snippets). Prefer an original/real licensed or official photo with credits (up to 3 targeted searches via `node desk/tool.mjs photo` + `fetch-photo` + `view_file`); use `generate_image` AI fallback ONLY after 3 real-photo searches return no matching clean photo. Never send without a cover, never recycle `desk/covers/`, and never create a blank/gradient image. Cap retries at 2 per step and reply `BLOCKED | <slug or brief> | <exact error>` immediately if stuck.
 
 If subagents cannot be started, write the stories sequentially following `WRITE.md`.
 
@@ -47,9 +50,9 @@ Track each writer's `conversationId`, `brief`, `slug`, `status`, and `redirectCo
 
 As writers reply:
 - Accept `SENT` lines temporarily (you will verify them all in step 5).
-- If any writer reports `BLOCKED`, fails validation, uses a bad/blank cover, hits a 403 source, hits a duplicate, or appears stuck:
+- If any writer reports `BLOCKED`, fails validation, uses a bad/blank/recycled cover, hits a `CI_BLOCKED`/403/non-article source, hits a duplicate, or appears stuck:
   1. Diagnose the exact failure using `WORKFLOW.md` §4 (Error Recovery Playbook).
-  2. Send **one** concrete corrective directive via `send_message` to that writer (exact alternate source URL, better photo search query, explicit authorization to use `generate_image` fallback after failed searches, or switch to backup brief `desk/today/<k>.md`).
+  2. Send **one** concrete corrective directive via `send_message` to that writer (exact alternate CI-readable authentic source URL, better photo search query, explicit authorization to use `generate_image` fallback after 3 failed searches, or switch to backup brief `desk/today/<k>.md`).
   3. **Hard anti-loop cap:** max **1 redirection per writer**. If still stuck/looping after 1 redirection (check `manage_subagents` `list` only if unresponsive), kill/stop waiting on it and assign a backup brief to a fresh writer (or finish that story directly).
 
 ## 5. Mandatory final verification gate
@@ -61,8 +64,8 @@ node desk/tool.mjs verify <slug1> <slug2> ...
 ```
 
 Every `SENT` story must print `OK <slug> | bot/... | <provenance>` confirming:
-- `story.json` is valid and has complete `picture_rights` + `picture_credit` (+ `picture_source_url` for real photos).
-- Cover exists locally AND on the pushed remote branch, passes dimension checks (`>= 1000x560`), and is NOT blank/gradient.
+- `story.json` is valid, cites only approved authentic sources with >= 2 CI-readable publishers (or 1 official page), no section homepages or `/videos/` URLs, and has complete `picture_rights` + `picture_credit` (+ `picture_source_url` for real photos).
+- Cover exists locally AND on the pushed remote branch, passes dimension checks (`>= 1000x560`), is NOT blank/gradient, is NOT recycled from `desk/covers/`, and is NOT duplicated across the batch.
 - No duplicate slugs or titles in the batch.
 
 If any story prints `FAIL`, fix or swap it with a backup brief and re-run `verify` until every claimed `SENT` story is `OK`.

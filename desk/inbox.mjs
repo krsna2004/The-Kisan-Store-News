@@ -6,10 +6,10 @@
 // compares the story with them in plain code, and hands it to the newsroom. No AI takes part, so nothing waits for an allowance.
 // A story that fails goes to the drafts with a note.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
-import { OFFICIAL, NEVER, TRUSTED } from './sources.mjs';
-import { problems, headline, numbers, keys, alike } from './checks.mjs';
+import { OFFICIAL, NEVER, TRUSTED, CI_BLOCKED, CI_RELIABLE_LIST } from './sources.mjs';
+import { problems, headline, offlineProblems, numbers, keys, alike } from './checks.mjs';
 import { kind, dimensions, inspectImageDetail, MIN_JPG800_BYTES } from './photo.mjs';
-import { log, note, rpc, get, may, strip, article, one, compose, jpegs, upload, unreachable } from './run.mjs';
+import { log, note, rpc, get, may, strip, article, one, compose, jpegs, upload, unreachable, cleanUrl, NON_ARTICLE_URL, isBareSectionUrl } from './run.mjs';
 
 export { kind };
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+){2,11}$/, BRANCH = /^bot\/(news|extra|draft)-[a-z0-9-]{3,90}$/, MAX_JSON = 60_000, MAX_COVER = 9_000_000, FRESH = 40 * 36e5;
@@ -30,13 +30,24 @@ export const validHttpsUrl = (u) => {
     return false;
   }
 };
+export const isArticleUrl = (u) => validHttpsUrl(u) && !NON_ARTICLE_URL.test(u) && !isBareSectionUrl(u);
 
 // ---------------------------------------------------------------- the shape of a story file
 export function shapeProblems(s) {
   const out = [], text = (x, n = 1, m = 3000) => typeof x === 'string' && x.trim().length >= n && x.length <= m, list = (x, a, b) => Array.isArray(x) && x.length >= a && x.length <= b;
   if (!s || typeof s !== 'object' || Array.isArray(s)) return ['story.json is not one JSON object'];
   if (!SECTIONS.includes(s.section)) out.push(`section must be one of ${SECTIONS.join(', ')}`);
-  if (!list(s.sources, 1, 5) || !s.sources.every(validHttpsUrl)) out.push('sources must be a list of 1 to 5 full https addresses');
+  if (!list(s.sources, 1, 5) || !s.sources.every(validHttpsUrl)) {
+    out.push('sources must be a list of 1 to 5 full https addresses');
+  } else {
+    const untrusted = s.sources.filter((u) => !trusted(u)).map(nameOf);
+    if (untrusted.length) out.push(`sources contain unapproved publisher(s): ${untrusted.join(', ')}. Only the 24 authentic sources (or official gov/RBI/ISRO/NASA pages) are allowed`);
+    const nonArticles = s.sources.filter((u) => !isArticleUrl(u));
+    if (nonArticles.length) out.push(`sources contain a section homepage or video/live URL instead of a readable article: ${nonArticles.join(', ')}`);
+    const pubs = new Set(s.sources.map(nameOf));
+    const hasOfficial = s.sources.some((u) => OFFICIAL.test(host(u)));
+    if (pubs.size < 2 && !hasOfficial) out.push('sources must come from at least 2 different authentic publishers (or 1 official page)');
+  }
   if (!list(s.tags, 1, 8) || !s.tags.every((t) => text(t, 2, 40))) out.push('tags must be a list of 1 to 8 short names');
   if (!text(s.picture, 10, 400)) out.push('picture must be one English sentence that describes the cover');
   if (s.picture_hi !== undefined && !text(s.picture_hi, 5, 400)) out.push('picture_hi must be the same sentence in Hindi');
@@ -61,16 +72,24 @@ export function shapeProblems(s) {
   return out;
 }
 
+const metaTitle = (html) => strip(
+  html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i)?.[1]
+  || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:title["']/i)?.[1]
+  || html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]
+  || '',
+);
+
 // ---------------------------------------------------------------- the pages it rests on, opened once and all at the same time
 export async function pages(urls) {
   const got = await Promise.all(urls.map(async (u) => {
     const name = nameOf(u);
     try {
       if (!trusted(u)) return { why: `${name}: not on the list of trusted publishers` };
-      if (!(await may(u))) return { why: unreachable.has(new URL(u).origin) ? `${name}: could not be reached` : `${name}: its robots.txt says no` };
-      const r = await get(u, 12_000), text = article(r.text), url = new URL(r.url); url.search = /pib\.gov\.in|rbi\.org\.in/.test(url.hostname) ? url.search : ''; url.hash = '';
+      const clean = cleanUrl(u);
+      if (!(await may(clean))) return { why: unreachable.has(new URL(clean).origin) ? `${name}: could not be reached` : `${name}: its robots.txt says no` };
+      const r = await get(clean, 12_000), text = article(r.text), url = new URL(cleanUrl(r.url));
       if (url.protocol !== 'https:' || !trusted(url.href) || text.length < 600) return { why: `${name}: only ${text.length} letters readable` };
-      const title = strip(r.text.match(/<meta[^>]+property=["']og:title["'][^>]+content="([^"]+)"/i)?.[1] || r.text.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || name).slice(0, 200);
+      const title = (metaTitle(r.text) || name).slice(0, 200);
       const at = Date.parse(r.text.match(/"datePublished"\s*:\s*"([^"]{10,40})"/)?.[1] || r.text.match(/article:published_time["'][^>]+content=["']([^"']{10,40})/i)?.[1] || '') || null;
       return { name: nameOf(url.href), title, url: url.href.slice(0, 490), text, at, official: OFFICIAL.test(url.hostname) };
     } catch (e) { return { why: `${name}: could not be opened (${e.message})` }; }
@@ -78,6 +97,29 @@ export async function pages(urls) {
   const src = [], why = [];
   for (const x of got) if (x.why) why.push(x.why); else if (src.some((y) => y.name === x.name)) why.push(`${x.name}: listed twice`); else src.push(x);
   return { src, why };
+}
+
+function commonStoryChecks(s, story) {
+  const bad = [];
+  for (const l of ['en', 'hi']) if (/https?:|www\.|<[a-z/!]/i.test(story['body_' + l] + story['title_' + l] + story['summary_' + l])) bad.push(`${l}: no web addresses or code in the text`);
+  // The two languages are written from the same brief, so a table that differs between them holds a slip in one of them.
+  s.en.parts.forEach((p, i) => { const q = s.hi.parts[i]; (p.table?.rows || []).forEach((r, j) => { const a = numbers(r.slice(1).join(' ')), b = numbers((q.table?.rows?.[j] || []).slice(1).join(' ')); if (q.table && [...a].join() !== [...b].join()) bad.push(`Table “${one(p.heading)}”, row ${j + 1}: English says ${[...a].join(', ') || 'no figure'} and Hindi says ${[...b].join(', ') || 'no figure'}`); }); });
+  return bad;
+}
+
+// Offline/restricted-egress gate: enforces every rule that does not need live source fetches.
+export function offlineInspect(s) {
+  const bad = shapeProblems(s); if (bad.length) return { bad, fatal: true };
+  if ([s.en.title, s.en.summary].some((t) => NEVER.test(t))) return { bad: ['The subject is on the leave-out list'], fatal: true };
+  const blocked = s.sources.filter((u) => CI_BLOCKED.test(new URL(u).hostname));
+  const readablePubs = new Set(s.sources.filter((u) => !CI_BLOCKED.test(new URL(u).hostname)).map(nameOf));
+  const hasOfficial = s.sources.some((u) => OFFICIAL.test(host(u)));
+  if (readablePubs.size < 2 && !hasOfficial) {
+    return { bad: [`Fewer than 2 CI-readable authentic sources (${blocked.join(', ') || 'none'}). Use at least 2 from: ${CI_RELIABLE_LIST}`], fatal: true };
+  }
+  const story = compose({ ...s.en, slug: s.slug, tags: s.tags }, s.hi, s.section, s.sources.map((url) => ({ name: nameOf(url), title: '', url })));
+  bad.push(...commonStoryChecks(s, story), ...offlineProblems(story));
+  return { bad, fatal: false, story };
 }
 
 // The one check. It is plain code and takes a few seconds. desk/tool.mjs runs the same thing just before a story is sent, so a slip is mended at once.
@@ -88,10 +130,7 @@ export async function inspect(s, open = pages) {
   if ([s.en.title, s.en.summary, ...src.map((x) => x.title)].some((t) => NEVER.test(t))) return { bad: ['The subject is on the leave-out list'], fatal: true, src };
   if (src.every((x) => x.at && Date.now() - x.at > 4 * 864e5)) bad.push('All the sources are more than four days old');
   const story = compose({ ...s.en, slug: s.slug, tags: s.tags }, s.hi, s.section, src);
-  for (const l of ['en', 'hi']) if (/https?:|www\.|<[a-z/!]/i.test(story['body_' + l] + story['title_' + l] + story['summary_' + l])) bad.push(`${l}: no web addresses or code in the text`);
-  // The two languages are written from the same brief, so a table that differs between them holds a slip in one of them.
-  s.en.parts.forEach((p, i) => { const q = s.hi.parts[i]; (p.table?.rows || []).forEach((r, j) => { const a = numbers(r.slice(1).join(' ')), b = numbers((q.table?.rows?.[j] || []).slice(1).join(' ')); if (q.table && [...a].join() !== [...b].join()) bad.push(`Table “${one(p.heading)}”, row ${j + 1}: English says ${[...a].join(', ') || 'no figure'} and Hindi says ${[...b].join(', ') || 'no figure'}`); }); });
-  bad.push(...problems(story, src), ...headline(story, src));
+  bad.push(...commonStoryChecks(s, story), ...problems(story, src), ...headline(story, src));
   return { bad, src, why, story };
 }
 
@@ -162,9 +201,9 @@ export async function inbox(st, dry = false) {
       const r = await rpc('story', { p: { ...x.story, kind: a.kind, hero: await upload(dir, alt), note: x.bad.length ? 'The checks kept this back. ' + x.bad.join(' | ').slice(0, 900) : '' } });
       done.add(a.slug); st.recent.push({ slug: a.slug, title: x.story.title_en }); if (daily) room--; tell(a.slug, x.bad.length ? `kept as a draft: ${x.bad.join(' | ').slice(0, 900)}` : `${r.status} after ${((Date.now() - t0) / 1000).toFixed(1)} seconds`);
     } catch (e) {
-      if (e.spent) { tell(a.slug, 'waits for a cover, because none was sent. ' + e.message); if (told) await note('idle', a.slug, 'Waits for a cover. ' + e.message); continue; }
+      if (e.spent) { tell(a.slug, 'waits for a cover, because none was sent. ' + e.message); if (told && Date.now() - a.at * 1000 < 30 * 60_000) await note('idle', a.slug, 'Waits for a cover. ' + e.message); continue; }
       if (/switched off|No more AI calls/.test(e.message)) { tell(a.slug, e.message); break; }
-      tell(a.slug, 'not taken: ' + e.message); if (told) await note('skipped', s0(a.slug), e.message.slice(0, 480));
+      tell(a.slug, 'not taken: ' + e.message); if (told && Date.now() - a.at * 1000 < 30 * 60_000) await note('skipped', s0(a.slug), e.message.slice(0, 480));
     }
   }
 }

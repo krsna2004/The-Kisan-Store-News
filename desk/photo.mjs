@@ -11,9 +11,20 @@ export const MAX_DIM = 8000;
 export const MIN_JPG800_BYTES = 15_000;
 export const MIN_EDGE_MEAN = 4.0;
 
-const SPACE_RE = /\b(space|science|earth|weather|isro|nasa|rocket|satellite|moon|lunar|mars|planet|orbit|solar|eclipse|atmosphere|galaxy|telescope|asteroid|comet|astronaut|gaganyaan|chandrayaan|aditya|pslv|gslv|lvm3|hlvm3|launch\s+pad|climate|cyclone|monsoon|fog|cloud)\b/i;
-const SKIP_FILE_RE = /(logo|icon|flag|map|emblem|seal|coat[_\s-]?of[_\s-]?arms|wikisource|commons-logo|oojs|edit-ltr|ambox|question[_\s-]?book|symbol|stub|disambig|wikimedia|wikipedia|signature|stamp|chart|diagram|graph|svg\b|\.svg$|\.gif$)/i;
+const SPACE_RE = /\b(space|science|earth|weather|isro|nasa|rocket|satellite|moon|lunar|mars|planet|orbit|solar|eclipse|atmosphere|galaxy|telescope|asteroid|comet|astronaut|gaganyaan|chandrayaan|aditya|pslv|gslv|lvm3|hlvm3|launch|climate|cyclone|monsoon|fog|cloud|astronomy|aviation|aircraft|storm|hurricane|flood|glacier|wildfire|ocean)\b/i;
+const SKIP_FILE_RE = /(logo|icon|flag|map|emblem|seal|coat[_\s-]?of[_\s-]?arms|wikisource|commons-logo|oojs|edit-ltr|ambox|question[_\s-]?book|symbol|stub|disambig|wikimedia|wikipedia|signature|stamp|chart|diagram|graph|kit[_\s-]|trousers|jersey|cartoon|drawing|painting|sketch|poster|screenshot|locator|\.svg$|\.gif$)/i;
+const OFFICIAL_PHOTO_RE = /(^|\.)(gov\.in|nic\.in|rbi\.org\.in|isro\.gov\.in|bcci\.tv|icc-cricket\.com|nasa\.gov|esa\.int|un\.org|who\.int|imf\.org|worldbank\.org|whitehouse\.gov|gov\.uk|europa\.eu)$/i;
 const EXT_OF = { jpeg: 'jpg', png: 'png', webp: 'webp' };
+const BROWSER_IMG_HEADERS = {
+  'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+  'accept-language': 'en-IN,en-US;q=0.9,en;q=0.8',
+};
+const BROWSER_HTML_HEADERS = {
+  'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'accept-language': 'en-IN,en-US;q=0.9,en;q=0.8',
+};
 
 const hostOf = (u) => new URL(u).hostname.replace(/^www\./, '').toLowerCase();
 const pubName = (u) => {
@@ -188,7 +199,7 @@ export function classifyLicense(lic) {
   return null;
 }
 
-export function filterCommonsPages(pages) {
+export function filterCommonsPages(pages, { leadFiles = new Set() } = {}) {
   const list = Array.isArray(pages) ? pages : Object.values(pages || {});
   const out = [];
   for (const p of list) {
@@ -217,9 +228,34 @@ export function filterCommonsPages(pages) {
     const rawArtist = cleanText(m.Artist?.value || m.Credit?.value || 'Wikimedia Commons');
     const artist = (rawArtist || 'Wikimedia Commons').slice(0, 100);
     const credit = `${artist} / Wikimedia Commons (${licRaw})`.slice(0, 160);
-    out.push({ title, width: finalW, height: finalH, rights, license: licRaw, credit, source_url: sourceUrl, image_url: imageUrl, priority: 2 });
+    const description = cleanText(m.ImageDescription?.value || m.ObjectName?.value || '').slice(0, 200);
+    const date = cleanText(m.DateTimeOriginal?.value || '');
+    out.push({ title, width: finalW, height: finalH, rights, license: licRaw, credit, source_url: sourceUrl, image_url: imageUrl, description, date, isLead: leadFiles.has(title), priority: 2 });
   }
   return out;
+}
+
+const PHOTO_STOP = new Set('the a an of in on at to for and or by with from photo image picture view'.split(' '));
+const photoTokens = (s) => cleanText(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !PHOTO_STOP.has(w));
+
+export function scorePhotoCandidate(item, query) {
+  let score = 0;
+  if (item.priority === 1) score += 100;
+  if (item.isLead) score += 35;
+  const hay = `${item.title || ''} ${item.description || ''}`.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+  const qToks = [...new Set(photoTokens(query))];
+  let overlap = 0;
+  for (const t of qToks) {
+    if (hay.includes(t)) overlap += 12;
+  }
+  score += Math.min(overlap, 60);
+  const ratio = (Number(item.width) || 0) / Math.max(1, Number(item.height) || 1);
+  if (ratio >= 1.25 && ratio <= 2.1) score += 15;
+  else if (ratio >= 1.0 && ratio < 1.25) score += 5;
+  const queryHasYear = /\b(18\d\d|19\d\d|20\d\d)\b/.test(String(query || ''));
+  const vintageHay = `${item.title || ''} ${item.description || ''} ${item.date || ''}`;
+  if (!queryHasYear && /\b(18\d\d|19[0-8]\d)\b/.test(vintageHay)) score -= 45;
+  return score;
 }
 
 // ---------------------------------------------------------------- real photo discovery
@@ -229,8 +265,28 @@ async function fetchJson(url, ms = 12_000) {
   return r.json();
 }
 
+async function fetchWithFallback(url, headers, ms = 12_000) {
+  let r = null, timedOut = false, err = null;
+  try {
+    r = await fetch(url, { headers: { 'user-agent': AGENT, accept: headers.accept }, signal: AbortSignal.timeout(Math.min(ms, 7000)) });
+  } catch (e) {
+    err = e;
+    timedOut = e?.name === 'TimeoutError' || e?.name === 'AbortError';
+  }
+  if (timedOut || !r || [401, 403, 406, 429].includes(r.status)) {
+    try {
+      const r2 = await fetch(url, { headers, signal: AbortSignal.timeout(ms) });
+      if (r2.ok || !r) { r = r2; err = null; }
+    } catch (e2) {
+      if (!r) err = e2;
+    }
+  }
+  if (!r) throw err || new Error('fetch failed');
+  return r;
+}
+
 async function fetchImageDims(url, ms = 10_000) {
-  const r = await fetch(url, { headers: { 'user-agent': AGENT, accept: 'image/*' }, signal: AbortSignal.timeout(ms) });
+  const r = await fetchWithFallback(url, BROWSER_IMG_HEADERS, ms);
   if (!r.ok) return null;
   const buf = Buffer.from(await r.arrayBuffer());
   if (buf.length > MAX_COVER_BYTES) return null;
@@ -241,31 +297,48 @@ async function fetchImageDims(url, ms = 10_000) {
   return { ...dim, bytes: buf.length };
 }
 
+const sameSiteRoot = (a, b) => {
+  const pa = a.split('.').slice(-2).join('.'), pb = b.split('.').slice(-2).join('.');
+  return pa === pb;
+};
+
 async function searchOfficialImages(officialUrls) {
   const out = [];
   for (const rawUrl of officialUrls || []) {
     const pageUrl = safeHttpsUrl(rawUrl);
-    if (!pageUrl || !OFFICIAL.test(hostOf(pageUrl))) continue;
+    if (!pageUrl || !OFFICIAL_PHOTO_RE.test(hostOf(pageUrl))) continue;
     try {
-      const r = await fetch(pageUrl, { headers: { 'user-agent': AGENT, accept: 'text/html' }, signal: AbortSignal.timeout(12_000) });
+      const r = await fetchWithFallback(pageUrl, BROWSER_HTML_HEADERS, 12_000);
       if (!r.ok) continue;
       const html = await r.text();
+      const pageHost = hostOf(pageUrl);
       const cands = new Set();
-      for (const m of html.matchAll(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/gi)) cands.add(m[1]);
-      for (const m of html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) cands.add(m[1]);
+      for (const m of html.matchAll(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["']/gi)) cands.add(m[1]);
+      for (const m of html.matchAll(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["']/gi)) cands.add(m[1]);
+      for (const m of html.matchAll(/"image"\s*:\s*(?:"([^"]+)"|\{\s*"@type"\s*:\s*"ImageObject"[^}]*"url"\s*:\s*"([^"]+)")/gi)) {
+        if (m[1]) cands.add(m[1]);
+        if (m[2]) cands.add(m[2]);
+      }
+      let imgCount = 0;
+      for (const m of html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) {
+        if (imgCount >= 10) break;
+        cands.add(m[1]);
+        imgCount++;
+      }
       let checked = 0;
       for (const raw of cands) {
-        if (checked >= 3) break;
+        if (checked >= 6) break;
         if (/logo|icon|emblem|flag|twitter|fb|youtube|avatar|banner|sprite|\.gif($|\?)|\.svg($|\?)/i.test(raw)) continue;
         let abs;
         try { abs = new URL(raw, pageUrl).href; } catch { continue; }
         const imgUrl = safeHttpsUrl(abs);
         if (!imgUrl) continue;
-        if (!OFFICIAL.test(hostOf(imgUrl)) && !/\.pib\.gov\.in|isro\.gov\.in|nasa\.gov/i.test(hostOf(imgUrl))) continue;
+        const imgHost = hostOf(imgUrl);
+        if (!OFFICIAL.test(imgHost) && !OFFICIAL_PHOTO_RE.test(imgHost) && !sameSiteRoot(imgHost, pageHost)) continue;
         checked++;
         const dim = await fetchImageDims(imgUrl).catch(() => null);
         if (!dim) continue;
-        const isNasa = /(^|\.)nasa\.gov$/i.test(hostOf(pageUrl));
+        const isNasa = /(^|\.)nasa\.gov$/i.test(pageHost);
         out.push({
           title: `Official press photo (${pubName(pageUrl)})`,
           width: dim.width,
@@ -275,6 +348,9 @@ async function searchOfficialImages(officialUrls) {
           credit: pubName(pageUrl).slice(0, 160),
           source_url: pageUrl.slice(0, 490),
           image_url: imgUrl,
+          description: '',
+          date: '',
+          isLead: false,
           priority: 1,
         });
       }
@@ -284,12 +360,16 @@ async function searchOfficialImages(officialUrls) {
 }
 
 async function searchWikipediaToCommons(query) {
-  const wpUrl = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=5&prop=pageimages|images&piprop=original|name&imlimit=15&format=json`;
+  const wpUrl = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=6&prop=pageimages|images&piprop=original|name&imlimit=15&format=json`;
   const d = await fetchJson(wpUrl);
   const files = new Set();
+  const leadFiles = new Set();
   for (const p of Object.values(d?.query?.pages || {})) {
     if (p.pageimage && /\.(jpe?g|png|webp)$/i.test(p.pageimage) && !SKIP_FILE_RE.test(p.pageimage)) {
+      const f = `File:${p.pageimage.replace(/_/g, ' ')}`;
       files.add(`File:${p.pageimage}`);
+      leadFiles.add(`File:${p.pageimage}`);
+      leadFiles.add(f);
     }
     for (const im of p.images || []) {
       if (/\.(jpe?g|png|webp)$/i.test(im.title || '') && !SKIP_FILE_RE.test(im.title || '')) {
@@ -298,14 +378,14 @@ async function searchWikipediaToCommons(query) {
     }
   }
   if (!files.size) return [];
-  const titles = [...files].slice(0, 20).join('|');
+  const titles = [...files].slice(0, 25).join('|');
   const cmUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(titles)}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600&format=json`;
   const cd = await fetchJson(cmUrl);
-  return filterCommonsPages(cd?.query?.pages);
+  return filterCommonsPages(cd?.query?.pages, { leadFiles });
 }
 
 async function searchCommonsDirect(query) {
-  const cmUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600&format=json`;
+  const cmUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(`${query} filetype:bitmap`)}&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600&format=json`;
   const cd = await fetchJson(cmUrl);
   if (cd?.error) return [];
   return filterCommonsPages(cd?.query?.pages);
@@ -342,6 +422,9 @@ async function searchNasaImages(query) {
       credit: 'NASA',
       source_url: `https://images.nasa.gov/details/${encodeURIComponent(nasaId)}`.slice(0, 490),
       image_url: safeImg,
+      description: cleanText(meta.description || '').slice(0, 200),
+      date: cleanText(meta.date_created || ''),
+      isLead: false,
       priority: 2,
     });
   }
@@ -364,16 +447,16 @@ export async function searchPhotos(query, { officialUrls = [], limit = 8 } = {})
     if (seen.has(key) || seen.has(x.image_url)) continue;
     seen.add(key);
     seen.add(x.image_url);
-    unique.push(x);
+    unique.push({ ...x, score: scorePhotoCandidate(x, q) });
   }
-  return unique.sort((a, b) => a.priority - b.priority || b.width - a.width).slice(0, limit);
+  return unique.sort((a, b) => b.score - a.score || a.priority - b.priority || b.width - a.width).slice(0, limit);
 }
 
 // ---------------------------------------------------------------- download
 export async function downloadPhoto(imageUrl, destDir) {
   const safe = safeHttpsUrl(imageUrl);
   if (!safe) throw new Error('Image URL must be a valid https address without credentials or custom port');
-  const r = await fetch(safe, { headers: { 'user-agent': AGENT, accept: 'image/*' }, signal: AbortSignal.timeout(20_000) });
+  const r = await fetchWithFallback(safe, BROWSER_IMG_HEADERS, 20_000);
   if (!r.ok) throw new Error(`Could not download image (HTTP ${r.status})`);
   const buf = Buffer.from(await r.arrayBuffer());
   if (buf.length > MAX_COVER_BYTES) throw new Error('Downloaded image exceeds 9 MB limit');

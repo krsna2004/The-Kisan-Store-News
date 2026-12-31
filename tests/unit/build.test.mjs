@@ -62,3 +62,22 @@ test('every page carries Settings in the gear, and the theme is set before anyth
     assert.ok(h.indexOf('/static/theme.') < h.indexOf('rel="stylesheet"'), 'theme before styles'); assert.equal(h.match(/ id="q"/g)?.length || 0, p.startsWith('search') ? 1 : 0, p); }
   const css = fs.readdirSync(r.dir + '/static').find((f) => /^style\..*\.css$/.test(f)), c = r.read('static/' + css); assert.match(c, /prefers-color-scheme:dark/); assert.match(c, /:root\[data-theme=dark\]\{[^}]*--ground:#000;/);
 });
+test('real photo captions never emit double periods or double dandas', () => {
+  const r = build((f) => {
+    real(f);
+    const a = f.articles[0];
+    const m = f.media.find((x) => x.id === a.hero);
+    m.rights = 'creative_commons';
+    m.credit = 'Photographer / Wikimedia Commons (CC BY-SA 4.0)';
+    m.source_url = 'https://commons.wikimedia.org/wiki/File:Example.jpg';
+    m.alt_en = 'A train arriving at a platform.';
+    m.alt_hi = 'प्लेटफ़ॉर्म पर आती हुई ट्रेन।';
+  });
+  assert.ok(r.ok, r.err);
+  const enHtml = r.read('en/news/sample-story-1/index.html');
+  const hiHtml = r.read('news/sample-story-1/index.html');
+  assert.ok(enHtml.includes('A train arriving at a platform. Photo:'), 'expected single period in EN caption');
+  assert.ok(!enHtml.includes('platform.. Photo:'), 'unexpected double period in EN caption');
+  assert.ok(hiHtml.includes('प्लेटफ़ॉर्म पर आती हुई ट्रेन। फ़ोटो:'), 'expected single danda in HI caption');
+  assert.ok(!hiHtml.includes('ट्रेन।। फ़ोटो:'), 'unexpected double danda in HI caption');
+});

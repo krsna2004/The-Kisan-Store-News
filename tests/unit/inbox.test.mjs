@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import zlib from 'node:zlib'; import { execFileSync, execFile } from 'node:child_process';
-import { shapeProblems, inspect, kind, cover, arrivals, nameOf, trusted, pages, altOf } from '../../desk/inbox.mjs';
-import { dimensions, classifyLicense, filterCommonsPages } from '../../desk/photo.mjs';
+import { shapeProblems, inspect, offlineInspect, kind, cover, arrivals, nameOf, trusted, pages, altOf } from '../../desk/inbox.mjs';
+import { dimensions, classifyLicense, filterCommonsPages, scorePhotoCandidate } from '../../desk/photo.mjs';
 const ROOT = path.join(import.meta.dirname, '../..');
 const REAL_COVER = fs.readFileSync(path.join(ROOT, 'samples/media/08ef9c36-1ae9-4bdf-a969-8abf63309575/1600.jpg'));
 const good = () => JSON.parse(fs.readFileSync(new URL('../../.agents/skills/tks-story/example-story.json', import.meta.url), 'utf8'));
@@ -21,9 +21,37 @@ const makePng = (w, h, pixelFn) => {
 
 test('the example in the guide passes every check', async () => { assert.deepEqual(shapeProblems(good()), []); const x = await run(); assert.deepEqual(x.bad, []); assert.ok(x.story.body_hi.startsWith('## मुख्य बातें') && x.story.body_en.startsWith('## Key points')); });
 test('a broken shape is refused before anything is opened', async () => {
-  for (const f of [(s) => { s.section = 'politics'; }, (s) => { s.sources = ['http://a.in/x']; }, (s) => { s.sources = ['https://10.0.0.1/x']; }, (s) => { s.sources = ['https://user:x@a.in/']; }, (s) => { s.sources = ['https://a.in:8080/']; }, (s) => { s.picture_hi = 5; }, (s) => { s.picture_rights = 'stolen'; }, (s) => { s.picture_rights = 'creative_commons'; delete s.picture_credit; }, (s) => { s.picture_rights = 'public_domain'; delete s.picture_source_url; }, (s) => { s.picture_rights = 'press_release'; s.picture_source_url = 'http://pib.gov.in/x'; }, (s) => { delete s.hi; }, (s) => { s.hi.parts.pop(); }, (s) => { s.en.parts[0].table = { head: ['a', 'b'], rows: [['1'], ['2']] }; }, (s) => { s.en.title = { toString: 1 }; }])
-    { const s = good(); f(s); let opened = false; const x = await inspect(s, async () => { opened = true; return { src: [], why: [] }; }); assert.ok(x.fatal && x.bad.length, f.toString()); assert.equal(opened, false); }
+  for (const f of [
+    (s) => { s.section = 'politics'; },
+    (s) => { s.sources = ['http://a.in/x']; },
+    (s) => { s.sources = ['https://10.0.0.1/x']; },
+    (s) => { s.sources = ['https://user:x@a.in/']; },
+    (s) => { s.sources = ['https://a.in:8080/']; },
+    (s) => { s.sources = ['https://www.hindustantimes.com/india-news/a-story', 'https://www.livemint.com/news/b-story']; },
+    (s) => { s.sources = ['https://www.thehindu.com/story-one', 'https://www.thehindubusinessline.com/story-two']; },
+    (s) => { s.sources = ['https://www.thehindu.com/story-one', 'https://www.ndtv.com/entertainment']; },
+    (s) => { s.sources = ['https://www.thehindu.com/story-one', 'https://www.ndtv.com/videos/clip-123']; },
+    (s) => { s.picture_hi = 5; },
+    (s) => { s.picture_rights = 'stolen'; },
+    (s) => { s.picture_rights = 'creative_commons'; delete s.picture_credit; },
+    (s) => { s.picture_rights = 'public_domain'; delete s.picture_source_url; },
+    (s) => { s.picture_rights = 'press_release'; s.picture_source_url = 'http://pib.gov.in/x'; },
+    (s) => { delete s.hi; },
+    (s) => { s.hi.parts.pop(); },
+    (s) => { s.en.parts[0].table = { head: ['a', 'b'], rows: [['1'], ['2']] }; },
+    (s) => { s.en.title = { toString: 1 }; },
+  ]) { const s = good(); f(s); let opened = false; const x = await inspect(s, async () => { opened = true; return { src: [], why: [] }; }); assert.ok(x.fatal && x.bad.length, f.toString()); assert.equal(opened, false); }
   for (const s of [null, [], 'x', 5]) assert.ok(shapeProblems(s).length);
+});
+test('offlineInspect enforces CI-readability and NEVER rules without live fetches', () => {
+  const blocked = good();
+  blocked.sources = ['https://www.reuters.com/world/india/test-story', 'https://timesofindia.indiatimes.com/india/test-story/articleshow/123.cms'];
+  assert.ok(offlineInspect(blocked).fatal);
+  const badTopic = good();
+  badTopic.en.title = 'Party wins the assembly election with a large majority';
+  assert.ok(offlineInspect(badTopic).fatal);
+  const ok = good(); ok.slug = 'example-railway-station-gets-new-lifts';
+  assert.deepEqual(offlineInspect(ok).bad, []);
 });
 test('picture attribution metadata is passed through altOf', () => {
   const real = altOf(good());
@@ -62,7 +90,7 @@ test('only real pictures of a fair size are taken as covers', () => {
   assert.throws(() => cover(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><image href="/etc/passwd"/></svg>'), path.join(d, 'q')), /not a JPEG/);
   fs.rmSync(d, { recursive: true, force: true });
 });
-test('photo dimension parser and Commons license filter work cleanly', () => {
+test('photo dimension parser, Commons license filter, and candidate scoring work cleanly', () => {
   const realDim = dimensions(REAL_COVER);
   assert.equal(realDim.kind, 'jpeg');
   assert.ok(realDim.width >= 1000 && realDim.height >= 560);
@@ -79,6 +107,7 @@ test('photo dimension parser and Commons license filter work cleanly', () => {
   const filtered = filterCommonsPages([
     mkPage('File:ISRO_rocket.jpg', 1600, 900, 'image/jpeg', 'GODL-India', 'ISRO'),
     mkPage('File:Public_view.jpg', 1400, 900, 'image/jpeg', 'Public domain', 'NASA'),
+    mkPage('File:Kit_trousers_long.png', 1600, 1280, 'image/png', 'CC BY-SA 3.0'),
     mkPage('File:NC_photo.jpg', 1600, 900, 'image/jpeg', 'CC BY-NC 4.0'),
     mkPage('File:ND_photo.jpg', 1600, 900, 'image/jpeg', 'CC BY-ND 4.0'),
     mkPage('File:Portrait.jpg', 600, 900, 'image/jpeg', 'CC BY 4.0'),
@@ -88,6 +117,11 @@ test('photo dimension parser and Commons license filter work cleanly', () => {
   ]);
   assert.deepEqual(filtered.map((x) => [x.title, x.rights]), [['File:ISRO_rocket.jpg', 'creative_commons'], ['File:Public_view.jpg', 'public_domain']]);
   assert.equal(filtered[0].credit, 'ISRO / Wikimedia Commons (GODL-India)');
+
+  const official = scorePhotoCandidate({ title: 'Official press photo', width: 1600, height: 900, priority: 1, isLead: false, description: '', date: '2026' }, 'Mumbai skyline');
+  const leadModern = scorePhotoCandidate({ title: 'File:Mumbai_skyline.jpg', width: 1600, height: 900, priority: 2, isLead: true, description: 'Modern Mumbai skyline view', date: '2024' }, 'Mumbai skyline');
+  const vintage = scorePhotoCandidate({ title: 'File:Gateway_of_India_1911.jpg', width: 1600, height: 1200, priority: 2, isLead: false, description: 'Mumbai 1911', date: '1911' }, 'Mumbai skyline');
+  assert.ok(official > leadModern && leadModern > vintage, `scores: official=${official}, lead=${leadModern}, vintage=${vintage}`);
 });
 test('stories are found on their own branches, as data only', () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'arrive-')), up = path.join(d, 'up'), me = path.join(d, 'me'), g = (c, ...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', ...a], { cwd: c, stdio: ['ignore', 'pipe', 'ignore'] });
@@ -104,36 +138,67 @@ test('the headline is held to more than the text', async () => {
   x = await run((s) => { s.en.title = 'Railway plans 6 new lifts to link all its platforms'; }, plan); assert.deepEqual(x.bad, []);
 });
 test('a table that differs between the languages is caught', async () => { const x = await run((s) => { s.en.parts[1].table.rows[1][1] = '12 months'; }); assert.ok(x.bad.some((b) => /row 2: English says 12 and Hindi says 14/.test(b)), x.bad.join()); });
-test('only trusted publishers count, and only the real ones', async () => {
-  for (const u of ['https://www.thehindu.com/x', 'https://sports.ndtv.com/x', 'https://www.pib.gov.in/x', 'https://newsable.asianetnews.com/x']) assert.ok(trusted(u), u); for (const u of ['https://notthehindu.com/x', 'https://thehindu.com.evil.example/x', 'https://blog.example/x']) assert.ok(!trusted(u), u);
+test('only the 24 authentic publishers and official bodies count', async () => {
+  for (const u of [
+    'https://www.reuters.com/x', 'https://www.bbc.com/news/x', 'https://apnews.com/x', 'https://www.nytimes.com/x',
+    'https://www.wsj.com/x', 'https://www.ft.com/x', 'https://www.economist.com/x', 'https://www.pbs.org/x',
+    'https://www.dw.com/x', 'https://www.csmonitor.com/x', 'https://www.theguardian.com/x', 'https://www.npr.org/x',
+    'https://www.france24.com/x', 'https://www.aljazeera.com/x', 'https://english.elpais.com/x', 'https://www.nbcnews.com/x',
+    'https://www.cnn.com/x', 'https://www.foxnews.com/x', 'https://www.bloomberg.com/x', 'https://sports.ndtv.com/x',
+    'https://www.ptinews.com/x', 'https://www.thehindu.com/x', 'https://timesofindia.indiatimes.com/x',
+    'https://www.bhaskar.com/x', 'https://www.pib.gov.in/x', 'https://www.nasa.gov/x',
+  ]) assert.ok(trusted(u), u);
+  for (const u of ['https://notthehindu.com/x', 'https://thehindu.com.evil.example/x', 'https://www.hindustantimes.com/x', 'https://www.livemint.com/x', 'https://newsable.asianetnews.com/x', 'https://blog.example/x']) assert.ok(!trusted(u), u);
   const r = await pages(['https://blog.example/x']); assert.deepEqual(r.src, []); assert.match(r.why[0], /not on the list/);
   assert.equal(altOf(good()).alt_en, good().picture);
   const realNoHi = good(); delete realNoHi.picture_hi; assert.equal(altOf(realNoHi).alt_hi, realNoHi.hi.title);
   const aiNoHi = good(); aiNoHi.picture_rights = 'ai_generated'; delete aiNoHi.picture_hi; assert.ok(altOf(aiNoHi).alt_hi.startsWith('सांकेतिक तस्वीर'));
 });
-test('several stories are sent at the same moment without touching the working folder', async () => {
+test('several stories are sent concurrently and send/verify enforce cover, reuse, duplicate, and offline gates', async () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'send-')), up = path.join(d, 'up.git'), me = path.join(d, 'me'), g = (...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', ...a], { cwd: me, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
   execFileSync('git', ['init', '-q', '--bare', up]); fs.mkdirSync(me); g('init', '-q', '-b', 'main'); for (const x of ['desk', 'admin/src', 'admin/public', 'site']) fs.cpSync(path.join(ROOT, x), path.join(me, x), { recursive: true, filter: (f) => !/\/(?:covers|fonts|today|inbox)(?:\/|$)/.test(f) }); fs.writeFileSync(path.join(me, 'package.json'), '{"type":"module"}'); fs.writeFileSync(path.join(me, '.gitignore'), 'desk/today/\n');
+  fs.mkdirSync(path.join(me, 'desk/covers/old-story'), { recursive: true });
+  const RECYCLED_COVER = makePng(1200, 675, (x, y) => [((x * 37) ^ (y * 17)) & 255, ((x * 13) + (y * 29)) & 255, ((x * 7) ^ (y * 53)) & 255]);
+  fs.writeFileSync(path.join(me, 'desk/covers/old-story/1600.jpg'), RECYCLED_COVER);
   g('add', '.'); g('commit', '-qm', 'a'); g('remote', 'add', 'origin', up); g('push', '-q', 'origin', 'main'); g('fetch', '-q'); const head = g('rev-parse', 'HEAD');
+  const storyWithTitle = (t) => { const x = good(); x.en.title = t; return x; };
   // A stand-in for the news sites, so that the real command runs from start to end.
   fs.writeFileSync(path.join(d, 'web.mjs'), `globalThis.fetch = async (u) => { const t = String(u).endsWith('robots.txt') ? '' : '<title>Railway station gets new lifts</title>' + ${JSON.stringify(FACTS)}.split('. ').map((x) => '<p>' + x + ' and that is all we know about this part of it today</p>').join(''); return { ok: true, status: 200, url: String(u), text: async () => t }; };`);
   const runTool = (...args) => new Promise((z) => execFile('node', ['--import', path.join(d, 'web.mjs'), 'desk/tool.mjs', ...args], { cwd: me }, (e, out, err) => z({ code: e?.code || 0, out: out + err })));
   const send = async (slug) => (await runTool('send', slug)).out;
-  const slugs = ['first-example-lift-story', 'second-example-lift-story', 'third-example-lift-story'];
-  for (const x of slugs) { fs.mkdirSync(path.join(me, 'desk/inbox', x), { recursive: true }); fs.writeFileSync(path.join(me, 'desk/inbox', x, 'story.json'), JSON.stringify(good())); fs.writeFileSync(path.join(me, 'desk/inbox', x, 'cover.jpg'), REAL_COVER); }
-  const said = await Promise.all(slugs.map(send)); for (const [i, t] of said.entries()) assert.match(t, new RegExp('SENT ' + slugs[i]), t);
-  for (const x of slugs) assert.equal(g('ls-tree', '-r', '--name-only', `refs/remotes/origin/bot/news-${x}`, 'desk/inbox/').trim(), `desk/inbox/${x}/cover.jpg\ndesk/inbox/${x}/story.json`);
+  const batch = [
+    ['first-example-lift-story', 'Chennai railway station gets 6 new lifts linking platforms'],
+    ['second-example-lift-story', 'Jaipur junction installs 6 glass elevators across footbridge'],
+    ['third-example-lift-story', 'Pune terminal opens 6 modern escalators and passenger lifts'],
+  ];
+  for (const [x, title] of batch) { fs.mkdirSync(path.join(me, 'desk/inbox', x), { recursive: true }); fs.writeFileSync(path.join(me, 'desk/inbox', x, 'story.json'), JSON.stringify(storyWithTitle(title))); fs.writeFileSync(path.join(me, 'desk/inbox', x, 'cover.jpg'), REAL_COVER); }
+  const said = await Promise.all(batch.map(([x]) => send(x))); for (const [i, t] of said.entries()) assert.match(t, new RegExp('SENT ' + batch[i][0]), t);
+  for (const [x] of batch) assert.equal(g('ls-tree', '-r', '--name-only', `refs/remotes/origin/bot/news-${x}`, 'desk/inbox/').trim(), `desk/inbox/${x}/cover.jpg\ndesk/inbox/${x}/story.json`);
   assert.equal(g('rev-parse', 'HEAD'), head); assert.equal(g('diff', '--cached', '--name-only'), '');
 
-  // verify succeeds for pushed valid stories (with distinct titles — tweak titles so batch dedupe passes)
-  const vOk = await runTool('verify', slugs[0]);
+  // verify succeeds for a valid pushed story
+  const vOk = await runTool('verify', batch[0][0]);
   assert.equal(vOk.code, 0, vOk.out);
-  assert.match(vOk.out, new RegExp(`OK ${slugs[0]} \\| bot/news-${slugs[0]} \\| creative_commons:`));
+  assert.match(vOk.out, new RegExp(`OK ${batch[0][0]} \\| bot/news-${batch[0][0]} \\| creative_commons:`));
+
+  // send rejects duplicate remote bot/* story title
+  const dupSlug = 'dup-example-lift-story';
+  fs.mkdirSync(path.join(me, 'desk/inbox', dupSlug), { recursive: true });
+  fs.writeFileSync(path.join(me, 'desk/inbox', dupSlug, 'story.json'), JSON.stringify(storyWithTitle('Chennai railway station gets 6 new lifts linking platforms today')));
+  fs.writeFileSync(path.join(me, 'desk/inbox', dupSlug, 'cover.jpg'), REAL_COVER);
+  assert.match(await send(dupSlug), /Duplicate of an already covered story/);
+
+  // send rejects recycled cover file from desk/covers/
+  const recSlug = 'recycled-cover-lift-story';
+  fs.mkdirSync(path.join(me, 'desk/inbox', recSlug), { recursive: true });
+  fs.writeFileSync(path.join(me, 'desk/inbox', recSlug, 'story.json'), JSON.stringify(storyWithTitle('Bhopal depot adds 6 passenger mobility lifts for commuters')));
+  fs.writeFileSync(path.join(me, 'desk/inbox', recSlug, 'cover.jpg'), RECYCLED_COVER);
+  assert.match(await send(recSlug), /desk\/covers\//);
 
   // send rejects missing cover
   const noCovSlug = 'no-cover-lift-story';
   fs.mkdirSync(path.join(me, 'desk/inbox', noCovSlug), { recursive: true });
-  fs.writeFileSync(path.join(me, 'desk/inbox', noCovSlug, 'story.json'), JSON.stringify(good()));
+  fs.writeFileSync(path.join(me, 'desk/inbox', noCovSlug, 'story.json'), JSON.stringify(storyWithTitle('Surat station unveils 6 accessible footbridge lifts for riders')));
   assert.match(await send(noCovSlug), /Missing cover image/);
   const vFail = await runTool('verify', noCovSlug);
   assert.notEqual(vFail.code, 0);
@@ -142,33 +207,54 @@ test('several stories are sent at the same moment without touching the working f
   // send rejects synthetic gradient cover
   const gradSlug = 'gradient-cover-lift-story';
   fs.mkdirSync(path.join(me, 'desk/inbox', gradSlug), { recursive: true });
-  fs.writeFileSync(path.join(me, 'desk/inbox', gradSlug, 'story.json'), JSON.stringify(good()));
+  fs.writeFileSync(path.join(me, 'desk/inbox', gradSlug, 'story.json'), JSON.stringify(storyWithTitle('Kochi rail hub builds 6 passenger lifts linking all platforms')));
   fs.writeFileSync(path.join(me, 'desk/inbox', gradSlug, 'cover.png'), makePng(1376, 768, (x, y, w, h) => [Math.round(255 * x / w), Math.round(200 * y / h), 60]));
   assert.match(await send(gradSlug), /blank|gradient/i);
 
   // send rejects missing picture_rights
   const noRightsSlug = 'no-rights-lift-story';
-  const noRights = good(); delete noRights.picture_rights;
+  const noRights = storyWithTitle('Nagpur station inaugurates 6 modern glass lifts for travelers'); delete noRights.picture_rights;
   fs.mkdirSync(path.join(me, 'desk/inbox', noRightsSlug), { recursive: true });
   fs.writeFileSync(path.join(me, 'desk/inbox', noRightsSlug, 'story.json'), JSON.stringify(noRights));
   fs.writeFileSync(path.join(me, 'desk/inbox', noRightsSlug, 'cover.jpg'), REAL_COVER);
   assert.match(await send(noRightsSlug), /picture_rights is required/);
 
+  // Offline/blind mode still rejects CI_BLOCKED-only sources, duplicates, and NEVER titles
+  fs.writeFileSync(path.join(d, 'offline.mjs'), 'globalThis.fetch = async () => { throw new TypeError("fetch failed"); };');
+  const sendOffline = async (slug) => new Promise((z) => execFile('node', ['--import', path.join(d, 'offline.mjs'), 'desk/tool.mjs', 'send', slug], { cwd: me }, (e, out, err) => z(out + err)));
+  const offSlug = 'offline-blocked-lift-story';
+  const offStory = storyWithTitle('Indore rail complex opens 6 lifts for senior citizens');
+  offStory.sources = ['https://www.reuters.com/world/india/indore-lifts', 'https://timesofindia.indiatimes.com/india/indore-lifts/articleshow/999.cms'];
+  fs.mkdirSync(path.join(me, 'desk/inbox', offSlug), { recursive: true });
+  fs.writeFileSync(path.join(me, 'desk/inbox', offSlug, 'story.json'), JSON.stringify(offStory));
+  fs.writeFileSync(path.join(me, 'desk/inbox', offSlug, 'cover.jpg'), REAL_COVER);
+  assert.match(await sendOffline(offSlug), /CI-readable/);
+
   // The owner's own stories go on branches of their own, and nothing else may follow the name.
   const own = async (slug, ...f) => (await runTool('send', slug, ...f)).out;
-  for (const [x, f, b] of [['fourth-example-lift-story', '--extra', 'extra'], ['fifth-example-lift-story', '--draft', 'draft']]) {
+  for (const [x, f, b, title] of [
+    ['fourth-example-lift-story', '--extra', 'extra', 'Lucknow central deploys 6 lifts across four passenger bays'],
+    ['fifth-example-lift-story', '--draft', 'draft', 'Patna terminus completes 6 footbridge elevator installations'],
+  ]) {
     fs.mkdirSync(path.join(me, 'desk/inbox', x), { recursive: true });
-    fs.writeFileSync(path.join(me, 'desk/inbox', x, 'story.json'), JSON.stringify(good()));
+    fs.writeFileSync(path.join(me, 'desk/inbox', x, 'story.json'), JSON.stringify(storyWithTitle(title)));
     fs.writeFileSync(path.join(me, 'desk/inbox', x, 'cover.jpg'), REAL_COVER);
     assert.match(await own(x, f), new RegExp('SENT ' + x)); g('fetch', '-q');
     assert.equal(g('ls-tree', '-r', '--name-only', `refs/remotes/origin/bot/${b}-${x}`, 'desk/inbox/').trim(), `desk/inbox/${x}/cover.jpg\ndesk/inbox/${x}/story.json`);
   }
   assert.match(await own('fourth-example-lift-story', '--publish'), /^Use:/m); assert.match(await own('fourth-example-lift-story', '--extra', '--draft'), /^Use:/m);
-  const s = good(); s.en.intro = 'It cost ₹987 crore. ' + s.en.intro;
+  const s = storyWithTitle('Kanpur rail terminal builds 6 lifts on platforms'); s.en.intro = 'It cost ₹987 crore. ' + s.en.intro;
   fs.mkdirSync(path.join(me, 'desk/inbox/a-wrong-lift-story'));
   fs.writeFileSync(path.join(me, 'desk/inbox/a-wrong-lift-story/story.json'), JSON.stringify(s));
   fs.writeFileSync(path.join(me, 'desk/inbox/a-wrong-lift-story/cover.jpg'), REAL_COVER);
   assert.match(await send('a-wrong-lift-story'), /NOT SENT[\s\S]*987/);
   fs.rmSync(d, { recursive: true, force: true });
 });
-test('publishers are named from the address', () => { assert.equal(nameOf('https://www.thehindu.com/x'), 'The Hindu'); assert.equal(nameOf('https://www.bbc.com/news/x'), 'BBC News'); assert.equal(nameOf('https://sports.ndtv.com/x'), 'NDTV'); assert.equal(nameOf('https://notthehindu.com/x'), 'notthehindu.com'); });
+test('publishers are named canonically from the address', () => {
+  assert.equal(nameOf('https://www.thehindu.com/x'), 'The Hindu');
+  assert.equal(nameOf('https://www.thehindubusinessline.com/x'), 'The Hindu');
+  assert.equal(nameOf('https://www.bbc.com/news/x'), 'BBC News');
+  assert.equal(nameOf('https://sports.ndtv.com/x'), 'NDTV');
+  assert.equal(nameOf('https://gadgets360.com/x'), 'NDTV');
+  assert.equal(nameOf('https://notthehindu.com/x'), 'notthehindu.com');
+});

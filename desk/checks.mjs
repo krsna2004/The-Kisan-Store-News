@@ -29,12 +29,12 @@ export function copied(text, source) {
 }
 
 // Capitalised names in the English text that appear in no source.
-const COMMON = new Set('a an the in on at of for to by and but or if it its he she they we you this that these those his her their there here when where what who why how as is are was were be been has have had will would can could may might not no yes from with after before during under over more most many some all any each every both new now then than also only such india indian indians government officials experts key points what comes next meanwhile however although while since until because according overall january february march april june july august september october november december monday tuesday wednesday thursday friday saturday sunday crore lakh rs ₹'.split(' '));
+const COMMON = new Set('a an the in on at of for to by and but or if it its he she they we you this that these those his her their there here when where what who why how as is are was were be been has have had will would can could may might not no yes from with after before during under over more most many some all any each every both new now then than also only such india indian indians government officials experts key points what comes next meanwhile however although while since until because according overall january february march april june july august september october november december monday tuesday wednesday thursday friday saturday sunday crore lakh rs ₹ centre center union central state states national international global world parliament lok sabha rajya minister ministry prime president chief secretary secretaries united nations association board council commission authority committee department office agency bureau bank reserve railway railways metro airport airlines police army navy air force north south east west northern southern eastern western himalayan himalayas asian european american british chinese russian african full member members chair chairman chairperson director executive unified payments interface digital public private sector service services system systems index report survey data year years quarter phase series match matches test cup trophy league championship award awards honours honors day eve festival festivals holiday winter summer monsoon republic independence budget economy finance trade market markets energy power petroleum space defence defense health education science technology climate environment supreme high upgrades billion million thousand hundred percent rupees dollars'.split(' '));
 export function strangers(text, sources) {
   const have = new Set(tokens(sources)), out = new Set(), stem = (w) => w.replace(/'?s$/, ''), near = (w) => w.length > 6 && [...have].some((h) => h.startsWith(w.slice(0, 6)));   // produced, producers
   const titled = (h) => { const w = h.replace(/^#+\s*/, '').split(/\s+/).filter((x) => /^[A-Za-z]{4,}/.test(x)); return w.length > 1 && w.filter((x) => /^[A-Z]/.test(x)).length / w.length > 0.7; };   // A Heading Written Like This
-  const body = String(text).replace(/^#+ .*$/gm, (h) => (titled(h) ? '' : h)).replace(/^\|.*\|\n(?=\|[ :|-]+\|$)/gm, '');   // the head row of a table is labels, not names
-  for (const s of body.replace(/^[-*\s]+/gm, '').split(/(?<=[.!?:])\s+|\n+|\|/)) for (const m of s.replace(/[*#|]/g, ' ').matchAll(/(?<=\S\s+)[A-Z][A-Za-z'’&-]{2,}/g)) {
+  const body = String(text).replace(/^#+ .*$/gm, (h) => (titled(h) ? '' : h)).replace(/^\|.*\|\n(?=\|[ :|-]+\|$)/gm, '').replace(/^[-*]\s+\*\*[^*]{1,60}\*\*:\s*/gm, '- ');   // table headers and bold list labels are not names
+  for (const s of body.replace(/^[-*\s]+/gm, '').split(/(?<=[.!?:])\s+|\n+|\||[—–]\s+|(?<=\()\s*/)) for (const m of s.replace(/[*#|]/g, ' ').matchAll(/(?<=\S\s+)[A-Z][A-Za-z'’&-]{2,}/g)) {
     for (const w of tokens(m[0])) if (!COMMON.has(w) && !have.has(w) && !have.has(stem(w)) && !have.has(w + 's') && !near(w)) out.add(w);
   }
   return [...out];
@@ -55,14 +55,31 @@ export const alike = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++
 const BAD = [/\bas an ai\b/i, /\blanguage model\b/i, /\bin conclusion\b/i, /\bprovided (facts|sources?)\b/i, /\bfact \d/i, /\bsource \d/i, /\[\d+\]/, /lorem ipsum/i, /https?:\/\//i, /<\/?[a-z][^>]*>/i, /\bundefined\b|\bnull\b/, /दिए गए तथ्य/, /\{|\}/];
 
 // The headline is what most people read, so it is held to more than the rest of the story.
-const SOFT = /\b(propos\w*|draft|likely|might|could|plan(s|ned|ning)?|expect(s|ed)?|set to|claim(s|ed)?|reportedly|rumou?r\w*|consider(s|ing)|mull(s|ing)?|seek(s|ing)?|eye(s|ing)|aim(s|ing)?|target(s|ing)?)\b/i;
+const SOFT = /\b(propos\w*|draft|likely|might|could|plan(s|ned|ning)?|expect(s|ed)?|set to|claim(s|ed)?|reportedly|rumou?r\w*|consider(s|ing)|mull(s|ing)?|seek(s|ing)?|eye(s|ing)?|aim(s|ing)?|target(s|ing)?)\b/i;
 const SOFTER = /\b(will|would|may|to|says?|said|makers?|report(s|ed)?|according)\b/i;
 export function headline(s, sources) {
-  const out = [], top = `${s.title_en} . ${s.summary_en}`, en = `${top} . ${s.body_en}`;
+  const out = [], top = `${s.title_en} . ${s.summary_en}`;
   // A main figure that only one publisher prints is often the one that is wrong.
   if (sources.length > 1 && !sources.some((x) => x.official)) { const lone = [...numbers(s.title_en)].filter((n) => sources.filter((x) => !missingNumbers(n, x.title + ' ' + x.text).length).length < 2); if (lone.length) out.push(`English title: only one source gives the figure ${lone.join(', ')}. Use a figure that two sources give, or put this one in the text and name the publisher`); }
-  const off = missingNumbers(`${s.title_hi} . ${s.summary_hi}`, en); if (off.length) out.push(`Hindi title or summary: figures that the English does not have: ${off.join(', ')}`);
   if (sources.length && sources.every((x) => SOFT.test(x.title)) && !SOFT.test(top) && !SOFTER.test(top)) out.push(`English title: the sources call this a plan or a claim (“${sources[0].title.slice(0, 90)}”), so the title or summary must say so too`);
+  return out;
+}
+
+// Checks that need no fetched source pages (safe to enforce even when the local VM is offline).
+export function offlineProblems(s) {
+  const out = [], en = [s.title_en, s.summary_en, s.body_en].join('\n'), hi = [s.title_hi, s.summary_hi, s.body_hi].join('\n');
+  for (const [l, t] of [['English', en], ['Hindi', hi]]) {
+    for (const b of BAD) if (b.test(t)) out.push(`${l}: wording that does not belong in a story (${String(t.match(b)[0]).slice(0, 30)})`);
+    const body = l === 'English' ? s.body_en : s.body_hi, w = tokens(body).length;
+    if (w < 170 || w > 1100) out.push(`${l}: the story has ${w} words`);
+    if ((body.match(/^## /gm) || []).length < 3 || (body.match(/^- /gm) || []).length < 3) out.push(`${l}: headings or key points are missing`);
+  }
+  const count = `${s.title_en} . ${s.summary_en} . ${s.body_en}`.match(/\b(two|three|four|five|six|[2-6])[ -](T20I?s?|ODI|Test|T20 International|one-day)(?: international)? series\b/i); if (count) out.push(`English: “${count[0]}” reads as several series, write “${count[1]}-match ${count[2]} series”`);
+  if (/\b(crore|lakh|rs|rupees|million|billion|according)\b/i.test(hi)) out.push('Hindi: units or words left in English (write ₹ and करोड़, लाख, मिलियन, बिलियन)');
+  if (hindi(s.title_hi) < 0.5 || hindi(s.body_hi) < 0.72) out.push('Hindi: too much of the text is not in Hindi');
+  if (s.title_en.length < 25 || s.title_en.length > 120 || s.title_hi.length < 20 || s.title_hi.length > 130) out.push('A headline is too short or too long');
+  if (s.summary_en.length < 50 || s.summary_en.length > 330 || s.summary_hi.length < 40 || s.summary_hi.length > 330) out.push('A summary is too short or too long');
+  const off = missingNumbers(`${s.title_hi} . ${s.summary_hi}`, en); if (off.length) out.push(`Hindi title or summary: figures that the English does not have: ${off.join(', ')}`);
   return out;
 }
 
@@ -71,17 +88,9 @@ export function problems(s, sources) {
   const all = sources.map((x) => x.name + ' ' + x.title + ' ' + x.text).join('\n'), out = [], en = [s.title_en, s.summary_en, s.body_en].join('\n'), hi = [s.title_hi, s.summary_hi, s.body_hi].join('\n');
   for (const [l, t] of [['English', en], ['Hindi', hi]]) {
     const n = missingNumbers(t.replace(/^\d+\. /gm, ''), all); if (n.length) out.push(`${l}: figures not in the sources: ${n.slice(0, 6).join(', ')}`);
-    for (const b of BAD) if (b.test(t)) out.push(`${l}: wording that does not belong in a story (${String(t.match(b)[0]).slice(0, 30)})`);
-    const body = l === 'English' ? s.body_en : s.body_hi, w = tokens(body).length;
-    if (w < 170 || w > 1100) out.push(`${l}: the story has ${w} words`);
-    if ((body.match(/^## /gm) || []).length < 3 || (body.match(/^- /gm) || []).length < 3) out.push(`${l}: headings or key points are missing`);
   }
-  const count = `${s.title_en} . ${s.summary_en} . ${s.body_en}`.match(/\b(two|three|four|five|six|[2-6])[ -](T20I?s?|ODI|Test|T20 International|one-day)(?: international)? series\b/i); if (count) out.push(`English: “${count[0]}” reads as several series, write “${count[1]}-match ${count[2]} series”`);
+  out.push(...offlineProblems(s));
   const who = strangers(en, all); if (who.length) out.push(`English: names not in the sources: ${who.slice(0, 6).join(', ')}`);
   for (const x of sources) { const c = copied(en.replace(/[“"][^”"]{0,400}[”"]/g, ' . '), x.text); if (c.words > 12) out.push(`English: too close to ${x.name}: “${c.text.slice(0, 120)}”`); }
-  if (/\b(crore|lakh|rs|rupees|million|billion|according)\b/i.test(hi)) out.push('Hindi: units or words left in English (write ₹ and करोड़, लाख, मिलियन, बिलियन)');
-  if (hindi(s.title_hi) < 0.5 || hindi(s.body_hi) < 0.72) out.push('Hindi: too much of the text is not in Hindi');
-  if (s.title_en.length < 25 || s.title_en.length > 120 || s.title_hi.length < 20 || s.title_hi.length > 130) out.push('A headline is too short or too long');
-  if (s.summary_en.length < 50 || s.summary_en.length > 330 || s.summary_hi.length < 40 || s.summary_hi.length > 330) out.push('A summary is too short or too long');
   return out;
 }

@@ -1,6 +1,6 @@
 {
   "section": "india",
-  "sources": ["https://www.thehindu.com/example-article", "https://www.livemint.com/example-article"],
+  "sources": ["https://www.thehindu.com/example-article", "https://www.ndtv.com/example-article"],
   "tags": ["Railways", "Stations", "Accessibility", "रेलवे"],
   "picture": "A clean glass lift beside an empty railway platform in soft morning light.",
   "picture_hi": "सुबह की हल्की रोशनी में ख़ाली प्लेटफ़ॉर्म के पास काँच की साफ़ लिफ़्ट",

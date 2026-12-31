@@ -5,7 +5,7 @@
 //
 // The stories themselves are written in Google Antigravity (.agents/skills/tks-story). An AI is used here only if a story comes without a cover.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
-import { FEEDS, TRENDS, OFFICIAL, NEVER, AGENT } from './sources.mjs';
+import { FEEDS, TRENDS, OFFICIAL, NEVER, AGENT, CI_BLOCKED, REACH_SIGNALS } from './sources.mjs';
 import { keys, alike, tokens, repeats, shorter } from './checks.mjs';
 import { checkJpeg } from '../admin/src/jpeg.js';
 
@@ -49,26 +49,57 @@ export async function ask(as, system, user, { max = 2500, image } = {}) {
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', hellip: '…', rupee: '₹' };
 const decode = (s) => String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(Math.min(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1)), 0x10ffff) || 32) : ENT[e.toLowerCase()] ?? m));
 export const strip = (h) => decode(decode(String(h).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
-export async function get(url, ms = 15_000) {
-  let r = await fetch(url, { headers: { 'user-agent': AGENT, accept: 'text/html,application/xml,application/rss+xml;q=0.9,*/*;q=0.5', 'accept-language': 'en-IN,en' }, signal: AbortSignal.timeout(ms) });
-  if (r.status === 403) {
-    try {
-      const r2 = await fetch(url, {
-        headers: {
-          'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-          accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-          'accept-language': 'en-IN,en-US;q=0.9,en;q=0.8',
-          'sec-fetch-dest': 'document',
-          'sec-fetch-mode': 'navigate',
-          'sec-fetch-site': 'none',
-          'upgrade-insecure-requests': '1',
-        },
-        signal: AbortSignal.timeout(ms),
-      });
-      if (r2.ok) r = r2;
-    } catch { /* fallback error */ }
+const TRACKING_PARAMS = new Set(['traffic_source', 'at_medium', 'at_campaign', 'at_bbc_team', 'fbclid', 'gclid', 'mc_cid', 'mc_eid', 'ocid', 'ncid', 'ref', 'src', 's', 'CMP', 'taid', 'ns_mchannel', 'ns_source', 'ns_campaign']);
+export function cleanUrl(raw) {
+  const u = new URL(String(raw).trim());
+  u.hash = '';
+  if (!/pib\.gov\.in|rbi\.org\.in/i.test(u.hostname)) {
+    for (const k of [...u.searchParams.keys()]) {
+      if (/^utm_/i.test(k) || TRACKING_PARAMS.has(k) || TRACKING_PARAMS.has(k.toLowerCase())) u.searchParams.delete(k);
+    }
   }
-  if (!r.ok) throw new Error(String(r.status)); const t = await r.text(); if (t.length > 6_000_000) throw new Error('too large'); return { text: t, url: r.url };
+  return u.href;
+}
+export const NON_ARTICLE_URL = /\/(videos?|webview|live-news|live-updates|photo-?gallery|photos|podcasts?|audio|deals|shopping|horoscope|crossword|quizzes?)(\/|$)/i;
+export const isBareSectionUrl = (url) => {
+  try {
+    const x = new URL(url);
+    if (OFFICIAL.test(x.hostname) && x.search.length > 1) return false;
+    return x.pathname === '/' || (!x.search && /^\/[a-z]{2,20}\/?$/i.test(x.pathname));
+  } catch {
+    return true;
+  }
+};
+const BROWSER_HEADERS = {
+  'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+  'accept-language': 'en-IN,en-US;q=0.9,en;q=0.8',
+  'sec-fetch-dest': 'document',
+  'sec-fetch-mode': 'navigate',
+  'sec-fetch-site': 'none',
+  'upgrade-insecure-requests': '1',
+};
+export async function get(url, ms = 15_000) {
+  let r = null, timedOut = false, err = null;
+  try {
+    r = await fetch(url, { headers: { 'user-agent': AGENT, accept: 'text/html,application/xml,application/rss+xml;q=0.9,*/*;q=0.5', 'accept-language': 'en-IN,en' }, signal: AbortSignal.timeout(Math.min(ms, 7000)) });
+  } catch (e) {
+    err = e;
+    timedOut = e?.name === 'TimeoutError' || e?.name === 'AbortError' || /timeout|abort/i.test(String(e?.message));
+  }
+  if (timedOut || !r || [401, 403, 406, 429].includes(r.status)) {
+    try {
+      const r2 = await fetch(url, { headers: BROWSER_HEADERS, signal: AbortSignal.timeout(Math.max(ms - 5000, 8000)) });
+      if (r2.ok || !r) { r = r2; err = null; }
+    } catch (e2) {
+      if (!r) err = e2;
+    }
+  }
+  if (!r) throw err || new Error('fetch failed');
+  if (!r.ok) throw new Error(String(r.status));
+  const t = await r.text();
+  if (t.length > 12_000_000) throw new Error('too large');
+  return { text: t, url: r.url };
 }
 // robots.txt: the group for our own name if there is one, else the group for everyone.
 const robots = new Map(); export const unreachable = new Set();
@@ -80,22 +111,31 @@ export function allows(txt, p) {
   let best = [true, -1]; for (const [ok, r] of rules) { const re = new RegExp('^' + r.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\?\$$/, '$')); if (re.test(p) && (r.length > best[1] || (r.length === best[1] && ok))) best = [ok, r.length]; }
   return best[0];
 }
-export async function may(url) { const u = new URL(url); if (!robots.has(u.origin)) robots.set(u.origin, get(u.origin + '/robots.txt', 8000).then((r) => r.text, (e) => (e.message === 'fetch failed' && unreachable.add(u.origin), /^4\d\d$/.test(e.message) ? '' : 'User-agent: *\nDisallow: /'))); return allows(await robots.get(u.origin), u.pathname + u.search); }
+export async function may(url) { const u = new URL(cleanUrl(url)); if (!robots.has(u.origin)) robots.set(u.origin, get(u.origin + '/robots.txt', 8000).then((r) => r.text, (e) => (e.message === 'fetch failed' && unreachable.add(u.origin), /^4\d\d$/.test(e.message) ? '' : 'User-agent: *\nDisallow: /'))); return allows(await robots.get(u.origin), u.pathname + u.search); }
 
 export async function headlines() {
   const items = [], heat = [];
   await Promise.all([...FEEDS, ['trends', TRENDS]].map(async ([name, url]) => {
     try {
-      const { text } = await get(url), rows = [...text.matchAll(/<item[\s>][\s\S]*?<\/item>/g)].map((m) => m[0]); let n = 0;
-      const tag = (x, t) => strip(x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`))?.[1] || '');
-      for (const x of rows.slice(0, 40)) {
+      const { text } = await get(url);
+      const rssRows = [...text.matchAll(/<item[\s>][\s\S]*?<\/item>/g)].map((m) => m[0]);
+      const rows = rssRows.length ? rssRows : [...text.matchAll(/<url[\s>][\s\S]*?<\/url>/g)].map((m) => m[0]);
+      const isSitemap = !rssRows.length && rows.length > 0;
+      let n = 0;
+      const tag = (x, t) => strip(x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`, 'i'))?.[1] || '');
+      for (const x of rows.slice(0, isSitemap ? 60 : 40)) {
         if (name === 'trends') { heat.push(keys(tag(x, 'title') + ' ' + tag(x, 'ht:news_item_title'))); n++; continue; }
-        const title = tag(x, 'title'), link = tag(x, 'link') || tag(x, 'guid'), at = Date.parse(tag(x, 'pubDate')) || Date.now();
-        if (title.length < 25 || !/^https:\/\//.test(link) || Date.now() - at > 30 * 36e5 || NEVER.test(title)) continue;
+        const title = isSitemap ? (tag(x, 'news:title') || tag(x, 'title')) : tag(x, 'title');
+        const rawLink = (isSitemap ? tag(x, 'loc') : (tag(x, 'link') || tag(x, 'guid'))).replace(/^http:\/\//i, 'https://');
+        let link = '';
+        try { link = rawLink.startsWith('https://') ? cleanUrl(rawLink) : ''; } catch { continue; }
+        const dateStr = tag(x, 'pubDate') || tag(x, 'dc:date') || tag(x, 'published') || tag(x, 'updated') || tag(x, 'news:publication_date') || tag(x, 'lastmod');
+        const at = Date.parse(dateStr) || Date.now();
+        if (title.length < 25 || !link || Date.now() - at > 30 * 36e5 || NEVER.test(title) || NON_ARTICLE_URL.test(link) || isBareSectionUrl(link)) continue;
         items.push({ name, title, link, at, k: keys(title), about: tag(x, 'description').slice(0, 300) }); n++;
       }
-      log(`  ${name.padEnd(26)} ${String(rows.length).padStart(3)} read, ${n} kept`);
-    } catch (e) { log(`  ${name.padEnd(26)} not available (${e.message})`); }
+      log(`  ${name.padEnd(28)} ${String(rows.length).padStart(3)} read, ${n} kept`);
+    } catch (e) { log(`  ${name.padEnd(28)} not available (${e.message})`); }
   }));
   return { items, heat };
 }
@@ -109,12 +149,16 @@ export function group({ items, heat }, recent) {
   }
   const seen = recent.map((r) => ({ k: keys(r.title), urls: new Set(r.urls || []) }));
   for (const g of groups) {
-    g.names = new Set(g.items.map((x) => x.name)); g.official = g.items.some((x) => OFFICIAL.test(new URL(x.link).hostname));
-    const all = new Set(g.items.flatMap((x) => [...x.k])); g.trend = heat.some((h) => alike(h, all).n >= 2);
+    g.names = new Set(g.items.map((x) => x.name));
+    g.readableNames = new Set(g.items.filter((x) => { try { return !CI_BLOCKED.test(new URL(x.link).hostname); } catch { return false; } }).map((x) => x.name));
+    g.official = g.items.some((x) => OFFICIAL.test(new URL(x.link).hostname));
+    const all = new Set(g.items.flatMap((x) => [...x.k]));
+    g.trend = heat.some((h) => alike(h, all).n >= 2);
+    g.reach = REACH_SIGNALS.test(g.items.map((x) => x.title).join(' '));
     g.old = seen.some((s) => g.items.some((x) => s.urls.has(x.link) || (alike(s.k, x.k).n >= 3 && alike(s.k, x.k).share >= 0.5)));
-    g.score = g.names.size * 3 + (g.official ? 2 : 0) + (g.trend ? 4 : 0) - (Date.now() - Math.max(...g.items.map((x) => x.at))) / 36e5 / 8;
+    g.score = g.names.size * 3 + (g.official ? 2 : 0) + (g.trend ? 8 : 0) + (g.reach ? 4 : 0) - (Date.now() - Math.max(...g.items.map((x) => x.at))) / 36e5 / 4;
   }
-  return groups.filter((g) => !g.old && (g.names.size >= 2 || g.official)).sort((a, b) => b.score - a.score).slice(0, 36);
+  return groups.filter((g) => !g.old && (g.readableNames.size >= 2 || g.official)).sort((a, b) => b.score - a.score).slice(0, 40);
 }
 
 // ---------------------------------------------------------------- 3. the text of a page
@@ -138,7 +182,7 @@ export function article(html) {
     }
     if (jsonBody.length > out.length) out = jsonBody;
   }
-  return out.slice(0, 6000);
+  return out.slice(0, 30000);
 }
 
 // ---------------------------------------------------------------- 4. the story, in the one shape the site uses
