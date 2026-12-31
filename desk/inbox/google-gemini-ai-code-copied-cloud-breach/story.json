@@ -1,0 +1,85 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://www.livemint.com/technology/google-cyberattack-gemini-4-hydrogen-gemini-4-carbon-ai-code-stolen-in-hack-why-are-experts-alarmed-11798636429212.html",
+    "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
+    "https://www.thehindu.com/sci-tech/technology/google-reports-cyber-intrusion-says-attacker-copied-code-from-two-gemini-ai-models/article71870178.ece"
+  ],
+  "tags": ["Technology", "AI", "Google", "गूगल", "टेक्नोलॉजी"],
+  "picture": "Minimalist digital server racks glowing with cyan and emerald circuit lights in a clean secure laboratory.",
+  "picture_hi": "सुरक्षित प्रयोगशाला में नीली और हरी रोशनी से चमकते आधुनिक डिजिटल सर्वर रैक",
+  "en": {
+    "title": "Google reports cloud intrusion as attacker copies Gemini 4 AI model code",
+    "summary": "The tech giant stated that code from versions of two Gemini artificial intelligence models was accessed in an isolated testing environment.",
+    "key": [
+      "The incident affected **Gemini 4 Hydrogen and Carbon** testing code.",
+      "Google confirmed **no customer data was accessed**.",
+      "Normal service operations **continue uninterrupted**."
+    ],
+    "intro": "Technology company **Google** announced on Tuesday that an unauthorized intruder accessed a cloud testing environment and obtained copies of code associated with versions of its **Gemini 4** artificial intelligence systems.",
+    "parts": [
+      {
+        "heading": "Testing environment accessed",
+        "text": [
+          "Security engineering executives stated that the intrusion occurred across **24 and 25 December** in an isolated development environment.",
+          "The intruder used a compromised employee credential to gain entry and copy code relating to versions of two models known as Gemini 4 Hydrogen and Gemini 4 Carbon."
+        ]
+      },
+      {
+        "heading": "Customer data confirmed safe",
+        "text": [
+          "Google confirmed that its security teams swiftly severed the unauthorized access and isolated the affected platform.",
+          "The company emphasized that there were no signs of tampering with AI models, nor any unauthorized access to customer, user, or training datasets. Core applications and cloud operations continue to function normally."
+        ]
+      },
+      {
+        "heading": "Industry safeguards and defence",
+        "text": [
+          "Google Cloud information security chief Chris Betz noted that developers of advanced artificial intelligence face increasing attempts to extract proprietary code.",
+          "The enterprise maintains automated monitoring and multi-layered controls under its Secure AI Framework to safeguard production networks from automated distillation attempts."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What comes next",
+      "text": "Google stated that it is collaborating with law enforcement agencies to investigate the intrusion and trace the perpetrator."
+    }
+  },
+  "hi": {
+    "title": "गूगल के क्लाउड में घुसपैठ, हमलावर ने जेमिनी 4 एआई मॉडल के कोड की नकल की",
+    "summary": "तकनीकी कंपनी ने बताया कि एक अलग टेस्टिंग प्लेटफ़ॉर्म से जेमिनी के दो एआई मॉडल का कोड हासिल किया गया, लेकिन यूज़र्स का डेटा सुरक्षित है।",
+    "key": [
+      "हमले में **जेमिनी 4 हाइड्रोजन और कार्बन** का कोड प्रभावित हुआ।",
+      "गूगल ने स्पष्ट किया कि **ग्राहकों का डेटा पूरी तरह सुरक्षित** है।",
+      "कंपनी की सभी सेवाएँ **बिना रुकावट जारी** हैं।"
+    ],
+    "intro": "दिग्गज तकनीकी कंपनी **गूगल** ने बताया है कि एक बाहरी हमलावर ने उसके क्लाउड टेस्टिंग प्लेटफ़ॉर्म में सेंध लगाकर **जेमिनी 4** कृत्रिम बुद्धिमत्ता मॉडल के कुछ कोड की नकल हासिल कर ली है।",
+    "parts": [
+      {
+        "heading": "अलग टेस्टिंग प्लेटफ़ॉर्म पर असर",
+        "text": [
+          "कंपनी के सुरक्षा अधिकारियों के अनुसार यह घटना **24 और 25 दिसंबर** को एक अलग डिजिटल टेस्टिंग माहौल में हुई।",
+          "हमलावर ने एक कर्मचारी के क्रेडेंशियल की ख़ामी का फ़ायदा उठाकर जेमिनी 4 हाइड्रोजन और जेमिनी 4 कार्बन से जुड़े कुछ कोड कॉपी किए।"
+        ]
+      },
+      {
+        "heading": "उपभोक्ताओं का डेटा सुरक्षित",
+        "text": [
+          "गूगल की तकनीकी टीम ने तुरंत कार्रवाई करते हुए घुसपैठिए की पहुँच को बंद कर दिया और सिस्टम को सुरक्षित कर लिया।",
+          "कंपनी ने साफ़ किया कि इस दौरान किसी मॉडल से छेड़छाड़ नहीं हुई और न ही किसी ग्राहक, यूज़र या ट्रेनिंग डेटा तक कोई पहुँच बनी। कंपनी के सभी उत्पाद सामान्य रूप से काम कर रहे हैं।"
+        ]
+      },
+      {
+        "heading": "तकनीकी सुरक्षा के उपाय",
+        "text": [
+          "गूगल क्लाउड के सुरक्षा प्रमुख क्रिस बेट्ज़ ने बताया कि आधुनिक एआई तकनीक विकसित करने वाली कंपनियों को इस तरह के हमलों से बचाने के लिए कड़े उपाय किए जा रहे हैं।",
+          "कंपनी अपने सिक्योर एआई फ़्रेमवर्क के तहत स्वचालित निगरानी और मज़बूत सुरक्षा चक्र का उपयोग कर रही है।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे क्या होगा",
+      "text": "गूगल ने कहा है कि वह इस घटना की जाँच और हमलावर की पहचान के लिए सुरक्षा और क़ानून प्रवर्तन एजेंसियों के साथ मिलकर काम कर रहा है।"
+    }
+  }
+}
