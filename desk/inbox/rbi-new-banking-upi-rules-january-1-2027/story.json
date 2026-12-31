@@ -1,0 +1,151 @@
+{
+  "section": "business",
+  "sources": [
+    "https://www.ndtvprofit.com/personal-finance/from-banking-to-upi-financial-changes-coming-into-effect-from-january-1-2027-12525257",
+    "https://www.thehindu.com/business/Industry/new-small-digital-transaction-rules-2026-explained-what-do-these-mean/article71841199.ece"
+  ],
+  "tags": [
+    "RBI",
+    "आरबीआई",
+    "UPI",
+    "Banking and UPI",
+    "बैंक और UPI",
+    "New Year 2027",
+    "नया साल 2027"
+  ],
+  "picture": "The Reserve Bank of India building facade in Mumbai.",
+  "picture_hi": "मुंबई स्थित भारतीय रिज़र्व बैंक की इमारत का बाहरी दृश्य।",
+  "picture_rights": "creative_commons",
+  "picture_credit": "Sailko / Wikimedia Commons (CC BY 3.0)",
+  "picture_source_url": "https://commons.wikimedia.org/wiki/File:Mumbai,_reserve_bank_of_india_02.jpg",
+  "en": {
+    "title": "RBI banking and UPI rules change from January 1, 2027: ₹500 SMS alerts",
+    "summary": "From January 1, 2027, new RBI rules alter UPI SMS alerts around ₹500, add digital fraud relief, cap recovery call hours and revise bank card terms.",
+    "key": [
+      "Commercial banks can stop sending SMS alerts for small digital payments up to or below ₹500, while registered email alerts stay mandatory.",
+      "NDTV reports eligible digital banking fraud victims can claim 85% of net losses, capped at ₹25,000, once in a lifetime if reported promptly.",
+      "Banks must automatically pay ₹100 per day when failed UPI reversals pass 1 day or failed ATM refunds pass 5 days.",
+      "Small Finance Banks, Payments Banks, Regional Rural Banks and Local Area Banks are excluded from the new SMS alert rule."
+    ],
+    "intro": "New banking guidelines from the **Reserve Bank of India (RBI)** take effect on **January 1, 2027**, altering SMS alerts for small **UPI** and electronic banking payments. Individual banks are also updating loan recovery timings, digital fraud relief and card charges for the new year.",
+    "parts": [
+      {
+        "heading": "Small UPI and digital payment alerts",
+        "text": [
+          "Under RBI master directions cited by **The Hindu**, electronic banking transactions above **₹500** will trigger both SMS and email alerts at commercial banks. **NDTV** describes the mandatory SMS threshold as **₹500** or more. For smaller payments, banks may skip SMS alerts under internal policy and cannot charge customers for them.",
+          "Every electronic transaction will still trigger an email alert where an email ID is registered. For non-ATM digital payments, banks must collect a mobile number and, where applicable, an email address. **The Hindu** reports these small-transaction alert rules exclude Small Finance Banks, Payments Banks, Regional Rural Banks and Local Area Banks."
+        ]
+      },
+      {
+        "heading": "Key January 1 banking changes at a glance",
+        "text": [
+          "Alongside the alert update, **NDTV** lists consumer protections and bank-level rule changes starting in **January 2027**."
+        ],
+        "table": {
+          "head": [
+            "Rule or change",
+            "Effective terms"
+          ],
+          "rows": [
+            [
+              "Digital banking fraud relief",
+              "85% of net loss or ₹25,000 cap, once"
+            ],
+            [
+              "Delayed refund penalty",
+              "₹100 daily (UPI: 1 day; ATM: 5 days)"
+            ],
+            [
+              "Loan recovery contact hours",
+              "8 am to 7 pm; 1 day notice before first visit"
+            ],
+            [
+              "Canara Bank card cash limit",
+              "20% of limit, ₹20,000 cap (from 50%, ₹50,000)"
+            ],
+            [
+              "SBI RuPay debit card fees",
+              "Platinum: ₹800 + GST; Select: ₹1,200 + GST"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Additional card and tax updates in early 2027",
+        "text": [
+          "**Bank of Baroda** **BOBCARD** holders face changes from **January 5, 2027**, **NDTV** reports. Redeeming cashback on eligible cards will cost **₹99** plus GST each time, and purchases converted to EMIs will stop earning reward points, with earlier points reversed.",
+          "Separately, the **SBI** debit card charges apply when designated salary accounts turn into regular savings accounts, where those cards were previously free. In **2027**, taxpayers will also file under the **Income Tax Act, 2025**, which replaced the 1961 law on **April 1, 2026**, introducing a **tax year** format; most returns are expected to stay due **July 31** unless extended."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What customers should do now",
+      "text": "Update your registered email address and mobile number with your bank, and turn on push notifications inside your banking app. Under the RBI directions reported by **The Hindu**, failing to keep contact details updated counts as customer negligence. Banks must also ensure recovery agents hold valid credentials and proper training under the revised rules."
+    }
+  },
+  "hi": {
+    "title": "आरबीआई और यूपीआई के नए नियम 1 जनवरी 2027 से लागू: ₹500 का SMS अलर्ट नियम",
+    "summary": "1 जनवरी 2027 से आरबीआई के नए नियम ₹500 के लेनदेन पर SMS अलर्ट बदलेंगे। साथ ही डिजिटल धोखाधड़ी मुआवजा, रिकवरी समय और बैंक कार्ड नियम भी बदल रहे हैं।",
+    "key": [
+      "कमर्शियल बैंक ₹500 तक या उससे कम के छोटे डिजिटल भुगतान पर SMS अलर्ट बंद कर सकते हैं, लेकिन पंजीकृत ईमेल पर अलर्ट अनिवार्य रहेगा।",
+      "एनडीटीवी के अनुसार डिजिटल बैंकिंग धोखाधड़ी के पात्र पीड़ितों को समय पर शिकायत करने पर कुल नुकसान का 85% या अधिकतम ₹25,000 जीवन में एक बार मिल सकेगा।",
+      "असफल UPI भुगतान की वापसी 1 दिन और ATM रिफंड 5 दिन से अधिक टलने पर बैंकों को अपने आप ₹100 प्रतिदिन मुआवजा देना होगा।",
+      "स्मॉल फाइनेंस बैंक, पेमेंट्स बैंक, क्षेत्रीय ग्रामीण बैंक और लोकल एरिया बैंक इस नए SMS अलर्ट नियम से बाहर हैं।"
+    ],
+    "intro": "**भारतीय रिज़र्व बैंक (आरबीआई)** के नए बैंकिंग दिशानिर्देश **1 जनवरी 2027** से लागू हो रहे हैं, जिनसे छोटे **UPI** और इलेक्ट्रॉनिक बैंकिंग भुगतानों पर मिलने वाले SMS अलर्ट बदल जाएंगे। नए साल में बैंक लोन रिकवरी के समय, डिजिटल धोखाधड़ी मुआवजे और कार्ड शुल्कों में भी बदलाव कर रहे हैं।",
+    "parts": [
+      {
+        "heading": "छोटे यूपीआई और डिजिटल भुगतान पर अलर्ट",
+        "text": [
+          "**द हिंदू** के अनुसार आरबीआई के मास्टर निर्देशों के तहत कमर्शियल बैंकों में **₹500** से ऊपर के सभी इलेक्ट्रॉनिक बैंकिंग लेनदेन पर SMS और ईमेल दोनों अलर्ट आएंगे। **एनडीटीवी** ने अनिवार्य SMS अलर्ट की सीमा **₹500** या उससे अधिक बताई है। छोटे भुगतानों पर बैंक अपनी नीति के अनुसार SMS बंद रख सकते हैं और इनके लिए ग्राहकों से शुल्क नहीं ले सकते।",
+          "राशि कितनी भी हो, यदि ग्राहक का ईमेल पंजीकृत है तो हर इलेक्ट्रॉनिक लेनदेन का ईमेल अलर्ट भेजा जाएगा। ATM निकासी को छोड़कर बाकी डिजिटल लेनदेन के लिए बैंकों को मोबाइल नंबर और लागू होने पर ईमेल लेना अनिवार्य होगा। **द हिंदू** के मुताबिक स्मॉल फाइनेंस बैंक, पेमेंट्स बैंक, क्षेत्रीय ग्रामीण बैंक और लोकल एरिया बैंक इन नियमों के दायरे से बाहर हैं।"
+        ]
+      },
+      {
+        "heading": "1 जनवरी से लागू होने वाले प्रमुख बैंकिंग बदलाव",
+        "text": [
+          "अलर्ट नियम के साथ **एनडीटीवी** ने **जनवरी 2027** से शुरू होने वाले ग्राहक सुरक्षा और बैंक-स्तरीय बदलावों का ब्योरा दिया है।"
+        ],
+        "table": {
+          "head": [
+            "नियम या बदलाव",
+            "लागू शर्तें"
+          ],
+          "rows": [
+            [
+              "डिजिटल बैंकिंग धोखाधड़ी मुआवजा",
+              "कुल नुकसान का 85% या ₹25,000, एक बार"
+            ],
+            [
+              "देरी से रिफंड पर जुर्माना",
+              "₹100 प्रतिदिन (UPI: 1 दिन; ATM: 5 दिन)"
+            ],
+            [
+              "लोन रिकवरी संपर्क समय",
+              "सुबह 8 से शाम 7 बजे; पहली विजिट से 1 दिन पहले सूचना"
+            ],
+            [
+              "केनरा बैंक कार्ड नकद सीमा",
+              "सीमा का 20%, ₹20,000 तक (पहले 50%, ₹50,000)"
+            ],
+            [
+              "एसबीआई रुपे डेबिट कार्ड शुल्क",
+              "प्लैटिनम: ₹800 + GST; सेलेक्ट: ₹1,200 + GST"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "2027 की शुरुआत में कार्ड और टैक्स से जुड़े अतिरिक्त बदलाव",
+        "text": [
+          "**एनडीटीवी** के अनुसार **बैंक ऑफ बड़ौदा** के **बॉबकार्ड** ग्राहकों के लिए **5 जनवरी 2027** से नए नियम लागू होंगे। पात्र कार्ड पर हर बार कैशबैक रिडीम करने पर **₹99** और GST लगेगा। EMI में बदली गई खरीद पर रिवॉर्ड पॉइंट नहीं मिलेंगे और पहले मिले पॉइंट वापस ले लिए जाएंगे।",
+          "अलग से, **एसबीआई** के डेबिट कार्ड शुल्क तब लगेंगे जब चुनिंदा सैलरी खाते सामान्य बचत खातों में बदलेंगे; पहले इन खातों में ये कार्ड मुफ्त थे। **2027** में करदाता **आयकर अधिनियम, 2025** के तहत रिटर्न भरेंगे, जिसने **1 अप्रैल 2026** से 1961 के कानून की जगह ली है और **टैक्स ईयर** व्यवस्था लागू की है। ज़्यादातर करदाताओं के लिए आखिरी तारीख **31 जुलाई** रहने की संभावना है।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "ग्राहक अब क्या करें",
+      "text": "बैंक में अपना पंजीकृत ईमेल और मोबाइल नंबर तुरंत अपडेट रखें तथा बैंकिंग ऐप के पुश नोटिफिकेशन चालू कर लें। **द हिंदू** के अनुसार आरबीआई निर्देशों में संपर्क जानकारी अपडेट न रखना ग्राहक की लापरवाही माना गया है। नए नियमों के तहत बैंकों को यह भी सुनिश्चित करना होगा कि रिकवरी एजेंटों के पास सही प्रशिक्षण और वैध पहचान पत्र हों।"
+    }
+  }
+}
