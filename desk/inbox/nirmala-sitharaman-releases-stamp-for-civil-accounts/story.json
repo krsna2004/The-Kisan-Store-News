@@ -1,0 +1,102 @@
+{
+  "section": "business",
+  "sources": [
+    "https://www.thehindu.com/news/national/sitharaman-releases-special-my-stamp-to-mark-golden-jubilee-of-indian-civil-accounts-service/article71876160.ece",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355638&reg=3&lang=1"
+  ],
+  "tags": [
+    "Nirmala Sitharaman",
+    "Indian Civil Accounts Service",
+    "PFMS",
+    "Finance Ministry",
+    "Business",
+    "निर्मला सीतारमण"
+  ],
+  "picture": "Padlock and stacks of coins illustrating public financial management and digital transactions.",
+  "picture_hi": "सार्वजनिक वित्तीय प्रबंधन और डिजिटल लेनदेन को दर्शाते सिक्के और ताला।",
+  "picture_rights": "ai_generated",
+  "picture_credit": "TKS News (AI illustration)",
+  "picture_source_url": "",
+  "en": {
+    "title": "Nirmala Sitharaman releases special stamp for Civil Accounts Service",
+    "summary": "Union Finance Minister Nirmala Sitharaman released a commemorative stamp marking 50 years of the Indian Civil Accounts Service, praising digital payment systems that transferred ₹3.98 lakh crore to citizens in 2025-26.",
+    "key": [
+      "Union Finance Minister Nirmala Sitharaman released a special commemorative 'My Stamp' to mark 50 years of the Indian Civil Accounts Service.",
+      "The service oversees the Public Financial Management System, which processed ₹3.98 lakh crore in Direct Benefit Transfers during 2025-26.",
+      "The digital platform completed 282.18 crore welfare transactions while cutting payment delays and leakage."
+    ],
+    "intro": "Union Minister for Finance and Corporate Affairs **Nirmala Sitharaman** released a special commemorative 'My Stamp' in New Delhi to celebrate the golden jubilee of the **Indian Civil Accounts Service** (ICAS). The event commemorated 50 years of the service's role in managing government accounting and public expenditure systems across the country.",
+    "parts": [
+      {
+        "heading": "Five decades of public financial management",
+        "text": [
+          "Established 50 years ago, the ICAS operates under the **Controller General of Accounts** (CGA) within the Department of Expenditure in the Ministry of Finance. The organisation serves as the primary accounting advisor to the Union government, maintaining financial transparency and monitoring budgetary allocations.",
+          "The Finance Minister praised the civil accounts cadre for driving the transition from manual ledger records to real-time electronic governance, which has strengthened fiscal accountability across ministries."
+        ]
+      },
+      {
+        "heading": "Direct Benefit Transfer reaches ₹3.98 lakh crore",
+        "text": [
+          "The Office of the CGA manages the **Public Financial Management System** (PFMS), an integrated digital architecture responsible for executing welfare payments through Direct Benefit Transfer (DBT).",
+          "Official government figures confirm that the PFMS network facilitated direct financial transfers worth **₹3.98 lakh crore** to citizens' bank accounts during the financial year 2025-26. The platform handled **282.18 crore transactions**, ensuring social security assistance reached targeted families without intermediary delays or duplicate claims."
+        ]
+      },
+      {
+        "heading": "Key digital modules on the PFMS network",
+        "text": [
+          "The platform incorporates specialized financial instruments designed to handle central and state government revenue streams seamlessly."
+        ],
+        "list": [
+          "**SNA-SPARSH**: Tracks fund utilization and state-level expenditure across centrally sponsored welfare schemes.",
+          "**Treasury Single Account**: Consolidates autonomous body balances to optimize sovereign cash management.",
+          "**BharatKosh**: Handles non-tax receipt collections and online remittances for government departments directly."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What comes next",
+      "text": "The Ministry of Finance plans to expand automated monitoring across all central sector initiatives to further improve fund utilization transparency and citizen delivery."
+    }
+  },
+  "hi": {
+    "title": "निर्मला सीतारमण ने भारतीय सिविल लेखा सेवा के लिए जारी किया विशेष डाक टिकट",
+    "summary": "केंद्रीय वित्त मंत्री निर्मला सीतारमण ने भारतीय सिविल लेखा सेवा के 50 वर्ष पूरे होने पर एक विशेष स्मारक डाक टिकट जारी किया और वित्तीय प्रबंधन में डिजिटल प्रगति की सराहना की।",
+    "key": [
+      "केंद्रीय वित्त मंत्री निर्मला सीतारमण ने भारतीय सिविल लेखा सेवा की स्वर्ण जयंती पर विशेष 'माई स्टैम्प' जारी किया।",
+      "यह सेवा सार्वजनिक वित्तीय प्रबंधन प्रणाली का संचालन करती है, जिसने वर्ष 2025-26 में ₹3.98 लाख करोड़ का प्रत्यक्ष लाभ अंतरण कराया।",
+      "डिजिटल प्रणाली ने 282.18 करोड़ लेनदेन को बिना किसी बिचौलिए के सीधे नागरिकों के बैंक खातों तक पहुंचाया।"
+    ],
+    "intro": "केंद्रीय वित्त एवं कॉर्पोरेट कार्य मंत्री **निर्मला सीतारमण** ने नई दिल्ली में **भारतीय सिविल लेखा सेवा** (ICAS) के 50 वर्ष पूरे होने के उपलक्ष्य में एक विशेष स्मारक 'माई स्टैम्प' जारी किया। इस कार्यक्रम में देश भर के सरकारी विभागों में वित्तीय पारदर्शिता और लेखा प्रबंधन को सुदृढ़ करने के प्रयासों को रेखांकित किया गया।",
+    "parts": [
+      {
+        "heading": "लोक वित्तीय प्रबंधन के पांच दशक",
+        "text": [
+          "50 वर्ष पहले स्थापित भारतीय सिविल लेखा सेवा, वित्त मंत्रालय के व्यय विभाग में **महालेखा नियंत्रक** (CGA) के अधीन कार्य करती है। यह सेवा केंद्र सरकार के खातों के संकलन और वित्तीय निगरानी के लिए मुख्य रूप से जिम्मेदार है।",
+          "वित्त मंत्री ने लेखा सेवा के अधिकारियों की सराहना करते हुए कहा कि कागजी बही-खातों से डिजिटल निगरानी तक का सफर सार्वजनिक धन के कुशल प्रबंधन का मजबूत उदाहरण है।"
+        ]
+      },
+      {
+        "heading": "प्रत्यक्ष लाभ अंतरण में ₹3.98 लाख करोड़ का भुगतान",
+        "text": [
+          "महालेखा नियंत्रक कार्यालय **सार्वजनिक वित्तीय प्रबंधन प्रणाली** (PFMS) का संचालन करता है, जो सरकारी योजनाओं का पैसा सीधे नागरिकों के खातों में भेजने का मुख्य माध्यम है।",
+          "आधिकारिक आंकड़ों के अनुसार, PFMS के जरिए वित्तीय वर्ष 2025-26 के दौरान नागरिकों के खातों में कुल **₹3.98 लाख करोड़** की राशि सीधे अंतरित की गई। इस दौरान **282.18 करोड़ लेनदेन** दर्ज किए गए, जिससे लीकेज समाप्त हुई और जरूरतमंदों तक सही समय पर सहायता पहुंची।"
+        ]
+      },
+      {
+        "heading": "PFMS मंच के प्रमुख डिजिटल घटक",
+        "text": [
+          "इस वित्तीय तंत्र में केंद्र और राज्यों के कोष प्रबंधन को पारदर्शी बनाने के लिए कई विशेष डिजिटल मॉड्यूल जोड़े गए हैं।"
+        ],
+        "list": [
+          "**SNA-SPARSH**: केंद्रीय योजनाओं के तहत राज्यों को जारी की गई राशि के उपयोग की निगरानी करता है।",
+          "**ट्रेजरी सिंगल अकाउंट**: स्वायत्त संस्थाओं के फंड का सही प्रबंधन कर सरकारी नकदी के प्रवाह को बेहतर बनाता है।",
+          "**भारतकोश**: गैर-कर राजस्व और विभिन्न सरकारी शुल्कों को सीधे डिजिटल माध्यम से जमा कराने की सुविधा देता है।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे क्या होगा",
+      "text": "वित्त मंत्रालय आने वाले समय में सभी कल्याणकारी योजनाओं के लिए रीयल-टाइम ऑडिट और निगरानी प्रणाली को और व्यापक बनाने की योजना पर काम कर रहा है।"
+    }
+  }
+}
