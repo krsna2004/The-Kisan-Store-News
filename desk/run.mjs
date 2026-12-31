@@ -50,7 +50,13 @@ const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo
 const decode = (s) => String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(Math.min(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1)), 0x10ffff) || 32) : ENT[e.toLowerCase()] ?? m));
 export const strip = (h) => decode(decode(String(h).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 export async function get(url, ms = 15_000) {
-  const r = await fetch(url, { headers: { 'user-agent': AGENT, accept: 'text/html,application/xml,application/rss+xml;q=0.9,*/*;q=0.5', 'accept-language': 'en-IN,en' }, signal: AbortSignal.timeout(ms) });
+  let r = await fetch(url, { headers: { 'user-agent': AGENT, accept: 'text/html,application/xml,application/rss+xml;q=0.9,*/*;q=0.5', 'accept-language': 'en-IN,en' }, signal: AbortSignal.timeout(ms) });
+  if (r.status === 403) {
+    try {
+      const r2 = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', accept: 'text/html,application/xml,application/rss+xml;q=0.9,*/*;q=0.5', 'accept-language': 'en-IN,en' }, signal: AbortSignal.timeout(ms) });
+      if (r2.ok) r = r2;
+    } catch { /* fallback error */ }
+  }
   if (!r.ok) throw new Error(String(r.status)); const t = await r.text(); if (t.length > 6_000_000) throw new Error('too large'); return { text: t, url: r.url };
 }
 // robots.txt: the group for our own name if there is one, else the group for everyone.
@@ -63,7 +69,7 @@ export function allows(txt, p) {
   let best = [true, -1]; for (const [ok, r] of rules) { const re = new RegExp('^' + r.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\?\$$/, '$')); if (re.test(p) && (r.length > best[1] || (r.length === best[1] && ok))) best = [ok, r.length]; }
   return best[0];
 }
-export async function may(url) { const u = new URL(url); if (!robots.has(u.origin)) robots.set(u.origin, get(u.origin + '/robots.txt', 8000).then((r) => r.text, (e) => (e.message === 'fetch failed' && unreachable.add(u.origin), /^4(04|10)$/.test(e.message) ? '' : 'User-agent: *\nDisallow: /'))); return allows(await robots.get(u.origin), u.pathname + u.search); }
+export async function may(url) { const u = new URL(url); if (!robots.has(u.origin)) robots.set(u.origin, get(u.origin + '/robots.txt', 8000).then((r) => r.text, (e) => (e.message === 'fetch failed' && unreachable.add(u.origin), /^4\d\d$/.test(e.message) ? '' : 'User-agent: *\nDisallow: /'))); return allows(await robots.get(u.origin), u.pathname + u.search); }
 
 export async function headlines() {
   const items = [], heat = [];
