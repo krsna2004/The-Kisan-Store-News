@@ -1,0 +1,116 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://www.pbs.org/newshour/world/social-media-ban-for-children-under-15-goes-into-effect-in-greece-on-new-years-day",
+    "https://www.thehindu.com/news/international/greece-passes-social-media-ban-for-children-under-15/article71614919.ece",
+    "https://www.theguardian.com/world/2026/apr/08/greece-proposes-social-media-ban-under-15s-anxiety-sleep-problems"
+  ],
+  "tags": [
+    "Greece",
+    "Social media",
+    "Child online safety",
+    "New Year 2027",
+    "ग्रीस",
+    "नया साल 2027",
+    "सोशल मीडिया"
+  ],
+  "picture": "The Hellenic Parliament building facing Syntagma Square in Athens, Greece, photographed in daylight under a blue sky.",
+  "picture_hi": "एथेंस, ग्रीस के सिंटाग्मा स्क्वायर के सामने स्थित हेलेनिक संसद भवन, नीले आसमान के नीचे दिन की रोशनी में।",
+  "picture_rights": "creative_commons",
+  "picture_credit": "Thomas Wolf , www.foto-tw.de / Wikimedia Commons (CC BY-SA 3.0 de)",
+  "picture_source_url": "https://commons.wikimedia.org/wiki/File:Griechisches_Parlament.jpg",
+  "en": {
+    "title": "Greece social media ban for under-15s begins on January 1, 2027",
+    "summary": "Greece becomes the first EU nation to ban social media accounts for under-15s starting January 1, 2027, requiring platform age checks via Kids Wallet or fines up to 6%.",
+    "key": [
+      "From **January 1, 2027**, **Greece** bars under-15s from holding social media accounts, becoming the first EU member to apply a nationwide rule.",
+      "Platforms such as **Facebook**, **Instagram**, **TikTok** and **Snapchat** must check ages or risk fines up to **6%** of global revenue.",
+      "The state-run **Kids Wallet** app verifies users are at least 15 without sending private records to social platforms.",
+      "**Australia** adopted an under-16 ban in December 2025, while **Italy** and the **U.K.** prepare their own youth limits."
+    ],
+    "intro": "**Greece** begins enforcing a nationwide social media ban for children under 15 on **January 1, 2027**. Lawmakers passed the measure on **October 23, 2026**, making **Greece** the first European Union nation to enact such a curb and shifting age-check duties onto tech firms rather than families.",
+    "parts": [
+      {
+        "heading": "How the law and Kids Wallet work",
+        "text": [
+          "Digital Governance Minister **Dimitris Papastergiou** said companies must ensure account holders are 15 or turn 15 within the calendar year. The rule covers services built around profiles, messaging and content sharing, including **Facebook**, **Instagram**, **TikTok** and **Snapchat**.",
+          "Firms breaking the law face penalties up to **6%** of global revenue. Users can confirm their age through **Kids Wallet**, a government app designed to share proof without passing personal data to platforms. **Meta**, owner of Facebook and Instagram, and **TikTok** did not answer comment requests."
+        ]
+      },
+      {
+        "heading": "Health concerns and enforcement doubts",
+        "text": [
+          "Prime Minister **Kyriakos Mitsotakis** cited anxiety, sleep loss and addictive app features when urging the ban. In **2025**, **Greece** barred mobile phones inside schools and launched parental-control tools.",
+          "Supporters welcome clearer limits after teachers reported exhausted pupils in class, while some parents struggle to track fast-changing apps. Still, child psychiatrist **Athanasios Kanellopoulos** warned that teenagers may bypass age gates and browse secretly, echoing early gaps acknowledged in **Australia**."
+        ]
+      },
+      {
+        "heading": "Europe’s push for shared age checks",
+        "text": [
+          "**Greece** is among seven EU nations pressing for shared verification tools with European Commission President **Ursula von der Leyen**. Papastergiou said the **EU Kids Act** remains only a policy statement, leaving Athens unwilling to wait. In **France**, an earlier under-15 law was halted and replaced by a revised bill."
+        ],
+        "table": {
+          "head": ["Country or bloc", "Age limit", "Status"],
+          "rows": [
+            ["Greece", "Under 15", "Starts January 1, 2027"],
+            ["Australia", "Under 16", "Active December 2025"],
+            ["Italy", "Under 13", "Parent link for 13–14"],
+            ["U.K.", "Under 16", "Planned for May"],
+            ["EU proposal", "Under 13", "27-nation bloc plan"]
+          ]
+        }
+      }
+    ],
+    "next": {
+      "heading": "What happens next",
+      "text": "**Papastergiou** noted the legislation is imperfect but argued Greece had to start acting. Early **2027** will test how reliably **Kids Wallet** verifies ages, how platforms comply, and whether the European Commission sets unified rules across all **27** member states."
+    }
+  },
+  "hi": {
+    "title": "ग्रीस में सोशल मीडिया बैन 1 जनवरी 2027 से लागू, 15 साल से कम उम्र पर रोक",
+    "summary": "ग्रीस 1 जनवरी 2027 से 15 साल से कम उम्र के बच्चों के सोशल मीडिया अकाउंट पर रोक लगाने वाला पहला यूरोपीय संघ देश बन जाएगा। प्लेटफ़ॉर्म को किड्स वॉलेट जैसे टूल से उम्र जांचनी होगी।",
+    "key": [
+      "**1 जनवरी 2027** से **ग्रीस** 15 साल से कम उम्र के बच्चों के सोशल मीडिया अकाउंट पर रोक लगाने वाला पहला यूरोपीय संघ देश बन रहा है।",
+      "**फेसबुक**, **इंस्टाग्राम**, **टिकटॉक** और **स्नैपचैट** जैसे प्लेटफ़ॉर्म को उम्र जांचनी होगी, वरना वैश्विक कमाई का **6%** तक जुर्माना लग सकता है।",
+      "सरकारी ऐप **किड्स वॉलेट** बिना कोई निजी जानकारी साझा किए यह पुष्टि करता है कि यूज़र की उम्र कम से कम 15 साल है।",
+      "**ऑस्ट्रेलिया** ने दिसंबर 2025 में 16 साल से कम उम्र वालों पर रोक लगाई थी, जबकि **इटली** और **ब्रिटेन** भी सख़्त नियम ला रहे हैं।"
+    ],
+    "intro": "**ग्रीस** में **1 जनवरी 2027** से 15 साल से कम उम्र के बच्चों के लिए देशभर में सोशल मीडिया बैन लागू हो रहा है। संसद ने **23 अक्टूबर 2026** को यह क़ानून पास किया था। इसके तहत उम्र की जांच की ज़िम्मेदारी परिवारों के बजाय सीधे टेक कंपनियों पर डाली गई है।",
+    "parts": [
+      {
+        "heading": "क़ानून और किड्स वॉलेट कैसे काम करेंगे",
+        "text": [
+          "डिजिटल गवर्नेंस मंत्री **दिमित्रिस पापास्तेर्गिउ** ने कहा कि कंपनियों को यह पक्का करना होगा कि अकाउंट धारक की उम्र 15 साल है या वह उसी कैलेंडर वर्ष में 15 का हो जाएगा। यह नियम **फेसबुक**, **इंस्टाग्राम**, **टिकटॉक** और **स्नैपचैट** जैसे प्रोफ़ाइल और कंटेंट शेयरिंग प्लेटफ़ॉर्म पर लागू होगा।",
+          "नियम तोड़ने पर कंपनियों को वैश्विक कमाई का **6%** तक जुर्माना भरना पड़ सकता है। यूज़र सरकारी ऐप **किड्स वॉलेट** से बिना निजी डेटा प्लेटफ़ॉर्म को भेजे अपनी उम्र साबित कर सकेंगे। फेसबुक और इंस्टाग्राम की मालिक **मेटा** और **टिकटॉक** ने टिप्पणी के अनुरोध का जवाब नहीं दिया।"
+        ]
+      },
+      {
+        "heading": "सेहत से जुड़ी चिंता और सख़्ती पर सवाल",
+        "text": [
+          "प्रधानमंत्री **किरियाकोस मित्सोताकिस** ने बढ़ती चिंता, नींद की कमी और ऐप की लत को बैन की बड़ी वजह बताया। **2025** में **ग्रीस** ने स्कूलों में मोबाइल फ़ोन पर रोक लगाई थी और पैरेंटल-कंट्रोल टूल भी शुरू किए थे।",
+          "समर्थक और कई अभिभावक मानते हैं कि तेज़ी से बदलते ऐप पर नज़र रखना मुश्किल है, इसलिए साफ़ सीमा ज़रूरी है। वहीं बाल मनोचिकित्सक **अथानासियोस कनेलोपोलोस** ने चेताया कि किशोर रोक को चकमा देकर छिपकर ऐप चला सकते हैं, जैसा **ऑस्ट्रेलिया** में शुरुआती तौर पर सामने आया है।"
+        ]
+      },
+      {
+        "heading": "यूरोप में साझा उम्र जांच की मुहिम",
+        "text": [
+          "**ग्रीस** उन सात यूरोपीय संघ देशों में शामिल है जो यूरोपीय आयोग की अध्यक्ष **उर्सुला वॉन डेर लेयेन** के साथ साझा उम्र जांच व्यवस्था की मांग कर रहे हैं। पापास्तेर्गिउ के मुताबिक़ **यूरोपीय संघ किड्स एक्ट** अभी सिर्फ़ नीति बयान है, इसलिए एथेंस इंतज़ार नहीं कर सकता। **फ़्रांस** में पहले का 15 साल से कम उम्र वाला क़ानून रुक गया था, जिसके बाद नया विधेयक लाया गया।"
+        ],
+        "table": {
+          "head": ["देश या समूह", "उम्र सीमा", "स्थिति"],
+          "rows": [
+            ["ग्रीस", "15 से कम", "1 जनवरी 2027 से लागू"],
+            ["ऑस्ट्रेलिया", "16 से कम", "दिसंबर 2025 से लागू"],
+            ["इटली", "13 से कम", "13–14 के लिए अभिभावक लिंक"],
+            ["ब्रिटेन", "16 से कम", "मई से योजना"],
+            ["यूरोपीय संघ प्रस्ताव", "13 से कम", "27 देशों की योजना"]
+          ]
+        }
+      }
+    ],
+    "next": {
+      "heading": "आगे क्या होगा",
+      "text": "**पापास्तेर्गिउ** ने माना कि क़ानून पूरी तरह परिपूर्ण नहीं है, लेकिन शुरुआत करना ज़रूरी था। **2027** के शुरुआती महीनों में यह परीक्षा होगी कि **किड्स वॉलेट** कितनी सटीकता से उम्र जांचता है, प्लेटफ़ॉर्म कैसे पालन करते हैं और क्या यूरोपीय आयोग सभी **27** देशों के लिए एक जैसे नियम तय करता है।"
+    }
+  }
+}
