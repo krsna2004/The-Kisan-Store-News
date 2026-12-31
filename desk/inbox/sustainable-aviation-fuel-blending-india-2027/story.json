@@ -1,0 +1,88 @@
+{
+  "section": "business",
+  "sources": [
+    "https://www.thehindu.com/news/national/draft-framework-sets-blending-targets-on-alternative-fuels-for-international-flights/article71868738.ece",
+    "https://www.hindustantimes.com/business/india-drafts-5-saf-blending-mandate-for-international-flights-by-2030-starting-at-1-in-2027-101798606019089.html"
+  ],
+  "tags": [
+    "Aviation",
+    "SAF",
+    "Civil Aviation",
+    "DGCA",
+    "विमानन",
+    "सस्टेनेबल फ्यूल"
+  ],
+  "picture": "An aeroplane seen from above against the ground.",
+  "picture_hi": "ज़मीन के ऊपर उड़ता हुआ एक हवाई जहाज़।",
+  "picture_rights": "public_domain",
+  "picture_credit": "Fédèle Azari, Getty Open Content",
+  "picture_source_url": "https://www.getty.edu/projects/open-content-program/",
+  "en": {
+    "title": "India drafts 1% Sustainable Aviation Fuel mandate starting in 2027",
+    "summary": "The Centre has proposed phased blending targets for international flights departing India, starting at 1% in 2027 and reaching 5% by 2030.",
+    "key": [
+      "The Ministry of Civil Aviation released a draft policy mandating **1% SAF blending** in 2027.",
+      "Blending targets rise annually to **2% in 2028**, **3% in 2029**, and **5% by 2030**.",
+      "Airlines must purchase at least **90% of fuel** from Indian airports to curb foreign tankering.",
+      "Public and stakeholder feedback on the draft framework is open until **January 12, 2027**."
+    ],
+    "intro": "The Union Government has circulated a draft National Framework for Sustainable Aviation Fuel proposing mandatory blending targets for all international flights operating from Indian airports.",
+    "parts": [
+      {
+        "heading": "Phased blending roadmap",
+        "text": [
+          "The Ministry of Civil Aviation outlined a progressive blending roadmap to lower carbon emissions in cross-border air travel. International commercial carriers must blend alternative fuel with conventional Aviation Turbine Fuel beginning at 1% in 2027, increasing gradually to 2% in 2028, 3% in 2029, and reaching 5% by 2030.",
+          "Longer-term policy targets propose expanding blending to **20% by 2040**, aligning national aviation standards with the United Nations International Civil Aviation Organization carbon offset scheme."
+        ]
+      },
+      {
+        "heading": "Domestic feedstock and procurement rules",
+        "text": [
+          "Under the proposed framework, only indigenously refined sustainable aviation fuel made from domestic materials will qualify. Approved raw supplies include used cooking oil, agricultural residue, and municipal waste.",
+          "To stop international carriers from circumventing Indian fuel mandates through overseas tankering, airlines must procure at least **90% of their annual jet fuel** from Indian international gateways."
+        ]
+      },
+      {
+        "heading": "Governance and national consumption",
+        "text": [
+          "The policy envisions creating the National Council on Sustainable Aviation Fuel, co-chaired by the Union Secretaries of Civil Aviation and Petroleum. The Directorate General of Civil Aviation will oversee a formal verification registry.",
+          "India currently burns **8.2 million tonnes** of aviation turbine fuel each year. Annual consumption is forecast to reach **14.2 million tonnes** by 2030, with international air traffic accounting for **7.7 million tonnes**."
+        ]
+      }
+    ]
+  },
+  "hi": {
+    "title": "अंतरराष्ट्रीय उड़ानों के लिए सस्टेनेबल एविएशन फ्यूल का ड्राफ्ट जारी",
+    "summary": "केंद्र सरकार ने अंतरराष्ट्रीय उड़ानों के लिए 2027 से 1% और 2030 तक 5% सतत विमानन ईंधन मिश्रण का प्रस्ताव रखा है।",
+    "key": [
+      "नागरिक उड्डयन मंत्रालय ने वर्ष 2027 से **1% सस्टेनेबल एविएशन फ्यूल (एसएएफ)** मिश्रण का ड्राफ्ट पेश किया।",
+      "यह मिश्रण लक्ष्य बढ़कर **2028 में 2%**, **2029 में 3%** और **2030 तक 5%** हो जाएगा।",
+      "विमानन कंपनियों को अपना कम से कम **90% ईंधन** भारतीय हवाई अड्डों से ही खरीदना होगा।",
+      "हितधारकों और जनता से इस मसौदे पर **12 जनवरी 2027** तक सुझाव मांगे गए हैं।"
+    ],
+    "intro": "केंद्र सरकार ने देश से उड़ान भरने वाली सभी अंतरराष्ट्रीय उड़ानों के लिए पारंपरिक जेट ईंधन में सस्टेनेबल एविएशन फ्यूल मिलाने के अनिवार्य लक्ष्यों वाला मसौदा जारी किया है।",
+    "parts": [
+      {
+        "heading": "चरणबद्ध मिश्रण की कार्ययोजना",
+        "text": [
+          "नागरिक उड्डयन मंत्रालय के नए मसौदे के अनुसार, अंतरराष्ट्रीय उड़ानों के लिए पारंपरिक विमानन टरबाइन ईंधन में वैकल्पिक ईंधन मिलाना अनिवार्य होगा। यह व्यवस्था वर्ष 2027 में 1% से शुरू होगी, जो 2028 में 2%, 2029 में 3% और 2030 तक 5% तक पहुंच जाएगी।",
+          "दीर्घकालिक योजना के तहत वर्ष 2040 तक **20% मिश्रण** का महत्वाकांक्षी लक्ष्य रखा गया है, जिससे अंतरराष्ट्रीय विमानन कार्बन कटौती मानकों को पूरा किया जा सके।"
+        ]
+      },
+      {
+        "heading": "घरेलू कच्चे माल का उपयोग",
+        "text": [
+          "ड्राफ्ट ढांचे में स्पष्ट किया गया है कि केवल देश में तैयार किया गया टिकाऊ ईंधन ही मान्य होगा। इसके निर्माण में इस्तेमाल किया हुआ खाद्य तेल, कृषि अवशेष और ठोस नगरपालिका कचरे का उपयोग किया जाएगा।",
+          "बाहर से अतिरिक्त ईंधन भरकर लाने की प्रवृत्ति को रोकने के लिए अंतरराष्ट्रीय एयरलाइनों को अपनी कुल वार्षिक आवश्यकता का कम से कम **90% ईंधन** भारतीय अंतरराष्ट्रीय हवाई अड्डों से खरीदना आवश्यक होगा।"
+        ]
+      },
+      {
+        "heading": "प्रशासनिक ढांचा और ईंधन की मांग",
+        "text": [
+          "ईंधन प्रमाणन के लिए नागरिक उड्डयन और पेट्रोलियम मंत्रालयों के सचिवों की अध्यक्षता में राष्ट्रीय सतत विमानन ईंधन परिषद गठित की जाएगी। डीजीसीए एक आधिकारिक सत्यापन रजिस्ट्री का संचालन करेगा।",
+          "भारत वर्तमान में प्रति वर्ष **8.2 मिलियन टन** जेट ईंधन की खपत करता है। 2030 तक यह मांग बढ़कर **14.2 मिलियन टन** होने का अनुमान है, जिसमें अंतरराष्ट्रीय मार्गों की हिस्सेदारी **7.7 मिलियन टन** रहेगी।"
+        ]
+      }
+    ]
+  }
+}
