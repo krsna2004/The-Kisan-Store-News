@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { repeats, shorter, within, missingNumbers, quoted, copied, strangers, hindi, keys, alike, problems } from '../../desk/checks.mjs';
-import { allows, markdown, money, parse, article } from '../../desk/run.mjs'; import { NEVER, OFFICIAL } from '../../desk/sources.mjs'; import { answer } from '../../admin/src/desk.js';
+import { allows, markdown, money, parse, article, buildCoverSwapSql } from '../../desk/run.mjs'; import { NEVER, OFFICIAL } from '../../desk/sources.mjs'; import { answer } from '../../admin/src/desk.js';
 
 test('figures must come from the sources', () => {
   const src = 'The bank paid Rs 1,02,300 crore on 24 December to three firms, up 8.5%.';
@@ -33,3 +33,16 @@ test('article preserves ASP.NET form releases and extracts Next.js body JSON', (
   const nextHtml = `<html><body><script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { body: longBody } })}</script></body></html>`;
   assert.match(article(nextHtml), /Atal Pension Yojana crossed 10 crore/);
 });
+test('buildCoverSwapSql emits atomic SQL and rejects invalid inputs', () => {
+  const sql = buildCoverSwapSql([{ slug: 'sample-news-slug', hero: '12345678-1234-1234-1234-1234567890AB' }]);
+  assert.match(sql, /^begin;/);
+  assert.match(sql, /commit;$/);
+  assert.match(sql, /update news\.articles/);
+  assert.match(sql, /update news\.publications/);
+  assert.match(sql, /jsonb_set\(snapshot, '\{hero\}'/);
+  assert.match(sql, /12345678-1234-1234-1234-1234567890ab/);
+  assert.throws(() => buildCoverSwapSql([]), /No cover rows/);
+  assert.throws(() => buildCoverSwapSql([{ slug: 'bad slug!', hero: '12345678-1234-1234-1234-1234567890ab' }]), /Invalid slug/);
+  assert.throws(() => buildCoverSwapSql([{ slug: 'good-slug', hero: 'not-a-uuid' }]), /Invalid hero UUID/);
+});
+

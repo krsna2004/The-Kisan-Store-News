@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'run = normal, check = look at what arrived and save nothing, today = show what the writers would find now, covers = draw the listed pictures'
+        description: 'run = normal, check = look at what arrived and save nothing, today = show what the writers would find now, covers = draw the listed pictures, upload-covers = upload verified replacement covers and print SQL'
         type: choice
-        options: [run, check, today, covers]
+        options: [run, check, today, covers, upload-covers]
         default: run
       count:
         description: 'How many (for covers)'
@@ -42,9 +42,11 @@ jobs:
         env:
           COUNT: ${{ inputs.count }}
         run: node desk/run.mjs --covers "$COUNT"
+      - if: inputs.mode == 'upload-covers'
+        run: node desk/run.mjs --upload-covers
       - if: inputs.mode == 'check'
         run: node desk/run.mjs --check
-      - if: inputs.mode != 'covers' && inputs.mode != 'check' && inputs.mode != 'today'
+      - if: inputs.mode != 'covers' && inputs.mode != 'check' && inputs.mode != 'today' && inputs.mode != 'upload-covers'
         run: node desk/run.mjs
       - if: always() && inputs.mode == 'covers'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

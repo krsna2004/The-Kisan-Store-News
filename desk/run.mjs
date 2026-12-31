@@ -9,7 +9,7 @@ import { FEEDS, TRENDS, OFFICIAL, NEVER, AGENT } from './sources.mjs';
 import { keys, alike, tokens, repeats, shorter } from './checks.mjs';
 import { checkJpeg } from '../admin/src/jpeg.js';
 
-const HERE = import.meta.dirname, OUT = path.resolve('out'), arg = process.argv[2], COVERS = arg === '--covers', LOOKS = arg === '--check';
+const HERE = import.meta.dirname, OUT = path.resolve('out'), arg = process.argv[2], COVERS = arg === '--covers', LOOKS = arg === '--check', UPLOAD_COVERS = arg === '--upload-covers';
 const { admin } = JSON.parse(fs.readFileSync(path.join(HERE, '../site/config.json'), 'utf8')), HOST = process.env.ADMIN || admin;
 export const log = (...a) => console.log(...a), wait = (ms) => new Promise((z) => setTimeout(z, ms));
 
@@ -32,7 +32,7 @@ async function back(method, p, body, type = 'application/json', tries = 3) {
   }
 }
 export const rpc = async (name, body) => (await back('POST', name, body)).data;
-export const note = (kind, title, reason) => (log(`[${kind}] ${title} ${reason}`), COVERS || LOOKS ? null : rpc('note', { p_kind: kind, p_title: title, p_reason: reason }).catch((e) => log('note failed', e.message)));
+export const note = (kind, title, reason) => (log(`[${kind}] ${title} ${reason}`), COVERS || LOOKS || UPLOAD_COVERS ? null : rpc('note', { p_kind: kind, p_title: title, p_reason: reason }).catch((e) => log('note failed', e.message)));
 
 // Asks a model for JSON and reads it, forgiving the usual slips.
 // A model sometimes writes all parts into one object, where only the last one would survive reading. Each heading starts a new part.
@@ -205,11 +205,110 @@ export async function upload(dir, alt) {
   return rpc('picture', { p: { id, width: 1600, height: 900, bytes: big.length, ...alt } });
 }
 
+export function buildCoverSwapSql(rows) {
+  if (!Array.isArray(rows) || !rows.length) throw new Error('No cover rows to update');
+  const slugRe = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const clean = rows.map((r) => {
+    const slug = String(r?.slug || '');
+    const hero = String(r?.hero || '');
+    if (!slugRe.test(slug)) throw new Error(`Invalid slug: ${slug}`);
+    if (!uuidRe.test(hero)) throw new Error(`Invalid hero UUID for ${slug}: ${hero}`);
+    return { slug, hero: hero.toLowerCase() };
+  });
+  const json = JSON.stringify(clean).replace(/'/g, "''");
+  return [
+    'begin;',
+    'do $$',
+    'declare',
+    `  v_map constant jsonb := '${json}'::jsonb;`,
+    '  v_item jsonb;',
+    '  v_art news.articles;',
+    '  v_hero uuid;',
+    'begin',
+    '  for v_item in select * from jsonb_array_elements(v_map) loop',
+    "    v_hero := (v_item ->> 'hero')::uuid;",
+    '    if not exists (select 1 from news.media where id = v_hero and deleted_at is null) then',
+    "      raise exception 'Media % not found for %', v_hero, v_item ->> 'slug';",
+    '    end if;',
+    '    update news.articles',
+    '    set hero = v_hero,',
+    '        version = version + 1,',
+    '        updated_at = now()',
+    "    where slug = v_item ->> 'slug'",
+    '      and deleted_at is null',
+    '    returning * into v_art;',
+    '    if v_art.id is null then',
+    "      raise exception 'Article % not found', v_item ->> 'slug';",
+    '    end if;',
+    '    update news.publications',
+    "    set snapshot = jsonb_set(snapshot, '{hero}', to_jsonb(v_hero::text), true),",
+    '        updated_at = now()',
+    '    where article_id = v_art.id',
+    '      and withdrawn_at is null;',
+    '    insert into news.revisions (article_id, version, action, snapshot)',
+    "    values (v_art.id, v_art.version, 'save', news.snapshot(v_art));",
+    "    perform news.log(null, 'database owner', 'story.cover_replaced', v_art.slug, jsonb_build_object('hero', v_hero));",
+    '  end loop;',
+    'end $$;',
+    'commit;',
+  ].join('\n');
+}
+
 // ---------------------------------------------------------------- the run
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const covers = path.join(HERE, 'covers'), list = fs.existsSync(path.join(covers, 'covers.json')) ? JSON.parse(fs.readFileSync(path.join(covers, 'covers.json'), 'utf8')) : {};
   if (COVERS) { for (const [slug, c] of Object.entries(list).filter(([slug]) => !fs.existsSync(path.join(covers, slug, '1600.jpg')))) for (let i = 1; i <= Number(process.argv[3] || 2); i++) { try { const a = await draw(c.scene, path.join(OUT, slug, String(i)), 2); log(slug, i, a.alt_en, '|', a.alt_hi); showPic(slug + '.' + i, path.join(OUT, slug, String(i)), [1600, 800]); } catch (e) { log(slug, i, e.message); } } return; }
+  if (UPLOAD_COVERS) {
+    const manifestPath = process.argv[3] ? path.resolve(process.argv[3]) : path.join(covers, 'replace.json');
+    const entries = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : [];
+    if (!Array.isArray(entries) || !entries.length) { log('Nothing in replace.json to upload.'); return; }
+    const { cover, RIGHTS, NEED_SOURCE_URL, validHttpsUrl } = await import('./inbox.mjs');
+    const { downloadPhoto, inspectImageDetail, MIN_JPG800_BYTES } = await import('./photo.mjs');
+    const uploaded = [];
+    for (const e of entries) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(e.slug || ''))) throw new Error(`Invalid slug: ${e.slug}`);
+      if (!RIGHTS.includes(e.rights)) throw new Error(`Invalid rights for ${e.slug}: ${e.rights}`);
+      if (NEED_SOURCE_URL.has(e.rights) && !validHttpsUrl(e.source_url)) throw new Error(`Invalid source_url for ${e.slug}`);
+      const preDir = path.join(covers, e.slug);
+      let dir = preDir;
+      if (fs.existsSync(path.join(preDir, '1600.jpg')) && fs.existsSync(path.join(preDir, '800.jpg'))) {
+        for (const n of [1600, 800]) {
+          const bad = checkJpeg(fs.readFileSync(path.join(preDir, `${n}.jpg`)), n);
+          if (bad) throw new Error(`${e.slug} ${n}.jpg: ${bad}`);
+        }
+        const small = path.join(preDir, '800.jpg');
+        const detail = inspectImageDetail(small);
+        if (fs.statSync(small).size < MIN_JPG800_BYTES || (detail.checked && detail.blank)) {
+          throw new Error(`${e.slug}: cover looks blank or like a gradient`);
+        }
+      } else {
+        if (!validHttpsUrl(e.image_url)) throw new Error(`${e.slug}: no pre-rendered cover files and no valid image_url`);
+        const rawDir = path.join(OUT, 'replace-raw', e.slug);
+        const dl = await downloadPhoto(e.image_url, rawDir);
+        dir = path.join(OUT, 'replace', e.slug);
+        cover(fs.readFileSync(dl.file), dir);
+        await wait(500);
+      }
+      const meta = {
+        alt_en: one(e.alt_en).slice(0, 290),
+        alt_hi: one(e.alt_hi).slice(0, 290),
+        credit: one(e.credit).slice(0, 160),
+        rights: e.rights,
+        source_url: e.rights === 'ai_generated' ? '' : String(e.source_url || '').trim().slice(0, 490),
+      };
+      const hero = await upload(dir, meta);
+      log(`Uploaded ${e.slug} -> ${hero} (${meta.credit})`);
+      uploaded.push({ slug: e.slug, hero });
+    }
+    const sql = buildCoverSwapSql(uploaded);
+    log('\n--- BEGIN SQL ---\n' + sql + '\n--- END SQL ---');
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Cover replacement SQL\n\n```sql\n' + sql + '\n```\n');
+    }
+    return;
+  }
   let st = { publish: false, per_day: 1, made: 0, ready: [], recent: [], sections: ['india', 'business', 'technology', 'sports', 'entertainment', 'viral'] };
   if (LOOKS) { await (await import('./inbox.mjs')).inbox({ ...st, per_day: 6 }, true); return; }
   try { st = await rpc('state'); } catch (e) { if (e.code === 'off') { log('The AI desk is switched off in the admin panel. Nothing to do.'); return; } throw e; }
