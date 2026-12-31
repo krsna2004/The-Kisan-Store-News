@@ -1,0 +1,174 @@
+{
+  "section": "india",
+  "sources": [
+    "https://www.ndtvprofit.com/india/second-hand-vehicle-rules-change-from-january-1-the-6-month-deadline-sellers-must-know-12531448",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350384&reg=48&lang=2"
+  ],
+  "tags": [
+    "Used vehicles",
+    "VAHAN",
+    "Motor Vehicles Rules",
+    "New Year 2027",
+    "नया साल 2027",
+    "वाहन नियम"
+  ],
+  "picture": "An aerial view of a car dealership and rows of parked vehicles at night.",
+  "picture_hi": "रात के समय एक कार डीलरशिप और कतार में खड़े वाहनों का हवाई दृश्य।",
+  "picture_rights": "public_domain",
+  "picture_credit": "Wikideas1 / Wikimedia Commons (CC0)",
+  "picture_source_url": "https://commons.wikimedia.org/wiki/File:Car_dealership.webp",
+  "en": {
+    "title": "Used vehicle transfer rules change from January 1, 2027 with 6-month deadline",
+    "summary": "Under notified central rules, used-vehicle sales via authorised dealers shift onto VAHAN from January 1, 2027, with a 6-month automatic transfer rule.",
+    "key": [
+      "From **January 1, 2027**, unsold vehicles handed to authorised dealers shift automatically to the holding dealer after **6 months**.",
+      "Owners get **10 days** after filing **Form 29C** to take a vehicle back without paying any fee.",
+      "Dealers can shift a vehicle between authorised dealers at most **2 times**, filing **Form 29CA** for **₹200** per move.",
+      "Vehicles with pending dues, invalid papers, loans or legal cases cannot enter authorised dealer hands."
+    ],
+    "intro": "Used-vehicle owners and authorised dealers across India face updated transfer rules from **January 1, 2027**. Under the notified **Central Motor Vehicles (Eighteenth Amendment) Rules, 2026**, the **Ministry of Road Transport and Highways** brings handover and dealer-movement records onto the **VAHAN** portal to cut ownership disputes.",
+    "parts": [
+      {
+        "heading": "Owner safeguards and dealer deadlines",
+        "text": [
+          "Handing over a vehicle to a registered dealer begins online on **VAHAN**. During the initial cooling-off window, nobody can shift ownership to a buyer or pass the vehicle to another dealer.",
+          "Later, formal ownership still requires **Form 30**. Moving a vehicle between dealers never resets or extends the **6-month** clock counted from handover day. If it stays unsold, VAHAN automatically updates ownership to whichever dealer holds it, ending indefinite liability for the original owner."
+        ],
+        "table": {
+          "head": [
+            "Rule or step",
+            "Form",
+            "Limit or fee"
+          ],
+          "rows": [
+            [
+              "Owner handover or take-back",
+              "Form 29C",
+              "No fee"
+            ],
+            [
+              "Owner reconsideration window",
+              "Form 29C",
+              "10 days"
+            ],
+            [
+              "Dealer-to-dealer move",
+              "Form 29CA",
+              "₹200"
+            ],
+            [
+              "Max moves before Form 30",
+              "Form 29CA",
+              "2 transfers"
+            ],
+            [
+              "Auto transfer if no Form 30",
+              "Form 29C",
+              "6 months"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Vehicles barred from transfer",
+        "text": [
+          "The amended rules block troubled vehicles from entering the authorised dealer network or completing a sale without clearance."
+        ],
+        "list": [
+          "**Invalid documents**: vehicles lacking valid registration, insurance or Pollution Under Control (PUC) certificates cannot move to dealers or finish ownership transfer.",
+          "**Pending dues**: vehicles with pending challans, tax demands or unpaid user fees are barred from dealer handover; pending challans and unpaid user fees also halt ownership transfer.",
+          "**Legal cases**: vehicles linked to criminal, accident-related or prohibited-goods cases are excluded from dealer handover.",
+          "**Loan agreements**: vehicles under hire-purchase, lease or hypothecation cannot go to authorised dealers."
+        ]
+      },
+      {
+        "heading": "Digital tracking on VAHAN",
+        "text": [
+          "Each online dealer-to-dealer filing generates an automatic acknowledgement number on **VAHAN**. The registering authority then alerts the registered owner electronically so custody stays traceable.",
+          "Prescribed forms pull the registration number, owner name and address straight from VAHAN to cut repeated data entry. State Transport Authorities will also issue dealer authorisation certificates electronically."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What happens next",
+      "text": "The amended framework starts on January 1, 2027. Owners planning a sale through an authorised dealer should clear pending challans, unpaid fees and loan agreements first, while keeping registration, insurance and PUC certificates valid. Dealers must monitor VAHAN deadlines closely to avoid automatic ownership transfers."
+    }
+  },
+  "hi": {
+    "title": "पुराने वाहन के ट्रांसफ़र नियम 1 जनवरी 2027 से बदलेंगे, 6 महीने की समय-सीमा तय",
+    "summary": "अधिसूचित केंद्रीय नियमों के तहत 1 जनवरी 2027 से अधिकृत डीलरों के ज़रिए पुराने वाहन की बिक्री VAHAN पर दर्ज होगी और 6 महीने बाद मालिकाना हक़ बदल जाएगा।",
+    "key": [
+      "**1 जनवरी 2027** से अधिकृत डीलर के पास रखे पुराने वाहन **6 महीने** में न बिकने पर अपने-आप उसी डीलर के नाम हो जाएंगे।",
+      "**फ़ॉर्म 29C** जमा करने के बाद वाहन मालिक को बिना किसी शुल्क के गाड़ी वापस लेने के लिए **10 दिन** मिलेंगे।",
+      "अधिकृत डीलर एक गाड़ी को आपस में अधिकतम **2 बार** भेज सकेंगे और हर बार **₹200** शुल्क के साथ **फ़ॉर्म 29CA** भरना होगा।",
+      "बकाया राशि, अधूरे काग़ज़ात, लोन या क़ानूनी मामलों में फंसे वाहन डीलर नेटवर्क में नहीं जा सकेंगे।"
+    ],
+    "intro": "भारत में पुराने वाहन बेचने वालों और अधिकृत डीलरों के लिए **1 जनवरी 2027** से नए ट्रांसफ़र नियम लागू हो रहे हैं। **सड़क परिवहन और राजमार्ग मंत्रालय** ने **केंद्रीय मोटर वाहन (अठारहवां संशोधन) नियम, 2026** अधिसूचित कर दिए हैं। मालिकाना हक़ से जुड़े विवाद घटाने के लिए गाड़ी सौंपने और डीलरों के बीच आवाजाही का पूरा रिकॉर्ड **VAHAN** पोर्टल पर रखा जाएगा।",
+    "parts": [
+      {
+        "heading": "मालिक की सुरक्षा और डीलर के लिए समय-सीमा",
+        "text": [
+          "पंजीकृत डीलर को गाड़ी सौंपने की प्रक्रिया ऑनलाइन **VAHAN** पोर्टल से शुरू होती है। शुरुआती मोहलत के दौरान न तो गाड़ी किसी खरीदार के नाम हो सकती है और न ही इसे दूसरे डीलर के पास भेजा जा सकता है।",
+          "आगे बिक्री होने पर **फ़ॉर्म 30** से औपचारिक ट्रांसफ़र ज़रूरी रहेगा। गाड़ी को दूसरे डीलर के पास भेजने से सौंपने के दिन से गिनी जाने वाली **6 महीने** की घड़ी दोबारा शुरू नहीं होती। समय पूरा होने पर गाड़ी न बिकने की स्थिति में पोर्टल अपने-आप मौजूदा डीलर को मालिक दर्ज कर देगा।"
+        ],
+        "table": {
+          "head": [
+            "नियम या चरण",
+            "फ़ॉर्म",
+            "सीमा या शुल्क"
+          ],
+          "rows": [
+            [
+              "मालिक द्वारा गाड़ी सौंपना या वापस लेना",
+              "फ़ॉर्म 29C",
+              "कोई शुल्क नहीं"
+            ],
+            [
+              "मालिक के पुनर्विचार की अवधि",
+              "फ़ॉर्म 29C",
+              "10 दिन"
+            ],
+            [
+              "एक डीलर से दूसरे डीलर को ट्रांसफ़र",
+              "फ़ॉर्म 29CA",
+              "₹200"
+            ],
+            [
+              "फ़ॉर्म 30 से पहले अधिकतम मूव",
+              "फ़ॉर्म 29CA",
+              "2 बार"
+            ],
+            [
+              "फ़ॉर्म 30 न होने पर स्वतः ट्रांसफ़र",
+              "फ़ॉर्म 29C",
+              "6 महीने"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "किन वाहनों के ट्रांसफ़र पर रोक",
+        "text": [
+          "संशोधित नियम विवादित या अधूरे काग़ज़ात वाली गाड़ियों को बिना मंज़ूरी अधिकृत डीलर नेटवर्क में आने या बिकने से रोकते हैं।"
+        ],
+        "list": [
+          "**अधूरे काग़ज़ात**: वैध रजिस्ट्रेशन, बीमा या प्रदूषण नियंत्रण (PUC) प्रमाणपत्र के बिना वाहन डीलर को नहीं दिए जा सकेंगे और न ही ट्रांसफ़र पूरा होगा।",
+          "**बकाया राशि**: पेंडिंग चालान, टैक्स मांग या बकाया यूज़र फ़ीस वाली गाड़ियां डीलर को नहीं सौंपी जा सकेंगी; चालान और यूज़र फ़ीस बकाया रहने पर मालिकाना हक़ ट्रांसफ़र भी रुकेगा।",
+          "**क़ानूनी मामले**: आपराधिक मामलों, दुर्घटना से जुड़े केसों या प्रतिबंधित सामान के मामलों में फंसी गाड़ियां डीलर को नहीं दी जा सकेंगी।",
+          "**लोन या बंधक**: हायर-परचेज़, लीज़ या हाइपोथिकेशन के तहत आने वाले वाहन अधिकृत डीलर को नहीं सौंपे जा सकेंगे।"
+        ]
+      },
+      {
+        "heading": "VAHAN पोर्टल पर डिजिटल निगरानी",
+        "text": [
+          "एक डीलर से दूसरे डीलर को ट्रांसफ़र की हर ऑनलाइन सूचना पर **VAHAN** पोर्टल तुरंत पावती संख्या जारी करेगा। रजिस्टरिंग अथॉरिटी भी वाहन मालिक को इलेक्ट्रॉनिक रूप से इसकी खबर देगी, ताकि गाड़ी की स्थिति पता चलती रहे।",
+          "तय फ़ॉर्म भरते समय गाड़ी का रजिस्ट्रेशन नंबर, मालिक का नाम और पता अपने-आप VAHAN से भर जाएगा। इससे बार-बार टाइपिंग घटेगी और राज्य परिवहन प्राधिकरण डीलरों के अधिकार प्रमाणपत्र भी इलेक्ट्रॉनिक रूप से जारी करेंगे।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे क्या करें",
+      "text": "नए नियम 1 जनवरी 2027 से लागू होंगे। अधिकृत डीलर के ज़रिए पुरानी गाड़ी बेचने की तैयारी कर रहे मालिक पहले पेंडिंग चालान, बकाया शुल्क और लोन के काग़ज़ात साफ़ करा लें और रजिस्ट्रेशन, बीमा व PUC प्रमाणपत्र वैध रखें। डीलरों को भी पोर्टल पर तय समय-सीमा का ध्यान रखना होगा, ताकि गाड़ी अपने-आप उनके नाम न हो जाए।"
+    }
+  }
+}
