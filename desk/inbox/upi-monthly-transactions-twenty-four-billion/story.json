@@ -1,0 +1,88 @@
+{
+  "section": "business",
+  "sources": [
+    "https://www.thehindu.com/data/rbi-report-shows-that-payment-frauds-jumped-nearly-30-to-5022-crore-in-2026/article71870456.ece",
+    "https://www.livemint.com/money/personal-finance/indias-household-debt-climbs-to-45-9-of-gdp-rbi-warns-of-multiple-loans-and-pressure-on-borrowers-repayment-capacity-11798684613160.html"
+  ],
+  "tags": [
+    "UPI",
+    "RBI",
+    "Banking",
+    "Digital Payments",
+    "यूपीआई",
+    "बैंकिंग"
+  ],
+  "picture": "A steel padlock and stacks of gold coins rest beside a glowing smartphone screen.",
+  "picture_hi": "चमकती स्मार्टफोन स्क्रीन के पास रखा एक स्टील का ताला और सोने के सिक्के।",
+  "picture_rights": "ai_generated",
+  "picture_credit": "TKS News (AI illustration)",
+  "picture_source_url": "",
+  "en": {
+    "title": "UPI monthly payments reach 24.72 billion transactions worth ₹31.13 lakh crore",
+    "summary": "Reserve Bank of India data shows retail digital payments comprised 86% of transaction volume, led by extensive QR code expansion.",
+    "key": [
+      "The Unified Payments Interface processed **24.72 billion transactions** during November 2026.",
+      "Total payment value processed across the network reached **₹31.13 lakh crore** in one month.",
+      "Static merchant QR codes expanded by **42%** to touch **10.32 crore** units nationwide.",
+      "Digital payment adoption among Indian retail consumers stood at **52%**."
+    ],
+    "intro": "The Unified Payments Interface continued its rapid expansion across India in late 2026, recording unprecedented transaction counts and monetary values.",
+    "parts": [
+      {
+        "heading": "Record monthly payment volume",
+        "text": [
+          "Statistical indicators released by the **Reserve Bank of India** show that the Unified Payments Interface handled **24.72 billion transactions** in November 2026. The monthly throughput carried a cumulative financial settlement value of **₹31.13 lakh crore**.",
+          "Digital payment channels accounted for **86% of all retail transaction volumes** nationwide over the fiscal year, confirming a steady transition away from physical cash for day-to-day purchases."
+        ]
+      },
+      {
+        "heading": "Rapid merchant infrastructure growth",
+        "text": [
+          "The nationwide merchant network expanded significantly to support rising volumes. Static QR code installations at retail counters reached **10.32 crore** by late November 2026, marking a 42% surge from **7.28 crore** deployed twelve months earlier.",
+          "According to comprehensive consumer payment surveys published by the central bank, digital retail adoption among domestic buyers reached **52%**, with grocery shopping, fuel stations, commuting fares, and utility bills driving growth."
+        ]
+      },
+      {
+        "heading": "Expanding reach across smaller centers",
+        "text": [
+          "Overall digital payment values rose by more than **30% year-on-year**, supported by deeper penetration of point-of-sale QR infrastructure in tier-two and rural markets.",
+          "The central bank noted that accessible instant payment architecture continues to bolster formal financial inclusion and digital commerce across regional economies."
+        ]
+      }
+    ]
+  },
+  "hi": {
+    "title": "यूपीआई से नवंबर में ₹31.13 लाख करोड़ के 24.72 अरब डिजिटल लेनदेन दर्ज",
+    "summary": "आरबीआई के आंकड़ों के अनुसार खुदरा लेनदेन में डिजिटल भुगतानों की हिस्सेदारी 86% हो गई है, जिसमें यूपीआई सबसे आगे रहा।",
+    "key": [
+      "यूनिफाइड पेमेंट्स इंटरफेस (यूपीआई) ने नवंबर 2026 में **24.72 अरब लेनदेन** दर्ज किए।",
+      "नेटवर्क के जरिए एक महीने में कुल **₹31.13 लाख करोड़** का वित्तीय लेनदेन हुआ।",
+      "दुकानों पर लगे मर्चेंट क्यूआर कोड **42%** बढ़कर **10.32 करोड़** हो गए।",
+      "खुदरा उपभोक्ताओं के बीच डिजिटल भुगतान अपनाने की दर **52%** दर्ज की गई।"
+    ],
+    "intro": "भारतीय रिज़र्व बैंक (आरबीआई) के ताजा आंकड़ों के अनुसार देश में डिजिटल भुगतानों में लगातार तेज वृद्धि हो रही है, जिसमें यूपीआई ने नए रिकॉर्ड स्थापित किए हैं।",
+    "parts": [
+      {
+        "heading": "मासिक लेनदेन में भारी उछाल",
+        "text": [
+          "केंद्रीय बैंक द्वारा जारी संकेतकों के अनुसार, यूनिफाइड पेमेंट्स इंटरफेस (यूपीआई) ने नवंबर 2026 में **24.72 अरब लेनदेन** संसाधित किए। इस दौरान कुल **₹31.13 लाख करोड़** के भुगतानों का निपटान किया गया।",
+          "चालू वित्त वर्ष के दौरान देश में कुल खुदरा लेनदेन की मात्रा में डिजिटल भुगतान माध्यमों की हिस्सेदारी **86%** रही, जो रोजमर्रा की खरीदारी में नकदी पर निर्भरता में कमी को दर्शाती है।"
+        ]
+      },
+      {
+        "heading": "दुकानों पर क्यूआर कोड का विस्तार",
+        "text": [
+          "छोटे-बड़े व्यापारियों के बीच क्यूआर कोड की स्वीकार्यता तेजी से बढ़ी है। नवंबर 2026 के अंत तक दुकानों पर लगे स्थायी क्यूआर कोड की संख्या बढ़कर **10.32 करोड़** हो गई, जो पिछले वर्ष के **7.28 करोड़** से 42% अधिक है।",
+          "आरबीआई के सर्वेक्षण के अनुसार खुदरा उपभोक्ताओं के बीच डिजिटल भुगतान अपनाने का स्तर **52%** तक पहुंच चुका है। किराने का सामान, पेट्रोल, यात्रा टिकट और बिजली-पानी के बिल भरने में इसका सबसे ज्यादा इस्तेमाल हुआ।"
+        ]
+      },
+      {
+        "heading": "छोटे शहरों और गांवों में बढ़ती पैठ",
+        "text": [
+          "सालाना आधार पर डिजिटल लेनदेन के मूल्य में **30% से अधिक की वृद्धि** दर्ज की गई है। अर्ध-शहरी और ग्रामीण क्षेत्रों में स्मार्टफोन और क्यूआर कोड की आसान उपलब्धता ने इस विकास को गति दी है।",
+          "केंद्रीय बैंक का मानना है कि सुरक्षित और तत्काल भुगतान प्रणाली ने देश के दूरदराज के क्षेत्रों में वित्तीय समावेशन को मजबूत किया है।"
+        ]
+      }
+    ]
+  }
+}
