@@ -1,0 +1,133 @@
+{
+  "section": "india",
+  "sources": [
+    "https://www.business-standard.com/industry/news/india-s-tech-workforce-additions-fall-13-5-to-257-000-in-2026-quess-corp-126123000338_1.html",
+    "https://www.businesstoday.in/jobs/story/with-up-to-3-6-lakh-more-jobs-and-175-new-gccs-indias-tech-hiring-set-to-rebound-in-2027-576431-2026-12-30"
+  ],
+  "tags": [
+    "Tech",
+    "Quess Corp",
+    "Workforce",
+    "GCC",
+    "टेक",
+    "क्वेस कॉर्प"
+  ],
+  "picture": "Illuminated glass data cube and digital fiber optic lines resting on a modern office desk",
+  "picture_hi": "एक आधुनिक कार्यालय डेस्क पर रोशनी से जगमगाता ग्लास डेटा क्यूब और डिजिटल फाइबर ऑप्टिक लाइनें",
+  "en": {
+    "title": "India Tech Workforce Grows To 6.3 Million In 2026, Quess Reports",
+    "summary": "India's technology workforce reached 6.3 million in 2026 with 257,000 net additions, propelled by strong hiring at Global Capability Centres across major tech hubs.",
+    "key": [
+      "The total technology workforce in India grew 4.3 per cent in 2026 to reach 6.3 million people.",
+      "Global Capability Centres added 87,000 professionals, marking a 6.1 per cent growth over the previous year.",
+      "IT services companies added 120,000 people, while Bengaluru led all cities by adding about 74,000 roles.",
+      "Net tech additions are projected to rise between 300,000 and 360,000 in 2027 to top 6.6 million."
+    ],
+    "intro": "India's technology talent base expanded by 4.3 per cent during 2026 to touch **6.3 million** professionals, according to the annual workforce report released by Quess Corp. Total net additions stood at **257,000** for the calendar year, reflecting disciplined hiring focused on specialized capabilities.",
+    "parts": [
+      {
+        "heading": "Global centers drive technology hiring",
+        "text": [
+          "Global Capability Centres emerged as the primary growth engine for technology recruitment in India during 2026. The India units of multinational corporations expanded their headcounts by **87,000** specialists, registering a 6.1 per cent rise over the previous year.",
+          "In contrast, traditional software services providers hired **120,000** staff, reflecting a 14.3 per cent reduction compared to 2025 tallies. Other enterprise employers recruited 50,000 personnel into technical roles."
+        ],
+        "table": {
+          "head": [
+            "Sector",
+            "Net additions"
+          ],
+          "rows": [
+            [
+              "IT services",
+              "120,000"
+            ],
+            [
+              "Global capability centres",
+              "87,000"
+            ],
+            [
+              "Other employers",
+              "50,000"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Bengaluru and specialized roles lead demand",
+        "text": [
+          "Among metropolitan hubs, Bengaluru ranked first by onboarding approximately **74,000** professionals, representing 28.8 per cent of nationwide additions.",
+          "In terms of functional domains, software engineering generated the largest volume by adding around **96,600** workers. Meanwhile, data and AI segments registered the quickest expansion at 6.4 per cent, with listings seeking product managers for AI initiatives climbing 92.6 per cent. Kapil Joshi, CEO of IT Solutions at Quess Corp, explained that enterprises exercised greater care over individual appointments while prioritizing AI, cloud, and cybersecurity expertise."
+        ]
+      },
+      {
+        "heading": "Expansion outlook and new centers for 2027",
+        "text": [
+          "Corporate momentum in establishing captive operations in India remained robust throughout the year. Through November 2026, organizations launched **124** captive centers, including 91 established by first-time entrants into the Indian market.",
+          "Looking ahead, Quess projects that net tech additions will rebound to between **300,000** and 360,000 in 2027, pushing the aggregate workforce to between 6.60 million and 6.66 million. Industry projections suggest that an additional 150 to 175 captive centers will commence operations during 2027."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "Outlook for technology talent",
+      "text": "With GCCs accounting for 29 per cent of tech hiring demand in 2026 compared to 12 per cent in 2022, enterprise focus is pivoting toward specialized technical talent rather than broad volume hiring."
+    }
+  },
+  "hi": {
+    "title": "भारत का टेक वर्कफ़ोर्स 2026 में 6.3 मिलियन पहुंचा, क्वेस की रिपोर्ट",
+    "summary": "भारत का टेक्नोलॉजी वर्कफ़ोर्स 2026 में 257,000 नए प्रोफेशनल्स के जुड़ने से 6.3 मिलियन पर पहुंच गया, जिसमें ग्लोबल कैपेबिलिटी सेंटर्स की अहम भूमिका रही।",
+    "key": [
+      "भारत का कुल टेक्नोलॉजी वर्कफ़ोर्स 2026 में 4.3 प्रतिशत बढ़कर 6.3 मिलियन पर पहुंच गया।",
+      "ग्लोबल कैपेबिलिटी सेंटर्स ने 87,000 नए प्रोफेशनल्स जोड़े, जो पिछले वर्ष से 6.1 प्रतिशत अधिक है।",
+      "आईटी सेवा कंपनियों ने 120,000 कर्मचारी जोड़े, जबकि बेंगलुरु 74,000 नए पदों के साथ सबसे आगे रहा।",
+      "वर्ष 2027 में 300,000 से 360,000 तक नई नियुक्तियों के साथ वर्कफ़ोर्स 6.6 मिलियन से अधिक होने का अनुमान है।"
+    ],
+    "intro": "स्टाफिंग फर्म क्वेस कॉर्प की वार्षिक रिपोर्ट के अनुसार, भारत का टेक्नोलॉजी वर्कफ़ोर्स 2026 के दौरान 4.3 प्रतिशत बढ़कर **6.3 मिलियन** तक पहुंच गया। पूरे कैलेंडर वर्ष में कुल **257,000** शुद्ध नियुक्तियां दर्ज की गईं, जो विशिष्ट दक्षताओं पर केंद्रित भर्तियों को दर्शाती हैं।",
+    "parts": [
+      {
+        "heading": "ग्लोबल कैपेबिलिटी सेंटर्स ने बढ़ाई नियुक्तियां",
+        "text": [
+          "वर्ष 2026 के दौरान भारत में तकनीकी भर्तियों में ग्लोबल कैपेबिलिटी सेंटर्स प्रमुख विकास चालक बनकर उभरे। बहुराष्ट्रीय कंपनियों के भारतीय केंद्रों ने **87,000** नए प्रोफेशनल्स को जोड़ा, जो पिछले साल के मुकाबले 6.1 प्रतिशत की वृद्धि है।",
+          "इसके विपरीत, पारंपरिक सॉफ्टवेयर सेवा कंपनियों ने **120,000** कर्मचारियों की भर्ती की, जो 2025 के मुकाबले 14.3 प्रतिशत की गिरावट दर्शाता है। अन्य कंपनियों ने तकनीकी भूमिकाओं में 50,000 कर्मचारियों को शामिल किया।"
+        ],
+        "table": {
+          "head": [
+            "सेक्टर",
+            "नई नियुक्तियां"
+          ],
+          "rows": [
+            [
+              "आईटी सेवाएं",
+              "120,000"
+            ],
+            [
+              "ग्लोबल कैपेबिलिटी सेंटर्स",
+              "87,000"
+            ],
+            [
+              "अन्य कंपनियां",
+              "50,000"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "बेंगलुरु और विशेषज्ञ भूमिकाओं की सबसे ज्यादा मांग",
+        "text": [
+          "शहरों के आधार पर बेंगलुरु सबसे आगे रहा, जहां करीब **74,000** प्रोफेशनल्स जुड़े, जो देश भर में हुई कुल शुद्ध भर्तियों का 28.8 प्रतिशत है।",
+          "कामकाज के क्षेत्र में सॉफ्टवेयर इंजीनियरिंग ने सबसे ज्यादा करीब **96,600** लोगों को रोजगार दिया। डेटा और AI सेगमेंट में 6.4 प्रतिशत की सबसे तेज वृद्धि दर्ज की गई, जिसमें AI प्रोडक्ट मैनेजर के पदों में 92.6 प्रतिशत का उछाल आया। क्वेस कॉर्प के आईटी सॉल्यूशंस सीईओ कपिल जोशी ने बताया कि कंपनियों ने प्रत्येक पद के लिए सतर्कता बरती और AI, क्लाउड तथा साइबर सुरक्षा से जुड़े कौशल को प्राथमिकता दी।"
+        ]
+      },
+      {
+        "heading": "2027 के लिए नए केंद्र और विस्तार का अनुमान",
+        "text": [
+          "भारत में अपने केंद्र खोलने के लिए अंतरराष्ट्रीय कंपनियों का रुझान साल भर मजबूत बना रहा। नवंबर 2026 तक देश में **124** नए केंद्र खुले, जिनमें से 91 केंद्र पहली बार भारत आने वाली कंपनियों द्वारा स्थापित किए गए।",
+          "आगे के लिए क्वेस का अनुमान है कि 2027 में शुद्ध तकनीकी नियुक्तियां सुधरकर **300,000** से 360,000 तक पहुंचेंगी, जिससे कुल वर्कफ़ोर्स 6.60 मिलियन से 6.66 मिलियन के बीच हो जाएगा। वर्ष 2027 में 150 से 175 और नए केंद्र शुरू होने का अनुमान है।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "तकनीकी प्रतिभा के लिए आगे की राह",
+      "text": "वर्ष 2022 के 12 प्रतिशत के मुकाबले 2026 में कुल तकनीकी भर्तियों की मांग में GCCs की हिस्सेदारी 29 प्रतिशत पहुंचने के साथ, कंपनियों का ध्यान सामान्य भर्तियों के बजाय विशिष्ट तकनीकी प्रतिभा पर स्थानांतरित हो रहा है।"
+    }
+  }
+}
