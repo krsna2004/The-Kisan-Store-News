@@ -1,0 +1,104 @@
+{
+  "section": "business",
+  "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355519",
+    "https://www.thehindu.com/news/national/karnataka/new-railway-timetable-effective-from-friday/article71868526.ece"
+  ],
+  "tags": [
+    "Indian Railways",
+    "Vande Bharat",
+    "Train",
+    "Sleeper",
+    "भारतीय रेलवे",
+    "वंदे भारत"
+  ],
+  "picture": "A sleek modern semi-high-speed passenger train travels along railway tracks during sunrise.",
+  "picture_hi": "सूर्योदय के समय रेलवे ट्रैक पर दौड़ती एक आधुनिक सेमी-हाई-स्पीड यात्री ट्रेन।",
+  "picture_rights": "ai_generated",
+  "picture_credit": "TKS News (AI illustration)",
+  "picture_source_url": "",
+  "en": {
+    "title": "Vande Bharat Sleeper trains record 112 percent passenger occupancy",
+    "summary": "Indian Railways reported strong passenger demand for Vande Bharat Sleeper services, which achieved an overall occupancy of 112 percent and carried 6,31,078 net passengers.",
+    "key": [
+      "**Vande Bharat Sleeper** services recorded an overall occupancy of **112%** across the railway network.",
+      "The semi-high-speed overnight trains accommodated **6,31,078** net travelers from **22 January** through **30 November 2026**.",
+      "Travelers on the **Mumbai-Bengaluru** corridor drove occupancy to **122%** during **November 2026**.",
+      "Railway manufacturing plants produced **3,763** LHB coaches and **1,049** locomotives in **FY 2026**."
+    ],
+    "intro": "Indian Railways has recorded exceptional passenger demand across its semi-high-speed network, with Vande Bharat Sleeper train services registering an overall occupancy rate of 112 percent. Operations across key routes have shown strong public patronage as modern rolling stock expansion continues.",
+    "parts": [
+      {
+        "heading": "High passenger demand across sleeper routes",
+        "text": [
+          "The Ministry of Railways confirmed that 164 Chair Car and 6 Sleeper services were operating across the national railway grid by 20th December, 2026. From 22 January through 30 November 2026, the sleeper trains carried a total of 6,31,078 net passengers.",
+          "Long-distance overnight routes experienced heavy ticket bookings. In particular, the route linking Mumbai and Bengaluru registered an occupancy of 122% during November 2026."
+        ]
+      },
+      {
+        "heading": "Northern network expansion to Jammu and Srinagar",
+        "text": [
+          "Passenger operations expanded across the northern zone earlier in the year, when services reached Jammu Tawi in April 2026.",
+          "Authorities flagged off a third train linking Jammu Tawi with Srinagar on 17 December 2026. Timetable revisions and enhanced speeds reflect steady passenger patronage across intercity routes."
+        ]
+      },
+      {
+        "heading": "Manufacturing milestone for coaches and locomotives",
+        "text": [
+          "Production facilities accelerated rolling stock delivery during FY 2026 through November 2026. Dedicated manufacturing divisions completed 3,763 LHB coaches and 1,049 locomotives to meet growing service requirements.",
+          "Locomotive output was led by CLW Chittaranjan with 521 units, alongside 328 engines from BLW Varanasi and 200 units built by PLW Patiala."
+        ],
+        "table": {
+          "head": ["Unit", "LHB coaches produced"],
+          "rows": [
+            ["ICF Chennai", "1,823"],
+            ["RCF Kapurthala", "997"],
+            ["MCF Raebareli", "943"]
+          ]
+        }
+      }
+    ]
+  },
+  "hi": {
+    "title": "वंदे भारत स्लीपर ट्रेनों में 112 प्रतिशत यात्री ऑक्यूपेंसी दर्ज",
+    "summary": "भारतीय रेलवे ने वंदे भारत स्लीपर सेवाओं में 112 प्रतिशत ऑक्यूपेंसी दर्ज की है और 6,31,078 यात्रियों को उनके गंतव्य तक पहुंचाया है।",
+    "key": [
+      "**वंदे भारत स्लीपर** रेल सेवाओं ने कुल मिलाकर **112%** यात्री ऑक्यूपेंसी दर्ज की है।",
+      "इन स्लीपर ट्रेनों ने **22 जनवरी** से **30 नवंबर 2026** के बीच **6,31,078** यात्रियों को यात्रा कराई।",
+      "**मुंबई-बेंगलुरु** वंदे भारत स्लीपर सेवा ने **नवंबर 2026** में **122%** की ऑक्यूपेंसी हासिल की।",
+      "उत्पादन इकाइयों ने **2026** में नवंबर तक **3,763** एलएचबी कोच और **1,049** लोकोमोटिव बनाए।"
+    ],
+    "intro": "भारतीय रेलवे के नेटवर्क पर सेमी-हाई-स्पीड ट्रेनों के प्रति यात्रियों का भारी उत्साह देखने को मिला है। वंदे भारत स्लीपर रेल सेवाओं ने कुल 112 प्रतिशत ऑक्यूपेंसी दर्ज की है। नए समय सारिणी और आधुनिक ट्रेनों के विस्तार के साथ प्रमुख मार्गों पर यात्रियों की संख्या में लगातार बढ़ोतरी दर्ज की जा रही है।",
+    "parts": [
+      {
+        "heading": "स्लीपर मार्गों पर भारी यात्री मांग",
+        "text": [
+          "रेल मंत्रालय के अनुसार 20 दिसंबर 2026 तक देश भर में 164 चेयर कार और 6 स्लीपर सेवाएं संचालित थीं। इन सेमी-हाई-स्पीड ट्रेनों ने 22 जनवरी से 30 नवंबर 2026 के बीच 6,31,078 यात्रियों को सेवाएं दीं।",
+          "प्रमुख वाणिज्यिक केंद्रों को जोड़ने वाले मार्गों पर भारी मांग देखी गई। मुंबई-बेंगलुरु वंदे भारत स्लीपर सेवा ने नवंबर 2026 में 122% की रिकॉर्ड ऑक्यूपेंसी दर्ज की।"
+        ]
+      },
+      {
+        "heading": "जम्मू और श्रीनगर तक नेटवर्क का विस्तार",
+        "text": [
+          "वर्ष 2026 के दौरान उत्तर भारत में रेल सेवाओं का विस्तार हुआ और अप्रैल 2026 में ट्रेनें जम्मू तवी तक पहुंचीं।",
+          "इसके बाद जम्मू तवी और श्रीनगर के बीच तीसरी ट्रेन को 17 दिसंबर 2026 को हरी झंडी दिखाई गई। नए समय सारिणी और बढ़ी हुई रफ्तार ने यात्रियों के आवागमन को और अधिक सुगम बनाया।"
+        ]
+      },
+      {
+        "heading": "कोच और इंजन निर्माण में तेजी",
+        "text": [
+          "वित्तीय वर्ष 2026 में नवंबर तक उत्पादन इकाइयों ने 3,763 एलएचबी कोच और 1,049 लोकोमोटिव का निर्माण पूरा किया।",
+          "इसी अवधि में लोकोमोटिव उत्पादन में सीएलडब्ल्यू चित्तरंजन ने 521, बीएलडब्ल्यू वाराणसी ने 328 और पीएलडब्ल्यू पटियाला ने 200 इंजन तैयार किए।"
+        ],
+        "table": {
+          "head": ["इकाई", "एलएचबी कोच उत्पादन"],
+          "rows": [
+            ["आईसीएफ चेन्नई", "1,823"],
+            ["आरसीएफ कपूरथला", "997"],
+            ["एमसीएफ रायबरेली", "943"]
+          ]
+        }
+      }
+    ]
+  }
+}
