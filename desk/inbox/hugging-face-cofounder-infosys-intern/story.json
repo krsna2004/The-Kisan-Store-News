@@ -1,0 +1,121 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://www.livemint.com/companies/people/from-infosys-intern-in-bengaluru-to-hugging-face-co-founder-now-his-ai-startup-clinched-12-9b-buyout-from-nvidia-11798650007328.html",
+    "https://www.indiatoday.in/technology/news/story/this-man-started-as-infosys-intern-in-bengaluru-now-his-ai-startup-is-worth-rs-121-lakh-crore-3071502-2026-12-30"
+  ],
+  "tags": [
+    "Julien Chaumond",
+    "Hugging Face",
+    "Infosys",
+    "Nvidia",
+    "AI",
+    "इन्फोसिस",
+    "आर्टिफिशियल इंटेलिजेंस"
+  ],
+  "picture": "The modern pyramid glass building on the Infosys campus in Bengaluru.",
+  "picture_hi": "बेंगलुरु के इन्फोसिस परिसर की आधुनिक पिरामिड जैसी इमारत।",
+  "picture_rights": "creative_commons",
+  "picture_credit": "Ashwin Kumar from Bangalore, India / Wikimedia Commons (CC BY-SA 2.0)",
+  "picture_source_url": "https://commons.wikimedia.org/wiki/File:Infosys_(4911287704).jpg",
+  "en": {
+    "title": "Hugging Face co-founder Julien Chaumond was once an Infosys intern in Bengaluru",
+    "summary": "Before building open-source AI platform Hugging Face, French entrepreneur Julien Chaumond completed a five-month internship at Infosys in 2006.",
+    "key": [
+      "Julien Chaumond interned at **Infosys** in Bengaluru in 2006.",
+      "His AI firm Hugging Face agreed to a **$12.93 billion** buyout by Nvidia.",
+      "The planned transaction is valued at about **₹1.21 lakh crore**."
+    ],
+    "intro": "The journey of artificial intelligence leader **Julien Chaumond** has returned to the spotlight following a major industry takeover. The French entrepreneur, who co-founded open-source AI hub Hugging Face, began his early career as an intern at **Infosys** in Bengaluru two decades ago.",
+    "parts": [
+      {
+        "heading": "Early internship in Bengaluru",
+        "text": [
+          "In 2006, Chaumond spent five months working as an intern at the Infosys campus in Bengaluru. The stint was noted on his LinkedIn profile and recently caught public attention when his co-founder shared their early ties to India.",
+          "Hugging Face has grown into a vital platform for researchers, hosting machine learning models and datasets used across the tech sector."
+        ]
+      },
+      {
+        "heading": "Historic acquisition by Nvidia",
+        "text": [
+          "Chipmaker Nvidia has now agreed to acquire Hugging Face in a transaction worth approximately **$12.93 billion**, which converts to about **₹1.21 lakh crore**.",
+          "The buyout is among the biggest deals in the artificial intelligence industry, highlighting the global importance of open-source model sharing."
+        ],
+        "table": {
+          "head": ["Key aspect", "Detail"],
+          "rows": [
+            ["Acquiring firm", "Nvidia"],
+            ["Deal valuation", "$12.93 billion"],
+            ["Value in rupees", "₹1.21 lakh crore"],
+            ["Internship year", "2006"]
+          ]
+        }
+      },
+      {
+        "heading": "Impact on open source",
+        "text": [
+          "Developers and technology companies around the world rely on Hugging Face to test and deploy software models. The company was founded to make AI accessible to independent developers."
+        ],
+        "list": [
+          "**Co-founder**: Julien Chaumond",
+          "**Internship duration**: Five months",
+          "**Location**: Bengaluru, India"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "Looking ahead",
+      "text": "The transaction awaits regulatory reviews, while open-source developers watch how Nvidia integrates the community repository into its software ecosystem."
+    }
+  },
+  "hi": {
+    "title": "हगिंग फेस के सह-संस्थापक जुलिएन शोमों कभी बेंगलुरु में इन्फोसिस के इंटर्न थे",
+    "summary": "ओपन-सोर्स AI मंच हगिंग फेस के सह-संस्थापक जुलिएन शोमों ने अपने करियर की शुरुआत में 2006 में बेंगलुरु स्थित इन्फोसिस में पाँच महीने की इंटर्नशिप की थी।",
+    "key": [
+      "जुलिएन शोमों ने 2006 में बेंगलुरु के **इन्फोसिस** में इंटर्नशिप की थी।",
+      "उनकी AI कंपनी हगिंग फेस को एनवीडिया **$12.93 अरब** में ख़रीद रही है।",
+      "यह सौदा भारतीय मुद्रा में क़रीब **₹1.21 लाख करोड़** का है।"
+    ],
+    "intro": "आर्टिफिशियल इंटेलिजेंस क्षेत्र के जाने-माने उद्यमी **जुलिएन शोमों** की शुरुआती यात्रा एक बार फिर चर्चा में है। ओपन-सोर्स AI मंच हगिंग फेस के सह-संस्थापक शोमों ने लगभग दो दशक पहले बेंगलुरु में **इन्फोसिस** के दफ़्तर में पाँच महीने की इंटर्नशिप की थी।",
+    "parts": [
+      {
+        "heading": "बेंगलुरु में शुरुआती इंटर्नशिप",
+        "text": [
+          "साल 2006 में शोमों ने बेंगलुरु में इन्फोसिस के साथ पाँच महीने काम किया था। उनके लिंक्डइन प्रोफ़ाइल पर दर्ज यह जानकारी तब सामने आई, जब सह-संस्थापक क्लेमेंट डेलैंग ने भारत से जुड़े अपने पुराने दिनों को याद किया।",
+          "हगिंग फेस आज दुनिया भर के शोधकर्ताओं और डेवलपर्स के लिए मशीन लर्निंग मॉडल और डेटासेट साझा करने का सबसे बड़ा मंच बन चुका है।"
+        ]
+      },
+      {
+        "heading": "एनवीडिया का बड़ा सौदा",
+        "text": [
+          "चिप बनाने वाली दिग्गज कंपनी एनवीडिया ने हगिंग फेस को लगभग **$12.93 अरब** में ख़रीदने का फ़ैसला किया है। यह रक़म क़रीब **₹1.21 लाख करोड़** बैठती है।",
+          "यह सौदा वैश्विक AI उद्योग के सबसे बड़े अधिग्रहणों में गिना जा रहा है, जिससे ओपन-सोर्स तकनीक का महत्व और बढ़ गया है।"
+        ],
+        "table": {
+          "head": ["पहलू", "विवरण"],
+          "rows": [
+            ["खरीदार कंपनी", "एनवीडिया"],
+            ["सौदा मूल्य", "$12.93 अरब"],
+            ["रुपये में मूल्य", "₹1.21 लाख करोड़"],
+            ["इंटर्नशिप वर्ष", "2006"]
+          ]
+        }
+      },
+      {
+        "heading": "ओपन सोर्स पर असर",
+        "text": [
+          "हज़ारों कंपनियाँ और स्वतंत्र डेवलपर्स हगिंग फेस के ज़रिए अपने AI मॉडल चलाते हैं। इस कंपनी की शुरुआत तकनीक को हर किसी तक पहुँचाने के मक़सद से हुई थी।"
+        ],
+        "list": [
+          "**सह-संस्थापक**: जुलिएन शोमों",
+          "**इंटर्नशिप की अवधि**: पाँच महीने",
+          "**स्थान**: बेंगलुरु, भारत"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे की प्रक्रिया",
+      "text": "अधिग्रहण को अंतिम रूप देने के लिए औपचारिक मंज़ूरी का इंतज़ार है, जबकि दुनिया भर के डेवलपर्स की नज़र इस बात पर है कि एनवीडिया इस प्लेटफ़ॉर्म को कैसे आगे बढ़ाती है।"
+    }
+  }
+}
