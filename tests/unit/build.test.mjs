@@ -99,8 +99,3 @@ test('with nobody picking, Trending is a list of its own and does not repeat the
   assert.equal(page.length, 20); assert.ok(page.slice(0, 6).every((s) => +s.slice(2) >= 10 && +s.slice(2) < 16), page.join()); // the subject with six stories leads
   const box = list(home.match(/class="box trend"[\s\S]*?<\/section>/)[0]), big = list(home.match(/class="tops"[\s\S]*?<\/section>/)[0]); assert.ok(box.length === 5 && !box.some((s) => big.includes(s)));
 });
-test('a story offers Listen in its own language, hidden until the script can work it', () => {
-  const r = build(real);
-  for (const [p, word] of [['news/sample-story-1/index.html', 'सुनें'], ['en/news/sample-story-1/index.html', 'Listen']]) { const h = r.read(p); assert.match(h, new RegExp(`<button class="listen"[^>]* hidden><svg[\\s\\S]*?<span>${word}</span></button>`)); assert.match(h, /<div class="player" role="group"[^>]* hidden>/); assert.match(h, /<p class="listen-note" role="status" hidden>/); }
-  assert.ok(!r.read('index.html').includes('class="listen"')); assert.match(r.read('en/privacy/index.html'), /Listening to a story/);
-});

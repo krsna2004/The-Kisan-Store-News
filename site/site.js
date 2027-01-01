@@ -55,80 +55,7 @@ function watch(article) {
     if (seen >= 10) reach(1);
     if (level && read >= need * 0.5 && far >= 0.6) reach(3); else if (level && read >= need * 0.2) reach(2);
   }, 1000);
-  for (const b of article.querySelectorAll('.act button:not(.listen), .act a')) b.addEventListener('click', () => { const p = profile(); if (p) save(noteShare(p, story, today(Date.now()))); });
-}
-
-// ---------------------------------------------------------------- listening to a story
-// Pause stops the voice and remembers the piece; Resume reads that piece again. The browsers' own pause fails on many phones.
-function listen(article) {
-  const button = article.querySelector('.listen'), player = article.querySelector('.player'), note = article.querySelector('.listen-note');
-  if (!button || !player || !note) return;
-  const words = button.dataset, lang = document.documentElement.lang, synth = window.speechSynthesis, Utterance = window.SpeechSynthesisUtterance;
-  const tell = (m) => { note.textContent = m || ''; note.hidden = !m; };
-  button.hidden = false;
-  if (!synth || !Utterance) { button.onclick = () => tell(words.none); return; }
-  const toggle = player.querySelector('.toggle'), stopper = player.querySelector('.stop');
-  synth.getVoices(); // the list fills in some time after it is first asked for
-  // current keeps the utterance alive: a browser that drops it never says it has ended.
-  let list = [], at = 0, state = 'off', turn = 0, current = null, voice = null, late = 0, ticking = 0, quiet = 0, way = 0;
-  // The headline, the summary, a correction and the story itself. Not captions, the contents list or "Read also" lines.
-  const text = () => [...article.querySelectorAll('header h1, header .sum, .fix, .text h2, .text h3, .text p, .text li, .text blockquote, .text tr')]
-    .filter((e) => !e.closest('figure, .toc'))
-    .map((e) => (e.cells ? [...e.cells].map((c) => c.textContent.trim()).filter(Boolean).join(', ') : e.innerText || e.textContent).trim())
-    .filter((s) => !/^(Read also:|यह भी पढ़ें:)/.test(s))
-    .flatMap((s) => pieces(s));
-  const show = (s) => {
-    state = s;
-    button.querySelector('span').textContent = s === 'off' ? words.listen : s === 'on' ? words.pause : words.resume;
-    toggle.querySelector('span').textContent = s === 'paused' ? words.resume : words.pause;
-    player.classList.toggle('held', s === 'paused'); player.hidden = s === 'off'; document.body.classList.toggle('listening', s !== 'off');
-    if (s !== 'on') { clearInterval(ticking); clearTimeout(late); }
-  };
-  // Every callback belongs to one turn, so what a cancelled utterance still reports is ignored.
-  // cancel() only when there is something to cancel: some phones drop the speak() that follows an empty one.
-  const halt = () => { turn++; clearTimeout(late); if (synth.speaking || synth.pending || synth.paused) synth.cancel(); };
-  const stop = () => { halt(); at = 0; show('off'); };
-  const pause = () => { halt(); show('paused'); };
-  // The reason is shown with the message, so that a reader's screenshot says what the phone did.
-  const fail = (why) => { halt(); show(at ? 'paused' : 'off'); way = 0; tell(`${words.fail} (${why})`); note.scrollIntoView?.({ block: 'nearest' }); };
-  // Ways to ask for a voice, tried in turn: phones differ in which one they accept.
-  const ways = () => [...(voice ? [{ voice, lang: voice.lang.replace('_', '-') }] : []), { lang: lang + '-IN' }, ...(lang === 'en' ? [{ lang: 'en-US' }, {}] : [{ lang: 'hi' }])];
-  const next = (mine) => {
-    if (mine !== turn) return;
-    if (at >= list.length) return stop();
-    const u = new Utterance(list[at]), use = ways()[way] || {}, asked = Date.now();
-    if (use.voice) u.voice = use.voice;
-    if (use.lang) u.lang = use.lang;
-    const lost = (why) => {
-      if (mine !== turn) return;
-      if (way + 1 >= ways().length) return fail(why);
-      way++; halt(); const again = turn; setTimeout(() => next(again), 150);
-    };
-    u.onstart = () => clearTimeout(late);
-    u.onend = () => {
-      if (mine !== turn) return;
-      clearTimeout(late);
-      // A broken voice can report the end the moment it is asked, with nothing said.
-      if (Date.now() - asked < Math.min(400, list[at].length * 10)) return lost('ended at once');
-      at++; next(mine);
-    };
-    u.onerror = (e) => lost(e?.error || 'error');
-    current = u;
-    clearTimeout(late); late = setTimeout(() => lost('no start'), 8000); // "speaking" with no start is a stuck engine too
-    synth.speak(u);
-  };
-  const play = () => {
-    const voices = synth.getVoices(); voice = pickVoice(voices, lang);
-    if (voices.length && !voice) { stop(); tell(words.voice); return; }
-    if (!at) list = text();
-    halt(); if (synth.paused) synth.resume(); tell(''); quiet = 0; show('on');
-    // A locked screen or another app can end the voice without a word. Then show Resume, not a Pause that does nothing.
-    clearInterval(ticking); ticking = setInterval(() => { if (!article.isConnected) return stop(); quiet = synth.speaking || synth.pending ? 0 : quiet + 1; if (quiet >= 5) pause(); }, 1000);
-    next(turn);
-  };
-  button.onclick = toggle.onclick = () => (state === 'on' ? pause() : play());
-  stopper.onclick = () => { stop(); tell(''); button.focus({ preventScroll: true }); };
-  addEventListener('pagehide', () => { if (state !== 'off') stop(); }); // some browsers read on after the page is left
+  for (const b of article.querySelectorAll('.act button, .act a')) b.addEventListener('click', () => { const p = profile(); if (p) save(noteShare(p, story, today(Date.now()))); });
 }
 
 // ---------------------------------------------------------------- the For you page
@@ -271,7 +198,7 @@ function start(root) {
   // share: the phone's own share sheet, or copy the link
   for (const b of $$('.share')) { b.hidden = false; b.onclick = async () => { const d = { title: b.dataset.title, url: b.dataset.url }; try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); const s = $('span', b), was = s.textContent; s.textContent = b.dataset.done; setTimeout(() => { s.textContent = was; }, 2500); } } catch { /* closed by the reader */ } }; }
 
-  const story = $('article[data-id]'); if (story) { watch(story); listen(story); }
+  const story = $('article[data-id]'); if (story) watch(story);
   const fy = $('#fy'); if (fy) forYou(fy);
   const prefs = $('.settings'); if (prefs) settings(prefs);
 

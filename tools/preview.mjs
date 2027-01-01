@@ -9,7 +9,7 @@ const find = { hi: JSON.parse(fs.readFileSync(D + '/search.json')), en: JSON.par
 const css = rd('site/style.css').replace(/url\(\/static\/fonts\/([\w-]+\.woff2)\)/g, (_, f) => `url(data:font/woff2;base64,${b64(`${R}/site/static/fonts/${f}`)})`);
 const strip = (s) => s.replace(/^import .*$/gm, '').replace(/^export /gm, ''), j = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const search = rd('site/search.js').replace(/\(await \(await fetch\(out\.dataset\.index\)\)\.json\(\)\)/, 'FIND').replace('location.search', 'QUERY');
-const site = (strip(rd('site/rank.js')) + strip(rd('site/listen.js')) + rd('site/site.js')).replace('await (await fetch(box.dataset.src)).json()', 'WX').replace(/\nstart\(document\);\s*$/, '\n');
+const site = (strip(rd('site/rank.js')) + rd('site/site.js')).replace('await (await fetch(box.dataset.src)).json()', 'WX').replace(/\nstart\(document\);\s*$/, '\n');
 // The demo always gives For you, never the comparison group.
 const demoSite = site.replace("Math.random() < 0.1 ? 'hold' : 'on'", "'on'").replace('const leave = (url) => location.replace(url);', 'const leave = () => {};'); // the preview follows links itself
 if (!demoSite.includes("const leave = () => {};") || demoSite.includes('0.1 ?')) throw new Error('a script changed: update this file');
