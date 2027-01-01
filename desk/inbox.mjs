@@ -7,9 +7,9 @@
 // A story that fails goes to the drafts with a note.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 import { OFFICIAL, NEVER, TRUSTED, CI_BLOCKED, CI_RELIABLE_LIST } from './sources.mjs';
-import { problems, headline, offlineProblems, numbers, keys, alike } from './checks.mjs';
+import { problems, headline, offlineProblems, numbers, keys, alike, photoFits } from './checks.mjs';
 import { kind, dimensions, inspectImageDetail, MIN_JPG800_BYTES } from './photo.mjs';
-import { log, note, rpc, get, may, strip, article, one, compose, jpegs, upload, unreachable, cleanUrl, NON_ARTICLE_URL, isBareSectionUrl } from './run.mjs';
+import { log, note, rpc, get, may, strip, article, one, compose, usableRows, ROWS, jpegs, upload, unreachable, cleanUrl, NON_ARTICLE_URL, isBareSectionUrl } from './run.mjs';
 
 export { kind };
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+){2,11}$/, BRANCH = /^bot\/(news|extra|draft)-[a-z0-9-]{3,90}$/, MAX_JSON = 60_000, MAX_COVER = 9_000_000, FRESH = 40 * 36e5;
@@ -104,6 +104,11 @@ function commonStoryChecks(s, story) {
   for (const l of ['en', 'hi']) if (/https?:|www\.|<[a-z/!]/i.test(story['body_' + l] + story['title_' + l] + story['summary_' + l])) bad.push(`${l}: no web addresses or code in the text`);
   // The two languages are written from the same brief, so a table that differs between them holds a slip in one of them.
   s.en.parts.forEach((p, i) => { const q = s.hi.parts[i]; (p.table?.rows || []).forEach((r, j) => { const a = numbers(r.slice(1).join(' ')), b = numbers((q.table?.rows?.[j] || []).slice(1).join(' ')); if (q.table && [...a].join() !== [...b].join()) bad.push(`Table “${one(p.heading)}”, row ${j + 1}: English says ${[...a].join(', ') || 'no figure'} and Hindi says ${[...b].join(', ') || 'no figure'}`); }); });
+  for (const l of ['en', 'hi']) for (const p of s[l].parts) {
+    const lost = p.table?.rows ? p.table.rows.length - Math.min(usableRows(p.table).length, ROWS) : 0;
+    if (lost > 0) bad.push(`${l}: table “${one(p.heading)}” would lose ${lost} row(s). Give every column a short entry, write a multiple as a plain figure without “times”, and keep it to ${ROWS} rows`);
+  }
+  if (s.picture_rights && s.picture_rights !== 'ai_generated' && !photoFits(s.en.title, s.picture, s.picture_source_url)) bad.push('The photo does not seem to show anything the headline names. Use a photo of that person, place or thing, or an AI illustration marked ai_generated. If the photo does show it, say what is visible in the picture sentence with the headline’s own words');
   return bad;
 }
 

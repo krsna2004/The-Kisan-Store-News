@@ -81,6 +81,11 @@ test('real photo captions never emit double periods or double dandas', () => {
   assert.ok(hiHtml.includes('प्लेटफ़ॉर्म पर आती हुई ट्रेन। फ़ोटो:'), 'expected single danda in HI caption');
   assert.ok(!hiHtml.includes('ट्रेन।। फ़ोटो:'), 'unexpected double danda in HI caption');
 });
+test('the complaints report shows only the months the owner typed, and never as code', () => {
+  const none = build(real); assert.match(none.read('en/complaints-report/index.html'), /No monthly report has been published yet/); assert.ok(!none.read('index.html').includes('href="/complaints-report/"'));
+  const r = build((f) => { real(f); f.settings.grievance_report = '2026-12, 0, 0\n2027-01, 2, 1, Corrected one story <script>\nnot a line\n2027-13, 1, 1'; }), h = r.read('en/complaints-report/index.html');
+  assert.ok(r.ok, r.err); assert.ok(h.indexOf('January 2027') < h.indexOf('December 2026')); assert.equal([...h.matchAll(/<th scope="row">/g)].length, 2); assert.ok(h.includes('Corrected one story &lt;script&gt;')); assert.ok(r.read('index.html').includes('href="/complaints-report/"'));
+});
 test('one logo: the site, its icons and the panel use the same drawing', () => {
   assert.equal(fs.readFileSync(path.join(ROOT, 'admin/public/logo.svg'), 'utf8'), fs.readFileSync(path.join(ROOT, 'site/static/icon.svg'), 'utf8'));
   const r = build(real), h = r.read('en/index.html'); assert.equal([...h.matchAll(/<a class="logo"[^>]*><img src="\/static\/icon\.svg\?v=[0-9a-f]{8}"[^>]*alt="TKS"><span>News<\/span><\/a>/g)].length, 2);

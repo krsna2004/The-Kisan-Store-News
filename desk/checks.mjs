@@ -83,6 +83,21 @@ export function offlineProblems(s) {
   return out;
 }
 
+// A real photograph has to show something the headline names. A script cannot see the picture, so it compares the headline
+// with the sentence that describes it and with the photo's own file name.
+const PLAIN = new Set('the and for with from into over after under new more than old clear open top view photo file drive drives driving india indian year day first next will can has have its his her their this that are was were been being all out off per says said set get gets government'.split(' '));
+const stem = (w) => w.replace(/'s$/, '').replace(/(ing|ies|es|ed|s)$/, '').replace(/e$/, '');
+export function photoFits(title, described, url = '') {
+  let file = String(url).split('/').pop() || ''; try { file = decodeURIComponent(file); } catch { /* keep it as it is */ }
+  const text = `${described} . ${file.replace(/^File:/, '').replace(/[_.,()-]+/g, ' ')}`, have = new Set(tokens(text).map(stem));
+  const caps = String(text).split(/[.,;:]/).map((part) => part.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join(''));
+  const words = String(title).replace(/[’']s\b/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const names = words.filter((w) => /^[A-Z]/.test(w) && w.length > 1 && !COMMON.has(w.toLowerCase()) && !PLAIN.has(w.toLowerCase()));
+  if (!names.length) return true;
+  if (names.some((n) => have.has(stem(n.toLowerCase())) || (/^[A-Z]{3,}$/.test(n) && caps.some((c) => c.includes(n))))) return true;
+  return tokens(title).some((w) => w.length > 2 && !PLAIN.has(w) && !COMMON.has(w) && have.has(stem(w)));
+}
+
 // Everything wrong with a finished story. An empty list means it passes.
 export function problems(s, sources) {
   const all = sources.map((x) => x.name + ' ' + x.title + ' ' + x.text).join('\n'), out = [], en = [s.title_en, s.summary_en, s.body_en].join('\n'), hi = [s.title_hi, s.summary_hi, s.body_hi].join('\n');
