@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { repeats, shorter, within, missingNumbers, quoted, copied, strangers, hindi, keys, alike, problems, offlineProblems } from '../../desk/checks.mjs';
-import { allows, markdown, money, parse, article, cleanUrl, buildCoverSwapSql } from '../../desk/run.mjs'; import { NEVER, OFFICIAL, TRUSTED, NOTICE_FEEDS, usefulNotice } from '../../desk/sources.mjs'; import { answer } from '../../admin/src/desk.js';
+import { allows, markdown, money, parse, article, cleanUrl, buildCoverSwapSql, releases } from '../../desk/run.mjs'; import { NEVER, OFFICIAL, TRUSTED, NOTICE_PAGE, usefulNotice } from '../../desk/sources.mjs'; import { answer } from '../../admin/src/desk.js';
 
 test('figures must come from the sources', () => {
   const src = 'The bank paid Rs 1,02,300 crore on 24 December to three firms, up 8.5%.';
@@ -76,8 +76,10 @@ test('TRUSTED list matches exactly the 24 approved authentic publishers plus off
   assert.equal(publishers.size, 24, `expected 24 publishers, got ${publishers.size}: ${[...publishers].join(', ')}`);
 });
 
-test('only releases a reader can use are taken from official offices', () => {
-  for (const t of ['Last date to apply for the National Scholarship Scheme extended', 'Cabinet approves MSP for rabi crops', 'RBI issues new rules for ATM withdrawals']) assert.ok(usefulNotice(t), t);
-  for (const t of ['Result of the 14-day Variable Rate Repo auction', 'Money Market Operations as on December 31', 'RBI imposes monetary penalty on a bank', 'Prime Minister greets farmers', 'Minister inaugurates a new building']) assert.ok(!usefulNotice(t), t);
-  for (const [, url] of NOTICE_FEEDS) assert.ok(OFFICIAL.test(new URL(url).hostname), url);
+test('only releases a reader can use are taken from the official list', () => {
+  for (const t of ['Registrations open for the tenth edition of Pariksha Pe Charcha 2027', 'Cabinet approves MSP for rabi crops', 'Last date to apply for the National Scholarship Scheme extended']) assert.ok(usefulNotice(t), t);
+  for (const t of ['Union Home Minister reviews dashboard for monitoring of various schemes', 'Year End Review 2026: schemes of the Ministry', 'Shri Kumar takes charge as Chairman of the pension board', 'Prime Minister greets farmers', 'Health for All in 2026']) assert.ok(!usefulNotice(t), t);
+  assert.ok(OFFICIAL.test(new URL(NOTICE_PAGE).hostname));
+  const got = releases('<ul><li><a href="/PressReleseDetail.aspx?PRID=2358094">Registrations open for the tenth edition of Pariksha Pe Charcha 2027</a></li><li><a href="/x.aspx?PRID=1">Short</a></li></ul>', NOTICE_PAGE);
+  assert.equal(got.length, 1); assert.equal(got[0].link, 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2358094');
 });

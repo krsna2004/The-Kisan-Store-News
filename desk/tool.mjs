@@ -6,7 +6,7 @@
 //   node desk/tool.mjs send <slug> [--extra|--draft]  validate story + cover + credits against sources and push to bot/* branch
 //   node desk/tool.mjs verify <slug> [<slug2> ...]    orchestrator final gate verifying local files, cover quality, remote branch, and no duplicates
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process';
-import { headlines, group, get, strip, cleanUrl } from './run.mjs'; import { sectionOf, OFFICIAL, CI_BLOCKED, CI_RELIABLE_LIST, NEVER, NOTICE_FEEDS, usefulNotice } from './sources.mjs';
+import { headlines, releases, group, get, strip, cleanUrl } from './run.mjs'; import { sectionOf, OFFICIAL, CI_BLOCKED, CI_RELIABLE_LIST, NEVER, NOTICE_PAGE, usefulNotice } from './sources.mjs';
 import { inspect, offlineInspect, pages, shapeProblems, trusted, nameOf, RIGHTS, NEED_SOURCE_URL, validHttpsUrl } from './inbox.mjs';
 import { validateCoverFile, searchPhotos, downloadPhoto } from './photo.mjs';
 import { keys, alike, problems, headline } from './checks.mjs';
@@ -141,28 +141,17 @@ const brief = (title, section, src) => {
 
 // Official releases are listed apart from the news, because one release from one office rarely scores high against a story many publishers carry.
 async function notices(covered, taken) {
-  const { items } = await headlines(NOTICE_FEEDS);
-  const list = group({ items: items.filter((x) => usefulNotice(x.title)), heat: [] }, covered).filter((g) => g.official && !g.items.some((x) => taken.has(x.link)));
-  const read = await Promise.all(list.slice(0, 10).map(async (g) => ({ g, ...(await pages([g.items[0].link])) })));
-  return read.filter((x) => x.src[0]?.official && !NEVER.test(x.src[0].title)).slice(0, 4);
+  let items = [];
+  try { items = releases((await get(NOTICE_PAGE)).text, NOTICE_PAGE).filter((x) => usefulNotice(x.title) && !NEVER.test(x.title)); } catch (e) { console.log(`Official releases could not be read (${e.message})`); }
+  const list = group({ items, heat: [] }, covered).filter((g) => g.official && !g.items.some((x) => taken.has(x.link)));
+  const read = await Promise.all(list.slice(0, 8).map(async (g) => ({ g, ...(await pages([g.items[0].link])) })));
+  return read.filter((x) => x.src[0]?.official).slice(0, 4);
 }
 
 if (what === 'today' && process.env.GITHUB_ACTIONS) {
-  const { may, article } = await import('./run.mjs');
-  for (const u of ['https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3', 'https://www.pib.gov.in/AllRelease.aspx?reg=3&lang=1', 'https://pib.gov.in/PressReleasePage.aspx?PRID=2358144']) {
-    try {
-      if (!(await may(u))) { console.log('PROBE', u, 'robots says no or unreachable'); continue; }
-      const r = await get(u, 12000), items = [...r.text.matchAll(/<item[\s>][\s\S]*?<\/item>/g)].map((m) => m[0]);
-      console.log('PROBE', u, 'ok', items.length, 'items', r.url);
-      for (const x of items.slice(0, 3)) console.log('PROBE   ', strip(x).slice(0, 160));
-      if (!items.length) {
-        const links = [...r.text.matchAll(/<a\b[^>]*href=["']([^"']*PRID=\d+[^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi)];
-        console.log('PROBE    PRID links', links.length);
-        for (const m of links.slice(0, 12)) console.log('PROBE   ', m[1].slice(0, 90), '|', strip(m[2]).slice(0, 110));
-        console.log('PROBE    text', article(r.text).slice(0, 120).replace(/\n/g, ' '));
-      }
-    } catch (e) { console.log('PROBE', u, 'failed', e.message); }
-  }
+  const { src, why } = await pages(['https://www.pib.gov.in/PressReleasePage.aspx?PRID=2358094']);
+  for (const x of src) console.log('PROBE page official=' + x.official, x.url, '|', x.title.slice(0, 80), '|', x.text.length, 'letters:', x.text.slice(0, 200).replace(/\n/g, ' '));
+  console.log('PROBE why', why.join('; '));
 }
 if (what === 'today') {
   const [covered, found] = await Promise.all([recentCovered(), headlines()]);

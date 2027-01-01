@@ -113,9 +113,9 @@ export function allows(txt, p) {
 }
 export async function may(url) { const u = new URL(cleanUrl(url)); if (!robots.has(u.origin)) robots.set(u.origin, get(u.origin + '/robots.txt', 8000).then((r) => r.text, (e) => (e.message === 'fetch failed' && unreachable.add(u.origin), /^4\d\d$/.test(e.message) ? '' : 'User-agent: *\nDisallow: /'))); return allows(await robots.get(u.origin), u.pathname + u.search); }
 
-export async function headlines(feeds = [...FEEDS, ['trends', TRENDS]]) {
+export async function headlines() {
   const items = [], heat = [];
-  await Promise.all(feeds.map(async ([name, url]) => {
+  await Promise.all([...FEEDS, ['trends', TRENDS]].map(async ([name, url]) => {
     try {
       const { text } = await get(url);
       const rssRows = [...text.matchAll(/<item[\s>][\s\S]*?<\/item>/g)].map((m) => m[0]);
@@ -138,6 +138,16 @@ export async function headlines(feeds = [...FEEDS, ['trends', TRENDS]]) {
     } catch (e) { log(`  ${name.padEnd(28)} not available (${e.message})`); }
   }));
   return { items, heat };
+}
+
+// The release titles on a Press Information Bureau list page, each with the address of its own page.
+export function releases(html, base) {
+  const out = new Map();
+  for (const m of html.matchAll(/<a\b[^>]*href=["'][^"']*PRID=(\d+)[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    const title = strip(m[2]);
+    if (title.length >= 25) out.set(m[1], { name: 'Press Information Bureau', title, link: new URL('/PressReleasePage.aspx?PRID=' + m[1], base).href, at: Date.now(), k: keys(title) });
+  }
+  return [...out.values()];
 }
 
 // ---------------------------------------------------------------- 2. stories that several publishers carry
