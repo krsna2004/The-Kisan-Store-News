@@ -19,7 +19,7 @@ test('every internal link leads somewhere', () => { const r = build(real); for (
 test('the front page follows the editor, and falls back when nothing is chosen', () => {
   const pick = build((f) => { real(f); f.front = { top: ['sample-story-9', 'sample-story-3', 'gone'], trending: ['sample-story-4', 'sample-story-4', '"><script>'] }; }), h = pick.read('index.html');
   assert.equal([...h.matchAll(/class="slide /g)].length, 2); assert.ok(h.indexOf('/news/sample-story-9/') < h.indexOf('/news/sample-story-3/')); assert.equal([...pick.read('trending/index.html').matchAll(/<b class="n">/g)].length, 1);
-  const none = build((f) => { real(f); delete f.front; }); assert.ok(none.ok, none.err); assert.equal([...none.read('index.html').matchAll(/class="slide /g)].length, 5); assert.match(none.read('trending/index.html'), /<h1>ताज़ा ख़बरें<\/h1>/);
+  const none = build((f) => { real(f); delete f.front; }); assert.ok(none.ok, none.err); assert.equal([...none.read('index.html').matchAll(/class="slide /g)].length, 5); assert.match(none.read('trending/index.html'), /<h1>ट्रेंडिंग<\/h1><p>जिन विषयों पर/); assert.match(pick.read('trending/index.html'), /संपादक की चुनी हुई सूची/);
 });
 test('weather lets only known cities and plain numbers through', () => {
   const w = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'wx-')), 'w.json'), h = Math.floor(Date.now() / 36e5), go = (c) => { fs.writeFileSync(w, JSON.stringify({ at: Date.now(), c })); return build(real, ['--weather', w]); };

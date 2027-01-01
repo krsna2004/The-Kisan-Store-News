@@ -189,6 +189,9 @@ function start(root) {
     // The first two extra pages load by themselves while scrolling. After that the reader asks, so the end of the page stays within reach.
     if ('IntersectionObserver' in window) new IntersectionObserver((v, o) => { if (!next || loaded > 1) return o.disconnect(); if (v[0].isIntersecting) { loaded++; load(); } }, { rootMargin: '600px' }).observe(next); }
 
+  // the row of sections starts at the one that is open
+  const row = $('.sub'), here = row && $('[aria-current]', row); if (here) row.scrollLeft = here.offsetLeft - (row.clientWidth - here.offsetWidth) / 2;
+
   // trending page: one section at a time
   const filter = $('.filter'); if (filter) for (const b of $$('button', filter)) b.onclick = () => { for (const x of $$('button', filter)) x.setAttribute('aria-pressed', String(x === b)); for (const li of $$('.ranks > li')) li.hidden = !!b.dataset.f && li.dataset.s !== b.dataset.f; };
 

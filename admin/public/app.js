@@ -53,7 +53,9 @@ async function call(fn) {
 const rpc = (name, body) => call(() => request('POST', '/call/' + name, body));
 
 // ---------------------------------------------------------------- signing in
-const gate = (...k) => show(h('main', { class: 'gate stack' }, h('div', { class: 'mark' }), ...k));
+// The same box as on the site (site/static/icon.svg).
+const logo = (size) => [h('img', { src: '/logo.svg', width: size, height: size, alt: 'TKS' }), 'News'];
+const gate = (...k) => show(h('main', { class: 'gate stack' }, h('div', { class: 'mark' }, logo(48)), ...k));
 function codeForm(done, title, text) {
   const code = h('input', { class: 'code', inputMode: 'numeric', autocomplete: 'one-time-code', maxLength: 7, required: true, 'aria-label': '6-digit code' }), e = errorBox(), b = h('button', { class: 'btn main wide' }, 'Confirm');
   setTimeout(() => code.focus(), 50);
@@ -101,7 +103,7 @@ export async function start() {
 function frame(tab, ...body) {
   const tabs = [['stories', 'Stories'], ['pictures', 'Pictures'], ...(me.role !== 'writer' ? [['front', 'Front page'], ['seo', 'SEO'], ['readers', 'Readers']] : []), ...(me.role === 'owner' ? [['desk', 'AI desk'], ['site', 'Site'], ['people', 'People'], ['safety', 'Safety']] : []), ['account', 'My account']];
   const go = { stories: () => storiesScreen(), pictures: picturesScreen, front: frontScreen, seo: seoScreen, readers: readersScreen, desk: deskScreen, site: siteScreen, people: peopleScreen, safety: safetyScreen, account: accountScreen };
-  show(h('header', { class: 'top' }, h('div', { class: 'in' }, h('strong', {}, 'TKS News'), h('button', { class: 'btn small', onclick: () => leaving(async () => { await request('POST', '/logout').catch(() => {}); me = null; start(); }) }, 'Sign out'))),
+  show(h('header', { class: 'top' }, h('div', { class: 'in' }, h('strong', {}, logo(34)), h('button', { class: 'btn small', onclick: () => leaving(async () => { await request('POST', '/logout').catch(() => {}); me = null; start(); }) }, 'Sign out'))),
     h('nav', { class: 'main', 'aria-label': 'Newsroom' }, h('div', { class: 'in' }, tabs.map(([k, t]) => h('button', { 'aria-current': k === tab ? 'page' : null, onclick: () => leaving(go[k]) }, t)))),
     h('main', { class: 'stack' }, body)); app.querySelector('nav [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' }); window.scrollTo(0, 0);
 }
