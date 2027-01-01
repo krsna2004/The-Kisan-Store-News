@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        which: [before, after]
+        which: [after]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: { persist-credentials: false, fetch-depth: 0 }
@@ -22,7 +22,7 @@ jobs:
       - if: matrix.which == 'before'
         run: cp -r uicheck /tmp/uc && git checkout -q origin/main && rm -rf uicheck && cp -r /tmp/uc uicheck
       - run: node site/build.mjs --feed uicheck/feed.json --media /tmp/media --weather /tmp/weather.json --out /tmp/dist
-      - run: cp uicheck/look.mjs /tmp/pw/ && cp uicheck/jobs.json /tmp/pw/ && cd /tmp/pw && node look.mjs /tmp/dist /tmp/shots ${{ matrix.which }}
+      - run: cp uicheck/look.mjs /tmp/pw/ && cp uicheck/jobs.json admin/public/_headers /tmp/pw/ && cp -r admin/public /tmp/pw/panel && (cp uicheck/share.html uicheck/*.woff2 site/static/icon.svg site/static/fonts/inter-var.woff2 site/static/fonts/anek-devanagari-devanagari-600-normal.woff2 /tmp/pw/ 2>/dev/null || true) && cd /tmp/pw && node look.mjs /tmp/dist /tmp/shots ${{ matrix.which }}
       - if: always()
         env: { T: '${{ github.token }}', W: '${{ matrix.which }}' }
         run: cd /tmp/shots && git init -q -b x && git add -A && git -c user.name=ui-check -c user.email=ui-check@users.noreply.github.com commit -qm "Pictures of the pages, $W" && git push -qf "https://x-access-token:$T@github.com/${{ github.repository }}" "HEAD:refs/heads/claude/ui-shots-$W"
