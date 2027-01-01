@@ -189,7 +189,21 @@ export function article(html) {
 export const one = (s) => String(s ?? '').replace(/[ \t]*\n+[ \t]*/g, ' ').replace(/\s[—–]\s/g, ', ').replace(/^#+\s*/, '').trim(), cell = (s) => one(s).replace(/\|/g, '/');
 // One way of writing money, whatever a model returns.
 export const money = (s, l) => { let t = String(s).replace(/(?:\bRs\.?|\bINR|₹)\s*(?=\d)/g, '₹'); if (l === 'hi') t = t.replace(/(\d)\s*(crore|lakh|million|billion)\b/gi, (m, d, u) => `${d} ${{ crore: 'करोड़', lakh: 'लाख', million: 'मिलियन', billion: 'बिलियन' }[u.toLowerCase()]}`).replace(/(₹[\d,.]+(?: (?:करोड़|लाख))?) रुपये/g, '$1'); return t; };
-export function markdown(s, l) {
+// A row needs a label and a value in every column, and no "3 times" style comparison. desk/inbox.mjs reports any row this leaves out.
+export const ROWS = 20;
+export const usableRows = (t) => (Array.isArray(t?.head) && Array.isArray(t?.rows) && t.head.length > 1 ? t.rows.filter((r) => Array.isArray(r) && t.head.every((_, i) => one(r[i])) && !r.slice(1).some((c) => /\btimes\b|गुना/i.test(c))) : []);
+// Short entries make a table. Long ones are shown as a list, so nothing is ever lost and no heading is left empty.
+export function table(t) {
+  const rows = usableRows(t).slice(0, ROWS); if (!rows.length) return '';
+  const values = (r) => t.head.slice(1).map((_, i) => one(r[i + 1]));
+  if (rows.length > 1 && rows.every((r) => values(r).every((c) => c.split(/\s+/).length <= 16))) return [t.head, t.head.map(() => '---'), ...rows].map((r) => `| ${t.head.map((_, i) => cell(r[i])).join(' | ')} |`).join('\n');
+  return rows.map((r) => `- ${one(r[0])}: ${values(r).join('; ')}`).join('\n');
+}
+// A closing line that only says things go on, with no figure or day in it, tells the reader nothing and is left out.
+const DATED = /\d|\b(january|february|march|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i;
+const EMPTY = /\b(continues? (to|ongoing|its|their)|will continue|keep working to|remains? to be seen|will be (monitored|watched|reviewed)|closely (watch|monitor)\w*|turn(s|ed)? (their )?attention|going forward|in the coming (days|weeks|months)|further (updates|details|developments)|upcoming|awaits?|reinforcing|the message that)\b/i;
+export const filler = (text) => !DATED.test(String(text)) && EMPTY.test(String(text));
+export function markdown(s, l, closing = true) {
   const out = [`## ${l === 'hi' ? 'मुख्य बातें' : 'Key points'}`, (s.key || []).slice(0, 4).map((k) => '- ' + one(k).replace(/^[-•*]\s+/, '')).join('\n')];
   out.push(...(Array.isArray(s.intro) ? s.intro : String(s.intro || '').split(/\n\s*\n/)).map(one).flatMap(shorter));
   for (const p of (s.parts || []).slice(0, 5)) {
@@ -197,14 +211,14 @@ export function markdown(s, l) {
     const steps = Array.isArray(p.list) && p.list.length > 1 && p.list.every((x) => /^[-•*\s]*(?:step|चरण)\s*\d+/i.test(one(x)));
     if (steps) out.push(p.list.slice(0, 9).map((x, i) => `${i + 1}. ` + one(x).replace(/^[-•*\s]*(?:step|चरण)\s*\d+[\s*:.-]*/i, '')).join('\n'));
     else if (Array.isArray(p.list) && p.list.length > 1 && !repeats(p.list.join(' '), [p.text].flat().join(' '))) out.push(p.list.slice(0, 9).map((x) => '- ' + one(x).replace(/^[-•*]\s+/, '')).join('\n'));
-    const t = p.table; if (t && Array.isArray(t.head) && Array.isArray(t.rows) && t.head.length > 1 && t.rows.length > 1 && t.rows.every((r) => Array.isArray(r) && r.slice(1).every((c) => one(c) && one(c).split(' ').length <= 5 && !/\btimes\b|गुना/i.test(c)))) out.push([t.head, t.head.map(() => '---'), ...t.rows.slice(0, 12)].map((r) => `| ${t.head.map((_, i) => cell(r[i])).join(' | ')} |`).join('\n'));
+    const t = table(p.table); if (t) out.push(t);
   }
-  if (s.next?.text && s.next?.heading) out.push('## ' + one(s.next.heading).replace(/\*\*/g, ''), one(s.next.text));
+  if (closing && s.next?.text && s.next?.heading) out.push('## ' + one(s.next.heading).replace(/\*\*/g, ''), one(s.next.text));
   return money(out.filter((x) => x && x !== '-').join('\n\n'), l);
 }
 // Trial runs print what they made, so it can be looked at without publishing anything.
 const showPic = (name, dir, sizes) => { for (const n of sizes) log(fs.readFileSync(path.join(dir, n + '.jpg')).toString('base64').match(/.{1,8000}/g).map((x, i) => `PIC ${name} ${n} ${i} ${x}`).join('\n')); };
-export const compose = (en, hi, section, src) => ({ slug: tokens(String(en.slug || en.title)).join('-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 9).join('-').slice(0, 80).replace(/-$/, ''), section, title_en: money(one(en.title), 'en'), title_hi: money(one(hi.title), 'hi'), summary_en: money(one(en.summary), 'en').replace(/\*\*/g, ''), summary_hi: money(one(hi.summary), 'hi').replace(/\*\*/g, ''), body_en: markdown(en, 'en'), body_hi: markdown(hi, 'hi'),
+export const compose = (en, hi, section, src) => ({ slug: tokens(String(en.slug || en.title)).join('-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 9).join('-').slice(0, 80).replace(/-$/, ''), section, title_en: money(one(en.title), 'en'), title_hi: money(one(hi.title), 'hi'), summary_en: money(one(en.summary), 'en').replace(/\*\*/g, ''), summary_hi: money(one(hi.summary), 'hi').replace(/\*\*/g, ''), body_en: markdown(en, 'en', !filler(en.next?.text)), body_hi: markdown(hi, 'hi', !filler(en.next?.text)),
   tags: (Array.isArray(en.tags) ? en.tags : []).map((t) => one(t).slice(0, 40)).slice(0, 8), sources: src.map((s) => ({ title: `${s.name}: ${s.title}`.slice(0, 158), url: s.url })) });
 // ---------------------------------------------------------------- 5. the picture, only when a story comes without one
 const STYLE = 'Premium editorial news cover illustration, realistic 3D render, soft studio light, rich deep colours, clean uncluttered background, one clear subject slightly right of centre, wide 16:9 composition, sharp detail. No text, no letters, no numbers, no logos, no watermark, no flags, no maps, no human faces.';

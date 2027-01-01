@@ -8,7 +8,7 @@ A Hindi and English news site at news.thekisanstore.in, with its own newsroom. I
 | Newsroom backend and admin panel | A Cloudflare Worker, `kisan-store-news-admin` | Sign-in, writing, review, scheduling, publishing, pictures, staff, backups. |
 | Database, accounts, pictures | A Supabase project of its own, `kisan store news` | Holds everything and enforces who may do what. |
 
-The front page has moving top stories, a numbered trending list, the latest stories, and weather for 32 cities. **For you** (`/for-you/`) orders stories on the reader’s own device. It is on from the first visit, except in browsers that send Do Not Track or Global Privacy Control; readers switch it off, choose topics and pick the light or dark (pure black) theme on the **Settings** page (`/settings/`). The **Readers** tab in the panel shows daily totals and compares readers with For you on against a 1 in 10 test group. The privacy page in `site/build.mjs` says what is kept: change it together with any change to that. Editors choose the top and trending stories in the panel under **Front page**. Left empty, breaking and newest stories fill those places.
+The front page has moving top stories, a numbered trending list, the latest stories, and weather for 32 cities. **For you** (`/for-you/`) orders stories on the reader’s own device. It is on from the first visit, except in browsers that send Do Not Track or Global Privacy Control; readers switch it off, choose topics and pick the light or dark (pure black) theme on the **Settings** page (`/settings/`). The **Readers** tab in the panel shows daily totals and compares readers with For you on against a 1 in 10 test group. The privacy page in `site/build.mjs` says what is kept: change it together with any change to that. Editors choose the top and trending stories in the panel under **Front page**. Left empty, breaking and newest stories fill the top places, and Trending lists recent stories on the subjects with the most news. The logo is one drawing, `site/static/icon.svg`; `admin/public/logo.svg` is a copy, and a test keeps them the same.
 
 A story goes: draft, review, then published or scheduled. Every 15 minutes GitHub asks the newsroom whether anything changed and rebuilds the site if so. GitHub can run that late, so allow about half an hour.
 
@@ -47,6 +47,8 @@ Two things are put right with no one asked:
 - **New AI stories.** `node desk/tool.mjs send` asks the writer once to mend a long or clickbait headline, a subject that Google would cut off, a thin summary or a missing Hindi tag, before the story is sent.
 
 What stays with a person: anything that needs a new fact, a second source, a photo, or a choice between two stories.
+
+**Complaints report** is at `/complaints-report/` and `/en/complaints-report/`. India’s IT Rules, 2021 ask for one every month. The owner types one line a month under **Site** in the panel (`2026-12, 0, 0, action taken`). Only months typed in are shown, and the footer links the page once there is one.
 
 **Topic pages** live at `/topic/<name>/` and `/en/topic/<name>/`. The subjects and the tags that lead to them are in `site/topics.json`. A page appears by itself once 3 live stories in that language belong to it, and goes when there are fewer. Stories, the front page and the sitemap link to it. **Add to favorites on Google** under each story is a plain link; `favorites` in `site/config.json` switches it off.
 

@@ -24,6 +24,7 @@ Try progressively broader queries if needed:
 2. Institution/venue/city (`"Pune cricket stadium floodlights"` or `"New Delhi railway station"`)
 3. Concrete subject/object (`"Indian railway passenger train"` or `"digital payment smartphone QR"`)
 
+- The photo must show the person, place or thing the headline names. A building of another organisation, a random road or an empty hall does not count: use an AI illustration instead. The `picture` sentence says only what is visible, using the headline’s own words for it; never add a name the photo does not show.
 - Pick the candidate that genuinely depicts the story subject (avoid unrelated buildings, vintage 1911 archival shots, logos, kits/jerseys, diagrams, or wrong entities).
 - Download it:
   ```bash
@@ -86,7 +87,7 @@ Save `desk/inbox/<slug>/story.json` in one go:
 }
 ```
 
-`list`, `table`, and `next` are optional: use a list or table only for several items or figures, never repeating its paragraphs. Table cells hold one plain figure; 3 parts are enough.
+`list`, `table`, and `next` are optional: use a list or table only for several items or figures, never repeating its paragraphs. Table cells hold one plain figure or a short phrase of up to 16 words (longer rows are shown as a list); every column is filled, at most 20 rows, and no “3 times” or “3 गुना”. Add `next` only for a concrete next step, such as a date, a match or a decision still to come; a line that only says things continue is left out. 3 parts are enough.
 
 - **Approved sources only.** Cite only the **24 authentic sources** (requiring at least **2 different CI-readable** sources: BBC News, The New York Times, PBS NewsHour, Deutsche Welle, The Christian Science Monitor, The Guardian, NPR, France 24, Al Jazeera, El País, NBC News, CNN, Fox News, NDTV, The Hindu) or **1 official primary page** (`pib.gov.in`, `rbi.org.in`, `isro.gov.in`, `bcci.tv`, `icc-cricket.com`, `nasa.gov`). Never pass section homepages (`/entertainment`, `/india`) or `/videos/` / `/live-news/` URLs.
 - **Only what the sources say.** Copy every name and figure exactly, never rounded. Nothing from memory, no opinion, no guess. If sources disagree, leave it out or name who says what.
