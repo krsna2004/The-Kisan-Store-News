@@ -149,16 +149,17 @@ async function notices(covered, taken) {
 
 if (what === 'today' && process.env.GITHUB_ACTIONS) {
   const { may, article } = await import('./run.mjs');
-  const urls = ['https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1', 'https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=1', 'https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3', 'https://rbi.org.in/pressreleases_rss.xml', 'https://rbi.org.in/notifications_rss.xml'];
-  for (const u of urls) {
+  for (const u of ['https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3', 'https://www.pib.gov.in/AllRelease.aspx?reg=3&lang=1', 'https://pib.gov.in/PressReleasePage.aspx?PRID=2358144']) {
     try {
       if (!(await may(u))) { console.log('PROBE', u, 'robots says no or unreachable'); continue; }
       const r = await get(u, 12000), items = [...r.text.matchAll(/<item[\s>][\s\S]*?<\/item>/g)].map((m) => m[0]);
-      console.log('PROBE', u, 'ok', items.length, 'items');
-      for (const x of items.slice(0, 4)) {
-        console.log('PROBE   ', strip(x).slice(0, 160));
-        const link = strip(x.match(/<link>([\s\S]*?)<\/link>/)?.[1] || '').replace(/^http:/, 'https:');
-        try { const p = await get(link, 12000), t = article(p.text); console.log('PROBE    page', link, t.length, 'letters:', t.slice(0, 160).replace(/\n/g, ' ')); } catch (e) { console.log('PROBE    page', link, 'failed', e.message); }
+      console.log('PROBE', u, 'ok', items.length, 'items', r.url);
+      for (const x of items.slice(0, 3)) console.log('PROBE   ', strip(x).slice(0, 160));
+      if (!items.length) {
+        const links = [...r.text.matchAll(/<a\b[^>]*href=["']([^"']*PRID=\d+[^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi)];
+        console.log('PROBE    PRID links', links.length);
+        for (const m of links.slice(0, 12)) console.log('PROBE   ', m[1].slice(0, 90), '|', strip(m[2]).slice(0, 110));
+        console.log('PROBE    text', article(r.text).slice(0, 120).replace(/\n/g, ' '));
       }
     } catch (e) { console.log('PROBE', u, 'failed', e.message); }
   }
