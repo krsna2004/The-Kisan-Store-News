@@ -1,0 +1,110 @@
+{
+  "section": "india",
+  "sources": [
+    "https://www.ndtv.com/india-news/delhi-winter-delhi-cold-wave-delhi-temperature-delhi-records-coldest-winter-morning-at-2-8-degrees-cold-wave-declared-12528811",
+    "https://www.thehindu.com/news/cities/Delhi/cold-wave-conditions-grip-new-delhi-for-first-time-this-winter/article71871339.ece"
+  ],
+  "tags": [
+    "Weather news",
+    "मौसम की ख़बरें",
+    "cold wave",
+    "शीतलहर",
+    "delhi",
+    "imd"
+  ],
+  "picture": "An editorial illustration of India Gate silhouetted against a cold misty winter dawn with dense fog in Delhi.",
+  "picture_hi": "दिल्ली में घने कोहरे और सर्द सुबह के बीच इंडिया गेट का एक सम्पादकीय चित्रण।",
+  "picture_rights": "ai_generated",
+  "picture_credit": "TKS News (AI illustration)",
+  "picture_source_url": "",
+  "en": {
+    "title": "Delhi Cold Wave: Minimum Temperature Drops to Season Low of 2.8°C at Palam",
+    "summary": "Delhi woke to its coldest morning of the winter season as the minimum temperature dropped to 2.8 degrees Celsius in Palam, prompting weather officials to announce cold wave conditions across the national capital region.",
+    "key": [
+      "The minimum temperature in Delhi dropped to 2.8 degrees Celsius at the Palam weather station.",
+      "Safdarjung recorded 5.2 degrees Celsius while the Ridge area registered 3.4 degrees Celsius.",
+      "The India Meteorological Department indicated that cold wave conditions are likely to continue for about two days.",
+      "A fresh western disturbance approaching northwest India from January 2 is expected to raise temperatures."
+    ],
+    "intro": "The national capital experienced the season's first cold wave conditions as temperatures dropped sharply across meteorological stations ahead of New Year. Icy winds and dense morning fog enveloped the city, reducing visibility and causing a notable drop in early morning readings.",
+    "parts": [
+      {
+        "heading": "Sharp mercury plunge across national capital stations",
+        "text": [
+          "The India Meteorological Department reported that temperatures declined across all primary monitoring stations in Delhi. Safdarjung, which serves as the city's base observatory, recorded a minimum temperature of 5.2 degrees Celsius. Palam recorded the sharpest drop among local stations to settle at 2.8 degrees Celsius.",
+          "Other parts of the capital also logged chilly early morning temperatures as winter chill intensified across urban and semi-urban pockets."
+        ],
+        "list": [
+          "**Palam**: Recorded the lowest reading in the city at 2.8 degrees Celsius",
+          "**The Ridge**: Logged a low minimum temperature of 3.4 degrees Celsius",
+          "**Ayanagar**: Registered a minimum temperature of 4.8 degrees Celsius",
+          "**Safdarjung**: Base station logged a minimum temperature of 5.2 degrees Celsius",
+          "**Lodhi Road**: Reported an early morning reading of 5.3 degrees Celsius"
+        ]
+      },
+      {
+        "heading": "Official threshold guidelines for declaring cold wave conditions",
+        "text": [
+          "Meteorological protocols outline distinct parameters before a cold snap is officially categorized. For plains stations, classification depends on how far the minimum temperature plunges below typical seasonal averages.",
+          "Weather officials categorize a drop of 4.5 to 6.4 degrees below the benchmark as a cold wave. When the negative deviation reaches 6.5 degrees or steeper, a severe cold wave is designated. In elevated mountain terrains, conditions apply when actual readings plunge to 0 degrees Celsius or lower, requiring persistence across multiple monitoring points."
+        ]
+      },
+      {
+        "heading": "Dense fog alerts and incoming western disturbance outlook",
+        "text": [
+          "Dense to very dense fog is projected to persist across Punjab, Haryana, Uttar Pradesh, Bihar, and Rajasthan during the week, impacting travel conditions and reducing early morning highway visibility.",
+          "The weather department indicated that cold conditions are likely to persist for about two days before relief arrives. A fresh western disturbance is anticipated to influence northwest India from January 2, which is expected to halt chilly northwesterly winds and lead to a gradual rise in minimum temperatures."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What weather changes to expect over coming days",
+      "text": "Residents can expect cold mornings and fog until January 2, when the approaching weather system begins altering wind patterns across northwest plains."
+    }
+  },
+  "hi": {
+    "title": "दिल्ली में शीतलहर का प्रकोप: पालम में न्यूनतम तापमान गिरकर 2.8 डिग्री सेल्सियस पहुंचा",
+    "summary": "राष्ट्रीय राजधानी दिल्ली में इस सर्दी की सबसे ठंडी सुबह दर्ज की गई, जहां पालम में पारा गिरकर 2.8 डिग्री सेल्सियस पर पहुंच गया। मौसम विभाग ने शहर में शीतलहर की स्थिति घोषित की है।",
+    "key": [
+      "दिल्ली के पालम मौसम केंद्र पर न्यूनतम तापमान गिरकर 2.8 डिग्री सेल्सियस दर्ज हुआ।",
+      "सफ़दरजंग वेधशाला में 5.2 डिग्री और रिज क्षेत्र में 3.4 डिग्री सेल्सियस तापमान रहा।",
+      "भारत मौसम विज्ञान विभाग के अनुसार शीतलहर की यह स्थिति लगभग दो दिनों तक बनी रह सकती है।",
+      "उत्तर-पश्चिम भारत में 2 जनवरी से आने वाला पश्चिमी विक्षोभ तापमान में बढ़ोतरी ला सकता है।"
+    ],
+    "intro": "राष्ट्रीय राजधानी में इस सर्दी के मौसम की पहली शीतलहर की स्थिति दर्ज की गई है। नए साल से ठीक पहले दिल्ली के विभिन्न मौसम केंद्रों पर रात और सुबह के पारे में भारी गिरावट देखी गई। ठंडी हवाओं और घने कोहरे के कारण सुबह के समय दृश्यता भी काफी कम दर्ज की गई।",
+    "parts": [
+      {
+        "heading": "राजधानी के प्रमुख मौसम केंद्रों पर पारे में भारी गिरावट",
+        "text": [
+          "मौसम विभाग के आंकड़ों के अनुसार दिल्ली के सभी प्रमुख केंद्रों पर तापमान सामान्य से नीचे दर्ज किया गया। शहर के आधार केंद्र सफ़दरजंग में न्यूनतम तापमान 5.2 डिग्री सेल्सियस रहा। वहीं पालम वेधशाला में सबसे तीव्र गिरावट देखी गई, जहां पारा 2.8 डिग्री सेल्सियस तक लुढ़क गया।",
+          "राजधानी के अन्य इलाकों में भी सुबह के समय कड़ाके की ठंड महसूस की गई और शीत लहर का असर बना रहा।"
+        ],
+        "list": [
+          "**पालम**: शहर में सबसे कम न्यूनतम तापमान 2.8 डिग्री सेल्सियस दर्ज किया गया",
+          "**द रिज**: यहां न्यूनतम तापमान 3.4 डिग्री सेल्सियस रहा",
+          "**आया नगर**: मौसम केंद्र पर न्यूनतम तापमान 4.8 डिग्री सेल्सियस दर्ज हुआ",
+          "**सफ़दरजंग**: आधार वेधशाला में न्यूनतम पारा 5.2 डिग्री सेल्सियस रहा",
+          "**लोधी रोड**: सुबह के समय न्यूनतम तापमान 5.3 डिग्री सेल्सियस रिकॉर्ड हुआ"
+        ]
+      },
+      {
+        "heading": "शीतलहर घोषित करने के आधिकारिक मानक और नियम",
+        "text": [
+          "मौसम विभाग के नियमानुसार मैदानी और पहाड़ी क्षेत्रों में शीतलहर की घोषणा के लिए निर्धारित मानक तय हैं। जब मैदानी भागों में तापमान सामान्य औसत से काफी नीचे चला जाता है, तब शीतलहर की स्थिति मानी जाती है।",
+          "सामान्य से 4.5 डिग्री से 6.4 डिग्री सेल्सियस कम तापमान शीतलहर को दर्शाता है, जबकि 6.5 डिग्री या उससे अधिक की गिरावट को गंभीर शीतलहर माना जाता है। पहाड़ी क्षेत्रों में वास्तविक तापमान 0 डिग्री सेल्सियस या उससे नीचे आने पर इसे शीत लहर माना जाता है। इसके लिए कम से कम दो केंद्रों पर लगातार स्थिति का बना रहना आवश्यक है।"
+        ]
+      },
+      {
+        "heading": "घने कोहरे का पूर्वानुमान और पश्चिमी विक्षोभ से राहत की उम्मीद",
+        "text": [
+          "मौसम विभाग ने पंजाब, हरियाणा, उत्तर प्रदेश, बिहार और राजस्थान में घने से बहुत घने कोहरे की चेतावनी दी है, जिससे सुबह के समय सड़क और रेल यातायात प्रभावित हो सकता है।",
+          "मौसम वैज्ञानिकों के अनुसार यह ठंड लगभग दो दिन तक जारी रह सकती है। इसके बाद 2 जनवरी से उत्तर-पश्चिम भारत को प्रभावित करने वाले एक नए पश्चिमी विक्षोभ के सक्रिय होने की संभावना है, जिससे हवाओं का रुख बदलेगा और न्यूनतम तापमान में क्रमिक वृद्धि देखने को मिलेगी।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आने वाले दिनों में मौसम का मिज़ाज कैसा रहेगा",
+      "text": "दिल्ली-एनसीआर के लोगों को 2 जनवरी तक कड़ाके की सर्दी और कोहरे का सामना करना होगा, जिसके बाद नए पश्चिमी विक्षोभ के प्रभाव से पारे में कुछ सुधार होने की उम्मीद है।"
+    }
+  }
+}
