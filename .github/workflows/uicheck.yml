@@ -1,0 +1,28 @@
+name: UI check
+# Scratch: looks at the public pages in a real browser at phone, tablet and desktop widths. Publishes nothing.
+on:
+  push:
+    branches: [claude/ui-check]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        which: [before, after]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core
+      - run: npm i --no-save --prefix /tmp/pw playwright-core@1.57.0 axe-core@4.11.0
+      - run: node uicheck/media.mjs
+      - if: matrix.which == 'before'
+        run: cp -r uicheck /tmp/uc && git checkout -q origin/main && rm -rf uicheck && cp -r /tmp/uc uicheck
+      - run: node site/build.mjs --feed uicheck/feed.json --media /tmp/media --weather /tmp/weather.json --out /tmp/dist
+      - run: cp uicheck/look.mjs /tmp/pw/ && cp uicheck/jobs.json /tmp/pw/ && cd /tmp/pw && node look.mjs /tmp/dist /tmp/shots ${{ matrix.which }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'shots-${{ matrix.which }}', path: /tmp/shots, retention-days: 7 }
