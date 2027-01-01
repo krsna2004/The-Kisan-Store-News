@@ -1,0 +1,105 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357692&lang=1&reg=3",
+    "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357688"
+  ],
+  "tags": [
+    "ai",
+    "एआई",
+    "artificial intelligence",
+    "technology",
+    "quantum computing"
+  ],
+  "picture": "An editorial illustration depicting neural network connections and quantum computing circuitry for technical skilling.",
+  "picture_hi": "तकनीकी कौशल विकास के लिए न्यूरल नेटवर्क और क्वांटम कंप्यूटिंग सर्किट का एक सम्पादकीय चित्रण।",
+  "picture_rights": "ai_generated",
+  "picture_credit": "TKS News (AI illustration)",
+  "picture_source_url": "",
+  "en": {
+    "title": "Government Expands AI Skilling Initiative for One Crore Youth",
+    "summary": "The Centre has rolled out expanded technical skilling initiatives to train over one crore youth in artificial intelligence, supported by the IndiaAI mission and the ₹6,003.65 crore National Quantum Mission.",
+    "key": [
+      "The Union government has rolled out technical training plans targeting one crore youth across the country.",
+      "The IndiaAI FutureSkills framework has supported 686 fellowships across 178 premier institutions.",
+      "Over 27 specialized data and artificial intelligence laboratories have been set up at NIELIT centers.",
+      "The National Quantum Mission operates with an outlay of ₹6,003.65 crore to establish four thematic research hubs."
+    ],
+    "intro": "The Ministry of Electronics and Information Technology has accelerated nationwide skilling programs to prepare Indian students and workers for emerging technologies. Supported by the IndiaAI mission and the National Quantum Mission, the programs focus on foundational digital literacy, advanced research fellowships, and high-performance computing access.",
+    "parts": [
+      {
+        "heading": "Nationwide skilling drive and foundation courses for one crore learners",
+        "text": [
+          "Union Minister of State for Electronics and Information Technology Jitin Prasada detailed the government initiatives in Parliament. The FutureSkills Prime platform, run jointly by MeitY and NASSCOM, has registered more than 41 lakh candidates, with over 36 lakh participants enrolled or trained across technical disciplines.",
+          "To democratize technical awareness, the government introduced the YUVA AI for ALL foundational course across digital platforms including Skill India and iGOT Karmayogi. Over 4.06 lakh candidates have already taken the introductory training, providing base-level exposure to automation and data concepts."
+        ],
+        "list": [
+          "**Registration Reach**: FutureSkills Prime has enrolled more than 18 lakh candidates in specialized data analytics tracks",
+          "**Institutional Network**: NIELIT delivers programs through 59 centers and more than 9,000 partner institutes",
+          "**Curriculum Standards**: Authorities have created 42 NSQF-aligned courses covering artificial intelligence and cybersecurity"
+        ]
+      },
+      {
+        "heading": "Laboratory expansion in smaller cities and research fellowships",
+        "text": [
+          "To bridge the regional divide in high-tech infrastructure, the IndiaAI FutureSkills initiative is expanding physical computing facilities beyond major metropolitan centers. Authorities have established 27 specialized laboratories at NIELIT centers and are developing 543 additional setups across polytechnics and industrial training institutes in Tier-2 and Tier-3 cities.",
+          "The initiative also finances deep technical scholarship through 686 fellowships across undergraduate, postgraduate, and doctoral levels in 178 institutions. These measures ensure that academic researchers possess the computational resources and mentorship needed to pursue cutting-edge engineering."
+        ]
+      },
+      {
+        "heading": "Advancing quantum computing capabilities through national thematic hubs",
+        "text": [
+          "Alongside digital workforce skilling, the Centre is building advanced scientific infrastructure under the National Quantum Mission. Approved in 2023 with a budget of ₹6,003.65 crore over an eight-year timeline, the mission coordinates development across quantum communication, materials, sensing, and computing.",
+          "The government has set up a specialized thematic computing hub at IISc Bengaluru in partnership with C-DAC. Researchers access shared quantum simulators and emulators through the Qniverse digital platform, enabling algorithms to be evaluated on indigenous hardware architecture."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "Implementation milestones across technical institutes",
+      "text": "Over the coming year, state technical colleges will receive new laboratory equipment while the online curriculum expands to meet the one crore learner target."
+    }
+  },
+  "hi": {
+    "title": "सरकार ने शुरू किया एआई कौशल अभियान: एक करोड़ युवाओं को मिलेगा प्रशिक्षण, क्वांटम मिशन भी तेज़",
+    "summary": "केंद्र सरकार ने एक करोड़ युवाओं को आर्टिफिशियल इंटेलिजेंस में प्रशिक्षित करने के लिए व्यापक कौशल कार्यक्रम शुरू किए हैं, जिन्हें इंडियाएआई और ₹6,003.65 करोड़ के राष्ट्रीय क्वांटम मिशन का सहयोग प्राप्त है।",
+    "key": [
+      "केंद्र सरकार ने देश भर के एक करोड़ युवाओं को कृत्रिम बुद्धिमत्ता कौशल में प्रशिक्षित करने की योजना शुरू की है।",
+      "इंडियाएआई फ्यूचरस्किल्स के तहत 178 प्रमुख संस्थानों में 686 शोध फेलोशिप प्रदान की गई हैं।",
+      "नाइलिट केंद्रों पर 27 विशिष्ट डेटा और एआई प्रयोगशालाएं स्थापित की जा चुकी हैं।",
+      "राष्ट्रीय क्वांटम मिशन के तहत ₹6,003.65 करोड़ के आवंटन से चार प्रमुख विषयगत अनुसंधान केंद्र बनाए जा रहे हैं।"
+    ],
+    "intro": "इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी मंत्रालय ने देश के युवाओं और पेशेवरों को उभरती प्रौद्योगिकियों के लिए तैयार करने के उद्देश्य से बड़े पैमाने पर कौशल विकास कार्यक्रम शुरू किए हैं। इंडियाएआई मिशन और राष्ट्रीय क्वांटम मिशन के माध्यम से बुनियादी डिजिटल साक्षरता, उच्चस्तरीय अनुसंधान और उन्नत कंप्यूटिंग सुविधाओं का विस्तार किया जा रहा है।",
+    "parts": [
+      {
+        "heading": "एक करोड़ शिक्षार्थियों के लिए कौशल विकास और आधारभूत पाठ्यक्रम",
+        "text": [
+          "केंद्रीय इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी राज्य मंत्री जितिन प्रसाद ने संसद में सरकारी पहलों की विस्तृत जानकारी दी। मेइटी और नैसकॉम की संयुक्त पहल फ्यूचरस्किल्स प्राइम पर 41 लाख से अधिक उम्मीदवार पंजीकृत हैं, जिनमें 36 लाख से अधिक शिक्षार्थियों को तकनीकी विधाओं में प्रशिक्षित किया गया है।",
+          "तकनीकी ज्ञान को जन-जन तक पहुंचाने के लिए युवा एआई फॉर ऑल निःशुल्क पाठ्यक्रम शुरू किया गया है, जो स्किल इंडिया और कर्मयोगी जैसे मंचों पर उपलब्ध है। इस पाठ्यक्रम में अब तक 4.06 लाख से अधिक उम्मीदवार प्रशिक्षण प्राप्त कर चुके हैं।"
+        ],
+        "list": [
+          "**पंजीकरण का दायरा**: फ्यूचरस्किल्स प्राइम पर 18 लाख से अधिक शिक्षार्थियों ने डेटा एनालिटिक्स में प्रशिक्षण लिया",
+          "**संस्थानों का नेटवर्क**: नाइलिट अपने 59 केंद्रों और 9,000 से अधिक साझेदार संस्थानों के जरिए प्रशिक्षण देता है",
+          "**पाठ्यक्रम मानक**: कृत्रिम बुद्धिमत्ता और साइबर सुरक्षा के लिए 42 एनएसक्यूएफ-मान्यता प्राप्त पाठ्यक्रम तैयार किए गए"
+        ]
+      },
+      {
+        "heading": "छोटे शहरों में प्रयोगशालाओं का विस्तार और अनुसंधान फेलोशिप",
+        "text": [
+          "उन्नत प्रौद्योगिकी को टियर-2 और टियर-3 शहरों तक पहुंचाने के लिए नाइलिट केंद्रों पर 27 डेटा और एआई लैब स्थापित की गई हैं। इसके अलावा विभिन्न औद्योगिक प्रशिक्षण संस्थानों और पॉलिटेक्निक में 543 अतिरिक्त प्रयोगशालाएं विकसित की जा रही हैं।",
+          "उच्चस्तरीय वैज्ञानिक क्षमता निर्माण के लिए 178 उच्च शिक्षण संस्थानों में 686 फेलोशिप दी गई हैं। यह व्यवस्था स्नातक, स्नातकोत्तर और डॉक्टरेट शोधकर्ताओं को आधुनिक कंप्यूटिंग संसाधन और मार्गदर्शन प्रदान करती है।"
+        ]
+      },
+      {
+        "heading": "राष्ट्रीय क्वांटम मिशन और स्वदेशी कंप्यूटिंग क्षमताओं का विकास",
+        "text": [
+          "युवाओं के कौशल विकास के साथ-साथ केंद्र सरकार राष्ट्रीय क्वांटम मिशन के तहत अत्याधुनिक वैज्ञानिक अवसंरचना का निर्माण कर रही है। वर्ष 2023 में ₹6,003.65 करोड़ की लागत से आठ वर्षों के लिए स्वीकृत इस मिशन में क्वांटम कंप्यूटिंग और संचार तकनीकों को बढ़ावा दिया जा रहा है।",
+          "भारतीय विज्ञान संस्थान बेंगलुरु में सी-डैक के सहयोग से क्वांटम कंप्यूटिंग हब बनाया गया है। इसके अलावा क्यूनीवर्स प्लेटफॉर्म के माध्यम से वैज्ञानिक और शोधकर्ता क्वांटम सिमुलेटर और एल्गोरिदम का परीक्षण कर सकते हैं।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "शैक्षणिक संस्थानों में तकनीकी क्रियान्वयन की आगामी रूपरेखा",
+      "text": "आगामी एक वर्ष के भीतर विभिन्न राज्यों के तकनीकी संस्थानों में नई प्रयोगशालाएं स्थापित की जाएंगी और एक करोड़ युवाओं को प्रशिक्षित करने का लक्ष्य पूरा किया जाएगा।"
+    }
+  }
+}
