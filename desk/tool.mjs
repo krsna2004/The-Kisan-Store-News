@@ -6,7 +6,7 @@
 //   node desk/tool.mjs send <slug> [--extra|--draft]  validate story + cover + credits against sources and push to bot/* branch
 //   node desk/tool.mjs verify <slug> [<slug2> ...]    orchestrator final gate verifying local files, cover quality, remote branch, and no duplicates
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process';
-import { headlines, group, get, strip, cleanUrl } from './run.mjs'; import { sectionOf, OFFICIAL, CI_BLOCKED, CI_RELIABLE_LIST, NEVER } from './sources.mjs';
+import { headlines, releases, group, get, strip, cleanUrl } from './run.mjs'; import { sectionOf, OFFICIAL, CI_BLOCKED, CI_RELIABLE_LIST, NEVER, NOTICE_PAGE, usefulNotice } from './sources.mjs';
 import { inspect, offlineInspect, pages, shapeProblems, trusted, nameOf, RIGHTS, NEED_SOURCE_URL, validHttpsUrl } from './inbox.mjs';
 import { validateCoverFile, searchPhotos, downloadPhoto } from './photo.mjs';
 import { keys, alike, problems, headline } from './checks.mjs';
@@ -139,6 +139,15 @@ const brief = (title, section, src) => {
   return path.relative(process.cwd(), f);
 };
 
+// Official releases are listed apart from the news, because one release from one office rarely scores high against a story many publishers carry.
+async function notices(covered, taken) {
+  let items = [];
+  try { items = releases((await get(NOTICE_PAGE)).text, NOTICE_PAGE).filter((x) => usefulNotice(x.title) && !NEVER.test(x.title)); } catch (e) { console.log(`Official releases could not be read (${e.message})`); }
+  const list = group({ items, heat: [] }, covered).filter((g) => g.official && !g.items.some((x) => taken.has(x.link)));
+  const read = await Promise.all(list.slice(0, 8).map(async (g) => ({ g, ...(await pages([g.items[0].link])) })));
+  return read.filter((x) => x.src[0]?.official).slice(0, 4);
+}
+
 if (what === 'today') {
   const [covered, found] = await Promise.all([recentCovered(), headlines()]);
   const list = group(found, covered.items), want = 10, ready = [], count = {};
@@ -151,6 +160,9 @@ if (what === 'today') {
     const flags = [x.sec, x.g.trend ? 'trending' : '', x.g.reach ? 'high-reach' : '', `${x.g.names.size} publishers`].filter(Boolean).join(', ');
     console.log(`${brief(x.g.items[0].title, x.sec, x.src.slice(0, 3))}  ${flags}: ${x.g.items[0].title}`);
   }
+  const official = await notices(covered.items, new Set(ready.flatMap((x) => x.src.map((s) => s.url))));
+  console.log(official.length ? '\nOFFICIAL NOTICES (a daily run takes half its stories from here)' : '\nOFFICIAL NOTICES: none usable just now, so take every story from the list above');
+  for (const x of official) console.log(`${brief(x.g.items[0].title, sectionOf(x.src[0].url), x.src)}  official notice: ${x.g.items[0].title}`);
   if (!ready.length) console.log(`nothing. Use google_search + google:browse on the 15 CI-readable authentic sources (${CI_RELIABLE_LIST}) and read the full articles before writing.`);
 } else if (what === 'brief' && rest.length) {
   const urls = rest.slice(0, 5);

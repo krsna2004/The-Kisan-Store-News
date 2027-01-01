@@ -140,6 +140,16 @@ export async function headlines() {
   return { items, heat };
 }
 
+// The release titles on a Press Information Bureau list page, each with the address of its own page.
+export function releases(html, base) {
+  const out = new Map();
+  for (const m of html.matchAll(/<a\b[^>]*href=["'][^"']*PRID=(\d+)[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    const title = strip(m[2]);
+    if (title.length >= 25) out.set(m[1], { name: 'Press Information Bureau', title, link: new URL('/PressReleasePage.aspx?PRID=' + m[1], base).href, at: Date.now(), k: keys(title) });
+  }
+  return [...out.values()];
+}
+
 // ---------------------------------------------------------------- 2. stories that several publishers carry
 export function group({ items, heat }, recent) {
   const groups = [];

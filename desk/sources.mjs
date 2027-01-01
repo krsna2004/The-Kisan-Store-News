@@ -76,6 +76,14 @@ export const FEEDS = [
 ];
 export const TRENDS = 'https://trends.google.com/trending/rss?geo=IN';
 
+// The Press Information Bureau's list of today's releases in English. Its RSS feed answers GitHub's computers in Hindi only, and the
+// checks compare an English story with its source, so the list page is read instead. One official page is enough to publish.
+export const NOTICE_PAGE = 'https://www.pib.gov.in/AllRelease.aspx?reg=3&lang=1';
+// A release is taken only if a reader can use it. Ceremonies, reviews and appointments are left out.
+const NOTICE_USEFUL = /\b(exams?|examination|results?|recruitment|admit card|admissions?|apply|applications?|registrations?|last date|deadline|schemes?|yojana|subsidy|msp|procurement|prices?|interest rates?|rules|guidelines?|portal|pensions?|scholarships?|farmers?|kisan|railways?|trains?|upi|kyc|income tax|gst|epfo|insurance|weather|holidays?|rajasthan)\b/i;
+const NOTICE_SKIP = /\b(year[- ]end|reviews?|takes? charge|assumes|chairs?|inaugurat\w+|signs?|signed|delegation|conclave|conference|celebrat\w+|condoles?|greets?|greetings|tribute|calls on|meets?|auction|penalty)\b/i;
+export const usefulNotice = (title) => NOTICE_USEFUL.test(title) && !NOTICE_SKIP.test(title);
+
 // Strictly the 24 approved authentic publishers (+ official primary bodies). Sibling domains map to one canonical
 // publisher name so two pages from the same media group never count as two independent sources.
 export const TRUSTED = Object.fromEntries(`
