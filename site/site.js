@@ -70,7 +70,7 @@ function listen(article) {
   const toggle = player.querySelector('.toggle'), stopper = player.querySelector('.stop');
   synth.getVoices(); // the list fills in some time after it is first asked for
   // current keeps the utterance alive: a browser that drops it never says it has ended.
-  let list = [], at = 0, state = 'off', turn = 0, current = null, voice = null, late = 0, ticking = 0, quiet = 0, plain = false;
+  let list = [], at = 0, state = 'off', turn = 0, current = null, voice = null, late = 0, ticking = 0, quiet = 0, way = 0;
   // The headline, the summary, a correction and the story itself. Not captions, the contents list or "Read also" lines.
   const text = () => [...article.querySelectorAll('header h1, header .sum, .fix, .text h2, .text h3, .text p, .text li, .text blockquote, .text tr')]
     .filter((e) => !e.closest('figure, .toc'))
@@ -89,33 +89,41 @@ function listen(article) {
   const halt = () => { turn++; clearTimeout(late); if (synth.speaking || synth.pending || synth.paused) synth.cancel(); };
   const stop = () => { halt(); at = 0; show('off'); };
   const pause = () => { halt(); show('paused'); };
-  const fail = () => { halt(); show(at ? 'paused' : 'off'); tell(words.fail); };
+  // The reason is shown with the message, so that a reader's screenshot says what the phone did.
+  const fail = (why) => { halt(); show(at ? 'paused' : 'off'); way = 0; tell(`${words.fail} (${why})`); note.scrollIntoView?.({ block: 'nearest' }); };
+  // Ways to ask for a voice, tried in turn: phones differ in which one they accept.
+  const ways = () => [...(voice ? [{ voice, lang: voice.lang.replace('_', '-') }] : []), { lang: lang + '-IN' }, ...(lang === 'en' ? [{ lang: 'en-US' }, {}] : [{ lang: 'hi' }])];
   const next = (mine) => {
     if (mine !== turn) return;
     if (at >= list.length) return stop();
-    const u = new Utterance(list[at]), named = voice && !plain;
-    if (named) u.voice = voice;
-    u.lang = named ? voice.lang.replace('_', '-') : lang + '-IN';
-    // No sound: a phone can list a voice it cannot use, so try once more and let the browser choose by language.
-    const lost = () => {
+    const u = new Utterance(list[at]), use = ways()[way] || {}, asked = Date.now();
+    if (use.voice) u.voice = use.voice;
+    if (use.lang) u.lang = use.lang;
+    const lost = (why) => {
       if (mine !== turn) return;
-      if (!named) return fail();
-      plain = true; halt(); const again = turn; setTimeout(() => next(again), 150);
+      if (way + 1 >= ways().length) return fail(why);
+      way++; halt(); const again = turn; setTimeout(() => next(again), 150);
     };
     u.onstart = () => clearTimeout(late);
-    u.onend = () => { if (mine !== turn) return; clearTimeout(late); at++; next(mine); };
-    u.onerror = lost;
+    u.onend = () => {
+      if (mine !== turn) return;
+      clearTimeout(late);
+      // A broken voice can report the end the moment it is asked, with nothing said.
+      if (Date.now() - asked < Math.min(400, list[at].length * 10)) return lost('ended at once');
+      at++; next(mine);
+    };
+    u.onerror = (e) => lost(e?.error || 'error');
     current = u;
-    clearTimeout(late); late = setTimeout(lost, 8000); // "speaking" with no start is a stuck engine too
+    clearTimeout(late); late = setTimeout(() => lost('no start'), 8000); // "speaking" with no start is a stuck engine too
     synth.speak(u);
   };
   const play = () => {
     const voices = synth.getVoices(); voice = pickVoice(voices, lang);
     if (voices.length && !voice) { stop(); tell(words.voice); return; }
     if (!at) list = text();
-    halt(); synth.resume(); tell(''); quiet = 0; show('on');
+    halt(); if (synth.paused) synth.resume(); tell(''); quiet = 0; show('on');
     // A locked screen or another app can end the voice without a word. Then show Resume, not a Pause that does nothing.
-    clearInterval(ticking); ticking = setInterval(() => { if (!article.isConnected) return stop(); quiet = synth.speaking || synth.pending ? 0 : quiet + 1; if (quiet >= 3) pause(); }, 1000);
+    clearInterval(ticking); ticking = setInterval(() => { if (!article.isConnected) return stop(); quiet = synth.speaking || synth.pending ? 0 : quiet + 1; if (quiet >= 5) pause(); }, 1000);
     next(turn);
   };
   button.onclick = toggle.onclick = () => (state === 'on' ? pause() : play());
