@@ -70,7 +70,7 @@ function listen(article) {
   const toggle = player.querySelector('.toggle'), stopper = player.querySelector('.stop');
   synth.getVoices(); // the list fills in some time after it is first asked for
   // current keeps the utterance alive: a browser that drops it never says it has ended.
-  let list = [], at = 0, state = 'off', turn = 0, current = null, voice = null, late = 0, ticking = 0, quiet = 0;
+  let list = [], at = 0, state = 'off', turn = 0, current = null, voice = null, late = 0, ticking = 0, quiet = 0, plain = false;
   // The headline, the summary, a correction and the story itself. Not captions, the contents list or "Read also" lines.
   const text = () => [...article.querySelectorAll('header h1, header .sum, .fix, .text h2, .text h3, .text p, .text li, .text blockquote, .text tr')]
     .filter((e) => !e.closest('figure, .toc'))
@@ -85,21 +85,28 @@ function listen(article) {
     if (s !== 'on') { clearInterval(ticking); clearTimeout(late); }
   };
   // Every callback belongs to one turn, so what a cancelled utterance still reports is ignored.
-  const halt = () => { turn++; clearTimeout(late); synth.cancel(); };
+  // cancel() only when there is something to cancel: some phones drop the speak() that follows an empty one.
+  const halt = () => { turn++; clearTimeout(late); if (synth.speaking || synth.pending || synth.paused) synth.cancel(); };
   const stop = () => { halt(); at = 0; show('off'); };
   const pause = () => { halt(); show('paused'); };
   const fail = () => { halt(); show(at ? 'paused' : 'off'); tell(words.fail); };
   const next = (mine) => {
     if (mine !== turn) return;
     if (at >= list.length) return stop();
-    const u = new Utterance(list[at]);
-    if (voice) u.voice = voice;
-    u.lang = voice ? voice.lang : lang + '-IN';
+    const u = new Utterance(list[at]), named = voice && !plain;
+    if (named) u.voice = voice;
+    u.lang = named ? voice.lang.replace('_', '-') : lang + '-IN';
+    // No sound: a phone can list a voice it cannot use, so try once more and let the browser choose by language.
+    const lost = () => {
+      if (mine !== turn) return;
+      if (!named) return fail();
+      plain = true; halt(); const again = turn; setTimeout(() => next(again), 150);
+    };
     u.onstart = () => clearTimeout(late);
     u.onend = () => { if (mine !== turn) return; clearTimeout(late); at++; next(mine); };
-    u.onerror = () => { if (mine === turn) fail(); };
+    u.onerror = lost;
     current = u;
-    clearTimeout(late); late = setTimeout(() => { if (mine === turn && !synth.speaking) fail(); }, 8000);
+    clearTimeout(late); late = setTimeout(lost, 8000); // "speaking" with no start is a stuck engine too
     synth.speak(u);
   };
   const play = () => {
