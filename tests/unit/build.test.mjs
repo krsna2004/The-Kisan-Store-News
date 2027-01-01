@@ -81,3 +81,16 @@ test('real photo captions never emit double periods or double dandas', () => {
   assert.ok(hiHtml.includes('प्लेटफ़ॉर्म पर आती हुई ट्रेन। फ़ोटो:'), 'expected single danda in HI caption');
   assert.ok(!hiHtml.includes('ट्रेन।। फ़ोटो:'), 'unexpected double danda in HI caption');
 });
+test('one logo: the site, its icons and the panel use the same drawing', () => {
+  assert.equal(fs.readFileSync(path.join(ROOT, 'admin/public/logo.svg'), 'utf8'), fs.readFileSync(path.join(ROOT, 'site/static/icon.svg'), 'utf8'));
+  const r = build(real), h = r.read('en/index.html'); assert.equal([...h.matchAll(/<a class="logo"[^>]*><img src="\/static\/icon\.svg\?v=[0-9a-f]{8}"[^>]*alt="TKS"><span>News<\/span><\/a>/g)].length, 2);
+  for (const p of ['site.webmanifest', 'en/site.webmanifest']) for (const i of JSON.parse(r.read(p)).icons) assert.ok(fs.existsSync(path.join(r.dir, i.src.split('?')[0])), i.src);
+  for (const f of ['favicon.ico', 'static/apple-touch-icon.png', 'static/share.png']) assert.ok(fs.existsSync(path.join(r.dir, f)), f);
+  assert.match(build((f) => { real(f); f.settings.site_name = 'Other "Name"'; }).read('index.html'), /<a class="logo"[^>]*><b>Other<\/b><span>&quot;Name&quot;<\/span>/);
+});
+test('with nobody picking, Trending is a list of its own and does not repeat the big stories', () => {
+  const r = build((f) => { real(f); delete f.front; const a = f.articles[0], t = Date.parse('2027-01-01'); f.articles = Array.from({ length: 30 }, (_, i) => ({ ...a, slug: 'n-' + i, title_en: 'Story ' + i, tags: i >= 10 && i < 16 ? ['Budget 2027'] : ['only ' + i], published_at: new Date(t - i * 36e5).toISOString() })); });
+  const list = (h) => [...h.matchAll(/<h[23]><a href="\/en\/news\/(n-\d+)\/"/g)].map((m) => m[1]), page = list(r.read('en/trending/index.html')), home = r.read('en/index.html');
+  assert.equal(page.length, 20); assert.ok(page.slice(0, 6).every((s) => +s.slice(2) >= 10 && +s.slice(2) < 16), page.join()); // the subject with six stories leads
+  const box = list(home.match(/class="box trend"[\s\S]*?<\/section>/)[0]), big = list(home.match(/class="tops"[\s\S]*?<\/section>/)[0]); assert.ok(box.length === 5 && !box.some((s) => big.includes(s)));
+});
