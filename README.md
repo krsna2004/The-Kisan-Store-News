@@ -48,6 +48,8 @@ Two things are put right with no one asked:
 
 What stays with a person: anything that needs a new fact, a second source, a photo, or a choice between two stories.
 
+**Complaints report** is at `/complaints-report/` and `/en/complaints-report/`. India’s IT Rules, 2021 ask for one every month. The owner types one line a month under **Site** in the panel (`2026-12, 0, 0, action taken`). Only months typed in are shown, and the footer links the page once there is one.
+
 **Topic pages** live at `/topic/<name>/` and `/en/topic/<name>/`. The subjects and the tags that lead to them are in `site/topics.json`. A page appears by itself once 3 live stories in that language belong to it, and goes when there are fewer. Stories, the front page and the sitemap link to it. **Add to favorites on Google** under each story is a plain link; `favorites` in `site/config.json` switches it off.
 
 Google's own numbers are optional and free:

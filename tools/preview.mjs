@@ -40,6 +40,7 @@ ${rd('tools/demo-api.js')}
 ${strip(rd('admin/public/story.js'))}
 const seo = (() => {${strip(rd('admin/public/seo.js'))}
 return { ${[...rd('admin/public/seo.js').matchAll(/^export (?:const|function) (\w+)/gm)].map((m) => m[1]).join(', ')} }; })();
+${strip(rd('admin/public/report.js'))}
 ${strip(rd('admin/public/app.js'))}
 </script></body></html>`);
 console.log(out, (fs.statSync(out).size / 1e6).toFixed(2) + ' MB', Object.keys(pages).length + ' pages');

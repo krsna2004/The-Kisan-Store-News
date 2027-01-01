@@ -1,6 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import zlib from 'node:zlib'; import { execFileSync, execFile } from 'node:child_process';
 import { shapeProblems, inspect, offlineInspect, kind, cover, arrivals, nameOf, trusted, pages, altOf } from '../../desk/inbox.mjs';
 import { dimensions, classifyLicense, filterCommonsPages, scorePhotoCandidate } from '../../desk/photo.mjs';
+import { table, filler } from '../../desk/run.mjs'; import { photoFits } from '../../desk/checks.mjs';
 const ROOT = path.join(import.meta.dirname, '../..');
 const REAL_COVER = fs.readFileSync(path.join(ROOT, 'samples/media/08ef9c36-1ae9-4bdf-a969-8abf63309575/1600.jpg'));
 const good = () => JSON.parse(fs.readFileSync(new URL('../../.agents/skills/tks-story/example-story.json', import.meta.url), 'utf8'));
@@ -234,7 +235,7 @@ test('several stories are sent concurrently and send/verify enforce cover, reuse
   const own = async (slug, ...f) => (await runTool('send', slug, ...f)).out;
   for (const [x, f, b, title] of [
     ['fourth-example-lift-story', '--extra', 'extra', 'Lucknow central deploys 6 lifts across four passenger bays'],
-    ['fifth-example-lift-story', '--draft', 'draft', 'Patna terminus completes 6 footbridge elevator installations'],
+    ['fifth-example-lift-story', '--draft', 'draft', 'Patna terminus completes 6 footbridge lift installations'],
   ]) {
     fs.mkdirSync(path.join(me, 'desk/inbox', x), { recursive: true });
     fs.writeFileSync(path.join(me, 'desk/inbox', x, 'story.json'), JSON.stringify(storyWithTitle(title)));
@@ -249,6 +250,26 @@ test('several stories are sent concurrently and send/verify enforce cover, reuse
   fs.writeFileSync(path.join(me, 'desk/inbox/a-wrong-lift-story/cover.jpg'), REAL_COVER);
   assert.match(await send('a-wrong-lift-story'), /NOT SENT[\s\S]*987/);
   fs.rmSync(d, { recursive: true, force: true });
+});
+test('a table is never lost: long entries become a list, and a row that cannot be used is reported', async () => {
+  const head = ['Rule', 'Terms'], long = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen';
+  assert.match(table({ head, rows: [['A', '85% of net loss or ₹25,000 cap, once'], ['B', '₹100 daily']] }), /^\| Rule \| Terms \|/);
+  assert.equal(table({ head, rows: [['A', long], ['B', '₹100']] }), `- A: ${long}\n- B: ₹100`);
+  assert.equal(table({ head, rows: [['A', '₹100']] }), '- A: ₹100');
+  const s = good(); s.en.parts[0].table = { head, rows: [['A', '3 times'], ['B', '6']] }; s.hi.parts[0].table = { head, rows: [['A', '3 गुना'], ['B', '6']] };
+  const x = await inspect(s, page()); assert.ok(x.bad.some((b) => /would lose 1 row/.test(b)), x.bad.join());
+});
+test('a closing line with nothing new is left out, and a dated one is kept', () => {
+  assert.ok(filler('The viral clip continues to circulate widely.'));
+  assert.ok(filler('The weather bureau said conditions will be monitored continuously.'));
+  assert.ok(!filler('Australia will face New Zealand in the final Test in Sydney from January 3.'));
+  assert.ok(!filler('The transaction will now move to market regulators for approval.'));
+});
+test('a real photo has to show something the headline names', () => {
+  assert.ok(!photoFits('NPCI extends UPI 30% cap deadline for PhonePe and Google Pay', 'The sandstone headquarters of the Reserve Bank of India in Mumbai.'));
+  assert.ok(!photoFits('Anand Mahindra praises woman who learnt to drive a Thar Roxx', 'An open highway with a car driving through green hills.'));
+  assert.ok(photoFits('RBI banking rules change from January 1', 'The Reserve Bank of India building facade in Mumbai.'));
+  assert.ok(photoFits('US refined copper tariff starts', 'Terraced benches of an open-pit copper mine.'));
 });
 test('publishers are named canonically from the address', () => {
   assert.equal(nameOf('https://www.thehindu.com/x'), 'The Hindu');
