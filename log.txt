@@ -1,0 +1,59 @@
+PASS menu opens 
+PASS search field is focused 
+PASS dark theme 
+PASS large cards 
+PASS For you off deletes 
+PASS back closes the menu and stays 
+PASS search finds stories 
+PASS more stories load on scroll 
+PASS no story twice on the front page 
+PASS side list does not repeat the big stories 
+PASS search says when nothing matches 
+PASS theme kept 
+PASS one Back from a menu link 
+PASS filter 
+PASS trending heading matches its tab 
+PASS share copies the link 
+PASS next story 
+PASS can be stopped 
+PASS weather city 
+PASS contents link is not hidden under the header 
+PASS language link keeps the story 
+PASS chosen topic leads For you 
+PASS search field is focused/en 
+PASS menu opens/en 
+PASS dark theme/en 
+PASS large cards/en 
+PASS For you off deletes/en 
+PASS back closes the menu and stays/en 
+PASS search finds stories/en 
+PASS search says when nothing matches/en 
+PASS one Back from a menu link/en 
+PASS more stories load on scroll/en 
+PASS theme kept/en 
+PASS no story twice on the front page/en 
+PASS side list does not repeat the big stories/en 
+PASS filter/en 
+PASS trending heading matches its tab/en 
+PASS share copies the link/en 
+PASS contents link is not hidden under the header/en 
+PASS next story/en 
+PASS can be stopped/en 
+PASS chosen topic leads For you/en 
+PASS weather city/en 
+CONSOLE http://localhost:8080/no-such-page/ Failed to load resource: the server responded with a status of 404 (Not Found)
+PASS lost page answers 404 
+PASS language link keeps the story/en 
+PASS menu works without JavaScript 
+PASS 320 wide / 
+PASS 320 wide /en/ 
+PASS 320 wide /news/india-cricket-schedule-2027-world-cup-fixtures/ 
+PASS 320 wide /en/news/india-cricket-schedule-2027-world-cup-fixtures/ 
+PASS 320 wide /trending/ 
+PASS 320 wide /contact/ 
+PASS page does not jump while loading / 
+PASS page does not jump while loading /en/news/india-cricket-schedule-2027-world-cup-fixtures/ 
+PASS panel logo on sign-in 
+PASS panel logo in the header 
+PASS panel logo on sign-in 
+PASS panel logo in the header 
