@@ -1,0 +1,125 @@
+{
+  "section": "business",
+  "sources": [
+    "https://www.thehindubusinessline.com/money-and-banking/upi-market-share-cap-deferred-by-a-year-to-december-2027-phonepe-google-pay-benefit/article71878751.ece",
+    "https://www.ndtvprofit.com/business/upi-market-share-cap-pushed-to-december-2027-phonepe-has-the-most-at-stake-with-45-share-12536242"
+  ],
+  "tags": [
+    "UPI",
+    "NPCI",
+    "Banking and UPI",
+    "PhonePe",
+    "Google Pay",
+    "यूपीआई",
+    "बैंक और UPI"
+  ],
+  "picture": "The sandstone headquarters building of the Reserve Bank of India in Mumbai.",
+  "picture_hi": "मुंबई में भारतीय रिज़र्व बैंक का मुख्य भवन।",
+  "picture_rights": "creative_commons",
+  "picture_credit": "Sailko / Wikimedia Commons (CC BY 3.0)",
+  "picture_source_url": "https://commons.wikimedia.org/wiki/File:Mumbai,_reserve_bank_of_india_02.jpg",
+  "en": {
+    "title": "NPCI extends UPI 30% cap deadline to December 2027 for PhonePe and Google Pay",
+    "summary": "NPCI delayed its 30% UPI volume cap by one year until December 31, 2027, giving PhonePe and Google Pay extra compliance time as rival apps gain ground.",
+    "key": [
+      "**NPCI** moved the **30%** third-party app volume cap deadline from late **2026** to **December 31, 2027**.",
+      "NDTV cited NPCI data showing **PhonePe** at **44.93%** and **Google Pay** at **31.41%** in November 2026.",
+      "Their joint share dropped from **86.45%** to **76.81%** over two-and-a-half years as **25** new apps joined.",
+      "This one-year extension is shorter than earlier two-year deferrals and includes periodic reviews."
+    ],
+    "intro": "On Thursday, the **National Payments Corporation of India (NPCI)** pushed back enforcement of its **30%** volume ceiling for third-party payment apps by one year. The move gives **PhonePe** and **Google Pay** until **December 31, 2027** to meet the rule while keeping digital payments smooth for users.",
+    "parts": [
+      {
+        "heading": "Market share shifts across UPI apps",
+        "text": [
+          "NPCI issued a circular explaining that the extra year protects service continuity and convenience for everyday customers. While **PhonePe** and **Google Pay** remain the biggest apps on the network, their lead has narrowed over the past two-and-a-half years. NDTV reported that NPCI credited steps like AutoPay mandate interoperability, MyUPI, and the Mobile Number Mapper for helping spread transactions. The Hindu noted other active apps include **Paytm**, **Navi**, **Cred**, and **Amazon Pay**."
+        ],
+        "table": {
+          "head": ["Metric", "Figure"],
+          "rows": [
+            ["Volume cap per app", "30%"],
+            ["PhonePe share (November 2026)", "44.93%"],
+            ["Google Pay share (November 2026)", "31.41%"],
+            ["Top-two combined share (latest)", "76.81%"],
+            ["Top-two combined share (two-and-a-half years ago)", "86.45%"],
+            ["New third-party apps added", "25"]
+          ]
+        }
+      },
+      {
+        "heading": "Why this deferral differs",
+        "text": [
+          "The cap was designed to stop any single platform from dominating UPI. NDTV noted the ceiling uses a rolling average from the prior three months, and this marks a shorter one-year pause compared with two earlier two-year extensions. The Hindu reported that the reprieve precedes an expected stock market listing for **Walmart**-backed **PhonePe** between **January and March 2027**. NDTV added that the update arrives after recent glitches and precautionary shutdowns tied to cyber incidents affecting some banks."
+        ],
+        "list": [
+          "**November 2020**: Rule announced to cap any app at **30%** of UPI volume.",
+          "**December 2022**: Original compliance target reported by NDTV.",
+          "**End of 2024 and 2026**: Earlier extended deadlines before Thursday's circular.",
+          "**December 31, 2027**: Latest deadline set by NPCI."
+        ]
+      },
+      {
+        "heading": "Pending fees and competition",
+        "text": [
+          "Debate over how UPI apps earn revenue remains unresolved. The Hindu reported that policymakers previously proposed a **0.4%** charge on selected merchants for UPI payments above **₹2,000** (**$21.39**), seeking to move past six-plus years of free transactions, though that rollout is delayed. NDTV said smaller players view a revised merchant discount rate (**MDR**) as vital revenue to win users from **PhonePe** and **Alphabet**-owned **Google Pay**, but no final rollout has taken place."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What happens next",
+      "text": "NPCI said it will conduct regular reviews of network growth and broader conditions before outlining a phased compliance plan ahead of **December 31, 2027**. Analysts will also track **PhonePe**'s planned early-2027 market debut and any decision on merchant charges."
+    }
+  },
+  "hi": {
+    "title": "NPCI ने UPI 30% सीमा दिसंबर 2027 तक बढ़ाई, फोनपे और गूगल पे को मिली राहत",
+    "summary": "NPCI ने तीसरे पक्ष के UPI ऐप पर 30% लेनदेन सीमा लागू करने की समयसीमा एक साल बढ़ाकर 31 दिसंबर 2027 कर दी है, जिससे फोनपे और गूगल पे को अतिरिक्त समय मिला है।",
+    "key": [
+      "**NPCI** ने तीसरे पक्ष के ऐप पर **30%** लेनदेन सीमा की समयसीमा **2026** के अंत से बढ़ाकर **31 दिसंबर 2027** की।",
+      "NDTV द्वारा उद्धृत आंकड़ों के मुताबिक नवंबर 2026 में **फोनपे** की हिस्सेदारी **44.93%** और **गूगल पे** की **31.41%** थी।",
+      "पिछले ढाई साल में **25** नए ऐप जुड़ने से शीर्ष दोनों कंपनियों की संयुक्त हिस्सेदारी **86.45%** से घटकर **76.81%** रह गई।",
+      "पिछले दो-दो साल के विस्तार के उलट इस बार एक साल की मोहलत दी गई है और नियमित समीक्षा होगी।"
+    ],
+    "intro": "**भारतीय राष्ट्रीय भुगतान निगम (NPCI)** ने गुरुवार को तीसरे पक्ष के भुगतान ऐप पर **30%** लेनदेन सीमा लागू करने की तारीख एक साल आगे बढ़ा दी है। अब **फोनपे** और **गूगल पे** जैसे प्रमुख प्लेटफॉर्म को नियमों का पालन करने के लिए **31 दिसंबर 2027** तक का समय मिल गया है।",
+    "parts": [
+      {
+        "heading": "UPI बाजार हिस्सेदारी में बदलाव",
+        "text": [
+          "NPCI ने एक परिपत्र जारी कर कहा कि यह विस्तार सेवाओं की निरंतरता और आम ग्राहकों की सुविधा बनाए रखने के लिए जरूरी था। भले ही **फोनपे** और **गूगल पे** अभी भी सबसे आगे हैं, लेकिन ढाई साल में उनका दबदबा कुछ कम हुआ है। NDTV के मुताबिक NPCI ने इसके लिए ऑटोपे मैंडेट इंटरऑपरेबिलिटी, माईयूपीआई और मोबाइल नंबर मैपर जैसी पहलों को श्रेय दिया। द हिंदू के अनुसार बाजार में **पेटीएम**, **नवी**, **क्रेड** और **अमेज़न पे** जैसे अन्य ऐप भी सक्रिय हैं।"
+        ],
+        "table": {
+          "head": ["मानक", "आंकड़ा"],
+          "rows": [
+            ["प्रति ऐप अधिकतम सीमा", "30%"],
+            ["फोनपे की हिस्सेदारी (नवंबर 2026)", "44.93%"],
+            ["गूगल पे की हिस्सेदारी (नवंबर 2026)", "31.41%"],
+            ["शीर्ष दोनों ऐप की संयुक्त हिस्सेदारी (ताजा)", "76.81%"],
+            ["संयुक्त हिस्सेदारी (ढाई साल पहले)", "86.45%"],
+            ["जुड़े नए भुगतान ऐप", "25"]
+          ]
+        }
+      },
+      {
+        "heading": "इस बार का विस्तार क्यों अलग है",
+        "text": [
+          "यह सीमा इसलिए तय की गई थी ताकि किसी एक ऐप का UPI पर जरूरत से ज्यादा कब्जा न रहे। NDTV की रिपोर्ट के अनुसार हिस्सेदारी की गणना पिछले तीन महीनों के औसत आधार पर होती है, और पहले के दो-दो साल के विस्तार की तुलना में इस बार केवल एक साल का समय दिया गया है। द हिंदू के मुताबिक यह फैसला **वॉलमार्ट** समर्थित **फोनपे** की **जनवरी से मार्च 2027** के बीच संभावित शेयर बाजार सूचीबद्धता से पहले आया है। NDTV ने बताया कि हाल ही में कुछ बैंकों पर साइबर घटनाओं के बाद तकनीकी बाधाओं और एहतियाती बंद के बीच यह कदम उठाया गया है।"
+        ],
+        "list": [
+          "**नवंबर 2020**: किसी भी ऐप के लिए **30%** लेनदेन सीमा का नियम घोषित हुआ।",
+          "**दिसंबर 2022**: NDTV की रिपोर्ट के मुताबिक पहली तय समयसीमा।",
+          "**2024 और 2026 का अंत**: इससे पहले आगे बढ़ाई गई समयसीमाएं।",
+          "**31 दिसंबर 2027**: गुरुवार के आदेश के बाद तय नई आखिरी तारीख।"
+        ]
+      },
+      {
+        "heading": "शुल्क और कमाई पर जारी बहस",
+        "text": [
+          "UPI सेवाओं से कमाई का मुद्दा अभी भी अधूरा है। द हिंदू के अनुसार नीति निर्माताओं ने पहले **₹2,000** (**21.39 डॉलर**) से अधिक के कुछ व्यापारी लेनदेन पर **0.4%** शुल्क की घोषणा की थी ताकि छह साल से अधिक की मुफ्त व्यवस्था में बदलाव हो सके, लेकिन इसे लागू करने में देरी हुई है। NDTV ने बताया कि छोटे मंच संशोधित मर्चेंट डिस्काउंट रेट (**MDR**) को नए ग्राहक जोड़ने और **फोनपे** व **अल्फाबेट** के स्वामित्व वाले **गूगल पे** से मुकाबला करने का जरिया मानते हैं, पर यह प्रस्ताव अभी लागू नहीं हुआ है।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे क्या होगा",
+      "text": "NPCI ने कहा है कि वह **31 दिसंबर 2027** की सीमा से पहले नेटवर्क की वृद्धि और बाजार हालात की नियमित समीक्षा करके चरणबद्ध योजना की जानकारी देगा। इसके अलावा शुरुआती 2027 में **फोनपे** के संभावित शेयर बाजार प्रवेश और व्यापारी शुल्क पर फैसले पर भी उद्योग की नजर रहेगी।"
+    }
+  }
+}
