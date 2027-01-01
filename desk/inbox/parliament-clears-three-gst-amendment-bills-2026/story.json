@@ -1,0 +1,105 @@
+{
+  "section": "business",
+  "sources": [
+    "https://www.ndtvprofit.com/economy/parliament-clears-three-gst-amendment-bills-to-raise-prosecution-limit-remove-arrest-powers-12522387",
+    "https://www.thehindu.com/news/national/parliament-approves-3-gst-amendment-bills/article71865179.ece"
+  ],
+  "tags": [
+    "Banking and UPI",
+    "बैंक और UPI",
+    "gst",
+    "msme",
+    "nirmala sitharaman"
+  ],
+  "picture": "An editorial illustration depicting the Parliament of India colonnade and scales of justice above legislative tax reform documents.",
+  "picture_hi": "संसद भवन के स्तम्भों और न्याय की तराज़ू के साथ जीएसटी कर सुधार दस्तावेज़ों का एक सम्पादकीय चित्रण।",
+  "picture_rights": "ai_generated",
+  "picture_credit": "TKS News (AI illustration)",
+  "picture_source_url": "",
+  "en": {
+    "title": "Parliament Approves Three GST Amendment Bills to Raise Prosecution Limit",
+    "summary": "Parliament has approved three GST amendment bills that raise the criminal prosecution limit to ₹5 crore, set a minimum demand notice floor of ₹10,000, and streamline compliance to assist small businesses.",
+    "key": [
+      "Parliament cleared three amendment legislations covering central, integrated, and Union Territory GST frameworks.",
+      "The amendments remove custodial detention authority previously held by indirect tax enforcement officers.",
+      "The financial threshold required to launch criminal prosecution has been increased to ₹5 crore.",
+      "Show cause notices will no longer be issued for tax demands falling below a minimum floor of ₹10,000."
+    ],
+    "intro": "In a major legislative overhaul aimed at easing the compliance landscape for traders and manufacturers, Parliament approved three indirect tax amendment bills. The measures introduce higher monetary barriers for penal proceedings while streamlining procedures for small enterprises.",
+    "parts": [
+      {
+        "heading": "Major statutory changes approved across three tax bills",
+        "text": [
+          "The legislative package modifies the central, integrated, and Union Territory indirect tax laws. The Lok Sabha approved the statutory changes on December 24, and the Rajya Sabha subsequently returned the bills on December 28, 2026.",
+          "The statutory adjustments in the central and Union Territory enactments are scheduled to take effect from April 1, 2027, whereas revisions relating to integrated tax operations will become active from January 1."
+        ],
+        "list": [
+          "**Custodial Powers**: Field tax officers will no longer possess authority to take individuals into custody under the statute",
+          "**Prosecution Floor**: The minimum disputed sum necessary for criminal prosecution rises from ₹1 crore to ₹5 crore",
+          "**Notice Threshold**: Authorities are barred from issuing formal demand notices for amounts under ₹10,000"
+        ]
+      },
+      {
+        "heading": "Relief for small enterprises and resolution of disputed notices",
+        "text": [
+          "Replying to the parliamentary discussion, Union Finance Minister Nirmala Sitharaman stated that the revised framework is tailored to support consumers and micro, small, and medium enterprises. The updates enable taxpayers to conclude routine administrative processes without being delayed by manual clearance requirements.",
+          "The amendments also insert Section 75(14) in the central statute to retrospectively validate consolidated notices issued under Sections 73, 74, and 74A dating back to July 1, 2017. The provision aligns statutory practices with earlier excise conventions where single notices addressed multi-year periods."
+        ]
+      },
+      {
+        "heading": "Revenue expansion and federal consensus behind the reforms",
+        "text": [
+          "The Finance Minister emphasized that the indirect tax council functions as an active model of cooperative federalism, incorporating continuous feedback from commercial sectors to rectify ambiguities.",
+          "Official figures presented during the debate highlighted that average monthly collections reached ₹1.85 lakh crore in 2025-26, showing substantial expansion compared to the baseline monthly receipts of ₹89,000 crore recorded during 2017-18."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What changes take effect next for business owners",
+      "text": "Businesses will see integrated tax rules commence on January 1, while broader operational changes across central and territory rules begin on April 1, 2027."
+    }
+  },
+  "hi": {
+    "title": "संसद ने तीन जीएसटी संशोधन विधेयकों को दी मंज़ूरी: मुक़दमे की सीमा ₹5 करोड़ हुई, छोटे उद्योगों को राहत",
+    "summary": "संसद ने तीन जीएसटी संशोधन विधेयकों को मंज़ूरी दे दी है, जिसके तहत मुक़दमे की न्यूनतम सीमा ₹5 करोड़ और नोटिस की सीमा ₹10,000 तय कर छोटे कारोबारियों के लिए नियमों को सरल बनाया गया है।",
+    "key": [
+      "संसद ने केंद्रीय, एकीकृत और केंद्र शासित प्रदेश जीएसटी कानूनों से जुड़े तीन विधेयकों को पारित किया।",
+      "नए संशोधनों के माध्यम से कर अधिकारियों की हिरासत संबंधी शक्तियों को समाप्त कर दिया गया है।",
+      "आपराधिक मुक़दमा शुरू करने के लिए आवश्यक कर विवाद की न्यूनतम सीमा बढ़ाकर ₹5 करोड़ कर दी गई है।",
+      "कर विभाग अब ₹10,000 से कम के छोटे कर विवादों के लिए कारण बताओ नोटिस जारी नहीं कर सकेगा।"
+    ],
+    "intro": "छोटे व्यापारियों, उद्यमियों और सूक्ष्म एवं लघु उद्योगों के लिए कर नियमों को सरल बनाने और व्यापार में आसानी सुनिश्चित करने के उद्देश्य से संसद ने तीन जीएसटी संशोधन विधेयकों को मंज़ूरी प्रदान कर दी है। इन नए कानूनी प्रावधानों से कर अनुपालन में सुगमता आएगी और अनावश्यक कानूनी कार्यवाहियों पर प्रभावी रोक लगेगी।",
+    "parts": [
+      {
+        "heading": "तीन संशोधन विधेयकों के तहत स्वीकृत मुख्य वैधानिक बदलाव",
+        "text": [
+          "इस विधायी पैकेज में केंद्रीय माल और सेवा कर, एकीकृत माल और सेवा कर तथा केंद्र शासित प्रदेश माल और सेवा कर कानूनों में आवश्यक संशोधन किए गए हैं। लोक सभा ने 24 दिसंबर को इन विधेयकों को पारित किया था, जिसके बाद राज्य सभा ने 28 दिसंबर 2026 को इन्हें चर्चा के उपरांत वापस लौटा दिया।",
+          "केंद्रीय और केंद्र शासित प्रदेश अधिनियमों में किए गए बदलाव 1 अप्रैल 2027 से लागू होंगे, जबकि एकीकृत कर से जुड़े प्रावधान 1 जनवरी से प्रभावी हो जाएंगे।"
+        ],
+        "list": [
+          "**हिरासत शक्तियां**: अप्रत्यक्ष कर अधिकारियों के पास मौजूद व्यक्तियों को हिरासत में लेने के अधिकार समाप्त किए गए",
+          "**मुक़दमे की सीमा**: मुक़दमा शुरू करने के लिए न्यूनतम सीमा को ₹1 करोड़ से बढ़ाकर ₹5 करोड़ किया गया",
+          "**नोटिस की सीमा**: अधिकारियों को ₹10,000 से कम की राशि के लिए नोटिस जारी करने से रोका गया"
+        ]
+      },
+      {
+        "heading": "छोटे उद्योगों को राहत और पुराने नोटिस विवादों का समाधान",
+        "text": [
+          "संसद में चर्चा का उत्तर देते हुए केंद्रीय वित्त मंत्री निर्मला सीतारमण ने कहा कि इन संशोधनों का मुख्य लाभ उपभोक्ताओं और छोटे उद्यमों को प्राप्त होगा। नई व्यवस्था से करदाताओं को व्यवस्था से सुगमतापूर्वक बाहर निकलने की सुविधा मिलेगी और उन्हें अनावश्यक प्रशासनिक देरी का सामना नहीं करना पड़ेगा।",
+          "इसके साथ ही कानून में धारा 75(14) जोड़ी गई है, जो धारा 73, 74 और 74A के तहत 1 जुलाई 2017 से जारी समेकित नोटिसों को पूर्वव्यापी प्रभाव से वैध बनाती है। इससे पुराने बहु-वर्षीय नोटिसों से जुड़ी कानूनी अनिश्चितता दूर होगी।"
+        ]
+      },
+      {
+        "heading": "राजस्व संग्रह में तीव्र वृद्धि और परिषद की सहकारी संरचना",
+        "text": [
+          "वित्त मंत्री ने रेखांकित किया कि जीएसटी परिषद सहकारी संघवाद के एक सफल मॉडल के रूप में काम कर रही है, जहां उद्योग और राज्यों के सुझावों के आधार पर नियमों में समयोचित सुधार किए जाते हैं।",
+          "चर्चा के दौरान प्रस्तुत आंकड़ों के अनुसार वर्ष 2025-26 में औसत मासिक कर संग्रह बढ़कर ₹1.85 लाख करोड़ तक पहुंच गया, जबकि वर्ष 2017-18 में यह औसत मात्र ₹89,000 करोड़ था।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "करदाताओं और उद्यमियों के लिए आगे क्या बदलेगा",
+      "text": "एकीकृत कर के नए नियम 1 जनवरी से प्रभावी होंगे, जबकि केंद्रीय व केंद्र शासित प्रदेशों से संबंधित प्रशासनिक बदलाव 1 अप्रैल 2027 से पूरी तरह अमल में आएंगे।"
+    }
+  }
+}
