@@ -1,0 +1,85 @@
+AXE foryou-en-1440 landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+AXE trending-1440 landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+AXE trending-en-1440 landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+AXE section-1440 landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+AXE section-en-1440 landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+AXE latest2-1440 landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+AXE topic-en-1440 landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+LOOK story-768d 
+   small targets: a "The Hindu: ICC ODI World Cup 2027: Full "
+LOOK story-1440 
+   cut: nav.strip "बड़ी ख़बरें: NPCI ने UPI 30% सीमा दिसंबर"
+   small targets: a "The Hindu: ICC ODI World Cup 2027: Full "
+AXE story-1440 landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+LOOK story-en-1440 
+   cut: nav.strip "Top stories: NPCI extends UPI 30% cap de"
+   small targets: a "The Hindu: ICC ODI World Cup 2027: Full "
+AXE story-en-1440 landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+AXE story-en-1440 target-size serious 1 .strip > ul > li:nth-child(2) > a :: Target has insufficient size (728.1px by 20px, should be at least 24px by 24px)
+AXE story-fixed-en-360 landmark-complementary-is-top-level moderate 1 aside :: The null landmark is contained in another landmark.
+LOOK story-fixed-en-1440d 
+   cut: nav.strip "Top stories: NPCI extends UPI 30% cap de"
+AXE story-fixed-en-1440d landmark-complementary-is-top-level moderate 1 aside :: The null landmark is contained in another landmark.
+AXE story-fixed-en-1440d landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+AXE story-fixed-en-1440d target-size serious 1 .strip > ul > li:nth-child(2) > a :: Target has insufficient size (728.1px by 20px, should be at least 24px by 24px)
+AXE search-1440 landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+AXE about-en-1440 landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+LOOK corrections-360 
+   small targets: a "टॉम ब्लंडेल के शतक से मेलबर्न टेस्ट में "
+AXE privacy-1440 landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+AXE lost-1440 landmark-unique moderate 1 .top :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
+PASS menu opens 
+PASS back closes the menu and stays 
+PASS one Back from a menu link 
+PASS search field is focused 
+PASS search finds stories 
+PASS search says when nothing matches 
+PASS dark theme 
+PASS large cards 
+PASS For you off deletes 
+PASS theme kept 
+PASS more stories load on scroll 
+PASS no story twice on the front page 
+FAIL side list does not repeat the big stories 
+PASS next story 
+PASS can be stopped 
+PASS filter 
+FAIL trending heading matches its tab ताज़ा ख़बरें
+PASS share copies the link 
+PASS contents link is not hidden under the header 
+PASS chosen topic leads For you 
+PASS weather city 
+PASS language link keeps the story 
+PASS menu opens/en 
+PASS back closes the menu and stays/en 
+PASS one Back from a menu link/en 
+PASS search field is focused/en 
+PASS search finds stories/en 
+PASS search says when nothing matches/en 
+PASS dark theme/en 
+PASS large cards/en 
+PASS For you off deletes/en 
+PASS theme kept/en 
+PASS more stories load on scroll/en 
+PASS no story twice on the front page/en 
+FAIL side list does not repeat the big stories/en 
+PASS next story/en 
+PASS can be stopped/en 
+PASS filter/en 
+FAIL trending heading matches its tab/en Latest
+PASS share copies the link/en 
+PASS contents link is not hidden under the header/en 
+PASS chosen topic leads For you/en 
+PASS weather city/en 
+PASS language link keeps the story/en 
+PASS menu works without JavaScript 
+PASS 320 wide / 
+PASS 320 wide /en/ 
+PASS 320 wide /news/india-cricket-schedule-2027-world-cup-fixtures/ 
+PASS 320 wide /en/news/india-cricket-schedule-2027-world-cup-fixtures/ 
+PASS 320 wide /trending/ 
+PASS 320 wide /contact/ 
+CONSOLE http://localhost:8080/no-such-page/ Failed to load resource: the server responded with a status of 404 (Not Found)
+PASS lost page answers 404 
+PASS page does not jump while loading / 
+PASS page does not jump while loading /en/news/india-cricket-schedule-2027-world-cup-fixtures/ 
