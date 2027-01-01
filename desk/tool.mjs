@@ -149,8 +149,18 @@ async function notices(covered, taken) {
 
 if (what === 'today' && process.env.GITHUB_ACTIONS) {
   const { may, article } = await import('./run.mjs');
-  for (const u of ['https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3', 'https://www.rbi.org.in/pressreleases_rss.xml', 'https://www.rbi.org.in/notifications_rss.xml', 'https://www.sebi.gov.in/sebirss.xml', 'https://rssb.rajasthan.gov.in/', 'https://rpsc.rajasthan.gov.in/', 'https://dipr.rajasthan.gov.in/', 'https://agmarknet.gov.in/', 'https://ssc.gov.in/']) {
-    try { if (!(await may(u))) { console.log('PROBE', u, 'robots says no or unreachable'); continue; } const r = await get(u, 12000); console.log('PROBE', u, 'ok', r.text.length, 'bytes,', (r.text.match(/<item[\s>]/g) || []).length, 'items,', article(r.text).length, 'letters'); for (const m of [...r.text.matchAll(/<item[\s>][\s\S]*?<\/item>/g)].slice(0, 6)) console.log('PROBE   ', strip(m[0]).slice(0, 220)); } catch (e) { console.log('PROBE', u, 'failed', e.message); }
+  const urls = ['https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1', 'https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=1', 'https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3', 'https://rbi.org.in/pressreleases_rss.xml', 'https://rbi.org.in/notifications_rss.xml'];
+  for (const u of urls) {
+    try {
+      if (!(await may(u))) { console.log('PROBE', u, 'robots says no or unreachable'); continue; }
+      const r = await get(u, 12000), items = [...r.text.matchAll(/<item[\s>][\s\S]*?<\/item>/g)].map((m) => m[0]);
+      console.log('PROBE', u, 'ok', items.length, 'items');
+      for (const x of items.slice(0, 4)) {
+        console.log('PROBE   ', strip(x).slice(0, 160));
+        const link = strip(x.match(/<link>([\s\S]*?)<\/link>/)?.[1] || '').replace(/^http:/, 'https:');
+        try { const p = await get(link, 12000), t = article(p.text); console.log('PROBE    page', link, t.length, 'letters:', t.slice(0, 160).replace(/\n/g, ' ')); } catch (e) { console.log('PROBE    page', link, 'failed', e.message); }
+      }
+    } catch (e) { console.log('PROBE', u, 'failed', e.message); }
   }
 }
 if (what === 'today') {

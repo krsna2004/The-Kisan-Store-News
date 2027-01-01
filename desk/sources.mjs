@@ -72,14 +72,14 @@ export const FEEDS = [
   ['Bloomberg', 'https://feeds.bloomberg.com/technology/news.rss'],
 
   // --- Official primary press releases ---
-  ['Reserve Bank of India', 'https://www.rbi.org.in/pressreleases_rss.xml'],
+  ['Reserve Bank of India', 'https://rbi.org.in/pressreleases_rss.xml'],
 ];
 export const TRENDS = 'https://trends.google.com/trending/rss?geo=IN';
 
 // Official releases the daily run writes from directly. One official page is enough to publish, so they need no second publisher.
 export const NOTICE_FEEDS = [
   ['Press Information Bureau', 'https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3'],
-  ['Reserve Bank of India', 'https://www.rbi.org.in/pressreleases_rss.xml'],
+  ['Reserve Bank of India', 'https://rbi.org.in/pressreleases_rss.xml'],
 ];
 // A release is taken only if a reader can use it. Ceremonies, auctions and penalties on single firms are left out.
 const NOTICE_USEFUL = /\b(exams?|examination|results?|recruitment|admit card|admissions?|apply|applications?|last date|deadline|schemes?|yojana|subsidy|msp|procurement|mandi|prices?|interest rate|new rules?|guidelines?|portal|pensions?|scholarships?|farmers?|kisan|railways?|trains?|upi|atms?|kyc|banknotes?|customers?|income tax|gst|epfo|insurance|weather|holidays?|rajasthan)\b/i;
