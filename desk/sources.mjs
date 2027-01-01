@@ -76,6 +76,16 @@ export const FEEDS = [
 ];
 export const TRENDS = 'https://trends.google.com/trending/rss?geo=IN';
 
+// Official releases the daily run writes from directly. One official page is enough to publish, so they need no second publisher.
+export const NOTICE_FEEDS = [
+  ['Press Information Bureau', 'https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3'],
+  ['Reserve Bank of India', 'https://www.rbi.org.in/pressreleases_rss.xml'],
+];
+// A release is taken only if a reader can use it. Ceremonies, auctions and penalties on single firms are left out.
+const NOTICE_USEFUL = /\b(exams?|examination|results?|recruitment|admit card|admissions?|apply|applications?|last date|deadline|schemes?|yojana|subsidy|msp|procurement|mandi|prices?|interest rate|new rules?|guidelines?|portal|pensions?|scholarships?|farmers?|kisan|railways?|trains?|upi|atms?|kyc|banknotes?|customers?|income tax|gst|epfo|insurance|weather|holidays?|rajasthan)\b/i;
+const NOTICE_SKIP = /\b(auction|money market|operations as on|treasury bills?|government securities|government stock|sovereign gold|repo|reverse repo|weekly statistical|penalty|cancels?|cancellation|directions under section|condoles?|greets?|greetings|tribute|calls on|meets?)\b/i;
+export const usefulNotice = (title) => NOTICE_USEFUL.test(title) && !NOTICE_SKIP.test(title);
+
 // Strictly the 24 approved authentic publishers (+ official primary bodies). Sibling domains map to one canonical
 // publisher name so two pages from the same media group never count as two independent sources.
 export const TRUSTED = Object.fromEntries(`

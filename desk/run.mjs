@@ -113,9 +113,9 @@ export function allows(txt, p) {
 }
 export async function may(url) { const u = new URL(cleanUrl(url)); if (!robots.has(u.origin)) robots.set(u.origin, get(u.origin + '/robots.txt', 8000).then((r) => r.text, (e) => (e.message === 'fetch failed' && unreachable.add(u.origin), /^4\d\d$/.test(e.message) ? '' : 'User-agent: *\nDisallow: /'))); return allows(await robots.get(u.origin), u.pathname + u.search); }
 
-export async function headlines() {
+export async function headlines(feeds = [...FEEDS, ['trends', TRENDS]]) {
   const items = [], heat = [];
-  await Promise.all([...FEEDS, ['trends', TRENDS]].map(async ([name, url]) => {
+  await Promise.all(feeds.map(async ([name, url]) => {
     try {
       const { text } = await get(url);
       const rssRows = [...text.matchAll(/<item[\s>][\s\S]*?<\/item>/g)].map((m) => m[0]);

@@ -26,7 +26,7 @@ Optional: a `GITHUB_TOKEN` secret in Cloudflare makes publishing reach the site 
 
 Gemini writes the stories in Google Antigravity, and this repository publishes them. The way from headline to live page is four steps:
 
-1. **Find.** `node desk/tool.mjs today` reads the headlines of the big publishers and Google Trends, opens the pages of the strongest stories at the same time and saves a short brief for each. No AI.
+1. **Find.** `node desk/tool.mjs today` reads the headlines of the big publishers and Google Trends, opens the pages of the strongest stories at the same time and saves a short brief for each. It then lists useful releases from official offices (`NOTICE_FEEDS` in `desk/sources.mjs`), and a daily run takes half its stories from those. No AI.
 2. **Write.** The agent picks 4 and starts one helper for each, all at once (`.agents/skills/tks-story`). A helper reads its brief, writes the story in Hindi and English and makes the cover.
 3. **Send.** `node desk/tool.mjs send` compares the story with its sources and pushes it as plain data on a branch of its own, `bot/news-<slug>`. No AI, password or key.
 4. **Publish.** `story-arrived.yml` rings the bell, and `newsdesk.yml` runs from the main branch. It never runs anything from the story's branch. `desk/inbox.mjs` does the same comparison once more, because a branch cannot vouch for itself, and publishes the story. One that fails stays in the drafts with a note. The site is rebuilt right after.

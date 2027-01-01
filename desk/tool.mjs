@@ -6,7 +6,7 @@
 //   node desk/tool.mjs send <slug> [--extra|--draft]  validate story + cover + credits against sources and push to bot/* branch
 //   node desk/tool.mjs verify <slug> [<slug2> ...]    orchestrator final gate verifying local files, cover quality, remote branch, and no duplicates
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process';
-import { headlines, group, get, strip, cleanUrl } from './run.mjs'; import { sectionOf, OFFICIAL, CI_BLOCKED, CI_RELIABLE_LIST, NEVER } from './sources.mjs';
+import { headlines, group, get, strip, cleanUrl } from './run.mjs'; import { sectionOf, OFFICIAL, CI_BLOCKED, CI_RELIABLE_LIST, NEVER, NOTICE_FEEDS, usefulNotice } from './sources.mjs';
 import { inspect, offlineInspect, pages, shapeProblems, trusted, nameOf, RIGHTS, NEED_SOURCE_URL, validHttpsUrl } from './inbox.mjs';
 import { validateCoverFile, searchPhotos, downloadPhoto } from './photo.mjs';
 import { keys, alike, problems, headline } from './checks.mjs';
@@ -139,6 +139,20 @@ const brief = (title, section, src) => {
   return path.relative(process.cwd(), f);
 };
 
+// Official releases are listed apart from the news, because one release from one office rarely scores high against a story many publishers carry.
+async function notices(covered, taken) {
+  const { items } = await headlines(NOTICE_FEEDS);
+  const list = group({ items: items.filter((x) => usefulNotice(x.title)), heat: [] }, covered).filter((g) => g.official && !g.items.some((x) => taken.has(x.link)));
+  const read = await Promise.all(list.slice(0, 10).map(async (g) => ({ g, ...(await pages([g.items[0].link])) })));
+  return read.filter((x) => x.src[0]?.official && !NEVER.test(x.src[0].title)).slice(0, 4);
+}
+
+if (what === 'today' && process.env.GITHUB_ACTIONS) {
+  const { may, article } = await import('./run.mjs');
+  for (const u of ['https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3', 'https://www.rbi.org.in/pressreleases_rss.xml', 'https://www.rbi.org.in/notifications_rss.xml', 'https://www.sebi.gov.in/sebirss.xml', 'https://rssb.rajasthan.gov.in/', 'https://rpsc.rajasthan.gov.in/', 'https://dipr.rajasthan.gov.in/', 'https://agmarknet.gov.in/', 'https://ssc.gov.in/']) {
+    try { if (!(await may(u))) { console.log('PROBE', u, 'robots says no or unreachable'); continue; } const r = await get(u, 12000); console.log('PROBE', u, 'ok', r.text.length, 'bytes,', (r.text.match(/<item[\s>]/g) || []).length, 'items,', article(r.text).length, 'letters'); for (const m of [...r.text.matchAll(/<item[\s>][\s\S]*?<\/item>/g)].slice(0, 6)) console.log('PROBE   ', strip(m[0]).slice(0, 220)); } catch (e) { console.log('PROBE', u, 'failed', e.message); }
+  }
+}
 if (what === 'today') {
   const [covered, found] = await Promise.all([recentCovered(), headlines()]);
   const list = group(found, covered.items), want = 10, ready = [], count = {};
@@ -151,6 +165,9 @@ if (what === 'today') {
     const flags = [x.sec, x.g.trend ? 'trending' : '', x.g.reach ? 'high-reach' : '', `${x.g.names.size} publishers`].filter(Boolean).join(', ');
     console.log(`${brief(x.g.items[0].title, x.sec, x.src.slice(0, 3))}  ${flags}: ${x.g.items[0].title}`);
   }
+  const official = await notices(covered.items, new Set(ready.flatMap((x) => x.src.map((s) => s.url))));
+  console.log(official.length ? '\nOFFICIAL NOTICES (a daily run takes half its stories from here)' : '\nOFFICIAL NOTICES: none usable just now, so take every story from the list above');
+  for (const x of official) console.log(`${brief(x.g.items[0].title, sectionOf(x.src[0].url), x.src)}  official notice: ${x.g.items[0].title}`);
   if (!ready.length) console.log(`nothing. Use google_search + google:browse on the 15 CI-readable authentic sources (${CI_RELIABLE_LIST}) and read the full articles before writing.`);
 } else if (what === 'brief' && rest.length) {
   const urls = rest.slice(0, 5);

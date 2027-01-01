@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { repeats, shorter, within, missingNumbers, quoted, copied, strangers, hindi, keys, alike, problems, offlineProblems } from '../../desk/checks.mjs';
-import { allows, markdown, money, parse, article, cleanUrl, buildCoverSwapSql } from '../../desk/run.mjs'; import { NEVER, OFFICIAL, TRUSTED } from '../../desk/sources.mjs'; import { answer } from '../../admin/src/desk.js';
+import { allows, markdown, money, parse, article, cleanUrl, buildCoverSwapSql } from '../../desk/run.mjs'; import { NEVER, OFFICIAL, TRUSTED, NOTICE_FEEDS, usefulNotice } from '../../desk/sources.mjs'; import { answer } from '../../admin/src/desk.js';
 
 test('figures must come from the sources', () => {
   const src = 'The bank paid Rs 1,02,300 crore on 24 December to three firms, up 8.5%.';
@@ -76,3 +76,8 @@ test('TRUSTED list matches exactly the 24 approved authentic publishers plus off
   assert.equal(publishers.size, 24, `expected 24 publishers, got ${publishers.size}: ${[...publishers].join(', ')}`);
 });
 
+test('only releases a reader can use are taken from official offices', () => {
+  for (const t of ['Last date to apply for the National Scholarship Scheme extended', 'Cabinet approves MSP for rabi crops', 'RBI issues new rules for ATM withdrawals']) assert.ok(usefulNotice(t), t);
+  for (const t of ['Result of the 14-day Variable Rate Repo auction', 'Money Market Operations as on December 31', 'RBI imposes monetary penalty on a bank', 'Prime Minister greets farmers', 'Minister inaugurates a new building']) assert.ok(!usefulNotice(t), t);
+  for (const [, url] of NOTICE_FEEDS) assert.ok(OFFICIAL.test(new URL(url).hostname), url);
+});
