@@ -14,5 +14,6 @@
 {"n":"story-table","u":"/en/news/ppf-sukanya-samriddhi-small-savings-rates-jan-march-2027/","v":[{"w":360}]},
 {"n":"search","u":"/search/","v":[{"w":360},{"w":1440,"h":900}]},
 {"n":"about-en","u":"/en/about/","v":[{"w":360},{"w":1440,"h":900}]},{"n":"contact","u":"/contact/","v":[{"w":360,"dark":true}]},{"n":"corrections","u":"/corrections/","v":[{"w":360}]},{"n":"privacy","u":"/privacy/","v":[{"w":360},{"w":1440,"h":900}]},
+{"n":"report-en","u":"/en/complaints-report/","v":[{"w":360},{"w":1440,"h":900}]},
 {"n":"lost","u":"/404.html","v":[{"w":360},{"w":1440,"h":900}]}
 ]}
