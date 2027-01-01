@@ -15,7 +15,7 @@ Default: **4 stories** (daily ceiling set in the admin panel, normally 4).
 - **Any other request** (topic, link, or extra batch like "write 5 stories"): owner's own stories. Add ` --extra` after the brief in each writer's message (publishes outside the daily limit).
 - **Owner asks to keep as draft / publish later:** add ` --draft` instead.
 
-**Official notices (daily run only):** half of the target, so **2 of 4**, comes from the `OFFICIAL NOTICES` list that `node desk/tool.mjs today` prints. Each rests on its one official page, which is enough. Take fewer only when the list is shorter or a brief is on the leave-out list, and fill the rest with news. Do not swap them out for higher-reach news, and do not add a second source to them.
+**Official notices (daily run only):** half of the target, so **2 of 4**, comes from the `OFFICIAL NOTICES` list that `node desk/tool.mjs today` prints. Each rests on its one official page, which is enough. Take fewer only when the list is shorter or a brief is on the leave-out list, and fill the rest with news. Do not swap them out for higher-reach news, and do not add a second source to them. If this computer cannot reach the sites, find the releases with `google_search` on `pib.gov.in`, read each English release in full with `google:browse`, and save it as a brief.
 
 ## 1. Sync & discover (`target + 2` briefs)
 

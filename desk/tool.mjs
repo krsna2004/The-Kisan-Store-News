@@ -148,11 +148,6 @@ async function notices(covered, taken) {
   return read.filter((x) => x.src[0]?.official).slice(0, 4);
 }
 
-if (what === 'today' && process.env.GITHUB_ACTIONS) {
-  const { src, why } = await pages(['https://www.pib.gov.in/PressReleasePage.aspx?PRID=2358094']);
-  for (const x of src) console.log('PROBE page official=' + x.official, x.url, '|', x.title.slice(0, 80), '|', x.text.length, 'letters:', x.text.slice(0, 200).replace(/\n/g, ' '));
-  console.log('PROBE why', why.join('; '));
-}
 if (what === 'today') {
   const [covered, found] = await Promise.all([recentCovered(), headlines()]);
   const list = group(found, covered.items), want = 10, ready = [], count = {};
