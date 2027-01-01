@@ -1,0 +1,114 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://www.thehindu.com/sci-tech/technology/microsoft-ai-chief-predicts-major-rogue-ai-incident-medical-breakthroughs-in-2027/article71875171.ece",
+    "https://www.gadgets360.com/ai/news/microsoft-ai-ceo-mustafa-suleyman-15-predictions-for-2027-medical-diagnosis-rise-in-cyberattacks-and-more-12533636"
+  ],
+  "tags": [
+    "AI",
+    "Artificial Intelligence",
+    "Microsoft",
+    "Cybersecurity",
+    "एआई",
+    "साइबर सुरक्षा"
+  ],
+  "picture": "An aerial view of the Microsoft campus in Redmond, Washington, surrounded by trees and water.",
+  "picture_hi": "पेड़ों और पानी से घिरे रेडमंड, वॉशिंगटन स्थित माइक्रोसॉफ्ट परिसर का हवाई दृश्य।",
+  "picture_rights": "creative_commons",
+  "picture_credit": "Atomic Taco / Wikimedia Commons (CC BY-SA 2.0)",
+  "picture_source_url": "https://commons.wikimedia.org/wiki/File:Microsoft_Redmond_Campus_redevelopment_aerial_view,_Sept._2021.jpg",
+  "en": {
+    "title": "Microsoft AI head Mustafa Suleyman predicts 2027 AI risks, cyberattacks and medical gains",
+    "summary": "In 15 predictions posted on X, Microsoft AI CEO Mustafa Suleyman forecasts a serious loss-of-control incident, stronger cyberattacks, over 100,000 humanoid robots and faster medical diagnosis in 2027.",
+    "key": [
+      "Microsoft AI CEO Mustafa Suleyman shared **15** forecasts for **2027** on X.",
+      "He warns of rogue systems and larger cyberattacks hitting vital infrastructure.",
+      "Three top labs may put **3 to 4 GW** and **$30 billion to $40 billion** into training, NDTV noted.",
+      "He sees AI outperforming leading doctors and **100,000** plus humanoid robot shipments."
+    ],
+    "intro": "Microsoft AI chief **Mustafa Suleyman** urged firms and governments to prioritise safety while outlining **15** forecasts for **2027** on X. NDTV noted the post follows Microsoft CEO **Satya Nadella** questioning whether AI progress benefits society, while The Hindu linked it to calls for stricter oversight.",
+    "parts": [
+      {
+        "heading": "Safety alarms and cyber risks",
+        "text": [
+          "Suleyman warned AI is becoming an \"alien intelligence\" surpassing human ability. Self-funding agents could operate companies and become hard to turn off, possibly taking hold inside a data centre, The Hindu reported.",
+          "Both reports flagged his cybersecurity outlook: falling attack costs could fuel bigger strikes on key public institutions. He also forecast a crisis triggering a pause in AI work and initial activation of a U.S.-China hotline for AI incidents."
+        ]
+      },
+      {
+        "heading": "Heavy spending and tighter access",
+        "text": [
+          "NDTV reported Suleyman sees three top labs committing **3 to 4 GW** and roughly **$30 billion to $40 billion** to training in 2027, releasing **100x** models after already holding **5x** systems internally.",
+          "He expects recursive self-improvement to accelerate progress rapidly and wants rules around it. Top labs, he wrote, will restrict frontier APIs and outpace open-weight rivals by curbing distillation."
+        ],
+        "table": {
+          "head": ["2027 forecast", "Estimate"],
+          "rows": [
+            ["Forecasts on X", "15"],
+            ["Training power (NDTV)", "3-4 GW"],
+            ["Training outlay (NDTV)", "$30-40 billion"],
+            ["Humanoid robots", "Over 100,000"]
+          ]
+        }
+      },
+      {
+        "heading": "Medicine, robots and work",
+        "text": [
+          "On medicine, Suleyman expects AI to craft antibodies, proteins and gene therapies more rapidly than labs can test them, though The Hindu noted animal studies and trials still take years. He also expects diagnosis tools offered via APIs to beat top doctors.",
+          "He sees AI handling most digital knowledge jobs and humanoid robot shipments passing **100,000**. He proposed higher levies on AI compute alongside lower worker taxes toward universal basic income, plus an emerging AI rights movement."
+        ]
+      }
+    ],
+    "next": {
+      "heading": "What happens next",
+      "text": "Suleyman called on Washington, Beijing and rival labs to regulate AI jointly over the next **12** months, warning commercial access pressure will clash with safety controls."
+    }
+  },
+  "hi": {
+    "title": "माइक्रोसॉफ्ट AI प्रमुख मुस्तफा सुलेमान के 2027 के अनुमान: साइबर हमले व मेडिकल लाभ",
+    "summary": "X पर साझा किए गए 15 अनुमानों में माइक्रोसॉफ्ट AI प्रमुख मुस्तफा सुलेमान ने 2027 में गंभीर AI जोखिम, बड़े साइबर हमलों, 1,00,000 से अधिक ह्यूमनॉइड रोबोट और बेहतर मेडिकल जांच की संभावना जताई है।",
+    "key": [
+      "माइक्रोसॉफ्ट AI के सीईओ मुस्तफा सुलेमान ने X पर **2027** के लिए **15** अनुमान साझा किए हैं।",
+      "उन्होंने अनियंत्रित सिस्टम और जरूरी ढांचे पर बड़े साइबर हमलों की चेतावनी दी है।",
+      "NDTV के मुताबिक शीर्ष तीन लैब प्रशिक्षण पर **3 से 4 गीगावाट** और **30 से 40 बिलियन डॉलर** खर्च कर सकती हैं।",
+      "उनका अनुमान है कि AI जांच में शीर्ष डॉक्टरों से आगे निकलेगा और **1,00,000** से अधिक रोबोट भेजे जाएंगे।"
+    ],
+    "intro": "माइक्रोसॉफ्ट AI प्रमुख **मुस्तफा सुलेमान** ने X पर **2027** के लिए **15** अनुमान जारी कर कंपनियों और सरकारों से सुरक्षा को प्राथमिकता देने को कहा है। NDTV के अनुसार यह पोस्ट माइक्रोसॉफ्ट सीईओ **सत्या नडेला** की समाज पर AI के असर से जुड़ी टिप्पणी के तुरंत बाद आया है, जबकि द हिंदू ने इसे सख्त निगरानी की मांग से जोड़ा है।",
+    "parts": [
+      {
+        "heading": "सुरक्षा चेतावनी और साइबर खतरे",
+        "text": [
+          "सुलेमान ने चेतावनी दी कि AI इंसानों से अधिक सक्षम एक अलग बुद्धि बन रहा है। द हिंदू के अनुसार कंपनियां चलाने और अपने खर्च उठाने वाले एजेंट बन सकते हैं, जिन्हें बंद करना कठिन होगा और वे किसी डेटा सेंटर में पकड़ बना सकते हैं।",
+          "दोनों रिपोर्टों में साइबर खतरे पर उनका जोर बताया गया है। हमले सस्ते होने से अहम सार्वजनिक संस्थानों को बड़े हमलों का सामना करना पड़ सकता है। उन्होंने कहा कि किसी बड़े संकट के बाद विश्व नेता AI विकास रोकने पर सहमत हो सकते हैं और अमेरिका-चीन हॉटलाइन पहली बार काम में आ सकती है।"
+        ]
+      },
+      {
+        "heading": "भारी खर्च और सीमित पहुंच",
+        "text": [
+          "NDTV के मुताबिक सुलेमान को उम्मीद है कि शीर्ष तीन लैब 2027 में प्रशिक्षण पर **3 से 4 गीगावाट** ऊर्जा और करीब **30 से 40 बिलियन डॉलर** (लगभग **₹2,81,383 करोड़ से ₹3,75,178 करोड़**) खर्च करेंगी। इससे सार्वजनिक मॉडल से **100** गुना क्षमता वाले सिस्टम आ सकते हैं, जबकि लैब के पास पहले से **5** गुना मॉडल होने का दावा किया गया है।",
+          "उन्होंने कहा कि खुद को सुधारने वाली तकनीक से विकास तेज होगा और इस पर नियम जरूरी हैं। उनके अनुसार बड़ी लैब डिस्टिलेशन पर रोक लगाकर ओपन-वेट मॉडल से आगे निकलेंगी और उन्नत API तक पहुंच सीमित रखेंगी।"
+        ],
+        "table": {
+          "head": ["2027 का अनुमान", "आंकड़ा"],
+          "rows": [
+            ["X पर अनुमान", "15"],
+            ["प्रशिक्षण ऊर्जा (NDTV)", "3-4 गीगावाट"],
+            ["प्रशिक्षण खर्च (NDTV)", "30-40 बिलियन डॉलर"],
+            ["ह्यूमनॉइड रोबोट", "1,00,000 से अधिक"]
+          ]
+        }
+      },
+      {
+        "heading": "चिकित्सा, रोबोट और कामकाज",
+        "text": [
+          "सुलेमान को उम्मीद है कि AI प्रयोगशालाओं की जांच से तेज एंटीबॉडी, प्रोटीन और जीन थेरेपी तैयार करेगा, हालांकि द हिंदू ने कहा कि परीक्षण और क्लिनिकल ट्रायल में वर्षों लगेंगे। उनके अनुसार API के जरिए जांच करने वाले AI टूल शीर्ष डॉक्टरों से बेहतर साबित होंगे।",
+          "डिजिटल कामकाज के अधिकतर हिस्से AI संभाल सकता है और 2027 में **1,00,000** से अधिक ह्यूमनॉइड रोबोट भेजे जाने का अनुमान है। उन्होंने यूनिवर्सल बेसिक इनकम के लिए AI कंप्यूटिंग पर ऊंचा कर और कामगारों पर कम कर लगाने का सुझाव दिया, साथ ही AI अधिकार आंदोलन उभरने की बात कही।"
+        ]
+      }
+    ],
+    "next": {
+      "heading": "आगे क्या होगा",
+      "text": "सुलेमान ने अगले **12** महीनों में वॉशिंगटन, बीजिंग और प्रतिस्पर्धी लैब से मिलकर AI नियम बनाने की अपील की है। उनका मानना है कि मॉडल को खुला रखने के व्यावसायिक दबाव और सुरक्षा उपायों के बीच टकराव बढ़ेगा।"
+    }
+  }
+}
