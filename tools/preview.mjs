@@ -3,7 +3,8 @@
 import fs from 'node:fs'; import path from 'node:path';
 const R = path.join(import.meta.dirname, '..'), D = R + '/dist', rd = (f) => fs.readFileSync(path.join(R, f), 'utf8'), b64 = (f) => fs.readFileSync(f).toString('base64');
 const feed = JSON.parse(rd('samples/feed.json')), pics = Object.fromEntries(feed.media.map((m) => [m.id, `data:image/jpeg;base64,${b64(`${R}/samples/media/${m.id}/800.jpg`)}`])), pages = {};
-for (const f of fs.readdirSync(D, { recursive: true }).filter((x) => x.endsWith('index.html'))) { const t = fs.readFileSync(`${D}/${f}`, 'utf8'); pages['/' + f.slice(0, -10)] = { l: t.match(/<html lang="(\w+)"/)[1], c: t.match(/<body class="([^"]*)"/)[1], b: t.match(/<body[^>]*>([\s\S]*)<\/body>/)[1].replace(/<p class="samplebar">.*?<\/p>/, '').replace(/ srcset="[^"]*"| sizes="[^"]*"/g, '').replace(/src="\/media\/([0-9a-f-]+)\/800\.jpg"/g, 'data-pic="$1"') }; }
+const MARK = `data:image/svg+xml;base64,${b64(R + '/site/static/icon.svg')}`; // the logo
+for (const f of fs.readdirSync(D, { recursive: true }).filter((x) => x.endsWith('index.html'))) { const t = fs.readFileSync(`${D}/${f}`, 'utf8'); pages['/' + f.slice(0, -10)] = { l: t.match(/<html lang="(\w+)"/)[1], c: t.match(/<body class="([^"]*)"/)[1], b: t.match(/<body[^>]*>([\s\S]*)<\/body>/)[1].replace(/<p class="samplebar">.*?<\/p>/, '').replace(/ srcset="[^"]*"| sizes="[^"]*"/g, '').replace(/src="\/media\/([0-9a-f-]+)\/800\.jpg"/g, 'data-pic="$1"').replace(/src="\/static\/icon\.svg[^"]*"/g, `src="${MARK}"`) }; }
 const find = { hi: JSON.parse(fs.readFileSync(D + '/search.json')), en: JSON.parse(fs.readFileSync(D + '/en/search.json')) };
 const css = rd('site/style.css').replace(/url\(\/static\/fonts\/([\w-]+\.woff2)\)/g, (_, f) => `url(data:font/woff2;base64,${b64(`${R}/site/static/fonts/${f}`)})`);
 const strip = (s) => s.replace(/^import .*$/gm, '').replace(/^export /gm, ''), j = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -40,6 +41,6 @@ ${rd('tools/demo-api.js')}
 ${strip(rd('admin/public/story.js'))}
 const seo = (() => {${strip(rd('admin/public/seo.js'))}
 return { ${[...rd('admin/public/seo.js').matchAll(/^export (?:const|function) (\w+)/gm)].map((m) => m[1]).join(', ')} }; })();
-${strip(rd('admin/public/app.js'))}
+${strip(rd('admin/public/app.js')).replace("'/logo.svg'", `'${MARK}'`)}
 </script></body></html>`);
 console.log(out, (fs.statSync(out).size / 1e6).toFixed(2) + ' MB', Object.keys(pages).length + ' pages');
