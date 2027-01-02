@@ -1,0 +1,154 @@
+{
+  "section": "technology",
+  "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812",
+    "https://www.ndtv.com/india-news/centre-mandates-sim-binding-for-new-whatsapp-telegram-users-from-january-1-12456419"
+  ],
+  "tags": [
+    "SIM binding",
+    "WhatsApp",
+    "Telegram",
+    "cybersecurity",
+    "साइबर सुरक्षा",
+    "स्मार्टफ़ोन"
+  ],
+  "picture": "A smartphone rests on a dark surface beside a SIM card tray and a small metal padlock.",
+  "picture_hi": "काली मेज पर एक स्मार्टफ़ोन, सिम कार्ड ट्रे और छोटा धातु का ताला रखा हुआ है।",
+  "picture_rights": "ai_generated",
+  "picture_credit": "TKS News (AI illustration)",
+  "picture_source_url": "",
+  "en": {
+    "title": "India Mandates SIM Binding for WhatsApp and Telegram from January 1, 2027",
+    "summary": "The Ministry of Communications has mandated SIM binding for major messaging apps from January 1, 2027, requiring accounts to be linked to an active SIM on the device.",
+    "key": [
+      "The Ministry of Communications ordered messaging app providers to implement SIM binding by December 31, 2026.",
+      "From January 1, 2027, all new user accounts must verify an active SIM present inside the device.",
+      "Existing accounts will undergo automated checks, with phased restrictions applied if verification fails.",
+      "Web versions on computers can still operate when linked to a SIM-verified mobile device."
+    ],
+    "intro": "The Centre has made SIM binding mandatory for major messaging platforms such as **WhatsApp** and **Telegram** starting **January 1, 2027**. Issued by the **Ministry of Communications**, the directive aims to protect users from cybercriminals who register app accounts with a mobile number and then operate them without the physical SIM to evade detection.",
+    "parts": [
+      {
+        "heading": "New accounts require active SIM on device",
+        "text": [
+          "Under the new framework, messaging platforms cannot create fresh user accounts without confirming that the SIM card linked to the registered phone number is physically present in the phone.",
+          "The Ministry of Communications directed service providers to implement the technical setup by **December 31, 2026**, closing a loophole exploited by criminals to run untraceable accounts."
+        ]
+      },
+      {
+        "heading": "Graded approach and alerts for existing users",
+        "text": [
+          "For accounts registered before the deadline, companies must verify SIM presence automatically in the background without disturbing daily messaging.",
+          "Where automated checks cannot finish, platforms must guide users through in-app notices and support channels."
+        ],
+        "list": [
+          "**Dual-SIM devices**: Prompts will appear if the registered SIM card is moved to another slot or removed.",
+          "**Phased restrictions**: Accounts failing verification despite warnings may face temporary feature limits.",
+          "**Eventual logout**: Persistent failure to verify the registered SIM will lead to an automatic logout."
+        ]
+      },
+      {
+        "heading": "Rules for web browsers and computers",
+        "text": [
+          "The government confirmed that web versions of messaging platforms on laptops and desktop computers will continue working normally.",
+          "Users do not need a SIM card inside their computers, provided the session remains linked to an authenticated mobile smartphone."
+        ],
+        "table": {
+          "head": [
+            "Category",
+            "Rule details"
+          ],
+          "rows": [
+            [
+              "Implementation deadline",
+              "December 31, 2026"
+            ],
+            [
+              "New account creation",
+              "Mandatory SIM check from January 1, 2027"
+            ],
+            [
+              "Existing accounts",
+              "Automated verification with phased restrictions"
+            ],
+            [
+              "Desktop web versions",
+              "Connected smartphone must retain registered SIM"
+            ]
+          ]
+        }
+      }
+    ],
+    "next": {
+      "heading": "Account restoration for logged-out users",
+      "text": "The Ministry of Communications stated that users logged out for non-compliance can restore access at any time by inserting their registered SIM and completing verification."
+    }
+  },
+  "hi": {
+    "title": "भारत में 1 जनवरी 2027 से वॉट्सऐप और टेलीग्राम के लिए सिम बाइंडिंग अनिवार्य",
+    "summary": "संचार मंत्रालय ने 1 जनवरी 2027 से प्रमुख मैसेजिंग ऐप्स के लिए सिम बाइंडिंग अनिवार्य कर दी है, जिससे साइबर ठगी रोकने के लिए फ़ोन में सिम का होना ज़रूरी होगा।",
+    "key": [
+      "संचार मंत्रालय ने मैसेजिंग ऐप कंपनियों को 31 दिसंबर 2026 तक सिम बाइंडिंग लागू करने का निर्देश दिया था।",
+      "1 जनवरी 2027 से सभी नए अकाउंट केवल फ़ोन में मौजूद एक्टिव सिम की पुष्टि के बाद ही बनेंगे।",
+      "मौजूदा यूज़र्स के लिए ऑटोमैटेड जाँच होगी, और सिम न मिलने पर चरणबद्ध पाबंदियाँ लगाई जा सकती हैं।",
+      "कंप्यूटर पर वेब वर्ज़न पहले की तरह सिम से जुड़े मोबाइल फ़ोन से लिंक होकर चलते रहेंगे।"
+    ],
+    "intro": "केंद्र सरकार ने **1 जनवरी 2027** से **वॉट्सऐप** और **टेलीग्राम** जैसे प्रमुख मैसेजिंग प्लेटफ़ॉर्म के लिए सिम बाइंडिंग को अनिवार्य कर दिया है। **संचार मंत्रालय** द्वारा जारी इस निर्देश का मकसद यूज़र्स को साइबर अपराधियों से बचाना है, जो मोबाइल नंबर से अकाउंट बनाकर बिना सिम के उसका इस्तेमाल करते हैं और पहचान छुपाकर अपराध को अंजाम देते हैं।",
+    "parts": [
+      {
+        "heading": "नए अकाउंट के लिए फ़ोन में सिम होना ज़रूरी",
+        "text": [
+          "नए नियमों के तहत मैसेजिंग प्लेटफ़ॉर्म अब नया अकाउंट तभी बना सकेंगे, जब रजिस्टर्ड मोबाइल नंबर वाला सिम कार्ड उसी फ़ोन में मौजूद होगा।",
+          "संचार मंत्रालय ने सर्विस प्रोवाइडर्स को **31 दिसंबर 2026** तक यह तकनीकी व्यवस्था लागू करने को कहा था, ताकि बिना सिम के चलने वाले फ़र्ज़ी अकाउंट बंद किए जा सकें।"
+        ]
+      },
+      {
+        "heading": "मौजूदा यूज़र्स और डुअल सिम के नियम",
+        "text": [
+          "तय तारीख़ से पहले बने पुराने अकाउंट के लिए कंपनियों को बैकग्राउंड में ऑटोमैटेड तरीक़े से सिम की मौजूदगी जाँचने का निर्देश दिया गया है।",
+          "अगर अपने आप जाँच पूरी नहीं हो पाती, तो कंपनियों को इन-ऐप संदेश और सहायता के ज़रिये यूज़र्स को जानकारी देनी होगी।"
+        ],
+        "list": [
+          "**डुअल सिम फ़ोन**: अगर रजिस्टर्ड सिम दूसरे स्लॉट में हो या निकाल ली गई हो, तो स्क्रीन पर सूचना दिखेगी।",
+          "**चरणबद्ध पाबंदियाँ**: बार-बार चेतावनी के बाद भी सिम वेरिफ़ाई न होने पर अकाउंट के फ़ीचर सीमित किए जा सकते हैं।",
+          "**अकाउंट लॉगआउट**: लगातार नियमों का पालन न होने पर सर्विस प्रोवाइडर अकाउंट को लॉगआउट कर सकते हैं।"
+        ]
+      },
+      {
+        "heading": "कंप्यूटर और वेब वर्ज़न के नियम",
+        "text": [
+          "सरकार ने स्पष्ट किया है कि लैपटॉप या डेस्कटॉप कंप्यूटर पर चलने वाले वेब वर्ज़न पहले की तरह काम करते रहेंगे।",
+          "कंप्यूटर में सिम लगाने की ज़रूरत नहीं होगी, बशर्ते वह अकाउंट ऐसे स्मार्टफ़ोन से जुड़ा हो जिसमें रजिस्टर्ड सिम मौजूद है।"
+        ],
+        "table": {
+          "head": [
+            "श्रेणी",
+            "नियम का विवरण"
+          ],
+          "rows": [
+            [
+              "लागू करने की समयसीमा",
+              "31 दिसंबर 2026"
+            ],
+            [
+              "नए अकाउंट का नियम",
+              "1 जनवरी 2027 से सिम की जाँच अनिवार्य"
+            ],
+            [
+              "मौजूदा अकाउंट",
+              "ऑटोमैटेड जाँच और चरणबद्ध पाबंदियाँ"
+            ],
+            [
+              "डेस्कटॉप वेब वर्ज़न",
+              "लिंक किए गए मोबाइल में सिम होना ज़रूरी"
+            ]
+          ]
+        }
+      }
+    ],
+    "next": {
+      "heading": "लॉगआउट होने पर दोबारा चालू करने की सुविधा",
+      "text": "संचार मंत्रालय के अनुसार अगर किसी यूज़र का अकाउंट लॉगआउट होता है, तो वह डिवाइस में अपनी रजिस्टर्ड सिम लगाकर दोबारा वेरिफिकेशन पूरा करके अपना अकाउंट वापस शुरू कर सकेगा।"
+    }
+  }
+}
